@@ -10,7 +10,7 @@
     <PackageVersion Include="Agent.Sdk.Testing" Version="1.0.0" />
     <!-- Transitive: raised past CVE-2026-128145. -->
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
   </ItemGroup>
