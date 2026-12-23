@@ -1,0 +1,66 @@
+# Control-plane UI on the platform-service chart (ADR-0023 decision 10, CP-I05). Workforce users sign in with the
+# identity provider; the UI calls the control-plane API with each user's own token, so the API scopes and audits them.
+name: control-plane-ui
+
+image:
+  repository: acr.example.azurecr.io/mcp-control-plane-ui
+
+resources:
+  requests: { cpu: 100m, memory: 256Mi }
+  limits: { memory: 512Mi }
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 4
+
+ports:
+  - { name: http, containerPort: 8080 }
+probePort: http
+services:
+  - { suffix: "", port: 8080, targetPort: http }
+
+env:
+  ControlPlaneUi__ApiUrl: https://observability.mcp-observability.svc.cluster.local:8080
+  ControlPlaneUi__Authority: https://login.example/tenant/v2.0          # workforce SSO (CP-I05)
+  ControlPlaneUi__ClientId: control-plane-ui
+  # No client secret: the app registration trusts this pod's workload identity token (federated credential, entra.bicep).
+  # An identity provider without federated credentials uses ControlPlaneUi__ClientSecretFile and a mounted secret.
+  ControlPlaneUi__ClientAssertionFile: /var/run/secrets/azure/tokens/azure-identity-token
+  ControlPlaneUi__ApiScope: api://mcp-observability/.default          # the access token is for the control-plane API
+  ControlPlaneUi__SessionHours: "8"
+  ControlPlaneUi__DataProtectionCertificateFile: /mnt/secrets/control-plane-ui-keyring.pfx
+  ControlPlaneUi__TrustForwardedHeaders: "true"                       # the internal ingress is the one path in (network policy)
+  SecretsDirectory: /mnt/secrets
+
+keyVault:
+  name: ""
+  objects:
+    # Shared key ring for the session cookie across replicas.
+    - { objectName: control-plane-ui-redis-connection, objectType: secret, fileName: ControlPlaneUi__DataProtectionRedis }
+    # Certificate that encrypts the key ring at rest in Redis (PKCS#12).
+    - { objectName: control-plane-ui-keyring-certificate, objectType: secret, objectFormat: pfx, objectEncoding: base64, fileName: control-plane-ui-keyring.pfx }
+
+networkPolicy:
+  ingress:
+    # Workforce users through the internal ingress only.
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: ingress-internal } }
+      ports: [8080]
+  egress:
+    # Platform traces to the collector's platform receiver (OTEL_EXPORTER_OTLP_ENDPOINT).
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: otel-collector } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: otel-collector } }
+      ports: [4318]
+    # The control-plane API.
+    - to:
+        - podSelector: { matchLabels: { app.kubernetes.io/name: observability } }
+      ports: [8080, 443]
+    # Redis and Key Vault private endpoints.
+    - to:
+        - ipBlock: { cidr: 10.20.8.0/24 }
+      ports: [443, 10000]
+    # The identity provider (metadata, keys and the token endpoint), through the egress proxy.
+    - to:
+        - ipBlock: { cidr: 10.20.9.4/32 }
+      ports: [3128]

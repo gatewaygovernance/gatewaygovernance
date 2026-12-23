@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=./profile.schema.json
+# PCI DSS v4.0 profile for agents that touch cardholder data.
+id: pci-dss
+name: PCI DSS v4.0
+version: 1
+description: Cardholder data and sensitive authentication data in the cardholder data environment.
+
+dataCategories:
+  - id: cardholder
+    name: Cardholder Data
+    regulated: true
+    requiredVendorAgreements: [pci-aoc]
+
+dataClasses:
+  - { id: pan,                    category: cardholder, sensitivity: restricted }
+  - { id: cardholder-name,        category: cardholder, sensitivity: confidential }
+  - { id: sensitive-auth-data,    category: cardholder, sensitivity: restricted }
+  - { id: card-transaction,       category: cardholder, sensitivity: confidential }
+  - { id: merchant-reference,     category: null,       sensitivity: internal }
+
+personas: [customer, customer_service_rep, fraud_analyst, merchant_ops, system]
+
+vendorAgreementTypes:
+  - { id: pci-aoc,    name: PCI DSS Attestation of Compliance, citation: "PCI DSS v4.0 Req 12.8.2, 12.8.4" }
+  - { id: soc2-type2, name: SOC 2 Type II Report,             citation: "AICPA TSC" }
+
+retention:
+  minimumYears: 1
+  immutable: true
+  citation: "PCI DSS v4.0 Req 10.5.1"
+
+riskTierRules:
+  - { tier: 1, requiredApprovals: 1, requiredApproverRoles: [Registry.Approver] }
+  - { tier: 2, requiredApprovals: 1, requiredApproverRoles: [Registry.Approver] }
+  - { tier: 3, requiredApprovals: 2, requiredApproverRoles: [Registry.Approver, SecurityOfficer] }
+  - { tier: 4, requiredApprovals: 2, requiredApproverRoles: [Registry.Approver, SecurityOfficer] }
+
+# Card data is blocked unless the persona is granted its class. Contact PII has no cardholder data class here, so
+# common-pii findings are always flagged (alert only) under this profile alone.
+detectors:
+  - pack: payment-card
+    defaultMode: block
+    findings:
+      pan: pan
+      track-data: sensitive-auth-data
+      card-security-code: sensitive-auth-data
+  - pack: common-pii
+    defaultMode: flag
+
+breakGlass:
+  maxDurationMinutes: 120
+  requiredApprovals: 2
+  citation: "PCI DSS v4.0 Req 8.2.2, 8.6.1"
+
+auditRequiredFields: [agentId, subjectId, tool, dataClasses, decision, traceId, sourceAddress]
+
+# Telemetry never captures model prompts or completions under this regime (ADR-0017 decision 8).
+contentCapture: forbidden
+
+controlCitations:
+  MG-02: ["PCI DSS v4.0 Req 7.2.1", "PCI DSS v4.0 Req 7.2.2"]
+  MG-06: ["PCI DSS v4.0 Req 3.4.1"]
+  MG-07: ["PCI DSS v4.0 Req 10.2.1", "PCI DSS v4.0 Req 10.3.2", "PCI DSS v4.0 Req 10.5.1"]
+  MG-09: ["PCI DSS v4.0 Req 8.4.2"]
+  RG-01: ["PCI DSS v4.0 Req 12.8.1"]
+  RG-03: ["PCI DSS v4.0 Req 10.3.2"]
+
+# Controls this regime requires of every component that implements them (ADR-0011). Starter mapping: review with
+# compliance before relying on it. Controls a component does not implement are ignored by that component.
+requiredControls:
+  - { control: HI-05, minimumMode: enforce, exceptionsAllowed: false }   # no sensitive data in token claims
+  - { control: ID-01, minimumMode: enforce, exceptionsAllowed: false }   # no regulated data outside production
+  - { control: EB-02, minimumMode: enforce, exceptionsAllowed: true }    # token scopes
+  - { control: SP-07, minimumMode: enforce, exceptionsAllowed: true }    # MFA for privileged changes
+maxExceptionDays: 30
+
+# Control floors per risk tier (ADR-0012): from tier 3 no shadow or audit relaxation of default deny, rate ceilings or
+# result inspection, and every call to a writing tool needs the person's approval token; tier 4 also pins manifests
+# and the non-production rule, and limits sessions to 30 minutes. Starter mapping: review with compliance.
+tierControls:
+  - { tier: 3, floors: { MG-02: enforce, MG-05: enforce, MG-06: enforce }, requireHumanApprovalForWrites: true }
+  - { tier: 4, floors: { MG-02: enforce, MG-05: enforce, MG-06: enforce, ID-01: enforce, PL-01: enforce }, requireHumanApprovalForWrites: true, maxSessionMinutes: 30 }

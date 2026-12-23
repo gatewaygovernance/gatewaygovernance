@@ -1,0 +1,25 @@
+@page "/traces/{traceId}/content"
+@model ContentModel
+@{
+    ViewData["Title"] = "Captured content";
+}
+<h1>Captured content of <a href="/traces/@Model.TraceId"><code>@Model.TraceId</code></a></h1>
+<p class="meta">Masked at ingestion. Your view is recorded in the audit log.</p>
+<partial name="_Problem" model="Model.Problem" />
+@if (Model.Spans is { Count: 0 })
+{
+    <p>No content was captured, or it has expired.</p>
+}
+else if (Model.Spans is not null)
+{
+    @foreach (var c in Model.Spans)
+    {
+        <section>
+            <h2>@c.Name</h2>
+            <div class="columns">
+                <div><h3>Input</h3><pre>@c.Input</pre></div>
+                <div><h3>Output</h3><pre>@c.Output</pre></div>
+            </div>
+        </section>
+    }
+}

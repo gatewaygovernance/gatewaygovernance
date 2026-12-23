@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · GatewayGovernance control plane</title>
+    <link rel="stylesheet" href="~/site.css" asp-append-version="true" />
+</head>
+<body>
+<header>
+    <a class="brand" href="/">GatewayGovernance control plane</a>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <nav aria-label="Main">
+            <a href="/">Agents</a>
+            <a href="/traces">Traces</a>
+            <a href="/health">Stack health</a>
+        </nav>
+        <form method="post" asp-page="/Signout" class="signout">
+            <span>@(User.FindFirst("name")?.Value ?? User.FindFirst("preferred_username")?.Value)</span>
+            <button type="submit">Sign out</button>
+        </form>
+    }
+</header>
+<main>
+    @RenderBody()
+</main>
+</body>
+</html>

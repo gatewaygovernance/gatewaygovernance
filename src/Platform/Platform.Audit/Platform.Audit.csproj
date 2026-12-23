@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Audit event schema shared by gateways and the registry (payload-free, MG-07), plus bounded, fail-closed event sinks and transports: Azure Event Hubs (production), Redis Streams (dev), HTTP (SIEM webhook), in-memory (tests). -->
+  <PropertyGroup>
+    <RootNamespace>Platform.Audit</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Azure.Messaging.EventHubs" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="StackExchange.Redis" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Platform.UnitTests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Platform.Connections\Platform.Connections.csproj" />
+  </ItemGroup>
+</Project>

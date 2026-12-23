@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Reusable gateway test doubles (stub OIDC and SAML issuers, manual clock, fake registry, policy builders, instant MCP backend) shared by integration tests and the load harness. -->
+  <PropertyGroup>
+    <RootNamespace>Gateway.TestSupport</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens.Saml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Gateway\Gateway.Core\Gateway.Core.csproj" />
+    <ProjectReference Include="..\..\src\Registry\Registry.Infrastructure\Registry.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

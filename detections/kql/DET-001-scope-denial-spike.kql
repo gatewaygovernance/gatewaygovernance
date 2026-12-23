@@ -1,0 +1,15 @@
+// DET-001 Scope-denial spike per agent (AU-03, TD-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
+// Authorization denials per agent in the last hour against the agent's previous 7 days.
+let window = 1h;
+let classes = dynamic(["scope_insufficient", "not_granted", "issuer_not_trusted", "token_invalid", "persona_unknown", "resource_scope_violation", "agent_denied"]);
+let recent = AuditEvents
+    | where Timestamp > ago(window) and EventType == "mcp.request" and Decision == "deny" and Reason in (classes)
+    | summarize Denials = count(), Reasons = make_set(Reason) by AgentId;
+let baseline = AuditEvents
+    | where Timestamp between (ago(7d) .. ago(window)) and EventType == "mcp.request" and Decision == "deny" and Reason in (classes)
+    | summarize HourlyAverage = count() / (7.0 * 24) by AgentId;
+recent
+| join kind=leftouter baseline on AgentId
+| extend HourlyAverage = coalesce(HourlyAverage, 0.0)
+| where Denials >= 10 and Denials > 5 * HourlyAverage
+| project AgentId, Denials, HourlyAverage, Reasons

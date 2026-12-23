@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Admin plane (SP-07, MG-09): enforcement (EP-01) and cache operations on a separate port, MFA-authenticated. -->
+  <PropertyGroup>
+    <RootNamespace>Gateway.Admin</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Gateway.Core\Gateway.Core.csproj" />
+    <ProjectReference Include="..\Gateway.Policy\Gateway.Policy.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Configuration\Platform.Configuration.csproj" />
+  </ItemGroup>
+</Project>

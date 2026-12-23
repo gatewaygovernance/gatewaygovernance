@@ -1,0 +1,1062 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "GatewayGovernance Control Plane API",
+    "description": "Observability for agents: OTLP ingestion from the platform collector, trace search, dashboards, roll-ups, feedback, dataset export, replays and stack health.",
+    "license": {
+      "name": "GatewayGovernance Source-Available License 1.0",
+      "identifier": "LicenseRef-GatewayGovernance-1.0"
+    },
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "The service's own address (in-cluster, or through the ingress)."
+    }
+  ],
+  "paths": {
+    "/v1/traces": {
+      "post": {
+        "tags": [
+          "Ingestion"
+        ],
+        "summary": "Ingest traces",
+        "description": "Requires the `observability.ingest` policy (see the API guide for their roles).",
+        "operationId": "post_v1_traces",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Traces"
+        ],
+        "summary": "Search traces",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_traces",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "List agents",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/rollups": {
+      "get": {
+        "tags": [
+          "Roll-ups"
+        ],
+        "summary": "Rollup rollups",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_rollups",
+        "parameters": [
+          {
+            "name": "groupBy",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hours",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reports/storage": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Storage reports",
+        "description": "Requires the `observability.operate` policy (see the API guide for their roles).",
+        "operationId": "get_v1_reports_storage",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/traces/{traceId}/feedback": {
+      "post": {
+        "tags": [
+          "Feedback"
+        ],
+        "summary": "Add feedback",
+        "description": "Requires the `observability.feedback` policy (see the API guide for their roles).",
+        "operationId": "post_v1_traces_traceId_feedback",
+        "parameters": [
+          {
+            "name": "traceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/exports": {
+      "post": {
+        "tags": [
+          "Export"
+        ],
+        "summary": "Export exports",
+        "description": "Requires the `observability.export` policy (see the API guide for their roles).",
+        "operationId": "post_v1_exports",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/replay-targets": {
+      "get": {
+        "tags": [
+          "Replay"
+        ],
+        "summary": "Targets replay targets",
+        "description": "Requires the `observability.replay` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_agentId_replay_targets",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/traces/{traceId}/replays": {
+      "post": {
+        "tags": [
+          "Replay"
+        ],
+        "summary": "Replay replays",
+        "description": "Requires the `observability.replay` policy (see the API guide for their roles).",
+        "operationId": "post_v1_traces_traceId_replays",
+        "parameters": [
+          {
+            "name": "traceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Replay"
+        ],
+        "summary": "List replays",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_traces_traceId_replays",
+        "parameters": [
+          {
+            "name": "traceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/replays/{replayId}": {
+      "get": {
+        "tags": [
+          "Replay"
+        ],
+        "summary": "Comparison replays",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_replays_replayId",
+        "parameters": [
+          {
+            "name": "replayId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/health/reports": {
+      "post": {
+        "tags": [
+          "Stack health"
+        ],
+        "summary": "Report reports",
+        "description": "Requires the `observability.report-health` policy (see the API guide for their roles).",
+        "operationId": "post_v1_health_reports",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HealthReport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "Stack health"
+        ],
+        "summary": "Health health",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_health",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/traces/{traceId}": {
+      "get": {
+        "tags": [
+          "Traces"
+        ],
+        "summary": "Get traces",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_traces_traceId",
+        "parameters": [
+          {
+            "name": "traceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/traces/{traceId}/content": {
+      "get": {
+        "tags": [
+          "Traces"
+        ],
+        "summary": "Content traces",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_traces_traceId_content",
+        "parameters": [
+          {
+            "name": "traceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/sessions/{sessionId}": {
+      "get": {
+        "tags": [
+          "Traces"
+        ],
+        "summary": "Session sessions",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_sessions_sessionId",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/dashboard": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Dashboard agents",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_agentId_dashboard",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/signals": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Signals agents",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_agentId_signals",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "hours",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/cost": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Cost agents",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_agentId_cost",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/drift": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Drift agents",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_agentId_drift",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/feedback": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Feedback agents",
+        "description": "Requires the `observability.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_agentId_feedback",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/pack/drift": {
+      "put": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Update drift",
+        "description": "Requires the `observability.read` and `observability.operate` policies (see the API guide for their roles).",
+        "operationId": "put_v1_agents_agentId_pack_drift",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriftThresholds"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DriftThresholds": {
+        "type": "object",
+        "properties": {
+          "evaluationDrop": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "guardrailBlockRise": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "toolDivergence": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "outputLengthChange": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "finishDivergence": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "alertOnModelChange": {
+            "type": "boolean"
+          },
+          "minimumSamples": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "ExportRequest": {
+        "required": [
+          "agentId"
+        ],
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "traceIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "days": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32",
+            "default": 30
+          }
+        }
+      },
+      "FeedbackRequest": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "rating": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "comment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "spanId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "HealthComponent": {
+        "required": [
+          "name",
+          "kind",
+          "reference",
+          "counts",
+          "fixable",
+          "findings"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "reference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "counts": {
+            "$ref": "#/components/schemas/SeverityCounts"
+          },
+          "fixable": {
+            "$ref": "#/components/schemas/SeverityCounts"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthFinding"
+            }
+          }
+        }
+      },
+      "HealthFinding": {
+        "required": [
+          "id",
+          "severity",
+          "package",
+          "installed",
+          "fixed",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "package": {
+            "type": "string"
+          },
+          "installed": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "fixed": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "HealthReport": {
+        "required": [
+          "schemaVersion",
+          "source",
+          "generatedAt",
+          "commit",
+          "components"
+        ],
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "source": {
+            "type": "string"
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "commit": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthComponent"
+            }
+          }
+        }
+      },
+      "ReplayRequest": {
+        "required": [
+          "target"
+        ],
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          }
+        }
+      },
+      "SeverityCounts": {
+        "required": [
+          "critical",
+          "high",
+          "medium",
+          "low"
+        ],
+        "type": "object",
+        "properties": {
+          "critical": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "high": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "medium": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "low": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "description": "An access token from a trusted identity provider for this API's audience; app roles in the roles claim.",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Ingestion"
+    },
+    {
+      "name": "Traces"
+    },
+    {
+      "name": "Agents"
+    },
+    {
+      "name": "Roll-ups"
+    },
+    {
+      "name": "Reports"
+    },
+    {
+      "name": "Feedback"
+    },
+    {
+      "name": "Export"
+    },
+    {
+      "name": "Replay"
+    },
+    {
+      "name": "Stack health"
+    }
+  ]
+}

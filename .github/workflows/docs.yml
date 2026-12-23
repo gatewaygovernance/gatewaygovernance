@@ -1,0 +1,57 @@
+# Documentation site (docs/contributing/documentation.md): lints the OpenAPI descriptions, renders them with Redocly,
+# and builds the MkDocs site with --strict on every pull request. From main it publishes to GitHub Pages, once Pages
+# is enabled for the repository (Settings > Pages > Source: GitHub Actions) and the repository variable
+# DOCS_PAGES_ENABLED is true.
+name: docs
+
+on:
+  pull_request:
+    paths: ["docs/**", "mkdocs.yml", "redocly.yaml", ".github/workflows/docs.yml"]
+  push:
+    branches: [main]
+    paths: ["docs/**", "mkdocs.yml", "redocly.yaml", ".github/workflows/docs.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: OpenAPI lint and render
+        run: |
+          npx --yes @redocly/cli@1.25.15 lint docs/api/openapi/*.json
+          mkdir -p docs/api/reference
+          for spec in docs/api/openapi/*.json; do
+            npx --yes @redocly/cli@1.25.15 build-docs "$spec" -o "docs/api/reference/$(basename "$spec" .json).html"
+          done
+      - name: Site
+        env: { NO_MKDOCS_2_WARNING: "1" }
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet --require-virtualenv -r docs/requirements.txt
+          .venv/bin/mkdocs build --strict --site-dir site
+          cp -r docs/api/reference site/api/reference
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with: { path: site }
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DOCS_PAGES_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

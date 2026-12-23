@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- MCP server SDK (ADR-0020, MS-F10): the connector-side security primitives, implemented once. A connector built on it
+       writes tools and upstream calls only; authentication, authorization, projection, audit and telemetry live here. -->
+  <PropertyGroup>
+    <RootNamespace>McpServer.Sdk</RootNamespace>
+    <Version>1.0.0</Version>
+    <IsPackable>true</IsPackable>
+    <PackageId>McpServer.Sdk</PackageId>
+    <Description>The connector-side security primitives for MCP servers behind the GatewayGovernance gateways.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\Platform.Audit\Platform.Audit.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Configuration\Platform.Configuration.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Identity\Platform.Identity.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Observability\Platform.Observability.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Policy\Platform.Policy.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Policy.Client\Platform.Policy.Client.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Security\Platform.Security.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.State\Platform.State.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="McpServer.Sdk.Tests" />
+  </ItemGroup>
+</Project>

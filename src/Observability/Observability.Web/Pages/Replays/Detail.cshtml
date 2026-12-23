@@ -1,0 +1,70 @@
+@page "/replays/{replayId:guid}"
+@model Observability.Web.Pages.Replays.DetailModel
+@{
+    ViewData["Title"] = "Replay comparison";
+}
+<partial name="_Problem" model="Model.Problem" />
+@if (Model.Comparison is { } comparison)
+{
+    var r = comparison.Replay;
+    var rows = new (string Measure, string? Original, string? Replayed)[]
+    {
+        ("Status", r.Original.Status, r.Replayed.Status),
+        ("Reason", r.Original.Reason, r.Replayed.Reason),
+        ("Model", r.Original.Model, r.Replayed.Model),
+        ("Prompt version", r.Original.PromptVersion, r.Replayed.PromptVersion),
+        ("Latency", r.Original.LatencyMs.ToString("0", CultureInfo.InvariantCulture) + " ms", r.Replayed.LatencyMs.ToString("0", CultureInfo.InvariantCulture) + " ms"),
+        ("Tokens", r.Original.Tokens.ToString(CultureInfo.InvariantCulture), r.Replayed.Tokens.ToString(CultureInfo.InvariantCulture)),
+        ("Tools", string.Join(", ", r.Original.Tools), string.Join(", ", r.Replayed.Tools)),
+    };
+    <h1>Replay against @r.Label</h1>
+    <p class="meta">
+        Replayed by @r.RequestedBy on @r.CreatedAt.UtcDateTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) UTC on target <code>@r.Target</code>
+        · @(r.Passed ? "every score passed" : "a score failed or the replay did not run")
+    </p>
+    @if (r.Error is not null)
+    {
+        <p class="problem" role="alert">The replay did not run: @r.Error</p>
+    }
+
+    <table class="comparison">
+        <thead>
+        <tr>
+            <th scope="col">Measure</th>
+            <th scope="col">Original (<a href="/traces/@r.TraceId"><code>@r.TraceId</code></a>)</th>
+            <th scope="col">Replay
+                @if (r.ReplayTraceId is not null)
+                {
+                    <text>(<a href="/traces/@r.ReplayTraceId"><code>@r.ReplayTraceId</code></a>)</text>
+                }
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var row in rows)
+        {
+            <tr class="@(row.Original == row.Replayed ? null : "changed")"><th scope="row">@row.Measure</th><td>@row.Original</td><td>@row.Replayed</td></tr>
+        }
+        </tbody>
+    </table>
+
+    <h2>Harness scores of the replay</h2>
+    <table>
+        <thead><tr><th scope="col">Dimension</th><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead>
+        @foreach (var s in r.Scores)
+        {
+            <tr class="@(s.Passed ? null : "error")"><td>@s.Dimension</td><td>@s.Scorer</td><td>@(s.Passed ? "pass" : "fail")</td><td>@s.Detail</td></tr>
+        }
+    </table>
+
+    @if (comparison.Content is { } text)
+    {
+        <h2>Text (masked; your view is recorded in the audit log)</h2>
+        <h3>User message</h3>
+        <pre>@text.Input</pre>
+        <div class="columns">
+            <div><h3>Original answer</h3><pre>@text.OriginalOutput</pre></div>
+            <div><h3>Replayed answer</h3><pre>@(text.ReplayedOutput ?? "(expired)")</pre></div>
+        </div>
+    }
+}

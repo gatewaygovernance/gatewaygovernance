@@ -1,0 +1,6 @@
+apiVersion: v2
+name: stack-health
+description: Scheduled vulnerability scan of the images a cluster runs, reported to the GatewayGovernance control plane.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

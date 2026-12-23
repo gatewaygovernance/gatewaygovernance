@@ -1,0 +1,136 @@
+@page "/traces/{traceId}"
+@model DetailModel
+@{
+    ViewData["Title"] = "Trace";
+}
+<partial name="_Problem" model="Model.Problem" />
+@if (Model.Saved is not null)
+{
+    <p class="saved" role="status">@Model.Saved</p>
+}
+@if (Model.Trace is { } detail)
+{
+    var t = detail.Trace;
+    <h1>Trace <code>@t.TraceId</code></h1>
+    <p class="meta">
+        @if (t.AgentId is { } agentId)
+        {
+            <a href="/agents/@agentId">@(t.AgentKey ?? agentId.ToString())</a>
+        }
+        · @t.Persona · @t.Environment · started @t.StartedAt.UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) UTC
+        · @((t.EndedAt - t.StartedAt).TotalMilliseconds.ToString("0", CultureInfo.InvariantCulture)) ms
+        · @(t.Verified ? "attribution verified by platform spans" : "attribution from workload spans only")
+        @if (t.SessionId is not null)
+        {
+            <text>· <a href="/traces?session=@Uri.EscapeDataString(t.SessionId)">session</a></text>
+        }
+        @if (Model.CanReadContent)
+        {
+            <text>· <a href="/traces/@t.TraceId/content">captured content</a></text>
+        }
+    </p>
+
+    <section aria-labelledby="spans">
+        <h2 id="spans">Spans</h2>
+        <table class="spans">
+            <thead><tr><th scope="col">Span</th><th scope="col">Kind</th><th scope="col">Service</th><th scope="col">Source</th><th scope="col">Duration</th><th scope="col">Model / tool</th><th scope="col">Decision</th><th scope="col">Tokens</th></tr></thead>
+            <tbody>
+            @foreach (var (span, depth) in Model.Tree)
+            {
+                <tr class="@(span.IsError ? "error" : null)">
+                    <td class="depth-@depth">@span.Name</td>
+                    <td>@span.Kind</td>
+                    <td>@span.Service</td>
+                    <td>@span.Trust</td>
+                    <td>@span.DurationMs.ToString("0", CultureInfo.InvariantCulture) ms</td>
+                    <td>@(span.ResponseModel ?? span.Model ?? span.Tool)</td>
+                    <td>@span.Decision @span.Reason @span.HandoffTrigger</td>
+                    <td>@(span.InputTokens is null && span.OutputTokens is null ? "" : $"{span.InputTokens ?? 0} / {span.OutputTokens ?? 0}")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        @if (detail.AgentHandoffs.Count > 0)
+        {
+            <p>Agent handoffs: @string.Join(", ", detail.AgentHandoffs.Select(h => $"{h.FromAgent} to {h.ToAgent}"))</p>
+        }
+    </section>
+
+    @if (detail.Scores.Count > 0)
+    {
+        <section aria-labelledby="scores">
+            <h2 id="scores">Online evaluation</h2>
+            <table>
+                <thead><tr><th scope="col">Dimension</th><th scope="col">Scorer</th><th scope="col">Result</th><th scope="col">Score</th></tr></thead>
+                @foreach (var s in detail.Scores)
+                {
+                    <tr><td>@s.Dimension</td><td>@s.Scorer</td><td>@(s.Passed ? "pass" : "fail")</td><td>@s.Score.ToString("0.00", CultureInfo.InvariantCulture)</td></tr>
+                }
+            </table>
+        </section>
+    }
+
+    <section aria-labelledby="feedback">
+        <h2 id="feedback">Feedback</h2>
+        @if (detail.Feedback.Count > 0)
+        {
+            <ul>
+                @foreach (var f in detail.Feedback)
+                {
+                    <li>@f.Kind @(f.Rating is { } r ? $"{r}/5" : "") @f.Comment <span class="meta">(@f.Author, @f.CreatedAt.UtcDateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</span></li>
+                }
+            </ul>
+        }
+        <form method="post" asp-page-handler="Feedback" class="inline">
+            <label>Kind
+                <select name="kind">
+                    <option value="rating">rating</option>
+                    <option value="flag">flag for review</option>
+                    <option value="comment">comment</option>
+                </select>
+            </label>
+            <label>Rating
+                <select name="rating">
+                    <option value=""></option>
+                    @for (var i = 1; i <= 5; i++)
+                    {
+                        <option value="@i">@i</option>
+                    }
+                </select>
+            </label>
+            <label>Comment <input name="comment" maxlength="2000" /></label>
+            <button type="submit">Add feedback</button>
+        </form>
+    </section>
+
+    <section aria-labelledby="replays">
+        <h2 id="replays">Replays</h2>
+        @if (Model.Replays.Count > 0)
+        {
+            <ul>
+                @foreach (var r in Model.Replays)
+                {
+                    <li><a href="/replays/@r.Id">@r.Label</a> · @(r.Passed ? "passed" : "failed") · @r.RequestedBy, @r.CreatedAt.UtcDateTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)</li>
+                }
+            </ul>
+        }
+        @if (Model.Targets.Count > 0)
+        {
+            <form method="post" asp-page-handler="Replay" class="inline">
+                <label>Replay against
+                    <select name="target">
+                        @foreach (var target in Model.Targets)
+                        {
+                            <option value="@target.Name">@target.Label</option>
+                        }
+                    </select>
+                </label>
+                <button type="submit">Replay</button>
+            </form>
+        }
+        else if (Model.CanReplay)
+        {
+            <p class="meta">No replay target is configured for this agent.</p>
+        }
+    </section>
+}

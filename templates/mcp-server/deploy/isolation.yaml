@@ -1,0 +1,11 @@
+# The connector's namespace on the mcp-server-isolation chart (MS-05, MS-11): only the gateway can reach it, and its
+# egress is limited to its registered destinations (Registry.ConfigApplier --emit-egress-values claims-status-mcp).
+gateway:
+  namespace: mcp-gateway
+  podLabels:
+    app.kubernetes.io/name: mcp-gateway
+serverPorts: [8080]
+egress:
+  enabled: true
+  allow:
+    - { host: claims-api.internal, port: 443, cidr: 10.20.8.0/24 }

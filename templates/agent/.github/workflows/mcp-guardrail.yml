@@ -1,0 +1,15 @@
+# Keeps this agent on the MCP gateway (MG-01): fails the build if code or configuration points an MCP client anywhere
+# else. Shipped with the agent scaffold; do not remove.
+name: mcp-guardrail
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  endpoints:
+    uses: platform/mcp-gateway/.github/workflows/agent-endpoint-guardrail.yml@main

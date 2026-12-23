@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test doubles shared by the SDK test kits (ADR-0020, ADR-0021): an in-process OIDC issuer. -->
+  <PropertyGroup>
+    <RootNamespace>Platform.Testing</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" />
+  </ItemGroup>
+</Project>

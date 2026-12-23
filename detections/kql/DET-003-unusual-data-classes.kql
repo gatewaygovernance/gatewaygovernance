@@ -1,0 +1,13 @@
+// DET-003 Data classes outside the agent's normal pattern (AU-03, TD-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-regulated-data.md
+// Data classes observed in results in the last day that the agent had not returned in the previous 30 days.
+let recent = AuditEvents
+    | where Timestamp > ago(1d) and EventType == "mcp.request"
+    | mv-expand DataClass = ObservedDataClasses to typeof(string)
+    | summarize FirstSeen = min(Timestamp), Calls = count() by AgentId, DataClass;
+let history = AuditEvents
+    | where Timestamp between (ago(31d) .. ago(1d)) and EventType == "mcp.request"
+    | mv-expand DataClass = ObservedDataClasses to typeof(string)
+    | distinct AgentId, DataClass;
+recent
+| join kind=leftanti history on AgentId, DataClass
+| project AgentId, DataClass, FirstSeen, Calls

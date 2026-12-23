@@ -1,0 +1,53 @@
+# Generated from the connector's code (ADR-0020); regenerate with --write-manifest, never edit by hand.
+key: claims-status-mcp
+name: Claims status
+endpoint: https://claims-status-mcp.mcp-servers.svc.cluster.local:8080/mcp
+version: 1.0.0
+ownerEmail: claims-team@example.test
+runbookUrl: https://runbooks.example.test/claims-status-mcp
+onCall: claims-team-oncall
+tokenAudience: api://claims-status-mcp
+forwarding: token-exchange
+stack:
+  sdk:
+    name: modelcontextprotocol-csharp
+    version: 2.2.0
+  scaffold: 1.0.0
+  protocolVersion: 2026-07-28
+tools:
+- name: claim_status
+  description: Returns the adjudication status and amounts of one pharmacy claim.
+  inputSchema: '{"type":"object","properties":{"claimId":{"description":"Claim number: 8 to 20 capital letters or digits.","type":"string"}},"required":["claimId"]}'
+  outputSchema: '{"type":"object","properties":{"claimId":{"type":"string"},"status":{"type":"string"},"amountBilled":{"type":"number"},"amountPaid":{"type":["number","null"]},"adjudicatorNote":{"type":["string","null"]},"memberName":{"type":["string","null"],"default":null}},"required":["claimId","status","amountBilled"]}'
+  dataClasses:
+  - claims
+  - demographics
+  requiredScope: claims.read
+  writes: false
+  idempotent: true
+  defaultCallsPerMinute: 60
+prompts:
+- name: explain_claim_status
+  description: Explains a claim status code in plain language for the person asking.
+  arguments:
+  - name: status
+    description: Claim status code, for example paid or denied.
+    required: true
+  dataClasses:
+  - claims
+  requiredScope: claims.read
+resources:
+- name: claim_status_code
+  uriTemplate: claims://reference/status-codes/{code}
+  description: What one claim status code means.
+  mimeType: application/json
+  dataClasses:
+  - claims
+  requiredScope: claims.read
+- name: claim_status_codes
+  uri: claims://reference/status-codes
+  description: The claim status codes and what each means.
+  mimeType: application/json
+  dataClasses:
+  - claims
+  requiredScope: claims.read

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The agent's release gate: conformance scan, the evaluation suite through the production path (AR-I03), and the
+       primitives exercised end to end through Agent.Sdk.Testing. -->
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SdkFromSource)' == 'true'">
+    <ProjectReference Include="$(PlatformSdkSource)Agent.Sdk.Testing/Agent.Sdk.Testing.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SdkFromSource)' != 'true'">
+    <PackageReference Include="Agent.Sdk.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ClaimsAssistant\ClaimsAssistant.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\evaluation\**" LinkBase="evaluation" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

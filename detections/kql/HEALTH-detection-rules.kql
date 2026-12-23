@@ -1,0 +1,8 @@
+// HEALTH Detection-rule health (AU-I01). Owner: Registry.DetectionOwner. Schedule hourly in Sentinel; alert on any row.
+// Reports DET-* analytics rules whose last run failed or that have not run within twice their schedule.
+SentinelHealth
+| where TimeGenerated > ago(1d) and SentinelResourceType == "Analytics Rule" and SentinelResourceName startswith "DET-"
+| summarize LastRun = max(TimeGenerated), LastStatus = arg_max(TimeGenerated, Status) by SentinelResourceName
+| extend Stale = LastRun < ago(2h)
+| where Stale or LastStatus != "Success"
+| project Rule = SentinelResourceName, LastRun, LastStatus, Stale

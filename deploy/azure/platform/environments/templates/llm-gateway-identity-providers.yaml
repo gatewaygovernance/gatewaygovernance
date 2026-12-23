@@ -1,0 +1,10 @@
+# Identity providers for the LLM gateway in an Azure deployment (rendered by install-cluster.sh): its own audience, so
+# a token issued for the MCP gateway is not accepted here.
+identityProviders:
+  - id: entra
+    type: entra
+    tenantId: "${TENANT_ID}"
+    audiences: ["${LLM_GATEWAY_APP_ID}", "api://llm-gateway"]
+    roles: [actor, subject]
+    requiredScopes: [Llm.Invoke]
+    maxTokenLifetime: "1.00:00:00"

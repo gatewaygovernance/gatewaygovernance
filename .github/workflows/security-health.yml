@@ -1,0 +1,47 @@
+# Stack health scan (docs/operations/stack-health.md): every day, and on every push to main, scan the platform's
+# dependencies, its images (built from this commit), the third-party images it deploys (deploy/versions.env) and its
+# deployment configuration. New advisories appear after a release, so a scan that passed yesterday can fail today.
+# The report and its summary are kept as an artifact and shown on the run page; the job fails on a fixable critical or
+# high finding. Clusters run the same scan on the images they actually run (deploy/helm/stack-health).
+name: security-health
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-health
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with: { global-json-file: global.json }
+      - name: Scan
+        run: bash build/security-health.sh artifacts/health
+      - name: Report
+        run: |
+          dotnet run --project tools/StackHealth.Reporter -c Release -- report --input artifacts/health/scans --source ci \
+            --commit "${{ github.sha }}" --output artifacts/health/health-report.json --summary artifacts/health/summary.md --fail-on never
+          cat artifacts/health/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with: { name: stack-health, path: artifacts/health, retention-days: 90 }
+      - name: Gate (fixable critical or high)
+        run: |
+          dotnet run --project tools/StackHealth.Reporter -c Release --no-build -- report --input artifacts/health/scans --source ci \
+            --commit "${{ github.sha }}" --fail-on failing > /dev/null

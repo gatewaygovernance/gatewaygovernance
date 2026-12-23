@@ -1,0 +1,29 @@
+{{- if not .Values.serverPorts }}
+{{- fail "serverPorts must list at least one port" }}
+{{- end }}
+# Ingress default-deny for the namespace, then the gateway (and listed operational peers) only. Egress is governed by
+# egress.yaml when egress.enabled is set. Selecting every pod also covers sidecars and new deployments in the namespace.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mcp-gateway-only
+  labels: {{- include "iso.labels" . | nindent 4 }}
+spec:
+  podSelector: {{- toYaml .Values.podSelector | nindent 4 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: {{ .Values.gateway.namespace }} }
+          podSelector:
+            matchLabels: {{- toYaml .Values.gateway.podLabels | nindent 14 }}
+      ports: {{- include "iso.ports" .Values.serverPorts | nindent 8 }}
+    {{- range .Values.operationalPeers }}
+    # Operational peer: {{ .name }}
+    - from:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: {{ .namespace }} }
+          podSelector:
+            matchLabels: {{- toYaml .podLabels | nindent 14 }}
+      ports: {{- include "iso.ports" .ports | nindent 8 }}
+    {{- end }}

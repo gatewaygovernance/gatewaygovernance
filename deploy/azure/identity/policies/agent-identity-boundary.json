@@ -1,0 +1,27 @@
+{
+  "displayName": "Agent identities exist only inside the designated boundary (ID-03, HI-03)",
+  "description": "Denies a user-assigned managed identity that carries the agent registry tag, or the agent name prefix, in any resource group other than the designated agent identity resource groups.",
+  "mode": "Indexed",
+  "parameters": {
+    "boundaryResourceGroups": {
+      "type": "Array",
+      "metadata": { "displayName": "Designated agent identity resource groups" }
+    }
+  },
+  "policyRule": {
+    "if": {
+      "allOf": [
+        { "field": "type", "equals": "Microsoft.ManagedIdentity/userAssignedIdentities" },
+        {
+          "anyOf": [
+            { "field": "tags['mcp-registry-id']", "exists": true },
+            { "field": "tags['mcp-class']", "exists": true },
+            { "field": "name", "like": "id-agent-*" }
+          ]
+        },
+        { "value": "[resourceGroup().name]", "notIn": "[parameters('boundaryResourceGroups')]" }
+      ]
+    },
+    "then": { "effect": "deny" }
+  }
+}

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Token validation shared by gateways (MG-I03, EB-02): pluggable identity providers (OIDC, SAML, signed plugin assemblies), metadata freshness, scope enforcement and replay protection. Plugins implement IIdentityProviderType from this assembly. -->
+  <PropertyGroup>
+    <RootNamespace>Platform.Identity</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" />
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens.Saml" />
+    <PackageReference Include="StackExchange.Redis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Platform.Controls\Platform.Controls.csproj" />
+    <ProjectReference Include="..\Platform.Policy\Platform.Policy.csproj" />
+    <ProjectReference Include="..\Platform.Security\Platform.Security.csproj" />
+    <ProjectReference Include="..\Platform.State\Platform.State.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gateway.UnitTests" />
+  </ItemGroup>
+</Project>

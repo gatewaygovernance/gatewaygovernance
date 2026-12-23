@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Control configuration model shared by every component (ADR-0011): per-component controls files, modes, exceptions, profile minimums and the effective-controls report. References no component. -->
+  <PropertyGroup>
+    <RootNamespace>Platform.Controls</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+</Project>

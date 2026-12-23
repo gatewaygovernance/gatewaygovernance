@@ -1,0 +1,128 @@
+{{- $name := "otel-collector" -}}
+{{- $labels := dict "app.kubernetes.io/name" $name "app.kubernetes.io/part-of" "mcp-platform" -}}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}
+  annotations:
+    azure.workload.identity/client-id: {{ required "workloadIdentity.clientId is required" .Values.workloadIdentity.clientId | quote }}
+    azure.workload.identity/tenant-id: {{ required "workloadIdentity.tenantId is required" .Values.workloadIdentity.tenantId | quote }}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}
+data:
+  config.yaml: |
+    {{- required "config is required (--set-file config=deploy/monitoring/otel-collector.yaml)" .Values.config | nindent 4 }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ $name }}
+spec:
+  secretName: {{ $name }}-tls
+  dnsNames:
+    - {{ $name }}.{{ .Release.Namespace }}.svc
+    - {{ $name }}.{{ .Release.Namespace }}.svc.cluster.local
+  duration: 2160h
+  renewBefore: 720h
+  privateKey: { algorithm: ECDSA, size: 256, rotationPolicy: Always }
+  issuerRef: {{- toYaml .Values.tls.issuer | nindent 4 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {{- toYaml $labels | nindent 4 }}
+spec:
+  selector: { app.kubernetes.io/name: {{ $name }} }
+  ports:
+    - { name: otlp-platform, port: 4318, targetPort: 4318 }
+    - { name: otlp-workloads, port: 4319, targetPort: 4319 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $name }}
+  labels: {{- toYaml $labels | nindent 4 }}
+spec:
+  serviceName: {{ $name }}
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels: { app.kubernetes.io/name: {{ $name }} }
+  template:
+    metadata:
+      labels:
+        {{- toYaml $labels | nindent 8 }}
+        azure.workload.identity/use: "true"
+      annotations:
+        checksum/config: {{ .Values.config | sha256sum }}
+    spec:
+      serviceAccountName: {{ $name }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      topologySpreadConstraints:
+        - { maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app.kubernetes.io/name: {{ $name }} } } }
+      containers:
+        - name: collector
+          image: "{{ required "image.repository is required" .Values.image.repository }}@{{ required "image.digest is required" .Values.image.digest }}"
+          args: ["--config=/conf/config.yaml"]
+          env:
+            - { name: HTTPS_PROXY, value: {{ .Values.proxy | quote }} }
+            - { name: NO_PROXY, value: {{ .Values.noProxy | quote }} }
+          ports:
+            - { name: otlp-platform, containerPort: 4318 }
+            - { name: otlp-workloads, containerPort: 4319 }
+            - { name: health, containerPort: 13133 }
+          readinessProbe: { httpGet: { path: /, port: health }, periodSeconds: 10 }
+          livenessProbe: { httpGet: { path: /, port: health }, periodSeconds: 20, failureThreshold: 6 }
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: config, mountPath: /conf, readOnly: true }
+            - { name: tls, mountPath: /etc/collector-tls, readOnly: true }
+            - { name: queue, mountPath: /var/lib/otelcol }
+      volumes:
+        - { name: config, configMap: { name: {{ $name }} } }
+        - { name: tls, secret: { secretName: {{ $name }}-tls } }
+  volumeClaimTemplates:
+    - metadata: { name: queue }
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: {{ .Values.queue.storageClass }}
+        resources: { requests: { storage: {{ .Values.queue.size }} } }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $name }}
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: {{ $name }} }
+---
+# Egress only (deploy/monitoring/otel-collector-networkpolicy.yaml limits who may send to each receiver).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $name }}-egress
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: {{ $name }} }
+  policyTypes: [Egress]
+  egress:
+    - ports: [ { port: 53, protocol: UDP }, { port: 53, protocol: TCP } ]
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-observability } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: observability } }
+      ports: [ { port: 8080, protocol: TCP } ]
+    - to: [ { ipBlock: { cidr: {{ .Values.networkPolicy.proxy }} } } ]
+      ports: [ { port: 3128, protocol: TCP } ]

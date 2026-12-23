@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test kit for connectors built on the SDK (ADR-0020, MS-06 "tests as SDK primitives"): an in-process issuer, an
+       in-memory registry, the gateway's client certificate, captured audit, and contract verification (MS-I06). -->
+  <PropertyGroup>
+    <RootNamespace>McpServer.Sdk.Testing</RootNamespace>
+    <Version>1.0.0</Version>
+    <IsPackable>true</IsPackable>
+    <PackageId>McpServer.Sdk.Testing</PackageId>
+    <Description>Test kit for connectors built on McpServer.Sdk.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\McpServer.Sdk\McpServer.Sdk.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Testing\Platform.Testing.csproj" />
+  </ItemGroup>
+</Project>

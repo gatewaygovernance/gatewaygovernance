@@ -1,0 +1,77 @@
+# Accepted findings for the stack health scan (docs/operations/stack-health.md). Every entry names who it applies to,
+# why it is accepted and when the acceptance ends: Trivy reports it again after expired_at, and the scan fails again.
+# Add an entry only through a reviewed pull request, and only when the fix is not ours to ship (an upstream release).
+vulnerabilities:
+  # Kyverno v1.19.2 (the latest release on 2026-11-09) is built with these versions; the fix needs a Kyverno release.
+  # Kyverno runs in-cluster admission only; its webhook is reachable only from the API server.
+  - id: CVE-2026-111943
+    paths: ["ko-app/*"]
+    statement: Go stdlib crypto/x509 in Kyverno v1.19.2; upgrade Kyverno (deploy/versions.env) when a release ships Go 1.26.10 or later.
+    expired_at: 2026-11-30
+  - id: CVE-2026-116587
+    paths: ["ko-app/*"]
+    statement: go-jose in Kyverno v1.19.2 (DoS from crafted JWKs); upgrade Kyverno when a release ships go-jose 4.1.6.
+    expired_at: 2026-11-30
+  - id: CVE-2026-78661
+    paths: ["ko-app/*"]
+    statement: golang.org/x/net/html in Kyverno v1.19.2 (DoS from crafted HTML; Kyverno parses no HTML input); upgrade when fixed upstream.
+    expired_at: 2026-11-30
+
+  # cert-manager v1.21.3 (the latest release on 2026-11-09) is built with these versions; the fix needs a cert-manager
+  # release. Its webhook is reachable only from the API server; the controller talks to the API server and ACME issuers.
+  - id: CVE-2026-78661
+    paths: ["app/cmd/*/*", "startupapicheck"]
+    statement: golang.org/x/net/html in cert-manager v1.21.3 (DoS from crafted HTML); upgrade cert-manager (deploy/versions.env) when fixed upstream.
+    expired_at: 2026-11-30
+  - id: CVE-2026-116587
+    paths: ["app/cmd/*/*"]
+    statement: go-jose in cert-manager v1.21.3 (DoS from crafted RSA keys); upgrade cert-manager when a release ships go-jose 4.1.6.
+    expired_at: 2026-11-30
+
+  # azure-cli 2.92.0 (the latest release on 2026-11-09). It runs only in one-shot install Jobs (database bootstrap,
+  # config seeding) that sign in with a workload identity and exit; nothing connects to it. Matched by exact package,
+  # so the same CVE in any other image still fails the scan. Upgrade azure-cli (deploy/versions.env) when it ships fixes.
+  - id: CVE-2026-53613
+    purls: ["pkg:rpm/azurelinux/util-linux-libs@2.40.2-6.azl3"]
+    statement: util-linux in azure-cli 2.92.0 (mount TOCTOU; the Job mounts nothing); upgrade azure-cli.
+    expired_at: 2026-11-30
+  - id: CVE-2026-53615
+    purls: ["pkg:rpm/azurelinux/util-linux-libs@2.40.2-6.azl3"]
+    statement: util-linux in azure-cli 2.92.0 (partition metadata; the Job reads no partitions); upgrade azure-cli.
+    expired_at: 2026-11-30
+  - id: CVE-2026-85091
+    purls: ["pkg:rpm/azurelinux/zlib@1.3.2-1.azl3"]
+    statement: zlib gz_vacate in azure-cli 2.92.0 (the Job writes no gzip files); upgrade azure-cli.
+    expired_at: 2026-11-30
+  - id: CVE-2026-69247
+    purls: ["pkg:pypi/cryptography@48.0.1"]
+    statement: cryptography PKCS#7 decryption in azure-cli 2.92.0 (the Job decrypts no PKCS#7); upgrade azure-cli.
+    expired_at: 2026-11-30
+  - id: CVE-2026-69249
+    purls: ["pkg:pypi/cryptography@48.0.1"]
+    statement: cryptography certificate chain handling in azure-cli 2.92.0 (the Job talks only to Entra and the platform); upgrade azure-cli.
+    expired_at: 2026-11-30
+  - id: CVE-2026-114613
+    purls: ["pkg:pypi/msgpack@1.1.2"]
+    statement: msgpack DoS in azure-cli 2.92.0 (the Job deserialises no untrusted msgpack); upgrade azure-cli.
+    expired_at: 2026-11-30
+  - id: GHSA-6v7p-g79w-8964
+    purls: ["pkg:pypi/msgpack@1.1.2"]
+    statement: msgpack Unpacker reuse in azure-cli 2.92.0 (no untrusted input); upgrade azure-cli.
+    expired_at: 2026-11-30
+  - id: CVE-2026-118669
+    purls: ["pkg:pypi/oauthlib@3.2.2"]
+    statement: oauthlib client identity confusion (a server-side flaw; the Job is only an OAuth client); upgrade azure-cli.
+    expired_at: 2026-11-30
+  - id: CVE-2025-47273
+    purls: ["pkg:pypi/setuptools@70.3.0"]
+    statement: setuptools PackageIndex path traversal in azure-cli 2.92.0 (the Job installs no packages); upgrade azure-cli.
+    expired_at: 2026-11-30
+  - id: CVE-2026-97687
+    purls: ["pkg:pypi/urllib3@2.7.0"]
+    statement: urllib3 HTTPS proxy TLS in azure-cli 2.92.0 (the Job reaches Entra through the platform's egress proxy); upgrade azure-cli.
+    expired_at: 2026-11-30
+  - id: CVE-2026-97689
+    purls: ["pkg:pypi/urllib3@2.7.0"]
+    statement: urllib3 unbounded allocation in azure-cli 2.92.0 (responses only from Entra); upgrade azure-cli.
+    expired_at: 2026-11-30

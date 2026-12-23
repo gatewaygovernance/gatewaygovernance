@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../controls.schema.json
+# Local development only (ASPNETCORE_ENVIRONMENT=Development, where lowering needs no exception). The local IdP issues
+# tokens without gateway scopes.
+component: mcp-gateway
+
+controls:
+  MG-01: { mode: off }   # local MCP servers run without the gateway's client certificate; passthrough-mtls servers are refused (ADR-0002)
+
+overrides:
+  providers:
+    keycloak-agents:
+      EB-02: { mode: off }

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared gateway abstractions: JSON-RPC/MCP message model, request context, pipeline contracts, error codes. -->
+  <PropertyGroup>
+    <RootNamespace>Gateway.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="StackExchange.Redis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\Platform.Policy\Platform.Policy.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Controls\Platform.Controls.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.State\Platform.State.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Policy.Client\Platform.Policy.Client.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Identity\Platform.Identity.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Alerts\Platform.Alerts.csproj" />
+  </ItemGroup>
+</Project>

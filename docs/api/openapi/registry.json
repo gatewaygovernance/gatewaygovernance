@@ -1,0 +1,6823 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "GatewayGovernance Registry API",
+    "description": "The AI registry: agents, MCP servers, tools, access contracts, assessments, identities and the effective policies gateways enforce. See docs/api/README.md.",
+    "license": {
+      "name": "GatewayGovernance Source-Available License 1.0",
+      "identifier": "LicenseRef-GatewayGovernance-1.0"
+    },
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "The service's own address (in-cluster, or through the ingress)."
+    }
+  ],
+  "paths": {
+    "/v1/persons": {
+      "get": {
+        "tags": [
+          "People"
+        ],
+        "summary": "List persons",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_persons",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Create persons",
+        "description": "Requires the `registry.read` and `registry.people-write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_persons",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/persons/{id}": {
+      "get": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Get persons",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_persons_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Update persons",
+        "description": "Requires the `registry.read` and `registry.people-write` policies (see the API guide for their roles).",
+        "operationId": "put_v1_persons_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/personas": {
+      "get": {
+        "tags": [
+          "Personas"
+        ],
+        "summary": "List personas",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_personas",
+        "parameters": [
+          {
+            "name": "needsReview",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/personas/{id}": {
+      "get": {
+        "tags": [
+          "Personas"
+        ],
+        "summary": "Get personas",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_personas_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Personas"
+        ],
+        "summary": "Put personas",
+        "description": "Requires the `registry.read` and `registry.config-write` policies (see the API guide for their roles).",
+        "operationId": "put_v1_personas_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/themes": {
+      "get": {
+        "tags": [
+          "Themes"
+        ],
+        "summary": "List themes",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_themes",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Themes"
+        ],
+        "summary": "Create themes",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_themes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThemeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/themes/{id}": {
+      "get": {
+        "tags": [
+          "Themes"
+        ],
+        "summary": "Get themes",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_themes_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Themes"
+        ],
+        "summary": "Update themes",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "put_v1_themes_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThemeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/vendors": {
+      "get": {
+        "tags": [
+          "Vendors"
+        ],
+        "summary": "List vendors",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_vendors",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Vendors"
+        ],
+        "summary": "Create vendors",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_vendors",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VendorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/vendors/{id}": {
+      "get": {
+        "tags": [
+          "Vendors"
+        ],
+        "summary": "Get vendors",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_vendors_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Vendors"
+        ],
+        "summary": "Rename vendors",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "put_v1_vendors_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VendorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/vendors/{id}/agreements": {
+      "put": {
+        "tags": [
+          "Vendors"
+        ],
+        "summary": "Upsert agreement",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "put_v1_vendors_id_agreements",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VendorAgreementDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "List agents",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/LifecycleState"
+            }
+          },
+          {
+            "name": "sponsorId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "themeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "externalKey",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Register agents",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{id}": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Get agents",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Update agents",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "put_v1_agents_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{id}/identities": {
+      "put": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Replace identities",
+        "description": "Requires the `registry.read` and `registry.identity-admin` policies (see the API guide for their roles).",
+        "operationId": "put_v1_agents_id_identities",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdentitiesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{id}/identities/{environment}/state": {
+      "post": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Set identity state",
+        "description": "Requires the `registry.read` and `registry.identity-admin` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_id_identities_environment_state",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdentityStateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{id}/transitions": {
+      "post": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Transition transitions",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_id_transitions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransitionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/compliance": {
+      "get": {
+        "tags": [
+          "Compliance"
+        ],
+        "summary": "GET /v1/compliance",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_compliance",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComplianceContextDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/audit/invocations": {
+      "get": {
+        "tags": [
+          "Audit"
+        ],
+        "summary": "Query invocations",
+        "description": "Requires the `registry.read` and `registry.audit-read` policies (see the API guide for their roles).",
+        "operationId": "get_v1_audit_invocations",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tool",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subjectId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "decision",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/import": {
+      "post": {
+        "tags": [
+          "Import"
+        ],
+        "summary": "Import import",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_import",
+        "parameters": [
+          {
+            "name": "dryRun",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reports/break-glass-pending-review": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Pending review",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_reports_break_glass_pending_review",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/enforcement-records": {
+      "get": {
+        "tags": [
+          "Enforcement"
+        ],
+        "summary": "Enforcement records",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_enforcement_records",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/persons/{id}/deactivation": {
+      "post": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Deactivate deactivation",
+        "description": "Requires the `registry.read` and `registry.people-sync` policies (see the API guide for their roles).",
+        "operationId": "post_v1_persons_id_deactivation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonDeactivationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{id}/sponsor": {
+      "put": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Reassign sponsor",
+        "description": "Requires the `registry.read` and `registry.sponsor-assign` policies (see the API guide for their roles).",
+        "operationId": "put_v1_agents_id_sponsor",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SponsorReassignmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{id}/recertifications": {
+      "post": {
+        "tags": [
+          "Lifecycle"
+        ],
+        "summary": "Recertify recertifications",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_id_recertifications",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecertificationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Lifecycle"
+        ],
+        "summary": "History recertifications",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_id_recertifications",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/recertifications/due": {
+      "get": {
+        "tags": [
+          "Lifecycle"
+        ],
+        "summary": "Due recertifications",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_recertifications_due",
+        "parameters": [
+          {
+            "name": "withinDays",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/lifecycle/sweeps": {
+      "post": {
+        "tags": [
+          "Lifecycle"
+        ],
+        "summary": "POST /v1/lifecycle/sweeps",
+        "description": "Requires the `registry.read` and `registry.admin` policies (see the API guide for their roles).",
+        "operationId": "post_v1_lifecycle_sweeps",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LifecycleSweepReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/lifecycle/departure-polls": {
+      "post": {
+        "tags": [
+          "Lifecycle"
+        ],
+        "summary": "POST /v1/lifecycle/departure-polls",
+        "description": "Requires the `registry.read` and `registry.people-sync` policies (see the API guide for their roles).",
+        "operationId": "post_v1_lifecycle_departure_polls",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeparturePollReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{id}/promotion": {
+      "post": {
+        "tags": [
+          "Lifecycle"
+        ],
+        "summary": "Promote promotion",
+        "description": "Requires the `registry.read` and `registry.admin` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_id_promotion",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromotionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{id}/retirement": {
+      "post": {
+        "tags": [
+          "Lifecycle"
+        ],
+        "summary": "Start retirement",
+        "description": "Requires the `registry.read` and `registry.admin` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_id_retirement",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetirementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Lifecycle"
+        ],
+        "summary": "Get retirement",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_id_retirement",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/credential-revocations": {
+      "get": {
+        "tags": [
+          "Lifecycle"
+        ],
+        "summary": "List credential revocations",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_credential_revocations",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agentId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/credential-revocations/{id}/confirmation": {
+      "post": {
+        "tags": [
+          "Lifecycle"
+        ],
+        "summary": "Confirm confirmation",
+        "description": "Requires the `registry.read` and `registry.identity-admin` policies (see the API guide for their roles).",
+        "operationId": "post_v1_credential_revocations_id_confirmation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/me/agents": {
+      "get": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Sponsored agents",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_me_agents",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{id}/evaluations": {
+      "post": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Record evaluations",
+        "description": "Requires the `registry.read` and `registry.config-write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_id_evaluations",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvaluationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "List evaluations",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_id_evaluations",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/onboard": {
+      "post": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Onboard agents",
+        "description": "Requires the `registry.read` and `registry.identity-admin` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_onboard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/controls": {
+      "get": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "GET /v1/controls",
+        "description": "Requires the `registry.read` and `registry.audit-read` policies (see the API guide for their roles).",
+        "operationId": "get_v1_controls",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlsReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/risk-assessments": {
+      "get": {
+        "tags": [
+          "Risk"
+        ],
+        "summary": "List risk assessments",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_agentId_risk_assessments",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Risk"
+        ],
+        "summary": "Create risk assessments",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_agentId_risk_assessments",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RiskAssessmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/risk-assessments/{assessmentId}/approvals": {
+      "post": {
+        "tags": [
+          "Risk"
+        ],
+        "summary": "Approve approvals",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_agentId_risk_assessments_assessmentId_approvals",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "assessmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RiskApprovalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/risk-assessments/five-axis": {
+      "post": {
+        "tags": [
+          "Risk"
+        ],
+        "summary": "Five axis",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_agentId_risk_assessments_five_axis",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiveAxisAssessmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/risk-assessments/{assessmentId}/security-confirmation": {
+      "post": {
+        "tags": [
+          "Risk"
+        ],
+        "summary": "Confirm security confirmation",
+        "description": "Requires the `registry.read` and `registry.security-review` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_agentId_risk_assessments_assessmentId_security_confirmation",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "assessmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/attestations": {
+      "get": {
+        "tags": [
+          "Attestations"
+        ],
+        "summary": "List attestations",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_agentId_attestations",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Attestations"
+        ],
+        "summary": "Create attestations",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_agentId_attestations",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttestationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reports/summary": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "GET /v1/reports/summary",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_reports_summary",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reports/completeness": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "GET /v1/reports/completeness",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_reports_completeness",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompletenessReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reports/onboarding-sla": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "GET /v1/reports/onboarding-sla",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_reports_onboarding_sla",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnboardingSlaReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reports/compliance-evidence": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "GET /v1/reports/compliance-evidence",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_reports_compliance_evidence",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComplianceEvidenceReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reports/stack-conformance": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "GET /v1/reports/stack-conformance",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_reports_stack_conformance",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StackConformanceDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reports/agent-runtime-conformance": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "GET /v1/reports/agent-runtime-conformance",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_reports_agent_runtime_conformance",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentRuntimeConformanceDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reports/expiring-agreements": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "GET /v1/reports/expiring-agreements",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_reports_expiring_agreements",
+        "parameters": [
+          {
+            "name": "withinDays",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ExpiringAgreementDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/audit": {
+      "get": {
+        "tags": [
+          "Audit"
+        ],
+        "summary": "List audit",
+        "description": "Requires the `registry.read` and `registry.admin` policies (see the API guide for their roles).",
+        "operationId": "get_v1_audit",
+        "parameters": [
+          {
+            "name": "entityType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "take",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/audit/verify": {
+      "get": {
+        "tags": [
+          "Audit"
+        ],
+        "summary": "Verify audit",
+        "description": "Requires the `registry.read` and `registry.admin` policies (see the API guide for their roles).",
+        "operationId": "get_v1_audit_verify",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reconciliation/latest": {
+      "get": {
+        "tags": [
+          "Reconciliation"
+        ],
+        "summary": "Latest reconciliation",
+        "description": "Requires the `registry.read` and `registry.audit-read` policies (see the API guide for their roles).",
+        "operationId": "get_v1_reconciliation_latest",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reconciliation/runs": {
+      "post": {
+        "tags": [
+          "Reconciliation"
+        ],
+        "summary": "POST /v1/reconciliation/runs",
+        "description": "Requires the `registry.read` and `registry.admin` policies (see the API guide for their roles).",
+        "operationId": "post_v1_reconciliation_runs",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReconciliationReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/reconciliation/directory-events": {
+      "post": {
+        "tags": [
+          "Reconciliation"
+        ],
+        "summary": "Receive directory events",
+        "description": "Requires the `registry.read` and `registry.directory-events` policies (see the API guide for their roles).",
+        "operationId": "post_v1_reconciliation_directory_events",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DirectoryEventsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/catalog/servers": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "List servers",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_catalog_servers",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ServerStatus"
+            }
+          },
+          {
+            "name": "dataClass",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sdk",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sdkVersion",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scaffoldVersion",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/catalog/servers/{key}": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Get servers",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_catalog_servers_key",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Register servers",
+        "description": "Requires the `registry.read` and `registry.config-write` policies (see the API guide for their roles).",
+        "operationId": "put_v1_catalog_servers_key",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpServerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/catalog/servers/{key}/forwarding-exception": {
+      "post": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Grant exception",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_catalog_servers_key_forwarding_exception",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForwardingExceptionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/catalog/servers/{key}/activate": {
+      "post": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Activate servers",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_catalog_servers_key_activate",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/catalog/servers/{key}/retire": {
+      "post": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Retire servers",
+        "description": "Requires the `registry.read` and `registry.admin` policies (see the API guide for their roles).",
+        "operationId": "post_v1_catalog_servers_key_retire",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/contracts": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "List contracts",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_agentId_contracts",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Create draft",
+        "description": "Requires the `registry.read` and `registry.config-write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_agentId_contracts",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContractTermsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/contracts/{id}": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Get contracts",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_contracts_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Update draft",
+        "description": "Requires the `registry.read` and `registry.config-write` policies (see the API guide for their roles).",
+        "operationId": "put_v1_contracts_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContractTermsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/contracts/{id}/diff": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Diff contracts",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_contracts_id_diff",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "against",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/contracts/{id}/submit": {
+      "post": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "POST /v1/contracts/{id}/submit",
+        "description": "Requires the `registry.read` and `registry.config-write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_contracts_id_submit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/contracts/{id}/review": {
+      "post": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "POST /v1/contracts/{id}/review",
+        "description": "Requires the `registry.read` and `registry.review` policies (see the API guide for their roles).",
+        "operationId": "post_v1_contracts_id_review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/contracts/{id}/approval": {
+      "post": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Approval contracts",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_contracts_id_approval",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApprovalDecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/contracts/{id}/revoke": {
+      "post": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "POST /v1/contracts/{id}/revoke",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_contracts_id_revoke",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{agentId}/break-glass": {
+      "get": {
+        "tags": [
+          "Break-glass"
+        ],
+        "summary": "List break glass",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_agentId_break_glass",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Break-glass"
+        ],
+        "summary": "Request break glass",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_agentId_break_glass",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BreakGlassRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/break-glass/{id}/approval": {
+      "post": {
+        "tags": [
+          "Break-glass"
+        ],
+        "summary": "Approve approval",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_break_glass_id_approval",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/break-glass/{id}/revoke": {
+      "post": {
+        "tags": [
+          "Break-glass"
+        ],
+        "summary": "POST /v1/break-glass/{id}/revoke",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_break_glass_id_revoke",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/break-glass/{id}/review": {
+      "post": {
+        "tags": [
+          "Break-glass"
+        ],
+        "summary": "POST /v1/break-glass/{id}/review",
+        "description": "Requires the `registry.read` and `registry.review` policies (see the API guide for their roles).",
+        "operationId": "post_v1_break_glass_id_review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BreakGlassReviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/control-exceptions": {
+      "get": {
+        "tags": [
+          "Control exceptions"
+        ],
+        "summary": "List control exceptions",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_control_exceptions",
+        "parameters": [
+          {
+            "name": "component",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Control exceptions"
+        ],
+        "summary": "Request control exceptions",
+        "description": "Requires the `registry.read` and `registry.write` policies (see the API guide for their roles).",
+        "operationId": "post_v1_control_exceptions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlExceptionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/control-exceptions/{id}": {
+      "get": {
+        "tags": [
+          "Control exceptions"
+        ],
+        "summary": "Get control exceptions",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_control_exceptions_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/control-exceptions/{id}/approval": {
+      "post": {
+        "tags": [
+          "Control exceptions"
+        ],
+        "summary": "POST /v1/control-exceptions/{id}/approval",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_control_exceptions_id_approval",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/control-exceptions/{id}/reject": {
+      "post": {
+        "tags": [
+          "Control exceptions"
+        ],
+        "summary": "POST /v1/control-exceptions/{id}/reject",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_control_exceptions_id_reject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlExceptionDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/control-exceptions/{id}/revoke": {
+      "post": {
+        "tags": [
+          "Control exceptions"
+        ],
+        "summary": "POST /v1/control-exceptions/{id}/revoke",
+        "description": "Requires the `registry.read` and `registry.approve` policies (see the API guide for their roles).",
+        "operationId": "post_v1_control_exceptions_id_revoke",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlExceptionDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/control-exceptions/confirm": {
+      "post": {
+        "tags": [
+          "Control exceptions"
+        ],
+        "summary": "Confirm control exceptions",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "post_v1_control_exceptions_confirm",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ExceptionClaim"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "List models",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_models",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/models/{key}": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Get models",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_models_key",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Put models",
+        "description": "Requires the `registry.read` and `registry.config-write` policies (see the API guide for their roles).",
+        "operationId": "put_v1_models_key",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{id}/identities/{environment}/credentials": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "List credentials",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_agents_id_identities_environment_credentials",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Issue credentials",
+        "description": "Requires the `registry.read` and `registry.identity-admin` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_id_identities_environment_credentials",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialIssueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/agents/{id}/identities/{environment}/credentials/{credentialId}/revocation": {
+      "post": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Revoke revocation",
+        "description": "Requires the `registry.read` and `registry.identity-admin` policies (see the API guide for their roles).",
+        "operationId": "post_v1_agents_id_identities_environment_credentials_credentialId_revocation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "credentialId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialRevocationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/gateway/policies/{principalId}": {
+      "get": {
+        "tags": [
+          "Gateway"
+        ],
+        "summary": "Get policy",
+        "description": "Requires the `registry.gateway` policy (see the API guide for their roles).",
+        "operationId": "get_v1_gateway_policies_principalId",
+        "parameters": [
+          {
+            "name": "principalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/gateway/catalog": {
+      "get": {
+        "tags": [
+          "Gateway"
+        ],
+        "summary": "Get catalog",
+        "description": "Requires the `registry.gateway` policy (see the API guide for their roles).",
+        "operationId": "get_v1_gateway_catalog",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/gateway/control-exceptions/confirm": {
+      "post": {
+        "tags": [
+          "Gateway"
+        ],
+        "summary": "Confirm control exceptions",
+        "description": "Requires the `registry.gateway` policy (see the API guide for their roles).",
+        "operationId": "post_v1_gateway_control_exceptions_confirm",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ExceptionClaim"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/gateway/delegations/{callerPrincipal}/{calleeKey}": {
+      "get": {
+        "tags": [
+          "Gateway"
+        ],
+        "summary": "Check delegation",
+        "description": "Requires the `registry.gateway` policy (see the API guide for their roles).",
+        "operationId": "get_v1_gateway_delegations_callerPrincipal_calleeKey",
+        "parameters": [
+          {
+            "name": "callerPrincipal",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "calleeKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/gateway/models/allowlist/{principalId}": {
+      "get": {
+        "tags": [
+          "Gateway"
+        ],
+        "summary": "Allowlist models",
+        "description": "Requires the `registry.gateway` policy (see the API guide for their roles).",
+        "operationId": "get_v1_gateway_models_allowlist_principalId",
+        "parameters": [
+          {
+            "name": "principalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/gateway/credentials/introspection": {
+      "post": {
+        "tags": [
+          "Gateway"
+        ],
+        "summary": "Introspect introspection",
+        "description": "Requires the `registry.gateway` policy (see the API guide for their roles).",
+        "operationId": "post_v1_gateway_credentials_introspection",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialIntrospectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/v1/self/handoff": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Get handoff",
+        "description": "Requires the `registry.agent-self` policy (see the API guide for their roles).",
+        "operationId": "get_v1_self_handoff",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgentClass": {
+        "enum": [
+          "application",
+          "enterprise",
+          null
+        ]
+      },
+      "AgentEnvironmentDto": {
+        "required": [
+          "environmentType",
+          "identityPrincipalId"
+        ],
+        "type": "object",
+        "properties": {
+          "environmentType": {
+            "$ref": "#/components/schemas/EnvironmentType"
+          },
+          "identityPrincipalId": {
+            "type": "string"
+          },
+          "identityProvider": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "credentialKind": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CredentialKind"
+              }
+            ]
+          },
+          "boundaryTags": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "sponsorOverrideId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "state": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/IdentityState"
+              }
+            ]
+          },
+          "lastSeenAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "AgentReadinessDto": {
+        "required": [
+          "agentId",
+          "externalKey",
+          "name",
+          "lifecycleState",
+          "nextState",
+          "blockers"
+        ],
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "externalKey": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "lifecycleState": {
+            "type": "string"
+          },
+          "nextState": {
+            "type": "string"
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BlockerDto"
+            }
+          }
+        }
+      },
+      "AgentRequest": {
+        "required": [
+          "externalKey",
+          "name",
+          "sponsorId",
+          "operatorId",
+          "reviewerId",
+          "class",
+          "riskTier",
+          "sensitiveDataCategories",
+          "businessThemeId",
+          "createdVia",
+          "registrationCommit",
+          "environments",
+          "modelsUsed",
+          "connectors"
+        ],
+        "type": "object",
+        "properties": {
+          "externalKey": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sponsorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operatorId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "reviewerId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "class": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AgentClass"
+              }
+            ]
+          },
+          "riskTier": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "sensitiveDataCategories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "businessThemeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdVia": {
+            "$ref": "#/components/schemas/CreatedVia"
+          },
+          "registrationCommit": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentEnvironmentDto"
+            }
+          },
+          "modelsUsed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelUsedDto"
+            }
+          },
+          "connectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConnectorDto"
+            }
+          },
+          "purpose": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "audience": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "escalation": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/EscalationRouteDto"
+            }
+          },
+          "runtime": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ServerStackDto"
+              }
+            ]
+          }
+        }
+      },
+      "AgentRuntimeConformanceDto": {
+        "required": [
+          "agentKey",
+          "runtime",
+          "result",
+          "reasons",
+          "sunsetOn"
+        ],
+        "type": "object",
+        "properties": {
+          "agentKey": {
+            "type": "string"
+          },
+          "runtime": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ServerStackDto"
+              }
+            ]
+          },
+          "result": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sunsetOn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          }
+        }
+      },
+      "AgreementStatus": {
+        "enum": [
+          "draft",
+          "active",
+          "terminated"
+        ]
+      },
+      "ApprovalDecisionRequest": {
+        "required": [
+          "approve",
+          "comment"
+        ],
+        "type": "object",
+        "properties": {
+          "approve": {
+            "type": "boolean"
+          },
+          "comment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ApprovalRequirementDto": {
+        "required": [
+          "tier",
+          "requiredApprovals",
+          "requiredRoles"
+        ],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "requiredApprovals": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "requiredRoles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AssuranceDto": {
+        "required": [
+          "ial",
+          "aal",
+          "fal"
+        ],
+        "type": "object",
+        "properties": {
+          "ial": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "aal": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "fal": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "AttestationRequest": {
+        "required": [
+          "method",
+          "subject",
+          "evidenceReference",
+          "expiresAt"
+        ],
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "evidenceReference": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "BlockerDto": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "BreakGlassDto": {
+        "required": [
+          "maxDurationMinutes",
+          "requiredApprovals"
+        ],
+        "type": "object",
+        "properties": {
+          "maxDurationMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "requiredApprovals": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "BreakGlassRequest": {
+        "required": [
+          "grants",
+          "reason",
+          "durationMinutes"
+        ],
+        "type": "object",
+        "properties": {
+          "grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContractGrantDto"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "durationMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "BreakGlassReviewRequest": {
+        "required": [
+          "summary"
+        ],
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "CategoryAccessEvidence": {
+        "required": [
+          "category",
+          "agentsRegistered",
+          "agentsWithEnforceableGrants",
+          "servers",
+          "passthroughExceptions"
+        ],
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "agentsRegistered": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "agentsWithEnforceableGrants": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "servers": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "passthroughExceptions": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "CompletenessReport": {
+        "required": [
+          "totalAgents",
+          "readyCount",
+          "agents"
+        ],
+        "type": "object",
+        "properties": {
+          "totalAgents": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "readyCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "agents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentReadinessDto"
+            }
+          }
+        }
+      },
+      "ComplianceContextDto": {
+        "required": [
+          "activeProfiles",
+          "categories",
+          "dataClasses",
+          "personas",
+          "agreementTypes",
+          "retention",
+          "approvalRequirements",
+          "detectors",
+          "breakGlass",
+          "auditRequiredFields"
+        ],
+        "type": "object",
+        "properties": {
+          "activeProfiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProfileSummaryDto"
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataCategoryDto"
+            }
+          },
+          "dataClasses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataClassDto"
+            }
+          },
+          "personas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "agreementTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "retention": {
+            "$ref": "#/components/schemas/RetentionDto"
+          },
+          "approvalRequirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApprovalRequirementDto"
+            }
+          },
+          "detectors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "breakGlass": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BreakGlassDto"
+              }
+            ]
+          },
+          "auditRequiredFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ComplianceEvidenceReport": {
+        "required": [
+          "generatedAt",
+          "profiles",
+          "retentionMinimumYears",
+          "retentionImmutable",
+          "detectorPacks",
+          "categoryAccess",
+          "auditChainIntact"
+        ],
+        "type": "object",
+        "properties": {
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "profiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProfileEvidence"
+            }
+          },
+          "retentionMinimumYears": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "retentionImmutable": {
+            "type": "boolean"
+          },
+          "detectorPacks": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "categoryAccess": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryAccessEvidence"
+            }
+          },
+          "auditChainIntact": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ConnectorDto": {
+        "required": [
+          "mcpServerKey",
+          "vendorId",
+          "sdkVersion",
+          "scaffoldVersion"
+        ],
+        "type": "object",
+        "properties": {
+          "mcpServerKey": {
+            "type": "string"
+          },
+          "vendorId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "sdkVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "scaffoldVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ContractBudgetDto": {
+        "required": [
+          "persona",
+          "tokensPerDay",
+          "spendPerMonth",
+          "currency"
+        ],
+        "type": "object",
+        "properties": {
+          "persona": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tokensPerDay": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "spendPerMonth": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "currency": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ContractGrantDto": {
+        "required": [
+          "persona",
+          "serverKey",
+          "toolName",
+          "dataClasses",
+          "callsPerMinute"
+        ],
+        "type": "object",
+        "properties": {
+          "persona": {
+            "type": "string"
+          },
+          "serverKey": {
+            "type": "string"
+          },
+          "toolName": {
+            "type": "string"
+          },
+          "dataClasses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "callsPerMinute": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "kind": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "captureContent": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "ContractHandoffRouteDto": {
+        "required": [
+          "persona",
+          "role",
+          "channel",
+          "ackMinutes",
+          "fallback"
+        ],
+        "type": "object",
+        "properties": {
+          "persona": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "ackMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "fallback": {
+            "type": "string"
+          },
+          "transcriptAllowed": {
+            "type": "boolean",
+            "default": false
+          },
+          "realTime": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "ContractTermsRequest": {
+        "required": [
+          "grants",
+          "effectiveFrom",
+          "expiresAt",
+          "agentCallsPerMinute"
+        ],
+        "type": "object",
+        "properties": {
+          "grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContractGrantDto"
+            }
+          },
+          "effectiveFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "agentCallsPerMinute": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "shadowUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "budgets": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ContractBudgetDto"
+            }
+          },
+          "handoff": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ContractHandoffRouteDto"
+            }
+          }
+        }
+      },
+      "ControlExceptionDecision": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "ControlExceptionReport": {
+        "required": [
+          "id",
+          "expires",
+          "confirmed"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "expires": {
+            "type": "string",
+            "format": "date"
+          },
+          "confirmed": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          }
+        }
+      },
+      "ControlExceptionRequest": {
+        "required": [
+          "reference",
+          "component",
+          "controlId",
+          "targetKind",
+          "targetName",
+          "reason",
+          "expiresOn"
+        ],
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "component": {
+            "type": "string"
+          },
+          "controlId": {
+            "type": "string"
+          },
+          "targetKind": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "targetName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "expiresOn": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "ControlOverrideReport": {
+        "required": [
+          "kind",
+          "target",
+          "mode",
+          "source",
+          "exception",
+          "notApplicable"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "exception": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ControlExceptionReport"
+              }
+            ]
+          },
+          "notApplicable": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ControlReport": {
+        "required": [
+          "id",
+          "title",
+          "mode",
+          "source",
+          "exception",
+          "notApplicable",
+          "overrides",
+          "allowPolicyOverrides"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "exception": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ControlExceptionReport"
+              }
+            ]
+          },
+          "notApplicable": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "overrides": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ControlOverrideReport"
+            }
+          },
+          "allowPolicyOverrides": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ControlsReport": {
+        "required": [
+          "component",
+          "version",
+          "environment",
+          "fileSha256",
+          "profiles",
+          "controls",
+          "warnings",
+          "generatedAt",
+          "integrations"
+        ],
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "version": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "environment": {
+            "type": "string"
+          },
+          "fileSha256": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "profiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ControlReport"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "integrations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ControlTarget": {
+        "required": [
+          "kind",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "CountDto": {
+        "required": [
+          "key",
+          "label",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "count": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "CreatedVia": {
+        "enum": [
+          "engineering-pipeline",
+          "low-code"
+        ]
+      },
+      "CredentialForwarding": {
+        "enum": [
+          "token-exchange",
+          "passthrough-mtls",
+          "gateway-injected"
+        ]
+      },
+      "CredentialIntrospectionRequest": {
+        "required": [
+          "key"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          }
+        }
+      },
+      "CredentialIssueRequest": {
+        "required": [
+          "lifetimeDays"
+        ],
+        "type": "object",
+        "properties": {
+          "lifetimeDays": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "CredentialKind": {
+        "enum": [
+          "federated",
+          "certificate",
+          "secret",
+          null
+        ]
+      },
+      "CredentialRevocationRequest": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "DataCategoryDto": {
+        "required": [
+          "id",
+          "name",
+          "regulated",
+          "requiredVendorAgreements"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "regulated": {
+            "type": "boolean"
+          },
+          "requiredVendorAgreements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "DataClassDto": {
+        "required": [
+          "id",
+          "category",
+          "sensitivity"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sensitivity": {
+            "type": "string"
+          }
+        }
+      },
+      "DeparturePollReport": {
+        "required": [
+          "ranAt",
+          "checked",
+          "departed",
+          "halted"
+        ],
+        "type": "object",
+        "properties": {
+          "ranAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "checked": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "departed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "halted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DirectoryEventDto": {
+        "required": [
+          "type",
+          "principalId",
+          "occurredAt"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "principalId": {
+            "type": "string"
+          },
+          "occurredAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "DirectoryEventsRequest": {
+        "required": [
+          "events"
+        ],
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DirectoryEventDto"
+            }
+          }
+        }
+      },
+      "Drift": {
+        "required": [
+          "kind",
+          "subject",
+          "detail"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "agentId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "environment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "action": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "EgressRuleDto": {
+        "required": [
+          "host",
+          "port"
+        ],
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "cidr": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "EnvironmentType": {
+        "enum": [
+          "dev",
+          "staging",
+          "prod"
+        ]
+      },
+      "EscalationRouteDto": {
+        "required": [
+          "severity",
+          "role",
+          "channel",
+          "ackSlaMinutes"
+        ],
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "ackSlaMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "EvaluationRequest": {
+        "required": [
+          "suite",
+          "score",
+          "dataset",
+          "datasetOwner",
+          "evaluatedAt",
+          "evidence"
+        ],
+        "type": "object",
+        "properties": {
+          "suite": {
+            "type": "string"
+          },
+          "score": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "dataset": {
+            "type": "string"
+          },
+          "datasetOwner": {
+            "type": "string"
+          },
+          "evaluatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ExceptionClaim": {
+        "required": [
+          "component",
+          "controlId",
+          "target",
+          "exceptionId",
+          "expires"
+        ],
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "controlId": {
+            "type": "string"
+          },
+          "target": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ControlTarget"
+              }
+            ]
+          },
+          "exceptionId": {
+            "type": "string"
+          },
+          "expires": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "ExpiringAgreementDto": {
+        "required": [
+          "vendorId",
+          "vendorName",
+          "agreementType",
+          "expiryDate",
+          "daysRemaining"
+        ],
+        "type": "object",
+        "properties": {
+          "vendorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vendorName": {
+            "type": "string"
+          },
+          "agreementType": {
+            "type": "string"
+          },
+          "expiryDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "daysRemaining": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "FiveAxisAssessmentRequest": {
+        "required": [
+          "declaration",
+          "persona",
+          "data",
+          "summary",
+          "evidenceReference"
+        ],
+        "type": "object",
+        "properties": {
+          "declaration": {
+            "$ref": "#/components/schemas/RiskDeclarationDto"
+          },
+          "persona": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "data": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "evidenceReference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ForwardingExceptionRequest": {
+        "required": [
+          "reason",
+          "expiresAt"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "IdentitiesRequest": {
+        "required": [
+          "environments",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentEnvironmentDto"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "IdentityState": {
+        "enum": [
+          "active",
+          "suspended",
+          "disabled",
+          null
+        ]
+      },
+      "IdentityStateRequest": {
+        "required": [
+          "state",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/IdentityState"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "InjectedCredentialDto": {
+        "required": [
+          "secretRef",
+          "headerName",
+          "scheme",
+          "ownerId",
+          "rotationDays",
+          "deviationReference"
+        ],
+        "type": "object",
+        "properties": {
+          "secretRef": {
+            "type": "string"
+          },
+          "headerName": {
+            "type": "string"
+          },
+          "scheme": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rotationDays": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "deviationReference": {
+            "type": "string"
+          }
+        }
+      },
+      "LifecycleState": {
+        "enum": [
+          "draft",
+          "approved",
+          "active",
+          "suspended",
+          "retiring",
+          "retired",
+          null
+        ]
+      },
+      "LifecycleSweepReport": {
+        "required": [
+          "ranAt",
+          "scheduled",
+          "suspended",
+          "sponsorSuspensions",
+          "retirementsCompleted"
+        ],
+        "type": "object",
+        "properties": {
+          "ranAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scheduled": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "suspended": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "sponsorSuspensions": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "retirementsCompleted": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "deadEscalationPaths": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32",
+            "default": 0
+          }
+        }
+      },
+      "McpServerRequest": {
+        "required": [
+          "name",
+          "endpoint",
+          "version",
+          "ownerId",
+          "tokenAudience",
+          "forwarding",
+          "tools",
+          "registrationCommit",
+          "mergedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tokenAudience": {
+            "type": "string"
+          },
+          "forwarding": {
+            "$ref": "#/components/schemas/CredentialForwarding"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ToolDto"
+            }
+          },
+          "registrationCommit": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "mergedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "prompts": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PromptDto"
+            }
+          },
+          "resources": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ResourceDto"
+            }
+          },
+          "injectedCredential": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/InjectedCredentialDto"
+              }
+            ]
+          },
+          "stack": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ServerStackDto"
+              }
+            ]
+          },
+          "manifestSignature": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "runbookUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "onCall": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "egress": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/EgressRuleDto"
+            }
+          },
+          "bounds": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ServerBoundsSpec"
+              }
+            ]
+          }
+        }
+      },
+      "ModelRequest": {
+        "required": [
+          "vendorId",
+          "modelId",
+          "versions",
+          "dataClasses",
+          "retentionDays",
+          "trainingOptOut",
+          "optOutEvidence",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "vendorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "modelId": {
+            "type": "string"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dataClasses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "retentionDays": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "trainingOptOut": {
+            "type": "boolean"
+          },
+          "optOutEvidence": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "ModelUsedDto": {
+        "required": [
+          "vendorId",
+          "modelId"
+        ],
+        "type": "object",
+        "properties": {
+          "vendorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "modelId": {
+            "type": "string"
+          }
+        }
+      },
+      "OnboardingSlaEntry": {
+        "required": [
+          "serverKey",
+          "mergedAt",
+          "activatedAt",
+          "elapsedMinutes",
+          "withinSlo"
+        ],
+        "type": "object",
+        "properties": {
+          "serverKey": {
+            "type": "string"
+          },
+          "mergedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "activatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "elapsedMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "withinSlo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "OnboardingSlaReport": {
+        "required": [
+          "objectiveMinutes",
+          "servers",
+          "withinSloPercent"
+        ],
+        "type": "object",
+        "properties": {
+          "objectiveMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "servers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OnboardingSlaEntry"
+            }
+          },
+          "withinSloPercent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "OnboardRequest": {
+        "required": [
+          "agent"
+        ],
+        "type": "object",
+        "properties": {
+          "agent": {
+            "$ref": "#/components/schemas/AgentRequest"
+          },
+          "environment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "credentialLifetimeDays": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "PersonaRequest": {
+        "required": [
+          "name",
+          "audience",
+          "identityProvider",
+          "assurance",
+          "regulatedCategories",
+          "ownerId",
+          "reviewBy",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "audience": {
+            "type": "string"
+          },
+          "identityProvider": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "assurance": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AssuranceDto"
+              }
+            ]
+          },
+          "regulatedCategories": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "ownerId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "reviewBy": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "PersonDeactivationRequest": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "PersonRequest": {
+        "required": [
+          "displayName",
+          "email",
+          "identityProviderId",
+          "identityProviderSubject"
+        ],
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "identityProviderId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "identityProviderSubject": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "active": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "ProfileEvidence": {
+        "required": [
+          "profileId",
+          "profileName",
+          "profileVersion",
+          "controlCitations",
+          "regulatedCategories"
+        ],
+        "type": "object",
+        "properties": {
+          "profileId": {
+            "type": "string"
+          },
+          "profileName": {
+            "type": "string"
+          },
+          "profileVersion": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "controlCitations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "regulatedCategories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ProfileSummaryDto": {
+        "required": [
+          "id",
+          "name",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "PromotionRequest": {
+        "required": [
+          "successorId",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "successorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "PromptArgumentSpec": {
+        "required": [
+          "name",
+          "description",
+          "required"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PromptDto": {
+        "required": [
+          "name",
+          "description",
+          "arguments",
+          "dataClasses",
+          "requiredScope",
+          "attestationStatus"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "arguments": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PromptArgumentSpec"
+            }
+          },
+          "dataClasses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requiredScope": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "attestationStatus": {
+            "$ref": "#/components/schemas/ToolAttestationStatus"
+          },
+          "inspectionMode": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ToolInspectionMode"
+              }
+            ]
+          }
+        }
+      },
+      "RecertificationDecision": {
+        "enum": [
+          "renew",
+          "reduce",
+          "retire"
+        ]
+      },
+      "RecertificationRequest": {
+        "required": [
+          "decision",
+          "notes"
+        ],
+        "type": "object",
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/RecertificationDecision"
+          },
+          "notes": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ReconciliationReport": {
+        "required": [
+          "runId",
+          "runAt",
+          "sources",
+          "drifts"
+        ],
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "runAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "drifts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Drift"
+            }
+          }
+        }
+      },
+      "ResourceDto": {
+        "required": [
+          "name",
+          "uri",
+          "uriTemplate",
+          "description",
+          "mimeType",
+          "dataClasses",
+          "requiredScope",
+          "attestationStatus"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uri": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "uriTemplate": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "mimeType": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "dataClasses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requiredScope": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "attestationStatus": {
+            "$ref": "#/components/schemas/ToolAttestationStatus"
+          },
+          "inspectionMode": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ToolInspectionMode"
+              }
+            ]
+          }
+        }
+      },
+      "RetentionDto": {
+        "required": [
+          "minimumYears",
+          "maximumYears",
+          "immutable",
+          "overrideApprovalReference"
+        ],
+        "type": "object",
+        "properties": {
+          "minimumYears": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "maximumYears": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "immutable": {
+            "type": "boolean"
+          },
+          "overrideApprovalReference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "RetirementRequest": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "ReviewRequest": {
+        "required": [
+          "accept",
+          "comment"
+        ],
+        "type": "object",
+        "properties": {
+          "accept": {
+            "type": "boolean"
+          },
+          "comment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "RevokeRequest": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "RiskApprovalRequest": {
+        "required": [
+          "role",
+          "comment"
+        ],
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "comment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "RiskAssessmentRequest": {
+        "required": [
+          "tier",
+          "summary",
+          "evidenceReference"
+        ],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "evidenceReference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "RiskDeclarationDto": {
+        "required": [
+          "action",
+          "outputImpact",
+          "channel"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "outputImpact": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          }
+        }
+      },
+      "ServerBoundsSpec": {
+        "required": [
+          "timeoutSeconds",
+          "maxResponseBytes",
+          "maxItems"
+        ],
+        "type": "object",
+        "properties": {
+          "timeoutSeconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "maxResponseBytes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "maxItems": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "ServerStackDto": {
+        "required": [
+          "sdkName",
+          "sdkVersion",
+          "scaffoldVersion",
+          "protocolVersion"
+        ],
+        "type": "object",
+        "properties": {
+          "sdkName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sdkVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "scaffoldVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "protocolVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ServerStatus": {
+        "enum": [
+          "draft",
+          "active",
+          "retired"
+        ]
+      },
+      "SponsorReassignmentRequest": {
+        "required": [
+          "sponsorId",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "sponsorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "StackConformanceDto": {
+        "required": [
+          "key",
+          "status",
+          "stack",
+          "result",
+          "reasons",
+          "sunsetOn",
+          "signatureKeyId",
+          "routable",
+          "missingOperations"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ServerStatus"
+          },
+          "stack": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ServerStackDto"
+              }
+            ]
+          },
+          "result": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sunsetOn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "signatureKeyId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "routable": {
+            "type": "boolean"
+          },
+          "missingOperations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "SummaryReport": {
+        "required": [
+          "totalAgents",
+          "regulatedDataAgents",
+          "byLifecycleState",
+          "bySponsor",
+          "byTheme",
+          "bySensitiveCategory",
+          "activeProfiles"
+        ],
+        "type": "object",
+        "properties": {
+          "totalAgents": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "regulatedDataAgents": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "byLifecycleState": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountDto"
+            }
+          },
+          "bySponsor": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountDto"
+            }
+          },
+          "byTheme": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ThemeCountDto"
+            }
+          },
+          "bySensitiveCategory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountDto"
+            }
+          },
+          "activeProfiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ThemeCountDto": {
+        "required": [
+          "themeId",
+          "name",
+          "parentThemeId",
+          "directCount",
+          "rolledUpCount"
+        ],
+        "type": "object",
+        "properties": {
+          "themeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parentThemeId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "directCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "rolledUpCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "ThemeRequest": {
+        "required": [
+          "name",
+          "parentThemeId",
+          "description"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "parentThemeId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ToolAttestationStatus": {
+        "enum": [
+          "pending",
+          "attested",
+          "expired"
+        ]
+      },
+      "ToolDto": {
+        "required": [
+          "name",
+          "description",
+          "inputSchema",
+          "outputSchema",
+          "dataClasses",
+          "requiredScope",
+          "attestationStatus"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "inputSchema": {
+            "type": "string"
+          },
+          "outputSchema": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "dataClasses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requiredScope": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "attestationStatus": {
+            "$ref": "#/components/schemas/ToolAttestationStatus"
+          },
+          "inspectionMode": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ToolInspectionMode"
+              }
+            ]
+          },
+          "dataClassesWritten": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "writes": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "idempotent": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "defaultCallsPerMinute": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "ToolInspectionMode": {
+        "enum": [
+          "sample",
+          "flag",
+          "redact",
+          "block",
+          null
+        ]
+      },
+      "TransitionRequest": {
+        "required": [
+          "target",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/LifecycleState"
+          },
+          "reason": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "VendorAgreementDto": {
+        "required": [
+          "agreementType",
+          "status",
+          "effectiveDate",
+          "expiryDate",
+          "documentReference"
+        ],
+        "type": "object",
+        "properties": {
+          "agreementType": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AgreementStatus"
+          },
+          "effectiveDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "expiryDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "documentReference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "VendorRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "description": "An access token from a trusted identity provider for this API's audience; app roles in the roles claim.",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "People"
+    },
+    {
+      "name": "Personas"
+    },
+    {
+      "name": "Themes"
+    },
+    {
+      "name": "Vendors"
+    },
+    {
+      "name": "Agents"
+    },
+    {
+      "name": "Compliance"
+    },
+    {
+      "name": "Audit"
+    },
+    {
+      "name": "Import"
+    },
+    {
+      "name": "Reports"
+    },
+    {
+      "name": "Enforcement"
+    },
+    {
+      "name": "Lifecycle"
+    },
+    {
+      "name": "Controls"
+    },
+    {
+      "name": "Risk"
+    },
+    {
+      "name": "Attestations"
+    },
+    {
+      "name": "Reconciliation"
+    },
+    {
+      "name": "Catalog"
+    },
+    {
+      "name": "Contracts"
+    },
+    {
+      "name": "Break-glass"
+    },
+    {
+      "name": "Control exceptions"
+    },
+    {
+      "name": "Models"
+    },
+    {
+      "name": "Gateway"
+    }
+  ]
+}

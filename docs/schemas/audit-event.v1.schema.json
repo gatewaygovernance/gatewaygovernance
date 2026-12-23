@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcp-gateway.example/schemas/audit-event.v1.schema.json",
+  "title": "Platform audit event, schema version 1 (AU-F01)",
+  "description": "The common audit event every platform component emits (Platform.Audit.AuditEvent). Content-free: no tool arguments, results, prompts or completions. Versioning rules: docs/api/audit-schema.md.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "timestamp",
+    "source",
+    "eventType",
+    "decision"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "Major schema version; additive changes keep it, breaking changes bump it."
+    },
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "description": "Emitting component: mcp-gateway, registry, llm-gateway, guardrail, mcp-server, agent."
+    },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "mcp.request",
+        "registry.change",
+        "controls.effective",
+        "guardrail.decision",
+        "identity.lifecycle",
+        "llm.request",
+        "mcp-server.call",
+        "agent.context",
+        "agent.handoff",
+        "observability.access"
+      ]
+    },
+    "decision": {
+      "type": "string",
+      "description": "allow, deny, throttle or error; for guardrail.decision the inspection outcome."
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "traceId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "environment": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "agentId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "agentPrincipal": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "agentProvider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subjectId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subjectProvider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "persona": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tool": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "serverKey": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "serverVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dataClasses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sensitiveCategories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observedDataClasses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inspectionOutcome": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "inspectionViolations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "redactedSpans": {
+      "type": "integer"
+    },
+    "breakGlass": {
+      "type": "boolean"
+    },
+    "enforcementLevel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "complianceProfiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceAddress": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "durationMs": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "actorId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "entityType": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "entityId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "before": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "after": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "chainSequence": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "chainHash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "credentialKind": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "credentialId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "operation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "modelVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "providerBinding": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "upstreamModel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stream": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "finishReason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "inputTokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "outputTokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "cachedInputTokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "cost": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "budgetUtilization": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "upstreamMs": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "timeToFirstTokenMs": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "requestId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "failedOver": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "promptVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Turns scanner output (Trivy, dotnet list package) into a stack health report, writes it with a Markdown summary,
+       and optionally sends it to the control plane as its workload identity (docs/operations/stack-health.md). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>StackHealth.Reporter</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Observability\Observability.Core\Observability.Core.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Platform.Connections\Platform.Connections.csproj" />
+  </ItemGroup>
+</Project>

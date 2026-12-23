@@ -1,0 +1,13 @@
+# Model catalog (ADR-0016 decision 5, LG-02/06/09). Applied by the pipeline principal; the LLM gateway routes an agent
+# only to approved models it declares that cover every data class its grants reach, from a vendor whose agreements for
+# those classes are in force.
+models:
+  - key: example-chat-large
+    vendor: Model Vendor Inc
+    modelId: chat-large
+    versions: ["2026-09-01"]
+    dataClasses: [formulary, provider-directory]
+    retentionDays: 0
+    trainingOptOut: true
+    optOutEvidence: https://contracts.example/model-vendor/dpa#training
+    status: approved

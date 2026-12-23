@@ -1,0 +1,21 @@
+GatewayGovernance
+Copyright 2026 Bryan Ray
+
+Licensed under the GatewayGovernance Source-Available License 1.0 (see LICENSE).
+
+This repository includes third-party material that keeps its own license:
+
+- OpenTelemetry protocol definitions (a subset of opentelemetry-proto v1)
+  src/Observability/Observability.Core/Otlp/Protos/
+  Apache License 2.0 (LICENSES/Apache-2.0.txt)
+
+- OCSF 1.9.0 class schemas, exported from schema.ocsf.io
+  tests/Platform.UnitTests/Audit/Ocsf/
+  Apache License 2.0 (LICENSES/Apache-2.0.txt)
+
+- Overpass typeface
+  website/public/fonts/
+  SIL Open Font License 1.1 (website/public/fonts/OFL.txt)
+
+NuGet dependencies are not included here. Each release image carries an SBOM
+that lists them with their licenses.

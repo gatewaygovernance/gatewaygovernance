@@ -1,0 +1,14 @@
+# Provider bindings for the LLM gateway in an Azure deployment (rendered by install-cluster.sh): the deployment's
+# Azure OpenAI account, reached through its private endpoint with the gateway's workload identity (no key). The model
+# and version must exist in the registry's model catalog (config/models; the example catalog's chat-large model is
+# bound here to the account's "chat" deployment).
+bindings:
+  - model: example-chat-large
+    version: "2026-09-01"
+    adapter: openai-compatible
+    endpoint: ${OPENAI_ENDPOINT}openai/deployments/chat
+    upstreamModel: chat
+    query: { api-version: "2024-10-21" }
+    credential: { scope: "https://cognitiveservices.azure.com/.default" }
+    region: ${LOCATION}
+    pricing: { currency: USD, inputPer1M: 0.40, outputPer1M: 1.60 }

@@ -1,0 +1,79 @@
+# No service uses the Kubernetes API, so the API token is never mounted. Workload identity is unaffected: its webhook
+# projects its own short-lived token (audience api://AzureADTokenExchange) into pods labelled azure.workload.identity/use.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "svc.name" . }}
+  labels: {{- include "svc.labels" . | nindent 4 }}
+  annotations:
+    azure.workload.identity/client-id: {{ .Values.workloadIdentity.clientId | quote }}
+    azure.workload.identity/tenant-id: {{ .Values.workloadIdentity.tenantId | quote }}
+automountServiceAccountToken: false
+{{- if .Values.configFiles.mountPath }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "svc.name" . }}-config
+  labels: {{- include "svc.labels" . | nindent 4 }}
+data:
+  {{- range $file, $content := .Values.configFiles.files }}
+  {{ $file }}: |
+    {{- $content | nindent 4 }}
+  {{- end }}
+{{- end }}
+{{- if .Values.controls.file }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "svc.name" . }}-controls
+  labels: {{- include "svc.labels" . | nindent 4 }}
+data:
+  controls.yaml: |
+    {{- .Values.controls.file | nindent 4 }}
+  {{- range $file, $content := .Values.controls.profiles }}
+  {{ printf "profile-%s" $file }}: |
+    {{- $content | nindent 4 }}
+  {{- end }}
+{{- end }}
+{{- if .Values.policyFile }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "svc.name" . }}-policy
+  labels: {{- include "svc.labels" . | nindent 4 }}
+data:
+  effective-policy.yaml: |
+    {{- .Values.policyFile | nindent 4 }}
+{{- end }}
+{{- if .Values.keyVault.objects }}
+---
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: {{ include "svc.name" . }}-keyvault
+  labels: {{- include "svc.labels" . | nindent 4 }}
+spec:
+  provider: azure
+  parameters:
+    usePodIdentity: "false"
+    clientID: {{ .Values.workloadIdentity.clientId | quote }}
+    keyvaultName: {{ required "keyVault.name is required when objects are listed" .Values.keyVault.name | quote }}
+    tenantId: {{ .Values.workloadIdentity.tenantId | quote }}
+    objects: |
+      array:
+        {{- range .Values.keyVault.objects }}
+        - |
+          objectName: {{ .objectName }}
+          objectType: {{ .objectType }}
+          objectAlias: {{ .fileName }}
+          {{- with .objectFormat }}
+          objectFormat: {{ . }}
+          {{- end }}
+          {{- with .objectEncoding }}
+          objectEncoding: {{ . }}
+          {{- end }}
+        {{- end }}
+{{- end }}

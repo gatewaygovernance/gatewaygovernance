@@ -1,0 +1,7 @@
+// DET-008 Model denial spike per agent (AU-03, ADR-0017, LG-06). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
+// Ten or more model_not_allowed refusals for one agent in an hour: probing for models outside the allowlist, or a
+// deployment calling a model its contract does not reach. OCSF: API Activity (6003), denied; low, high on a spike.
+AuditEvents
+| where Timestamp > ago(1h) and EventType == "llm.request" and Reason == "model_not_allowed"
+| summarize Denials = count(), Models = make_set(Model, 20) by AgentId, AgentPrincipal
+| where Denials >= 10

@@ -1,0 +1,92 @@
+# Trusted identity providers for the MCP gateway (MG-F06, MG-I03).
+# Loaded by setting ConfigDirectory=config/idp. Changes go through the GitOps PR + approval workflow like any other
+# security configuration. Every file in this directory is merged; lists are concatenated across files, so a partner
+# IdP can live in its own file.
+#
+# Types: entra | keycloak | oidc (generic-oidc) | active-directory (adfs) | saml2 | <plugin type>
+# Secrets never appear here: exchange client secrets and assertions come from Key Vault / workload identity.
+#
+# Scopes (EB-02): every provider declares requiredScopes, the scopes each of its tokens must carry for the gateway,
+# checked on every call (scp/scope/roles claims by default; override with scopeClaims). An issuer that cannot express
+# scopes has EB-02 turned off for it in config/controls/mcp-gateway.yaml (ADR-0011, notApplicable with the reason);
+# access is then decided by the contract alone.
+#
+# Assurance (AS-01): a subject must reach its persona's minimum NIST SP 800-63 levels, which the registry puts in each
+# agent's policy (the persona's own levels, raised to AAL2 or the profile's requirement for regulated data). A token
+# proves AAL1 and IAL1 unless the provider maps its evidence: the MFA amr values (mfa, otp, hwk, fido) prove AAL2 by
+# default; AAL3 and any IAL above 1 must be mapped from acr values (or a numeric ialClaim). A persona bound to an
+# identityProvider is accepted only from that provider.
+
+identityProviders:
+  # Agent (actor) tokens: managed identities and workload identity federation.
+  - id: entra-corporate
+    type: entra
+    tenantId: "00000000-0000-0000-0000-000000000000"
+    audiences: ["api://mcp-gateway"]
+    roles: [actor]
+    requiredScopes: [Mcp.Invoke]        # app role granted to agent managed identities (roles claim)
+    maxTokenLifetime: "1.00:00:00"      # ID-05: managed identity tokens live up to 24 h; the residual window is bounded by
+                                        # next-call deny (EP-01), see docs/operations/credential-lifetimes.md
+
+  # Human (subject) tokens from the member/provider portal realm.
+  - id: keycloak-external
+    type: keycloak
+    baseUrl: "https://auth.example.com"
+    realm: "member-portal"
+    audiences: ["mcp-gateway"]
+    roles: [subject]
+    requiredScopes: [mcp]
+    claimMappings:
+      persona: "persona"
+      environment: "env"
+    assurance:
+      acrValues:
+        - { value: "http://idmanagement.gov/ns/assurance/ial/2", ial: 2 }
+        - { value: "gold", aal: 3 }       # realm ACR-to-LoA mapping for the WebAuthn step-up flow
+
+  # Bring-your-own IdP for a partner integration. Persona values are translated to profile persona ids; any other
+  # value is refused (persona_unknown).
+  - id: partner-okta
+    type: generic-oidc
+    issuer: "https://partner.okta.com/oauth2/default"
+    audiences: ["mcp-gateway-partner"]
+    roles: [subject]
+    requiredScopes: [mcp.partner]
+    claimMappings:
+      persona: "custom:persona"
+      environment: "custom:env"
+    personaValues:
+      pharmacist: pharmacy_user
+      prescriber: prescriber
+
+  # On-premises AD via ADFS: OIDC JWTs and WS-Federation SAML assertions (derived from baseUrl).
+  - id: legacy-adfs
+    type: active-directory
+    baseUrl: "https://adfs.internal.example.com"
+    audiences: ["urn:mcp:gateway"]
+    roles: [subject]
+    requiredScopes: [mcp]
+    # JWTs carry scp; WS-Federation assertions carry the scope as a role attribute.
+    scopeClaims: [scp, "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"]
+    claimMappings:
+      principal: "upn"
+
+  # Legacy SaaS issuing SAML 2.0 assertions. Assertions are bound to the first agent that presents them.
+  - id: legacy-saas
+    type: saml2
+    issuer: "https://saas.example.com/saml/idp"
+    metadataUrl: "https://saas.example.com/saml/metadata.xml"
+    audiences: ["urn:mcp:gateway"]
+    roles: [subject]
+    replayProtection: BindToActor       # no requiredScopes: EB-02 is notApplicable for it in the controls file
+
+# Token exchange (ADR-0002): one client per subject IdP. Servers registered with credentialForwarding=token-exchange
+# receive an audience-bound token from the subject's IdP; subjects from IdPs without a client are refused there.
+tokenExchange:
+  maxCacheTtl: "00:05:00"
+  clients:
+    - subjectProviderId: keycloak-external
+      type: rfc8693
+      tokenEndpoint: "https://auth.example.com/realms/member-portal/protocol/openid-connect/token"
+      clientId: "mcp-gateway"
+      clientAssertionFile: "/var/run/secrets/tokens/keycloak-client-assertion"

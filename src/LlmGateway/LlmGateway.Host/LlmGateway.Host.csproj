@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- LLM Gateway host (ADR-0017): the single governed path from an agent to any language model. Composes the pipeline,
+       the upstream adapters and the OpenAI-compatible surface. References only LlmGateway.* and Platform.*. -->
+  <PropertyGroup>
+    <RootNamespace>LlmGateway.Host</RootNamespace>
+    <UserSecretsId>llm-gateway-host</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LlmGateway.Pipeline\LlmGateway.Pipeline.csproj" />
+    <ProjectReference Include="..\LlmGateway.Providers\LlmGateway.Providers.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Configuration\Platform.Configuration.csproj" />
+  </ItemGroup>
+</Project>

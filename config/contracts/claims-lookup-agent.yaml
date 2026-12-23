@@ -1,0 +1,28 @@
+# Access contract (RG-02). A change here creates a new version and submits it for compliance review and approval.
+agent: claims-lookup-agent
+effectiveFrom: "2026-11-01T00:00:00Z"
+agentCallsPerMinute: 120
+grants:
+  - persona: pharmacy_user
+    server: claims-mcp
+    tool: claims_lookup
+    dataClasses: [claims]
+    callsPerMinute: 30
+  - persona: pharmacy_user
+    server: claims-mcp
+    prompt: summarize_claim
+    dataClasses: [claims]
+    callsPerMinute: 10
+  - persona: pharmacy_user
+    server: claims-mcp
+    resource: claim_record
+    dataClasses: [claims]
+# Handoff to a person (ADR-0021, AR-F11, AR-F12): one route per granted persona. The channel name resolves to an
+# endpoint in the agent's deployment; tier 3 and 4 agents need realTime routes.
+handoff:
+  - persona: pharmacy_user
+    role: pharmacy-support
+    channel: pharmacy-queue
+    ackMinutes: 30
+    fallback: hold
+    transcriptAllowed: true

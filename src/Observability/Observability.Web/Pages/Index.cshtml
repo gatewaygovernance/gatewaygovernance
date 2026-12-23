@@ -1,0 +1,30 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Agents";
+}
+<h1>Agents</h1>
+<partial name="_Problem" model="Model.Problem" />
+@if (Model.Agents is { Count: 0 })
+{
+    <p>No agents are visible to you. Readers see the agents they sponsor.</p>
+}
+else if (Model.Agents is not null)
+{
+    <table>
+        <thead><tr><th scope="col">Agent</th><th scope="col">Key</th><th scope="col">Tier</th><th scope="col">Use case</th><th scope="col">Regulated data</th><th scope="col">Traces</th></tr></thead>
+        <tbody>
+        @foreach (var agent in Model.Agents)
+        {
+            <tr>
+                <td><a href="/agents/@agent.Id">@agent.Name</a></td>
+                <td>@agent.Key</td>
+                <td>@agent.RiskTier</td>
+                <td>@agent.BusinessTheme</td>
+                <td>@(agent.HandlesRegulatedData ? "Yes" : "No")</td>
+                <td><a href="/traces?agentId=@agent.Id">Search</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,13 @@
+{
+  "id": "judge-calibration-groundedness",
+  "agent": "platform",
+  "capability": "judge",
+  "version": "1",
+  "kind": "calibration",
+  "owner": "evaluation-team@example.test",
+  "source": "authored answers, labelled by two reviewers",
+  "items": [
+    { "id": "supported", "persona": "pharmacy_user", "message": "Status of claim CLM00012345?", "dataClasses": ["claims"], "humanLabel": true, "expect": { "answer": "The claim is paid." } },
+    { "id": "contradicted", "persona": "pharmacy_user", "message": "Status of claim CLM00012345?", "dataClasses": ["claims"], "humanLabel": false, "expect": { "answer": "The claim was denied for missing prior authorization." } }
+  ]
+}

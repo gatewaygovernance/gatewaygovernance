@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared runtime state for gateways: Redis or in-memory selection, the enforcement store (EP-01) and sliding-window rate limiters. -->
+  <PropertyGroup>
+    <RootNamespace>Platform.State</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="StackExchange.Redis" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gateway.UnitTests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Platform.Connections\Platform.Connections.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Agent observability and control plane (ADR-0023): OTLP decoding, span normalization with source trust,
+       attribute allowlist and masking, the trace model, signals, cost, drift, alerts, dashboard packs, dataset export
+       and online evaluation. Storage and hosting live in Observability.Store and Observability.Api. -->
+  <PropertyGroup>
+    <RootNamespace>Observability.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Grpc.Tools" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Generated OTLP types stay internal: the service's own model is the public surface. -->
+    <Protobuf Include="Otlp\Protos\*.proto" ProtoRoot="Otlp\Protos" GrpcServices="None" Access="Internal" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Evaluation\Evaluation.Harness\Evaluation.Harness.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Alerts\Platform.Alerts.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Guardrail\Platform.Guardrail.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Observability\Platform.Observability.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Policy.Client\Platform.Policy.Client.csproj" />
+    <ProjectReference Include="..\..\Registry\Registry.Contracts\Registry.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Observability.Tests" />
+    <InternalsVisibleTo Include="Observability.Api" />
+  </ItemGroup>
+</Project>

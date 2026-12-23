@@ -1,0 +1,59 @@
+# The connector on the platform-service chart (ADR-0020). Environment overrides (identities, Key Vault, issuer
+# configuration, gateway thumbprints) come from the GitOps repository's values-<env>.yaml. MS-I04: the standard
+# container platform; MS-N03: three replicas at rest, up to three times that under load; MS-N06: stateless pods.
+name: claims-status-mcp
+
+image:
+  repository: acr.example.azurecr.io/claims-status-mcp
+
+replicas: 3
+autoscaling: { enabled: true, minReplicas: 3, maxReplicas: 9, targetCPUUtilization: 60 }
+
+ports:
+  - { name: http, containerPort: 8080 }
+probePort: http
+# TLS (mutual, with the gateway's client certificate) terminates at the mesh sidecar, which needs a plain listener
+# behind it; the chart's in-cluster TLS is for the platform services.
+tls: { enabled: false }
+
+env:
+  McpServer__Environment: prod
+  # The gateway's client certificate (SHA-256). TLS terminates at the mesh sidecar, which forwards the hash. The
+  # connector believes X-Forwarded-Client-Cert only from a loopback peer (the sidecar); where the mesh forwards to
+  # localhost, also bind to it (ASPNETCORE_HTTP_PORTS unset, ASPNETCORE_URLS=http://127.0.0.1:8080) so nothing else
+  # reaches the port, and set the sidecar to sanitize the header (forward_client_cert_details: SANITIZE_SET).
+  McpServer__Gateway__CertificateSource: ForwardedHeader
+  McpServer__Gateway__Thumbprints__0: ""        # set per environment
+  Registry__BaseUrl: https://registry.mcp-registry.svc.cluster.local:8080
+  Registry__AuthMode: ManagedIdentity
+  State__Store: Redis                          # the platform enforcement store, for next-call deny across replicas
+  Audit__Transport: EventHubs
+  ConfigDirectory: /config/connector
+  SecretsDirectory: /mnt/secrets
+
+configFiles:
+  mountPath: /config/connector
+  files: {}   # identity-providers.yaml: the issuers trusted for people, audience api://claims-status-mcp only
+
+keyVault:
+  name: ""
+  objects:
+    - { objectName: redis-connection, objectType: secret, fileName: State__RedisConnectionString }
+    - { objectName: telemetry-subject-hmac, objectType: secret, fileName: Telemetry__SubjectHmacKey }
+
+networkPolicy:
+  ingress:
+    # The gateway only (MS-05); the mcp-server-isolation chart adds the namespace-wide default deny.
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-gateway } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: mcp-gateway } }
+      ports: [8080]
+  egress:
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-registry } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: registry } }
+      ports: [8080]
+    # The claims system's service API, Redis, Event Hubs and Key Vault private endpoints.
+    - to:
+        - ipBlock: { cidr: 10.20.8.0/24 }
+      ports: [443, 5671, 10000]

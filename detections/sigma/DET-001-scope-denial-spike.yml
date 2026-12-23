@@ -1,0 +1,29 @@
+title: MCP agent scope-denial spike
+id: 6f1e2a40-4c55-4f0e-9a51-7f6b0c1d0001
+status: experimental
+description: An agent hits ten or more authorization denials within an hour (DET-001, AU-03).
+author: Registry.DetectionOwner
+references:
+  - docs/runbooks/incident-compromised-identity.md
+logsource:
+  product: mcp-platform
+  service: audit
+detection:
+  selection:
+    EventType: mcp.request
+    Decision: deny
+    Reason:
+      - scope_insufficient
+      - not_granted
+      - issuer_not_trusted
+      - token_invalid
+      - persona_unknown
+      - resource_scope_violation
+      - agent_denied
+  condition: selection | count() by AgentId > 10
+timeframe: 1h
+fields: [AgentId, Reason, TraceId]
+falsepositives:
+  - A contract change that removed a grant an agent still calls
+level: high
+tags: [attack.discovery, attack.t1087]

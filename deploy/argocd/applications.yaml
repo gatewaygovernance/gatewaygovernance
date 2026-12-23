@@ -1,0 +1,212 @@
+# GitOps for every runtime setting (MG-F06, MG-N04, MG-08; plan item 6.4). ArgoCD syncs the platform-service chart
+# from this repository with environment values from the GitOps configuration repository. Self-heal reverts manual
+# changes made in the cluster; the drift trigger in notifications.yaml alerts on every out-of-sync detection, so a
+# manual change is both reverted and reported. Registry content (agents, contracts, servers) is applied by the GitOps
+# pipeline through the registry API (tools/Registry.ConfigApplier), never by hand.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: mcp-platform
+  namespace: argocd
+spec:
+  description: MCP Gateway and Agent Registry
+  sourceRepos:
+    - https://git.example.com/platform/mcp-gateway.git
+    - https://git.example.com/platform/mcp-config.git
+  destinations:
+    - { server: https://kubernetes.default.svc, namespace: mcp-gateway }
+    - { server: https://kubernetes.default.svc, namespace: mcp-registry }
+    - { server: https://kubernetes.default.svc, namespace: mcp-observability }
+    - { server: https://kubernetes.default.svc, namespace: llm-gateway }
+    - { server: https://kubernetes.default.svc, namespace: mcp-guardrail }
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - { group: "", kind: Service }
+    - { group: "", kind: ServiceAccount }
+    - { group: "", kind: ConfigMap }
+    - { group: apps, kind: Deployment }
+    - { group: policy, kind: PodDisruptionBudget }
+    - { group: autoscaling, kind: HorizontalPodAutoscaler }
+    - { group: networking.k8s.io, kind: NetworkPolicy }
+    - { group: secrets-store.csi.x-k8s.io, kind: SecretProviderClass }
+    - { group: cert-manager.io, kind: Certificate }   # in-cluster TLS (docs/operations/in-cluster-transport.md)
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mcp-gateway
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-drift.teams: mcp-platform-oncall
+    notifications.argoproj.io/subscribe.on-sync-failed.teams: mcp-platform-oncall
+spec:
+  project: mcp-platform
+  destination: { server: https://kubernetes.default.svc, namespace: mcp-gateway }
+  sources:
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      path: deploy/helm/platform-service
+      helm:
+        valueFiles:
+          - $repo/deploy/helm/values/gateway.yaml
+          - $config/environments/prod/gateway.yaml
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      ref: repo
+    - repoURL: https://git.example.com/platform/mcp-config.git
+      targetRevision: main
+      ref: config
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=false, ServerSideApply=true]
+    retry: { limit: 5, backoff: { duration: 30s, factor: 2, maxDuration: 5m } }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: registry
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-drift.teams: mcp-platform-oncall
+    notifications.argoproj.io/subscribe.on-sync-failed.teams: mcp-platform-oncall
+spec:
+  project: mcp-platform
+  destination: { server: https://kubernetes.default.svc, namespace: mcp-registry }
+  sources:
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      path: deploy/helm/platform-service
+      helm:
+        valueFiles:
+          - $repo/deploy/helm/values/registry.yaml
+          - $config/environments/prod/registry.yaml
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      ref: repo
+    - repoURL: https://git.example.com/platform/mcp-config.git
+      targetRevision: main
+      ref: config
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=false, ServerSideApply=true]
+    retry: { limit: 5, backoff: { duration: 30s, factor: 2, maxDuration: 5m } }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: observability
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-drift.teams: mcp-platform-oncall
+    notifications.argoproj.io/subscribe.on-sync-failed.teams: mcp-platform-oncall
+spec:
+  project: mcp-platform
+  destination: { server: https://kubernetes.default.svc, namespace: mcp-observability }
+  sources:
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      path: deploy/helm/platform-service
+      helm:
+        valueFiles:
+          - $repo/deploy/helm/values/observability.yaml
+          - $config/environments/prod/observability.yaml
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      ref: repo
+    - repoURL: https://git.example.com/platform/mcp-config.git
+      targetRevision: main
+      ref: config
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=false, ServerSideApply=true]
+    retry: { limit: 5, backoff: { duration: 30s, factor: 2, maxDuration: 5m } }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: control-plane-ui
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-drift.teams: mcp-platform-oncall
+    notifications.argoproj.io/subscribe.on-sync-failed.teams: mcp-platform-oncall
+spec:
+  project: mcp-platform
+  destination: { server: https://kubernetes.default.svc, namespace: mcp-observability }
+  sources:
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      path: deploy/helm/platform-service
+      helm:
+        valueFiles:
+          - $repo/deploy/helm/values/control-plane-ui.yaml
+          - $config/environments/prod/control-plane-ui.yaml
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      ref: repo
+    - repoURL: https://git.example.com/platform/mcp-config.git
+      targetRevision: main
+      ref: config
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=false, ServerSideApply=true]
+    retry: { limit: 5, backoff: { duration: 30s, factor: 2, maxDuration: 5m } }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: llm-gateway
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-drift.teams: mcp-platform-oncall
+    notifications.argoproj.io/subscribe.on-sync-failed.teams: mcp-platform-oncall
+spec:
+  project: mcp-platform
+  destination: { server: https://kubernetes.default.svc, namespace: llm-gateway }
+  sources:
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      path: deploy/helm/platform-service
+      helm:
+        valueFiles:
+          - $repo/deploy/helm/values/llm-gateway.yaml
+          - $config/environments/prod/llm-gateway.yaml
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      ref: repo
+    - repoURL: https://git.example.com/platform/mcp-config.git
+      targetRevision: main
+      ref: config
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=false, ServerSideApply=true]
+    retry: { limit: 5, backoff: { duration: 30s, factor: 2, maxDuration: 5m } }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guardrail
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-drift.teams: mcp-platform-oncall
+    notifications.argoproj.io/subscribe.on-sync-failed.teams: mcp-platform-oncall
+spec:
+  project: mcp-platform
+  destination: { server: https://kubernetes.default.svc, namespace: mcp-guardrail }
+  sources:
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      path: deploy/helm/platform-service
+      helm:
+        valueFiles:
+          - $repo/deploy/helm/values/guardrail.yaml
+          - $config/environments/prod/guardrail.yaml
+    - repoURL: https://git.example.com/platform/mcp-gateway.git
+      targetRevision: main
+      ref: repo
+    - repoURL: https://git.example.com/platform/mcp-config.git
+      targetRevision: main
+      ref: config
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=false, ServerSideApply=true]
+    retry: { limit: 5, backoff: { duration: 30s, factor: 2, maxDuration: 5m } }

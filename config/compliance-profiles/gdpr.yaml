@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=./profile.schema.json
+# STARTER TEMPLATE - GDPR. The retention maximum is organization-defined; set it with the DPO before activating.
+# It is intentionally lower than HIPAA's minimum so that activating both demonstrates retention-conflict detection.
+id: gdpr
+name: EU General Data Protection Regulation (starter)
+version: 1
+description: Personal data of data subjects in the EU/EEA.
+
+dataCategories:
+  - id: personal-data
+    name: Personal Data
+    regulated: true
+    requiredVendorAgreements: [dpa]
+
+dataClasses:
+  - { id: contact-details,      category: personal-data, sensitivity: confidential }
+  - { id: special-category,     category: personal-data, sensitivity: restricted }
+
+personas: [data_subject, support_agent, system]
+
+vendorAgreementTypes:
+  - { id: dpa, name: Data Processing Agreement, citation: "GDPR Art. 28(3)" }
+
+retention:
+  minimumYears: 0
+  maximumYears: 3
+  immutable: false
+  citation: "GDPR Art. 5(1)(e)"
+
+riskTierRules:
+  - { tier: 4, requiredApprovals: 2, requiredApproverRoles: [Registry.Approver, DataProtectionOfficer] }
+
+detectors:
+  - pack: common-pii
+    defaultMode: flag
+    findings:
+      ssn: special-category
+      email: contact-details
+      phone: contact-details
+
+auditRequiredFields: [agentId, subjectId, tool, decision, traceId]
+
+controlCitations:
+  MG-02: ["GDPR Art. 5(1)(c)", "GDPR Art. 25"]
+  RG-01: ["GDPR Art. 28", "GDPR Art. 30"]
+
+# Controls this regime requires (ADR-0011). Starter mapping: review with compliance before relying on it.
+requiredControls:
+  - { control: HI-05, minimumMode: enforce, exceptionsAllowed: true }
+  - { control: ID-01, minimumMode: enforce, exceptionsAllowed: true }

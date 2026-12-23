@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Sponsor alerts shared by the gateways (MG-05, ADR-0016 decision 3): the alert, its routing by the agent's escalation severity, and the de-duplicated publisher on the sponsor-alerts topic. -->
+  <PropertyGroup>
+    <RootNamespace>Platform.Alerts</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="StackExchange.Redis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Platform.Messaging\Platform.Messaging.csproj" />
+    <ProjectReference Include="..\Platform.Policy\Platform.Policy.csproj" />
+  </ItemGroup>
+</Project>

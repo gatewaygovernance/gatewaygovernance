@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Wire contracts (DTOs) for the Registry API. The gateway policy contract lives in Platform.Policy, so gateways do not depend on this package. -->
+  <PropertyGroup>
+    <RootNamespace>Registry.Contracts</RootNamespace>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\Platform.Policy\Platform.Policy.csproj" />
+  </ItemGroup>
+</Project>

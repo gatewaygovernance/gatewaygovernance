@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure domain model: entities, lifecycle rules and compliance-profile composition. No infrastructure dependencies. -->
+  <PropertyGroup>
+    <RootNamespace>Registry.Domain</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Dependency-free primitives shared with gateways (canonical JSON, manifest hashing). -->
+    <ProjectReference Include="..\..\Platform\Platform.Security\Platform.Security.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,171 @@
+{
+    "metrics": {
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 18004,
+            "value": 0
+        },
+        "http_reqs": {
+            "count": 18004,
+            "rate": 299.05871418210677
+        },
+        "checks": {
+            "passes": 36002,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_blocked": {
+            "p(95)": 0.004903849999999999,
+            "p(99)": 0.020118400000000026,
+            "max": 4.1178,
+            "avg": 0.010339527271717447,
+            "min": 0.001968,
+            "med": 0.0032435,
+            "p(90)": 0.004404
+        },
+        "http_req_receiving": {
+            "avg": 0.041198085925349966,
+            "min": 0.006248,
+            "med": 0.032641,
+            "p(90)": 0.057234200000000006,
+            "p(95)": 0.07180169999999994,
+            "p(99)": 0.21198266000000054,
+            "max": 1.784917
+        },
+        "http_req_connecting": {
+            "max": 2.776948,
+            "avg": 0.006385261608531438,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "iteration_duration": {
+            "avg": 31.76755841786578,
+            "min": 24.34448,
+            "med": 31.002907,
+            "p(90)": 37.930706,
+            "p(95)": 39.462277,
+            "p(99)": 41.283394,
+            "max": 149.293993
+        },
+        "http_req_tls_handshaking": {
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "data_received": {
+            "count": 4297823,
+            "rate": 71389.77006011357
+        },
+        "vus_max": {
+            "value": 60,
+            "min": 60,
+            "max": 60
+        },
+        "http_req_duration": {
+            "p(90)": 37.830226100000004,
+            "p(95)": 39.36824485,
+            "p(99)": 41.21415503000001,
+            "max": 147.312593,
+            "avg": 31.68170575827592,
+            "min": 6.716441,
+            "med": 30.8827255
+        },
+        "data_sent": {
+            "count": 29788569,
+            "rate": 494808.43937263754
+        },
+        "vus": {
+            "value": 10,
+            "min": 7,
+            "max": 13
+        },
+        "http_req_waiting": {
+            "p(99)": 41.15378727,
+            "max": 146.063889,
+            "avg": 31.617404209231346,
+            "min": 6.642931,
+            "med": 30.820470999999998,
+            "p(90)": 37.7731711,
+            "p(95)": 39.304378750000005
+        },
+        "checks{kind:call}": {
+            "fails": 0,
+            "passes": 36002,
+            "thresholds": {
+                "rate>0.999": false
+            },
+            "value": 1
+        },
+        "iterations": {
+            "count": 18001,
+            "rate": 299.00888213686426
+        },
+        "http_req_duration{kind:call}": {
+            "p(99)": 41.207075,
+            "max": 147.312593,
+            "avg": 31.68063243064273,
+            "min": 9.095784,
+            "med": 30.882782,
+            "p(90)": 37.829706,
+            "p(95)": 39.367989,
+            "thresholds": {
+                "p(99)<50": false
+            }
+        },
+        "http_req_sending": {
+            "max": 0.854058,
+            "avg": 0.023103463119306895,
+            "min": 0.007153,
+            "med": 0.022263,
+            "p(90)": 0.0291467,
+            "p(95)": 0.03247485,
+            "p(99)": 0.0500384500000001
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(90)": 37.830226100000004,
+            "p(95)": 39.36824485,
+            "p(99)": 41.21415503000001,
+            "max": 147.312593,
+            "avg": 31.68170575827592,
+            "min": 6.716441,
+            "med": 30.8827255
+        }
+    },
+    "setup_data": {
+        "session": "1xgKm93-iSZjd8e3XK3TWAMinUTljr1xufTju8wJJQQ",
+        "tokens": {
+            "actor": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjU0NDJmOTAwOTIwYzRmMTA5Yjc4MzdlMmQ1ZmZiOTZjIiwidHlwIjoiSldUIn0.eyJhdWQiOiJtY3AtZ2F0ZXdheSIsImlzcyI6Imh0dHBzOi8vYWdlbnRzLnRlc3QiLCJleHAiOjE3OTEwNTMwMDQsImlhdCI6MTc5MTA0NTgwNCwibmJmIjoxNzkxMDQ1ODA0LCJzdWIiOiJzcG4tbG9hZCJ9.K0HryD4dJgjccWI_1s4dbjXWVK7mo0hLl5Hl90w8Q-vuYphVs8csUbVN7zaZMg74GCevMvdOsDXEgzfO2VFuXT_FbmF-xSNGQQxZQaws8d7SOgMeu1_JbCnH1ih5O9e2dTbsB7pMs1Tcg-L7TaRyRrFfjhkJ6NhPbXHaBaO8bnlPjIdFhcMbANc21NWExVKOwYg9gFlOZBit2VSYcm1AGxZ2qycRMRwt8YuRGcfOG29_zGTRFJ5x9E9VDtOvdXTg0ShhJq0UzuA386664HE2FxHQNNsqTnQE10w2EvKatlszOjlMyEeh0BBOWfyW5mu4X8EkoNXV-SLJ7TBtaq224A",
+            "subject": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjY1NWMyNmQxNDQwNjQyMmVhYjZhMjk4NTM3MDdiZTVkIiwidHlwIjoiSldUIn0.eyJhdWQiOiJtY3AtZ2F0ZXdheSIsImlzcyI6Imh0dHBzOi8vaHVtYW5zLnRlc3QiLCJleHAiOjE3OTEwNTMwMDQsImlhdCI6MTc5MTA0NTgwNCwibmJmIjoxNzkxMDQ1ODA0LCJwZXJzb25hIjoicGhhcm1hY3lfdXNlciIsInN1YiI6Imh1bWFuLTEifQ.uYwOm4LMA9ByvFSbH-jGTCHM4mvLoVa7cECrXVX8lJ3FgBph1HsDIu4xbiYRpmZjaMlgw7c_qdYD_OAMPu_tb1yrVcdWJIFw_z53gZOyfu4wbwccbuGgjO41DX2JHy-_wMyiAskjvJhXjzeS1_PJp_sp4afKOpxnLn36m_X2VNHDBawpj4R2QyS2vfqgCllHagW7acGW4lqL93XBCRROxSEeRDGd-5PGTyn4_Yush0qs3Glyb1BIgG0qrdEyN3tPj_1xDbbcjVBDf5f5dvuGJT9foxmqaNajefRx38uUasPzf__L4rPweTLYtFKMwzRnHRK9o4-n7kku8P5cksscSw"
+        },
+        "version": "2025-11-25"
+    },
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "status 200": {
+                    "fails": 0,
+                    "name": "status 200",
+                    "path": "::status 200",
+                    "id": "fad9fa412b86fcb03bee97c80dcd61f1",
+                    "passes": 18001
+                },
+                "has result": {
+                    "path": "::has result",
+                    "id": "69bdbb6f4f21f6c47ba04b66e4d77ae4",
+                    "passes": 18001,
+                    "fails": 0,
+                    "name": "has result"
+                }
+            },
+        "name": ""
+    }
+}

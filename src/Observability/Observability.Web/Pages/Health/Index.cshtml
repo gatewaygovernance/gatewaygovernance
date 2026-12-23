@@ -1,0 +1,71 @@
+@page "/health"
+@model Observability.Web.Pages.Health.IndexModel
+@using Observability.Core.Health
+@{
+    ViewData["Title"] = "Stack health";
+    string Time(DateTimeOffset t) => t.ToUniversalTime().ToString("yyyy-MM-dd HH:mm 'UTC'", CultureInfo.InvariantCulture);
+    string Counts(SeverityCounts c) => $"{c.Critical} / {c.High} / {c.Medium} / {c.Low}";
+}
+<partial name="_Problem" model="Model.Problem" />
+<h1>Stack health</h1>
+<p class="meta">Vulnerability scans of the platform's images, dependencies and deployment configuration. Counts are critical / high / medium / low. A component is failing when a critical or high finding has a fix that is not applied, and degraded when one has no fix yet or a scan is older than @HealthReportRules.MaxAge.TotalHours.ToString("0", CultureInfo.InvariantCulture) hours.</p>
+@if (Model.Health is { } h)
+{
+    <p>Overall: <span class="state state-@h.State.ToString().ToLowerInvariant()">@h.State</span></p>
+    @if (h.Sources.Count == 0)
+    {
+        <p>No scan has been reported yet. See <code>docs/operations/stack-health.md</code> to schedule one.</p>
+    }
+
+    @foreach (var source in h.Sources)
+    {
+        <section aria-labelledby="source-@source.Source">
+            <h2 id="source-@source.Source">@source.Source <span class="state state-@source.State.ToString().ToLowerInvariant()">@source.State</span></h2>
+            <p class="meta">
+                Scanned @Time(source.GeneratedAt)@(source.Commit is { } commit ? $" at {commit[..Math.Min(12, commit.Length)]}" : "")@(source.Stale ? " (stale)" : "").
+                Findings @Counts(source.Totals); fixable @Counts(source.Fixable).
+            </p>
+            <table>
+                <thead><tr><th scope="col">Component</th><th scope="col">Kind</th><th scope="col">State</th><th scope="col">Findings</th><th scope="col">Fixable</th><th scope="col">Scanned</th></tr></thead>
+                @foreach (var c in source.Components)
+                {
+                    <tr class="@(c.State == HealthState.Failing ? "error" : "")">
+                        <td>@c.Component.Name</td>
+                        <td>@c.Component.Kind</td>
+                        <td><span class="state state-@c.State.ToString().ToLowerInvariant()">@c.State</span></td>
+                        <td>@Counts(c.Component.Counts)</td>
+                        <td>@Counts(c.Component.Fixable)</td>
+                        <td><code>@c.Component.Reference</code></td>
+                    </tr>
+                }
+            </table>
+            @foreach (var c in source.Components.Where(c => c.Component.Findings.Any(f => HealthSeverities.Rank(f.Severity) <= 1)))
+            {
+                <details>
+                    <summary>@c.Component.Name: critical and high findings</summary>
+                    <table>
+                        <thead><tr><th scope="col">Id</th><th scope="col">Severity</th><th scope="col">Package</th><th scope="col">Installed</th><th scope="col">Fixed in</th><th scope="col">Title</th></tr></thead>
+                        @foreach (var f in c.Component.Findings.Where(f => HealthSeverities.Rank(f.Severity) <= 1))
+                        {
+                            <tr><td>@f.Id</td><td>@f.Severity</td><td>@f.Package</td><td>@f.Installed</td><td>@(f.Fixed ?? "no fix yet")</td><td>@f.Title</td></tr>
+                        }
+                    </table>
+                </details>
+            }
+        </section>
+    }
+
+    @if (h.History.Count > 0)
+    {
+        <section aria-labelledby="history">
+            <h2 id="history">Last 30 days</h2>
+            <table>
+                <thead><tr><th scope="col">Scanned</th><th scope="col">Source</th><th scope="col">Findings</th><th scope="col">Fixable</th></tr></thead>
+                @foreach (var p in h.History.OrderByDescending(p => p.GeneratedAt).Take(60))
+                {
+                    <tr><td>@Time(p.GeneratedAt)</td><td>@p.Source</td><td>@Counts(p.Totals)</td><td>@Counts(p.Fixable)</td></tr>
+                }
+            </table>
+        </section>
+    }
+}

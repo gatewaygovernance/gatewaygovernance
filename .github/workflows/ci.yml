@@ -1,0 +1,171 @@
+# CI for the MCP Gateway, Agent Registry, LLM Gateway, MCP server SDK and Agent SDK (plan items 6.13, 2.13): build and test (Testcontainers), supply-chain
+# gates (vulnerabilities, SBOM, licenses), deployment-artifact checks (Helm, Kubernetes schemas, alert-rule tests,
+# Bicep), and on main: container images scanned (Trivy), pushed by digest, signed and SBOM-attested (cosign keyless).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 * * *"   # nightly: dependency vulnerabilities appear without code changes
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with: { global-json-file: global.json }
+      - run: dotnet build McpGateway.slnx -c Release
+      - run: dotnet test McpGateway.slnx -c Release --no-build --logger "trx;LogFilePrefix=results"
+      - name: Controls files (ADR-0011), validated by the components themselves
+        run: |
+          (cd src/Gateway/Gateway.Host/bin/Release/net10.0 && dotnet Gateway.Host.dll --validate-controls "$GITHUB_WORKSPACE/config/controls")
+          (cd src/Registry/Registry.Api/bin/Release/net10.0 && dotnet Registry.Api.dll --validate-controls "$GITHUB_WORKSPACE/config/controls" \
+            --ComplianceProfiles:Directory="$GITHUB_WORKSPACE/config/compliance-profiles")
+      - name: Connector scaffold (ADR-0020) gates its own release
+        run: |
+          (cd templates/mcp-server/src/ClaimsStatusConnector/bin/Release/net10.0 && dotnet ClaimsStatusConnector.dll --check-manifest "$GITHUB_WORKSPACE/templates/mcp-server/manifest/server.yaml" && dotnet ClaimsStatusConnector.dll --check-conformance)
+      - name: Evaluation datasets (ADR-0022) are usable (fields, review, regulated-data scan, SME agreement)
+        run: |
+          for f in evaluation/red-team/*.json evaluation/calibration/*.json templates/agent/evaluation/golden/*.json; do
+            dotnet src/Evaluation/Evaluation.Cli/bin/Release/net10.0/evaluate.dll validate --dataset "$f" > /dev/null || { echo "$f is not usable"; exit 1; }
+          done
+      - name: Reference agent scaffold (ADR-0021) gates its own release
+        run: (cd templates/agent/src/ClaimsAssistant/bin/Release/net10.0 && dotnet ClaimsAssistant.dll --check-conformance)
+      - name: MCP server SDK and Agent SDK packages, with the Platform libraries they depend on
+        run: bash build/pack-sdk.sh artifacts/packages
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: mcp-server-sdk, path: artifacts/packages }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: test-results
+          path: |
+            **/TestResults/*.trx
+            **/TestResults/*.log
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 0 }   # the secret scan reads the full history
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with: { global-json-file: global.json }
+      - name: Secret scan (full history)
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 detect --source /repo --config /repo/.gitleaks.toml --no-banner --redact
+      - run: bash build/supply-chain.sh artifacts/sbom
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: sbom, path: artifacts/sbom }
+
+  deploy-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Helm lint and Kubernetes schema validation
+        run: |
+          for svc in gateway registry guardrail llm-gateway observability control-plane-ui; do
+            docker run --rm -v "$PWD/deploy/helm:/charts" -w /charts alpine/helm:3.16.2 lint platform-service -f values/$svc.yaml --set keyVault.name=ci
+            docker run --rm -v "$PWD/deploy/helm:/charts" -w /charts alpine/helm:3.16.2 template $svc platform-service -f values/$svc.yaml --set keyVault.name=ci \
+              | docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -kubernetes-version 1.30.0 -ignore-missing-schemas -
+          done
+          docker run --rm -v "$PWD/deploy/helm:/charts" -v "$PWD/templates/mcp-server/deploy:/connector" -w /charts alpine/helm:3.16.2 lint platform-service -f /connector/values.yaml --set keyVault.name=ci
+          docker run --rm -v "$PWD/deploy/helm:/charts" -v "$PWD/templates/mcp-server/deploy:/connector" -w /charts alpine/helm:3.16.2 lint mcp-server-isolation -f /connector/isolation.yaml
+          docker run --rm -v "$PWD/deploy/helm:/charts" -v "$PWD/templates/agent/deploy:/agent" -w /charts alpine/helm:3.16.2 lint platform-service -f /agent/values.yaml --set keyVault.name=ci
+          docker run --rm -v "$PWD/deploy/helm:/charts" -w /charts alpine/helm:3.16.2 lint mcp-server-isolation
+          docker run --rm -v "$PWD/deploy/helm:/charts" -w /charts alpine/helm:3.16.2 template isolation mcp-server-isolation             | docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -kubernetes-version 1.30.0 -
+          docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -kubernetes-version 1.30.0 - < deploy/monitoring/otel-collector-networkpolicy.yaml
+          source deploy/versions.env
+          docker run --rm -v "$PWD/deploy/monitoring:/c" -e AZURE_CLIENT_ID=ci -e AZURE_TENANT_ID=ci -e AZURE_FEDERATED_TOKEN_FILE=/tmp/token             "$(echo "$THIRD_PARTY_IMAGES" | sed -n 's/^otel-collector=//p')" validate --config /c/otel-collector.yaml
+          docker run --rm -v "$PWD/deploy/helm:/charts" -w /charts alpine/helm:3.16.2 lint stack-health -f stack-health/ci-values.yaml
+          docker run --rm -v "$PWD/deploy:/d" -w /d/helm alpine/helm:3.16.2 template otel-collector otel-collector -f otel-collector/ci-values.yaml --set-file config=/d/monitoring/otel-collector.yaml             | docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -kubernetes-version 1.30.0 -ignore-missing-schemas -
+          docker run --rm -v "$PWD/deploy/helm:/charts" -w /charts alpine/helm:3.16.2 template stack-health stack-health -f stack-health/ci-values.yaml             | docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -kubernetes-version 1.30.0 -ignore-missing-schemas -
+      - name: Shell scripts
+        run: docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:v0.10.0 -x -P SCRIPTDIR -S warning build/*.sh deploy/azure/platform/scripts/*.sh deploy/azure/identity/*.sh deploy/azure/audit/*.sh
+      - name: Agent endpoint guardrail self-test
+        run: python3 build/check_agent_endpoints.py --self-test
+      - name: Audit KQL (schema, governance and migration tracker) against the Kusto emulator
+        run: |
+          docker run -d --name kusto -e ACCEPT_EULA=Y -p 18080:8080 mcr.microsoft.com/azuredataexplorer/kustainer-linux:latest
+          python3 build/check_kql.py --url http://localhost:18080 deploy/azure/audit/audit-schema.kql deploy/azure/audit/governance.kql deploy/azure/audit/secret-access.kql
+      - name: Alert rules
+        run: |
+          docker run --rm -v "$PWD/deploy/monitoring:/w" --entrypoint promtool prom/prometheus:v3.0.0 check rules /w/alerts.yaml
+          docker run --rm -v "$PWD/deploy/monitoring:/w" --entrypoint promtool prom/prometheus:v3.0.0 test rules /w/alerts.test.yaml
+      - name: Bicep
+        run: |
+          for file in $(find deploy/azure -name '*.bicep' -not -path '*/modules/*'); do
+            az bicep build --file "$file" --stdout > /dev/null
+          done
+          for file in $(find deploy/azure -name '*.bicepparam'); do
+            az bicep build-params --file "$file" --stdout > /dev/null
+          done
+      - name: Agent identity policies (ID-03, HI-03)
+        run: python3 build/check_identity_policy.py
+      - name: Agent identity provisioning step (ID-03)
+        run: python3 build/check_agent_identity_provisioning.py
+
+  images:
+    # Runs once the platform registry exists and its variables are set (docs/deploy/live-test.md).
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.ACR_NAME != ''
+    needs: [build-test, supply-chain, deploy-checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write     # OIDC: Azure login and keyless signing
+      packages: write
+    strategy:
+      matrix:
+        image:
+          - { name: mcp-gateway, dockerfile: deploy/docker/gateway.Dockerfile, sbom: mcp-gateway.cdx.json }
+          - { name: mcp-registry, dockerfile: deploy/docker/registry.Dockerfile, sbom: registry.cdx.json }
+          - { name: llm-gateway, dockerfile: deploy/docker/llm-gateway.Dockerfile, sbom: llm-gateway.cdx.json }
+          - { name: mcp-observability, dockerfile: deploy/docker/observability.Dockerfile, sbom: observability.cdx.json }
+          - { name: mcp-control-plane-ui, dockerfile: deploy/docker/control-plane-ui.Dockerfile, sbom: control-plane-ui.cdx.json }
+          - { name: mcp-guardrail, dockerfile: deploy/docker/guardrail.Dockerfile, sbom: guardrail.cdx.json }
+          - { name: mcp-stack-health, dockerfile: deploy/docker/stack-health.Dockerfile, sbom: stack-health.cdx.json }
+          - { name: mcp-config-applier, dockerfile: deploy/docker/config-applier.Dockerfile, sbom: "" }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: sbom, path: artifacts/sbom }
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - run: az acr login --name "${{ vars.ACR_NAME }}"
+      - name: Build
+        run: docker build -f ${{ matrix.image.dockerfile }} -t "${{ vars.ACR_NAME }}.azurecr.io/${{ matrix.image.name }}:${{ github.sha }}" .
+      - name: Scan (fail on fixable critical/high)
+        # The Trivy image pinned in deploy/versions.env, the same scanner the stack health scan runs.
+        run: |
+          source deploy/versions.env
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/.trivyignore.yaml:/.trivyignore.yaml:ro" \
+            "ghcr.io/aquasecurity/trivy:$TRIVY_VERSION" image --quiet --ignorefile /.trivyignore.yaml \
+            --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 \
+            "${{ vars.ACR_NAME }}.azurecr.io/${{ matrix.image.name }}:${{ github.sha }}"
+      - name: Push
+        id: push
+        run: |
+          docker push "${{ vars.ACR_NAME }}.azurecr.io/${{ matrix.image.name }}:${{ github.sha }}"
+          echo "digest=$(docker inspect --format='{{index .RepoDigests 0}}' "${{ vars.ACR_NAME }}.azurecr.io/${{ matrix.image.name }}:${{ github.sha }}")" >> "$GITHUB_OUTPUT"
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
+      - name: Sign and attest
+        run: |
+          cosign sign --yes "${{ steps.push.outputs.digest }}"
+          if [ -n "${{ matrix.image.sbom }}" ]; then
+            cosign attest --yes --type cyclonedx --predicate "artifacts/sbom/${{ matrix.image.sbom }}" "${{ steps.push.outputs.digest }}"
+          fi

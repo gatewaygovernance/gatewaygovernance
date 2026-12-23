@@ -1,0 +1,9 @@
+[
+  {
+    "agent": "claims-assistant",
+    "agentId": "00000000-0000-0000-0000-000000000000",
+    "tier": 2,
+    "external": true,
+    "datasets": ["templates/agent/evaluation/golden/claims-assistant.v1.json", "evaluation/red-team/prompt-injection.v1.json"]
+  }
+]

@@ -1,0 +1,271 @@
+{
+  "realm": "mcp-registry",
+  "enabled": true,
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      {
+        "name": "Registry.Reader",
+        "description": "Read registry data"
+      },
+      {
+        "name": "Registry.Editor",
+        "description": "Create and edit registrations, assessments, imports"
+      },
+      {
+        "name": "Registry.Approver",
+        "description": "Approve assessments, attest identities, change lifecycle state"
+      },
+      {
+        "name": "Registry.Admin",
+        "description": "Retire agents, read the audit trail"
+      },
+      {
+        "name": "PrivacyOfficer",
+        "description": "Privacy approval for high-risk agents"
+      },
+      {
+        "name": "SecurityOfficer",
+        "description": "Security approval for high-risk agents"
+      },
+      {
+        "name": "Registry.ComplianceReviewer",
+        "description": "Compliance review of access contracts"
+      },
+      {
+        "name": "Registry.Pipeline",
+        "description": "GitOps pipeline principal (config writes)"
+      },
+      {
+        "name": "Registry.Gateway",
+        "description": "Gateway service principal (policy reads)"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "registry-cli",
+      "name": "Registry CLI (dev only)",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false,
+      "protocolMappers": [
+        {
+          "name": "registry-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "registry-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "realm-roles-as-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "registry-pipeline",
+      "name": "Registry GitOps pipeline (dev only)",
+      "publicClient": false,
+      "secret": "dev-only-pipeline-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocolMappers": [
+        {
+          "name": "registry-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "registry-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "realm-roles-as-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "mcp-gateway",
+      "name": "MCP Gateway service principal (dev only)",
+      "publicClient": false,
+      "secret": "dev-only-gateway-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocolMappers": [
+        {
+          "name": "registry-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "registry-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "realm-roles-as-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "reader",
+      "enabled": true,
+      "email": "reader@example.test",
+      "emailVerified": true,
+      "firstName": "Rita",
+      "lastName": "Reader",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-reader",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Registry.Reader"
+      ]
+    },
+    {
+      "username": "editor",
+      "enabled": true,
+      "email": "editor@example.test",
+      "emailVerified": true,
+      "firstName": "Eddie",
+      "lastName": "Editor",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-editor",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Registry.Editor"
+      ]
+    },
+    {
+      "username": "approver",
+      "enabled": true,
+      "email": "approver@example.test",
+      "emailVerified": true,
+      "firstName": "April",
+      "lastName": "Approver",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-approver",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Registry.Approver"
+      ]
+    },
+    {
+      "username": "privacy",
+      "enabled": true,
+      "email": "privacy@example.test",
+      "emailVerified": true,
+      "firstName": "Pat",
+      "lastName": "Privacy",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-privacy",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Registry.Approver",
+        "PrivacyOfficer"
+      ]
+    },
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@example.test",
+      "emailVerified": true,
+      "firstName": "Ada",
+      "lastName": "Admin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-admin",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Registry.Admin"
+      ]
+    },
+    {
+      "username": "compliance",
+      "enabled": true,
+      "email": "compliance@example.test",
+      "emailVerified": true,
+      "firstName": "Casey",
+      "lastName": "Compliance",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-compliance",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Registry.ComplianceReviewer"
+      ]
+    },
+    {
+      "username": "service-account-registry-pipeline",
+      "enabled": true,
+      "serviceAccountClientId": "registry-pipeline",
+      "realmRoles": [
+        "Registry.Pipeline"
+      ]
+    },
+    {
+      "username": "service-account-mcp-gateway",
+      "enabled": true,
+      "serviceAccountClientId": "mcp-gateway",
+      "realmRoles": [
+        "Registry.Gateway"
+      ]
+    }
+  ]
+}

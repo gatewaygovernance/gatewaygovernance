@@ -1,0 +1,18 @@
+{
+  "$comment": "The agent identity contract (ADR-0024, ID-03, HI-03): read by the templates, the boundary deployment and build/check_identity_policy.py, so the tags the templates stamp and the tags the policies demand cannot drift apart. Tag names follow the reconciler's governance tags (Reconciliation:TagPrefix, default mcp-).",
+  "version": "1",
+  "namePrefix": "id-agent-",
+  "boundaryResourceGroupPrefix": "rg-agent-identities-",
+  "audience": "api://AzureADTokenExchange",
+  "tags": {
+    "class": "mcp-class",
+    "sponsor": "mcp-sponsor",
+    "registryId": "mcp-registry-id",
+    "environment": "mcp-environment",
+    "template": "mcp-template"
+  },
+  "templates": {
+    "application": "application-agent@1",
+    "enterprise": "enterprise-agent@1"
+  }
+}

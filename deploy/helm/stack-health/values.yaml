@@ -1,0 +1,39 @@
+# In-cluster stack health scan (docs/operations/stack-health.md). The install script (install-cluster.sh) fills in the
+# image list with the digests it deployed, the identity and the control-plane address.
+
+image:
+  repository: ""        # <registry>/mcp-stack-health
+  digest: ""            # sha256:... (Kyverno admits only signed, digest-pinned platform images)
+
+schedule: "0 4 * * *"   # daily; new advisories appear after a release
+source: cluster         # report source shown on the stack health page, e.g. cluster-prod
+
+# Images to scan: { name, reference } with the reference pinned by digest.
+images: []
+
+# Accepted findings: the repository's .trivyignore.yaml (each entry with a statement and an expiry).
+trivyIgnore: ""
+
+controlPlane:
+  url: https://observability.mcp-observability.svc.cluster.local:8080
+  scope: api://mcp-observability/.default    # the identity holds Observability.HealthReporter
+
+workloadIdentity:
+  clientId: ""
+  tenantId: ""
+
+# Trivy reaches its vulnerability database (ghcr.io) through the egress proxy; the registry (private endpoint) and the
+# control plane are reached directly.
+proxy: http://10.20.9.4:3128
+noProxy: ".svc,.cluster.local,.azurecr.io,10.0.0.0/8"
+
+tls:
+  issuer: { kind: ClusterIssuer, name: platform-internal-ca }   # its CA signs the control plane's certificate
+
+networkPolicy:
+  privateEndpoints: 10.20.8.0/24
+  proxy: 10.20.9.4/32
+
+resources:
+  requests: { cpu: 250m, memory: 512Mi }
+  limits: { memory: 2Gi }

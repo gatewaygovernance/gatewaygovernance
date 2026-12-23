@@ -1,0 +1,30 @@
+# Where the gateway runs. Ingress is admitted only from pods matching both selectors. The platform-service chart labels
+# the gateway pods with its service name (deploy/helm/values/gateway.yaml: name: mcp-gateway).
+gateway:
+  namespace: mcp-gateway
+  podLabels:
+    app.kubernetes.io/name: mcp-gateway
+
+# Ports the MCP server listens on for gateway traffic (mTLS).
+serverPorts: [443]
+
+# Operational peers that may reach specific ports (e.g. Prometheus scraping a metrics port). Never agents.
+# Each entry: { name: <label>, namespace: <ns>, podLabels: {...}, ports: [9090] }
+operationalPeers: []
+
+# Applied to every pod in the namespace unless narrowed (an MCP server namespace hosts only the server).
+podSelector: {}
+
+# Egress (MS-11, MS-F11, ADR-0013): off by default, because the server's own chart may already govern it. When on,
+# egress is denied except DNS and the listed destinations. Generate the list from the server's registration with
+#   Registry.ConfigApplier --emit-egress-values <server-key>
+# Entries with a cidr render as a standard NetworkPolicy. Host-only entries need an FQDN-aware CNI (Cilium) and
+# fqdn.enabled; without it the chart refuses to render rather than silently mis-handling them.
+egress:
+  enabled: false
+  dns:
+    namespace: kube-system
+    podLabels: { k8s-app: kube-dns }
+  allow: []      # - { host: api.example.com, port: 443, cidr: 203.0.113.10/32 }
+  fqdn:
+    enabled: false

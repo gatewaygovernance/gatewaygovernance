@@ -1,0 +1,27 @@
+# Azure DevOps step template for the evaluation gate (ADR-0022, EV-I01, AR-I04). Use it in an agent's release pipeline
+# after deploying to the regression environment; a blocking gate fails the stage, so the release stops.
+#
+#   - template: build/evaluation-task.yml@platform
+#     parameters: { dataset: evaluation/golden/my-agent.v1.json, agent: "https://regression/my-agent/", tier: 2, external: true }
+parameters:
+  - { name: dataset, type: string }
+  - { name: agent, type: string }
+  - { name: tier, type: number }
+  - { name: external, type: boolean, default: true }
+  - { name: tokens, type: string, default: "$(Agent.TempDirectory)/tokens" }
+  - { name: maxTokens, type: number, default: 500000 }   # the agent's evaluation budget per run, agent and judge tokens (EV-O03)
+
+steps:
+  - script: dotnet build src/Evaluation/Evaluation.Cli/Evaluation.Cli.csproj -c Release
+    displayName: Build the evaluation harness
+  - script: >
+      dotnet src/Evaluation/Evaluation.Cli/bin/Release/net10.0/evaluate.dll run
+      --dataset ${{ parameters.dataset }} --agent ${{ parameters.agent }}
+      --token member=${{ parameters.tokens }}/member.token --token pharmacy_user=${{ parameters.tokens }}/pharmacy_user.token
+      --thresholds evaluation/thresholds.json --tier ${{ parameters.tier }} ${{ iif(parameters.external, '--external', '') }}
+      --guardrail-policy $(GuardrailPolicy) --commit $(Build.SourceVersion) --max-tokens ${{ parameters.maxTokens }}
+      --out $(Build.ArtifactStagingDirectory)/evaluation.json
+    displayName: Evaluation gate
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs: { PathtoPublish: $(Build.ArtifactStagingDirectory), ArtifactName: evaluation }

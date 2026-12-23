@@ -1,0 +1,40 @@
+# Sample bulk-import document for a financial-services deployment (PCI DSS + GLBA profiles active).
+# Demonstrates that the same registry handles a different regulatory vocabulary with no code change.
+
+persons:
+  - { displayName: Fran Sponsor, email: fran.sponsor@example.test }
+
+themes:
+  - { name: Payments }
+  - { name: Lending }
+
+vendors:
+  - name: Payments Model Provider
+    agreements:
+      - { type: pci-aoc,               status: active, effectiveDate: "2026-01-01", expiryDate: "2027-06-30", documentReference: "AOC-2026" }
+      - { type: glba-service-provider, status: active, effectiveDate: "2026-01-01", documentReference: "SPC-114" }
+
+agents:
+  - externalKey: dispute-triage-agent
+    name: Card Dispute Triage Agent
+    sponsorEmail: fran.sponsor@example.test
+    class: application
+    riskTier: 3
+    sensitiveDataCategories: [cardholder]
+    theme: Payments
+    environments:
+      - { type: prod, identityPrincipalId: spn-dispute-triage-prod }
+    modelsUsed:
+      - { vendor: Payments Model Provider, modelId: model-large }
+
+  - externalKey: loan-intake-agent
+    name: Loan Intake Agent
+    sponsorEmail: fran.sponsor@example.test
+    class: application
+    riskTier: 2
+    sensitiveDataCategories: [npi]
+    theme: Lending
+    environments:
+      - { type: prod, identityPrincipalId: spn-loan-intake-prod }
+    modelsUsed:
+      - { vendor: Payments Model Provider, modelId: model-small }

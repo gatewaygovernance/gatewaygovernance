@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Standalone guardrail service (ADR-0015 service mode): POST /v1/inspect over Platform.Guardrail, secured by JWT
+       bearer with the Guardrail.Inspect role. Optional: gateways run the same library in process by default. -->
+  <PropertyGroup>
+    <RootNamespace>Guardrail.Api</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\Platform.Guardrail\Platform.Guardrail.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Configuration\Platform.Configuration.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Observability\Platform.Observability.csproj" />
+  </ItemGroup>
+</Project>

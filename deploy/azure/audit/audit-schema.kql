@@ -1,0 +1,181 @@
+// Audit store schema (plan item 4.9). Applied by main.bicep as a database script; idempotent.
+// Hot tier: AuditEvents (90 days, queryable). Cold tier: AuditArchive, an external table over the write-once Blob
+// container, filled by continuous export. Gateways and the registry write camelCase JSON (Platform.Audit.AuditEvent).
+
+.create-merge table AuditEvents (
+    SchemaVersion: int,
+    EventId: guid,
+    Timestamp: datetime,
+    Source: string,
+    EventType: string,
+    Decision: string,
+    Reason: string,
+    TraceId: string,
+    Environment: string,
+    AgentId: guid,
+    AgentPrincipal: string,
+    AgentProvider: string,
+    SubjectId: string,
+    SubjectProvider: string,
+    Persona: string,
+    Method: string,
+    Tool: string,
+    ServerKey: string,
+    ServerVersion: string,
+    DataClasses: dynamic,
+    SensitiveCategories: dynamic,
+    ObservedDataClasses: dynamic,
+    InspectionOutcome: string,
+    InspectionViolations: dynamic,
+    RedactedSpans: int,
+    BreakGlass: bool,
+    EnforcementLevel: string,
+    ComplianceProfiles: dynamic,
+    SourceAddress: string,
+    DurationMs: real,
+    ActorId: string,
+    EntityType: string,
+    EntityId: string,
+    Before: string,
+    After: string,
+    ChainSequence: long,
+    ChainHash: string,
+    CredentialKind: string,
+    CredentialId: string,
+    Operation: string,
+    Model: string,
+    ModelVersion: string,
+    ProviderBinding: string,
+    UpstreamModel: string,
+    Stream: bool,
+    FinishReason: string,
+    InputTokens: long,
+    OutputTokens: long,
+    CachedInputTokens: long,
+    Cost: decimal,
+    Currency: string,
+    BudgetUtilization: real,
+    UpstreamMs: real,
+    TimeToFirstTokenMs: real,
+    RequestId: string,
+    FailedOver: bool,
+    PromptVersion: string)
+
+.create-or-alter table AuditEvents ingestion json mapping "AuditEventMapping"
+```
+[
+  {"column":"SchemaVersion","path":"$.schemaVersion"},
+  {"column":"EventId","path":"$.eventId"},
+  {"column":"Timestamp","path":"$.timestamp"},
+  {"column":"Source","path":"$.source"},
+  {"column":"EventType","path":"$.eventType"},
+  {"column":"Decision","path":"$.decision"},
+  {"column":"Reason","path":"$.reason"},
+  {"column":"TraceId","path":"$.traceId"},
+  {"column":"Environment","path":"$.environment"},
+  {"column":"AgentId","path":"$.agentId"},
+  {"column":"AgentPrincipal","path":"$.agentPrincipal"},
+  {"column":"AgentProvider","path":"$.agentProvider"},
+  {"column":"SubjectId","path":"$.subjectId"},
+  {"column":"SubjectProvider","path":"$.subjectProvider"},
+  {"column":"Persona","path":"$.persona"},
+  {"column":"Method","path":"$.method"},
+  {"column":"Tool","path":"$.tool"},
+  {"column":"ServerKey","path":"$.serverKey"},
+  {"column":"ServerVersion","path":"$.serverVersion"},
+  {"column":"DataClasses","path":"$.dataClasses"},
+  {"column":"SensitiveCategories","path":"$.sensitiveCategories"},
+  {"column":"ObservedDataClasses","path":"$.observedDataClasses"},
+  {"column":"InspectionOutcome","path":"$.inspectionOutcome"},
+  {"column":"InspectionViolations","path":"$.inspectionViolations"},
+  {"column":"RedactedSpans","path":"$.redactedSpans"},
+  {"column":"BreakGlass","path":"$.breakGlass"},
+  {"column":"EnforcementLevel","path":"$.enforcementLevel"},
+  {"column":"ComplianceProfiles","path":"$.complianceProfiles"},
+  {"column":"SourceAddress","path":"$.sourceAddress"},
+  {"column":"DurationMs","path":"$.durationMs"},
+  {"column":"ActorId","path":"$.actorId"},
+  {"column":"EntityType","path":"$.entityType"},
+  {"column":"EntityId","path":"$.entityId"},
+  {"column":"Before","path":"$.before"},
+  {"column":"After","path":"$.after"},
+  {"column":"ChainSequence","path":"$.chainSequence"},
+  {"column":"ChainHash","path":"$.chainHash"},
+  {"column":"CredentialKind","path":"$.credentialKind"},
+  {"column":"CredentialId","path":"$.credentialId"},
+  {"column":"Operation","path":"$.operation"},
+  {"column":"Model","path":"$.model"},
+  {"column":"ModelVersion","path":"$.modelVersion"},
+  {"column":"ProviderBinding","path":"$.providerBinding"},
+  {"column":"UpstreamModel","path":"$.upstreamModel"},
+  {"column":"Stream","path":"$.stream"},
+  {"column":"FinishReason","path":"$.finishReason"},
+  {"column":"InputTokens","path":"$.inputTokens"},
+  {"column":"OutputTokens","path":"$.outputTokens"},
+  {"column":"CachedInputTokens","path":"$.cachedInputTokens"},
+  {"column":"Cost","path":"$.cost"},
+  {"column":"Currency","path":"$.currency"},
+  {"column":"BudgetUtilization","path":"$.budgetUtilization"},
+  {"column":"UpstreamMs","path":"$.upstreamMs"},
+  {"column":"TimeToFirstTokenMs","path":"$.timeToFirstTokenMs"},
+  {"column":"RequestId","path":"$.requestId"},
+  {"column":"FailedOver","path":"$.failedOver"},
+  {"column":"PromptVersion","path":"$.promptVersion"}
+]
+```
+
+// Hot tier: 90 days queryable; nothing is deleted before export (continuous export runs every few minutes).
+.alter-merge table AuditEvents policy retention softdelete = 90d recoverability = enabled
+
+// AU-N01: events reach the SIEM within 5 minutes. Batches seal after at most 30 seconds (the default is 5 minutes, which
+// alone would use the whole budget).
+.alter table AuditEvents policy ingestionbatching '{"MaximumBatchingTimeSpan": "00:00:30", "MaximumNumberOfItems": 500, "MaximumRawDataSizeMB": 1024}'
+
+// AU-N01 evidence: delivery latency (ingestion time minus event time) per source. P99 must stay under 5 minutes.
+.create-or-alter function with (folder = "Operations", docstring = "AU-N01: audit delivery latency per source")
+AuditDeliveryLatency(window: timespan = 1d) {
+    AuditEvents
+    | where ingestion_time() > ago(window)
+    | extend Latency = ingestion_time() - Timestamp
+    | summarize Events = count(), P50 = percentile(Latency, 50), P99 = percentile(Latency, 99), Late = countif(Latency > 5m) by Source
+}
+
+// AU-N01 evidence: events per source and hour, to reconcile with the sources' platform_audit_events_delivered_total.
+// Loss is the shortfall against the delivered counter; it must stay below 0.01 %.
+.create-or-alter function with (folder = "Operations", docstring = "AU-N01: audit events per source and hour")
+AuditDeliveryCounts(window: timespan = 1d) {
+    AuditEvents
+    | where Timestamp > ago(window)
+    | summarize Events = count() by Source, Hour = bin(Timestamp, 1h)
+}
+
+// Only the ingestion identity writes; no update policies or purges are granted to application identities.
+.alter table AuditEvents policy restricted_view_access false
+
+// Cold tier: Parquet in the immutable container, partitioned by day.
+.create-or-alter external table AuditArchive (
+    SchemaVersion: int, EventId: guid, Timestamp: datetime, Source: string, EventType: string, Decision: string,
+    Reason: string, TraceId: string, Environment: string, AgentId: guid, AgentPrincipal: string, AgentProvider: string,
+    SubjectId: string, SubjectProvider: string, Persona: string, Method: string, Tool: string, ServerKey: string,
+    ServerVersion: string, DataClasses: dynamic, SensitiveCategories: dynamic, ObservedDataClasses: dynamic,
+    InspectionOutcome: string, InspectionViolations: dynamic, RedactedSpans: int, BreakGlass: bool,
+    EnforcementLevel: string, ComplianceProfiles: dynamic, SourceAddress: string, DurationMs: real, ActorId: string,
+    EntityType: string, EntityId: string, Before: string, After: string, ChainSequence: long, ChainHash: string,
+    CredentialKind: string, CredentialId: string, Operation: string, Model: string, ModelVersion: string,
+    ProviderBinding: string, UpstreamModel: string, Stream: bool, FinishReason: string, InputTokens: long,
+    OutputTokens: long, CachedInputTokens: long, Cost: decimal, Currency: string, BudgetUtilization: real,
+    UpstreamMs: real, TimeToFirstTokenMs: real, RequestId: string, FailedOver: bool, PromptVersion: string)
+kind = storage
+partition by (Day: datetime = startofday(Timestamp))
+pathformat = (datetime_pattern("yyyy/MM/dd", Day))
+dataformat = parquet
+(
+    h@'{{archiveContainerUri}};managed_identity=system'
+)
+
+// Every ingested event is copied to the archive, exactly once, in order of ingestion.
+.create-or-alter continuous-export AuditExport
+over (AuditEvents)
+to table AuditArchive
+with (intervalBetweenRuns = 5m, managedIdentity = "system", isDisabled = false)
+<| AuditEvents

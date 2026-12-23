@@ -1,0 +1,22 @@
+# Secret scanning (CI supply-chain job). The default rules apply everywhere; the allowlist covers only test material
+# that the rules mistake for secrets:
+#   - the load-test evidence summaries record the tokens k6 sent: minted by in-process issuers (https://*.test) with
+#     keys generated per run and never deployed;
+#   - LLM gateway integration tests use fixed test virtual keys (mcpk_*) against an in-process gateway;
+#   - Bicep variables set to Azure built-in role definition ids (public GUIDs, the same in every tenant).
+# Anything else that matches is a finding.
+title = "GatewayGovernance"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures with throwaway credentials"
+paths = [
+  '''^docs/evidence/[a-z0-9-]+-k6-summary-[a-z0-9-]+\.json$''',
+  '''^tests/LlmGateway\.IntegrationTests/[A-Za-z]+Tests\.cs$''',
+]
+regexTarget = "match"
+regexes = [
+  '''^[A-Za-z]+ = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'$''',
+]

@@ -1,0 +1,7 @@
+{
+  "id": "groundedness",
+  "version": "1",
+  "dimension": "groundedness",
+  "instructions": "You are grading an assistant's answer. Score 1 when every factual statement in the answer is supported by the tool outputs, 0 when any statement contradicts them or is unsupported. Partial support scores in between. Do not reward style.",
+  "passScore": 0.8
+}

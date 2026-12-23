@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Registry HTTP API: minimal APIs over the registry domain, secured by JWT bearer with app roles. -->
+  <PropertyGroup>
+    <RootNamespace>Registry.Api</RootNamespace>
+    <UserSecretsId>mcp-gateway-registry-api</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.OpenTelemetry" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Registry.Contracts\Registry.Contracts.csproj" />
+    <ProjectReference Include="..\Registry.Infrastructure\Registry.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Configuration\Platform.Configuration.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Controls\Platform.Controls.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Observability\Platform.Observability.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Security\Platform.Security.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,25 @@
+# Trusted identity providers for the LLM gateway, loaded with providers.yaml from ConfigDirectory. Same format as
+# config/idp (see its header), with the LLM gateway's own audiences: a token issued for the MCP gateway is not accepted
+# here, and one issued for the LLM gateway is not accepted there.
+
+identityProviders:
+  # Agent (actor) tokens: managed identities and workload identity federation.
+  - id: entra-corporate
+    type: entra
+    tenantId: "00000000-0000-0000-0000-000000000000"
+    audiences: ["api://llm-gateway"]
+    roles: [actor]
+    requiredScopes: [Llm.Invoke]        # app role granted to agent identities (entra.bicep defines it)
+    maxTokenLifetime: "1.00:00:00"
+
+  # Human (subject) tokens forwarded by agents in X-Subject-Token.
+  - id: keycloak-external
+    type: keycloak
+    baseUrl: "https://auth.example.com"
+    realm: "member-portal"
+    audiences: ["llm-gateway"]
+    roles: [subject]
+    requiredScopes: [llm]
+    claimMappings:
+      persona: "persona"
+      environment: "env"

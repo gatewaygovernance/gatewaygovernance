@@ -1,0 +1,21 @@
+title: LLM gateway inactive virtual key reuse
+id: 6f1e2a40-4c55-4f0e-9a51-7f6b0c1d0007
+status: experimental
+description: The same refused virtual key presented five or more times in 15 minutes (DET-007).
+author: Registry.DetectionOwner
+references:
+  - docs/runbooks/llm-gateway.md
+logsource:
+  product: mcp-platform
+  service: audit
+detection:
+  selection:
+    EventType: llm.request
+    Reason: credential_invalid
+  condition: selection | count() by CredentialId > 4
+timeframe: 15m
+fields: [CredentialId, SourceAddress, TraceId]
+falsepositives:
+  - An agent deployed with a key that was rotated
+level: medium
+tags: [attack.credential_access, attack.t1078]

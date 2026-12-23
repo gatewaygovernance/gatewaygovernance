@@ -1,0 +1,30 @@
+# The platform collector (deploy/monitoring/otel-collector.yaml is its configuration; pass it with
+# --set-file config=deploy/monitoring/otel-collector.yaml). install-cluster.sh fills in the image and identity.
+
+image:
+  repository: ""        # <registry>/mirror/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib
+  digest: ""            # sha256:...
+
+replicas: 2             # each replica keeps its own durable queue
+config: ""              # collector configuration (YAML)
+
+workloadIdentity:
+  clientId: ""          # holds Observability.Ingest and Observability.Ingest.Workload
+  tenantId: ""
+
+tls:
+  issuer: { kind: ClusterIssuer, name: platform-internal-ca }
+
+queue:
+  size: 10Gi
+  storageClass: managed-csi
+
+# Out: the control plane, and Entra ID through the egress proxy.
+proxy: http://10.20.9.4:3128
+noProxy: ".svc,.cluster.local,10.0.0.0/8"
+networkPolicy:
+  proxy: 10.20.9.4/32
+
+resources:
+  requests: { cpu: 200m, memory: 512Mi }
+  limits: { memory: 1Gi }

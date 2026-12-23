@@ -1,0 +1,48 @@
+{
+  "displayName": "Agent identities come from an approved template (ID-03)",
+  "description": "Inside an agent identity resource group, denies a user-assigned managed identity whose name, class, template, sponsor, registry id or environment tag is missing or does not match the approved templates and this environment.",
+  "mode": "Indexed",
+  "parameters": {
+    "environment": {
+      "type": "String",
+      "metadata": { "displayName": "Environment of this resource group" }
+    },
+    "applicationTemplate": {
+      "type": "String",
+      "metadata": { "displayName": "Approved application agent template" }
+    },
+    "enterpriseTemplate": {
+      "type": "String",
+      "metadata": { "displayName": "Approved enterprise agent template" }
+    }
+  },
+  "policyRule": {
+    "if": {
+      "allOf": [
+        { "field": "type", "equals": "Microsoft.ManagedIdentity/userAssignedIdentities" },
+        {
+          "anyOf": [
+            { "field": "name", "notLike": "id-agent-*" },
+            { "field": "tags['mcp-registry-id']", "exists": false },
+            { "field": "tags['mcp-sponsor']", "exists": false },
+            { "field": "tags['mcp-environment']", "notEquals": "[parameters('environment')]" },
+            { "field": "tags['mcp-class']", "notIn": [ "application", "enterprise" ] },
+            {
+              "allOf": [
+                { "field": "tags['mcp-class']", "equals": "application" },
+                { "field": "tags['mcp-template']", "notEquals": "[parameters('applicationTemplate')]" }
+              ]
+            },
+            {
+              "allOf": [
+                { "field": "tags['mcp-class']", "equals": "enterprise" },
+                { "field": "tags['mcp-template']", "notEquals": "[parameters('enterpriseTemplate')]" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "then": { "effect": "deny" }
+  }
+}

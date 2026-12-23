@@ -1,0 +1,57 @@
+# MG-01 enforcement rollout (plan item 7.4). The migration wave tracker in the GitOps configuration repository lists,
+# per MCP server, the namespace and whether direct access is closed (`isolate: true` once every agent using the server
+# has migrated; see docs/migration/playbook.md). One Application per isolated server installs the
+# mcp-server-isolation chart into that namespace. The project may only create NetworkPolicies, only in MCP server
+# namespaces, so this pipeline cannot be used to change the servers themselves.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: mcp-server-isolation
+  namespace: argocd
+spec:
+  description: Gateway-only ingress for migrated MCP servers (MG-01)
+  sourceRepos:
+    - https://git.example.com/platform/mcp-gateway.git
+    - https://git.example.com/platform/mcp-config.git
+  destinations:
+    - { server: https://kubernetes.default.svc, namespace: "mcp-srv-*" }
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - { group: networking.k8s.io, kind: NetworkPolicy }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: mcp-server-isolation
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://git.example.com/platform/mcp-config.git
+        revision: main
+        files:
+          - path: migration/servers/*.yaml
+      selector:
+        matchLabels:
+          isolate: "true"
+  template:
+    metadata:
+      name: "isolate-{{ .serverKey }}"
+      annotations:
+        notifications.argoproj.io/subscribe.on-drift.teams: mcp-platform-oncall
+        notifications.argoproj.io/subscribe.on-sync-failed.teams: mcp-platform-oncall
+    spec:
+      project: mcp-server-isolation
+      destination: { server: https://kubernetes.default.svc, namespace: "{{ .namespace }}" }
+      source:
+        repoURL: https://git.example.com/platform/mcp-gateway.git
+        targetRevision: main
+        path: deploy/helm/mcp-server-isolation
+        helm:
+          values: |
+            serverPorts: {{ toJson .ports }}
+      syncPolicy:
+        automated: { prune: false, selfHeal: true }
+        syncOptions: [CreateNamespace=false, ServerSideApply=true]

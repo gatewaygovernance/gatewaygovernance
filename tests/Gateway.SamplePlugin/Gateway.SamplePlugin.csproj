@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A sample identity-provider plugin, loaded by the plugin tests the same way production plugins are: from a signed, allowlisted DLL. -->
+  <PropertyGroup>
+    <RootNamespace>Gateway.SamplePlugin</RootNamespace>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Platform\Platform.Identity\Platform.Identity.csproj" Private="false" ExcludeAssets="runtime" />
+  </ItemGroup>
+</Project>

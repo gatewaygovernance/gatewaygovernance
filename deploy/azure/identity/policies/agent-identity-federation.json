@@ -1,0 +1,30 @@
+{
+  "displayName": "Agent identities federate only with this environment's approved issuers (ID-01, ID-02)",
+  "description": "Inside an agent identity resource group, denies a federated identity credential from any issuer not approved for this environment, or for any audience but the token exchange. A production identity therefore cannot be used from non-production compute, and no agent identity holds a secret.",
+  "mode": "All",
+  "parameters": {
+    "allowedIssuers": {
+      "type": "Array",
+      "metadata": { "displayName": "OIDC issuers approved for this environment (its cluster or approved low-code platform)" }
+    }
+  },
+  "policyRule": {
+    "if": {
+      "allOf": [
+        { "field": "type", "equals": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials" },
+        {
+          "anyOf": [
+            { "field": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/issuer", "notIn": "[parameters('allowedIssuers')]" },
+            {
+              "not": {
+                "field": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/audiences[*]",
+                "equals": "api://AzureADTokenExchange"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "then": { "effect": "deny" }
+  }
+}

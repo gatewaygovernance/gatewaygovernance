@@ -1,0 +1,41 @@
+# Azure DevOps step template that provisions an application agent's identity for one environment (ADR-0024, ID-03),
+# as that environment is deployed. It runs under the environment's provisioning service connection,
+# agent-identity-provisioner-<environment>, the only principal the identity boundary lets write that environment's agent
+# identities; a hand-crafted identity is refused by the boundary's deny settings and policies. Give each connection
+# an approval check (the platform team for prod) and run the step in a deployment job for the matching environment.
+#
+#   - template: build/agent-identity-task.yml@platform
+#     parameters: { agentKey: claims-assistant, registryId: <guid>, sponsorId: <guid>, environment: prod,
+#                   clusterIssuer: <oidc issuer>, namespace: agents }
+#
+# The parameters reach the script as environment variables only, and build/agent-identity-provision.sh validates them
+# and refuses to take over an identity that belongs to another agent or is federated with another subject.
+#
+# Outputs agentPrincipalId (register it in the registry for the environment) and agentClientId (the workload
+# identity client id in the environment's values).
+parameters:
+  - { name: agentKey, type: string }
+  - { name: registryId, type: string }
+  - { name: sponsorId, type: string }
+  - { name: environment, type: string, values: [dev, staging, prod] }
+  - { name: clusterIssuer, type: string }
+  - { name: namespace, type: string }
+  - { name: location, type: string, default: eastus2 }
+
+steps:
+  - task: AzureCLI@2
+    name: agentIdentity
+    displayName: Provision the agent identity (${{ parameters.environment }})
+    env:
+      AGENT_KEY: ${{ parameters.agentKey }}
+      REGISTRY_ID: ${{ parameters.registryId }}
+      SPONSOR_ID: ${{ parameters.sponsorId }}
+      ENVIRONMENT: ${{ parameters.environment }}
+      CLUSTER_ISSUER: ${{ parameters.clusterIssuer }}
+      NAMESPACE: ${{ parameters.namespace }}
+      LOCATION: ${{ parameters.location }}
+    inputs:
+      azureSubscription: agent-identity-provisioner-${{ parameters.environment }}
+      scriptType: bash
+      scriptLocation: scriptPath
+      scriptPath: build/agent-identity-provision.sh

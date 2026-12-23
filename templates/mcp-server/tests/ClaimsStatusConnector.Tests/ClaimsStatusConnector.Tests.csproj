@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The connector's release gate: conformance scan, manifest drift, contract verification and the security
+       primitives exercised end to end through McpServer.Sdk.Testing. -->
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SdkFromSource)' == 'true'">
+    <ProjectReference Include="$(PlatformSdkSource)McpServer.Sdk.Testing/McpServer.Sdk.Testing.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SdkFromSource)' != 'true'">
+    <PackageReference Include="McpServer.Sdk.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ClaimsStatusConnector\ClaimsStatusConnector.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\manifest\server.yaml" Link="server.yaml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,69 @@
+@page "/agents/{agentId:guid}"
+@model DashboardModel
+@{
+    ViewData["Title"] = Model.Dashboard?.Agent.Name ?? "Agent";
+    string Pct(double v) => (v * 100).ToString("0.0", CultureInfo.InvariantCulture) + "%";
+    string Ms(double? v) => v is { } ms ? ms.ToString("0", CultureInfo.InvariantCulture) + " ms" : "-";
+    string Money(decimal v) => v.ToString("0.00", CultureInfo.InvariantCulture);
+}
+<partial name="_Problem" model="Model.Problem" />
+@if (Model.Dashboard is { } d)
+{
+    <h1>@d.Agent.Name</h1>
+    <p class="meta">@d.Agent.Key · tier @d.Agent.RiskTier · @d.Agent.BusinessTheme · @(d.Agent.HandlesRegulatedData ? "handles regulated data (content never kept)" : "no regulated data") · <a href="/traces?agentId=@d.Agent.Id">traces</a></p>
+
+    <section aria-labelledby="health">
+        <h2 id="health">Health and AI signals (last @d.Health.WindowHours.ToString("0", CultureInfo.InvariantCulture) h)</h2>
+        <table class="pairs">
+            <tr><th scope="row">Traces</th><td>@d.Health.Traces</td><th scope="row">Throughput</th><td>@d.Health.ThroughputPerHour.ToString("0.0", CultureInfo.InvariantCulture)/h</td></tr>
+            <tr><th scope="row">Latency p50 / p95 / p99</th><td>@Ms(d.Health.LatencyP50Ms) / @Ms(d.Health.LatencyP95Ms) / @Ms(d.Health.LatencyP99Ms)</td><th scope="row">Error rate</th><td>@Pct(d.Health.ErrorRate)</td></tr>
+            <tr><th scope="row">Saturation</th><td>@Pct(d.Health.Saturation)</td><th scope="row">Tokens</th><td>@d.Health.Tokens</td></tr>
+            <tr><th scope="row">Guardrail blocks</th><td>@Pct(d.Health.GuardrailBlockRate)</td><th scope="row">Tool failures</th><td>@Pct(d.Health.ToolFailureRate)</td></tr>
+            <tr><th scope="row">Fallbacks</th><td>@Pct(d.Health.FallbackRate)</td><th scope="row">Cache hits</th><td>@Pct(d.Health.CacheHitRate)</td></tr>
+            <tr><th scope="row">Handed to a person</th><td>@Pct(d.Health.HandoffRate)</td><th scope="row">Cost</th><td>@Money(d.Health.Cost)</td></tr>
+        </table>
+    </section>
+
+    <section aria-labelledby="cost">
+        <h2 id="cost">Cost</h2>
+        <table class="pairs">
+            <tr><th scope="row">Month to date</th><td>@Money(d.Cost.MonthToDate) @d.Cost.Currency</td><th scope="row">Daily burn</th><td>@Money(d.Cost.DailyBurn)</td></tr>
+            <tr><th scope="row">Month-end forecast</th><td>@Money(d.Cost.Forecast)</td><th scope="row">Budget</th><td>@(d.Cost.Budget is { } b ? Money(b) : "none") @(d.Cost.BudgetUsed is { } u ? $"({Pct(u)} used)" : "")</td></tr>
+        </table>
+        @if (d.Cost.AlertSeverity is { } severity)
+        {
+            <p class="problem">Burn alert: @severity</p>
+        }
+        <div class="columns">
+            @foreach (var (title, split) in new[] { ("By persona", d.Cost.ByPersona), ("By model", d.Cost.ByModel), ("By tool", d.Cost.ByTool) })
+            {
+                <table>
+                    <caption>@title</caption>
+                    @foreach (var (key, value) in split.OrderByDescending(p => p.Value))
+                    {
+                        <tr><th scope="row">@key</th><td>@Money(value)</td></tr>
+                    }
+                </table>
+            }
+        </div>
+    </section>
+
+    <section aria-labelledby="drift">
+        <h2 id="drift">Drift (last day against the week before)</h2>
+        @if (d.Drift.Count == 0)
+        {
+            <p>No drift past the thresholds.</p>
+        }
+        else
+        {
+            <table>
+                <thead><tr><th scope="col">Signal</th><th scope="col">Severity</th><th scope="col">Baseline</th><th scope="col">Current</th><th scope="col">Threshold</th><th scope="col">Detail</th></tr></thead>
+                @foreach (var f in d.Drift)
+                {
+                    <tr><td>@f.Signal</td><td>@f.Severity</td><td>@f.Baseline.ToString("0.###", CultureInfo.InvariantCulture)</td><td>@f.Current.ToString("0.###", CultureInfo.InvariantCulture)</td><td>@f.Threshold.ToString("0.###", CultureInfo.InvariantCulture)</td><td>@f.Detail</td></tr>
+                }
+            </table>
+        }
+        <p class="meta">Pack v@(d.Pack.Version), provisioned by @d.Pack.ProvisionedBy on @d.Pack.ProvisionedAt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture); thresholds last changed by @d.Pack.UpdatedBy.</p>
+    </section>
+}

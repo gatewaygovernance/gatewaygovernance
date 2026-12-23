@@ -1,0 +1,9 @@
+apiVersion: v2
+name: platform-service
+description: >-
+  One hardened chart for the MCP platform's services (gateway, registry): zone-spread HA with a PDB, HPA, zero-downtime
+  rollouts with drain, non-root read-only containers, workload identity, Key Vault secrets via CSI, and default-deny
+  network policies with explicit allowlists. Each service is a values file under deploy/helm/values.
+type: application
+version: 0.6.0
+appVersion: "0.6.0"

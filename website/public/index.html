@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GatewayGovernance: security controls for AI agents</title>
+<meta name="description" content="A source-available security stack for AI agents. Every model and tool call passes through gateways that verify identity, enforce access contracts, inspect content and record the decision.">
+<meta name="theme-color" content="#ffc629">
+<link rel="canonical" href="https://gatewaygovernance.ai/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GatewayGovernance">
+<meta property="og:description" content="Every agent call stops at the gate. A source-available security stack for AI agents.">
+<meta property="og:url" content="https://gatewaygovernance.ai/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top band">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">GatewayGovernance</a>
+  <nav aria-label="Main">
+    <a href="#stack">Stack</a>
+    <a href="#controls">Controls</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#license">License</a>
+    <a class="btn small" href="https://github.com/gatewaygovernance/gatewaygovernance">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero band" aria-labelledby="hero-title">
+  <div class="intro">
+    <h1 id="hero-title">Every agent call stops at the gate</h1>
+    <div>
+      <p class="lead">GatewayGovernance is a security stack for AI agents. It checks who is calling, what they are allowed to do and what comes back, and it records every decision.</p>
+      <p class="actions"><a class="btn" href="#controls">See the controls</a> <a class="btn line" href="#license">How it is licensed</a></p>
+    </div>
+  </div>
+
+  <div class="sim">
+    <div class="picker" role="group" aria-label="Choose a call to send through the MCP gateway">
+      <button type="button" data-call="ok" aria-pressed="true">Approved lookup</button>
+      <button type="button" data-call="token">Forged token</button>
+      <button type="button" data-call="grant">Tool not granted</button>
+      <button type="button" data-call="write">Unapproved write</button>
+      <button type="button" data-call="manifest">Tool was swapped</button>
+      <button type="button" data-call="inject">Poisoned result</button>
+    </div>
+
+    <ol class="gates" id="gates">
+      <li class="open"><i class="mast"></i><i class="boom"></i><b>Identity</b><span>Agent and person verified</span></li>
+      <li class="open"><i class="mast"></i><i class="boom"></i><b>Contract</b><span>Tool granted to this persona</span></li>
+      <li class="open"><i class="mast"></i><i class="boom"></i><b>Approval</b><span>Writes need a person</span></li>
+      <li class="open"><i class="mast"></i><i class="boom"></i><b>Rate</b><span>Within the agent's ceiling</span></li>
+      <li class="open"><i class="mast"></i><i class="boom"></i><b>Schema</b><span>Arguments fit the tool</span></li>
+      <li class="open"><i class="mast"></i><i class="boom"></i><b>Manifest</b><span>Tool matches its pin</span></li>
+      <li class="open"><i class="mast"></i><i class="boom"></i><b>Result</b><span>Reply inspected</span></li>
+    </ol>
+    <div class="road" aria-hidden="true"><div class="call" id="call">tools/call</div></div>
+
+    <div class="verdict" aria-live="polite">
+      <p id="story">An agent looks up an order for a signed-in person. The tool is in its contract, so every gate opens.</p>
+      <dl>
+        <div><dt>decision</dt><dd id="decision">allow</dd></div>
+        <div><dt>reason</dt><dd id="reason">none</dd></div>
+        <div><dt>payload in audit</dt><dd>never</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band stack" id="stack">
+  <h2>Take the whole stack, or one piece</h2>
+  <p class="sub">Each component deploys on its own. Agents have one path to tools and one path to models, and both enforce the same policy.</p>
+  <ul class="parts">
+    <li class="wide"><h3>MCP gateway</h3><p>The only path from agents to tools. It validates two tokens per call, applies grants per persona, pins tool definitions and inspects results.</p></li>
+    <li class="wide"><h3>LLM gateway</h3><p>The only path from agents to models. An OpenAI-compatible API with allowlisted routing, failover, prompt and streaming inspection, and budgets.</p></li>
+    <li><h3>Registry</h3><p>The system of record for agents, sponsors, tools, models, contracts and risk assessments.</p></li>
+    <li><h3>Guardrail</h3><p>Finds regulated data, secrets and prompt injection, and scores content safety.</p></li>
+    <li><h3>Control plane</h3><p>Traces, cost, drift, feedback, evaluation and replay, in one web interface.</p></li>
+    <li><h3>SDKs</h3><p>Templates for agents and MCP servers with identity and audit already built in.</p></li>
+  </ul>
+</section>
+
+<section class="band controls" id="controls">
+  <div class="controls-head">
+    <div>
+      <h2>Security controls, by category</h2>
+      <p class="sub">IDs match the controls file and the code. Entries without an ID are built in and have no entry in that file.</p>
+    </div>
+    <div class="filter">
+      <label for="q">Find a control</label>
+      <input id="q" type="search" placeholder="injection, MFA, PL-04" autocomplete="off">
+      <p id="count" role="status"></p>
+    </div>
+  </div>
+
+  <section class="cat">
+    <h3>Identity and access</h3>
+    <ul>
+      <li><b>Two identities per call</b><p>The agent and the person it acts for are both validated, checked and audited.</p></li>
+      <li><b>Token scopes</b><code>EB-02</code><p>A token without the tool's scope is refused, even when the agent holds a grant.</p></li>
+      <li><b>Persona assurance</b><code>AS-01</code><p>People must sign in through the right provider, at the assurance level their persona needs.</p></li>
+      <li><b>Session limits by risk</b><code>PL-10</code><p>Higher-risk agents need a more recent sign-in and get shorter sessions.</p></li>
+      <li><b>Workload identity</b><code>PL-02</code><p>High-tier agents must call models with a workload identity, not a key.</p></li>
+      <li><b>Admin MFA</b><code>SP-07</code><p>People prove multi-factor authentication before changing the registry or a gateway.</p></li>
+      <li><b>Clean token claims</b><code>HI-05</code><p>Tokens that carry sensitive data in their claims are refused.</p></li>
+      <li><b>Replay protection</b><p>A one-time token used twice is refused across the whole fleet.</p></li>
+    </ul>
+  </section>
+
+  <section class="cat">
+    <h3>Tool governance</h3>
+    <ul>
+      <li><b>Default deny</b><code>MG-02</code><p>No grant means no access. Agents only see the tools in their contract.</p></li>
+      <li><b>Manifest pinning</b><code>PL-01</code><p>A tool whose description or schema changed since approval is refused and withdrawn.</p></li>
+      <li><b>Approval for writes</b><code>PL-09</code><p>At risk tiers that require it, a writing tool needs the person's own approval token.</p></li>
+      <li><b>Mutual TLS to servers</b><code>MG-01</code><p>The gateway and each MCP server authenticate each other.</p></li>
+      <li><b>Declared tool behavior</b><code>MS-03</code><p>Tools must state whether they write, the scope they need and the data they touch.</p></li>
+      <li><b>Signed manifests</b><code>MG-F08</code><p>Servers are checked for a signature from a trusted build key. Audit mode by default.</p></li>
+      <li><b>Approved server stack</b><code>MS-16</code><p>Servers must run an approved SDK, scaffold and protocol version.</p></li>
+      <li><b>Schema validation</b><p>Arguments and structured results are checked against the registered schemas.</p></li>
+    </ul>
+  </section>
+
+  <section class="cat">
+    <h3>Model governance</h3>
+    <ul>
+      <li><b>Model allowlist</b><code>LG-06</code><p>Agents reach only the models they are approved for, including on failover.</p></li>
+      <li><b>Data must fit the model</b><code>PL-07</code><p>A prompt with a detected data class goes only to a model cleared for that class.</p></li>
+      <li><b>No provider-side tools</b><code>PL-08</code><p>Tools and state hosted by the provider are refused, because they bypass inspection.</p></li>
+      <li><b>Inspectable content only</b><code>PL-06</code><p>Content types the guardrail cannot read are refused.</p></li>
+      <li><b>Budgets</b><code>LG-04</code><p>Daily token and monthly spend limits per agent, with alerts before the limit.</p></li>
+      <li><b>Rate ceilings</b><code>PL-03</code><code>MG-05</code><p>Request and token limits on models, and call limits on tools.</p></li>
+    </ul>
+  </section>
+
+  <section class="cat">
+    <h3>Data protection and safety</h3>
+    <ul>
+      <li><b>Prompt inspection</b><code>PL-04</code><p>Regulated data and secrets are redacted. Prompt injection is blocked.</p></li>
+      <li><b>Completion inspection</b><code>PL-05</code><p>Model answers are inspected before release, including while they stream.</p></li>
+      <li><b>Tool result inspection</b><code>MG-06</code><p>Results are rebuilt from known fields, then checked for leaks and prompt injection.</p></li>
+      <li><b>Content safety</b><code>PL-11</code><p>Answers are scored against thresholds you set by risk tier and persona.</p></li>
+      <li><b>No regulated data in test</b><code>ID-01</code><p>Identities outside production cannot reach regulated data.</p></li>
+      <li><b>Masked logs</b><p>Detectors mask application log lines before they leave the process.</p></li>
+    </ul>
+  </section>
+
+  <section class="cat">
+    <h3>Agent governance</h3>
+    <ul>
+      <li><b>Risk tiers</b><p>Agents are scored on five axes and the highest score wins. The tier sets minimum controls.</p></li>
+      <li><b>Class by creation path</b><code>ID-04</code><p>How an agent was created decides its class. It cannot declare its own.</p></li>
+      <li><b>Class boundaries</b><code>ID-06</code><p>Low-code agents cannot drift into regulated data, external users or writing tools.</p></li>
+      <li><b>Directory reconciliation</b><code>LC-04</code><p>An identity that contradicts the registry is suspended.</p></li>
+      <li><b>Pipeline-only changes</b><code>MG-08</code><p>Configuration changes go through a reviewed pipeline, not a console.</p></li>
+      <li><b>Approved agent runtime</b><code>AR-01</code><p>Agents are checked for an approved SDK. Audit mode by default.</p></li>
+      <li><b>Separation of duties</b><p>The person who drafts a contract cannot approve it.</p></li>
+      <li><b>Break-glass access</b><p>Emergency grants are approved, time-limited, flagged in audit and reviewed afterwards.</p></li>
+    </ul>
+  </section>
+
+  <section class="cat">
+    <h3>Audit and detection</h3>
+    <ul>
+      <li><b>Fail-closed audit</b><p>If decisions cannot be recorded, the gateway stops accepting calls.</p></li>
+      <li><b>Content-free records</b><p>Audit holds who, what, when and the decision. It never holds the payload.</p></li>
+      <li><b>Immutable archive</b><p>Records are exported to write-once storage for the retention your profiles need.</p></li>
+      <li><b>12 detections</b><p>Rules cover token anomalies, tool enumeration, injection spikes, spend and silent model changes.</p></li>
+      <li><b>SIEM output in OCSF</b><p>Security events can stream in OCSF 1.9.0, so you are not tied to one SIEM.</p></li>
+      <li><b>Secret access tracing</b><p>When the gateway injects a credential, audit links it to the agent and the call.</p></li>
+    </ul>
+  </section>
+
+  <section class="cat">
+    <h3>Platform and supply chain</h3>
+    <ul>
+      <li><b>Signed images only</b><p>The cluster admits images that are signed, pinned by digest and carry an SBOM.</p></li>
+      <li><b>No workload secrets</b><p>Services, agents and pipelines authenticate with workload identity.</p></li>
+      <li><b>Daily scanning</b><p>Dependencies and images are scanned for known vulnerabilities every day.</p></li>
+      <li><b>Private by default</b><p>In the Azure templates, data services use private endpoints and egress passes a firewall.</p></li>
+      <li><b>License gate</b><p>A dependency with an unknown or disallowed license fails the build.</p></li>
+    </ul>
+  </section>
+  <p class="none" id="none" hidden>No control matches that search.</p>
+</section>
+
+<section class="band modes">
+  <div>
+    <h2>Nothing is switched off quietly</h2>
+    <p>Controls enforce by default. You can move one to audit, where a call passes and the would-be refusal is recorded, or turn it off if the control allows it.</p>
+    <p>Outside development, loosening a control takes an exception with an expiry date, or a stated reason why it does not apply. Compliance profiles can forbid either.</p>
+    <p>Some protections are not options. Token validation and fail-closed audit have no entry in the file, and default deny cannot be turned off.</p>
+  </div>
+  <figure>
+    <figcaption>controls/mcp-gateway.yaml</figcaption>
+    <pre tabindex="0"><code>component: mcp-gateway
+profiles: [glba]
+
+controls:
+  HI-05:
+    mode: enforce
+
+overrides:
+  servers:
+    vendor-docs:
+      MG-06:
+        mode: audit
+        exception:
+          id: EXC-2026-022
+          expires: 2027-01-31</code></pre>
+  </figure>
+</section>
+
+<section class="band profiles">
+  <h2>Regulations are configuration, not code</h2>
+  <p class="sub">Profiles set data classes, retention and required controls. When you activate several, the strictest rule wins.</p>
+  <ul>
+    <li><b>HIPAA</b><span>Health information</span></li>
+    <li><b>PCI DSS 4.0</b><span>Cardholder data</span></li>
+    <li><b>GLBA</b><span>Financial customers</span></li>
+    <li><b>GDPR</b><span>EU personal data, starter</span></li>
+    <li><b>SOX</b><span>Financial reporting, starter</span></li>
+    <li><b>NIST 800-53</b><span>Federal systems, starter</span></li>
+  </ul>
+  <p class="fine">Starter profiles need your own retention and approver decisions first. A profile supports a compliance program. It does not make you compliant.</p>
+</section>
+
+<section class="band evidence" id="evidence">
+  <h2>What has been tested, and what has not</h2>
+  <div class="facts">
+    <div><strong>74</strong><p>findings in our own November 2026 security review. 13 were high and none critical. Every high is fixed.</p></div>
+    <div><strong>5</strong><p>of those were left partly fixed, deferred or accepted. Each is low or medium risk, with its reason in the report.</p></div>
+    <div><strong>3.8 ms</strong><p>added by the MCP gateway at p99 with Redis state, at 300 requests a second on a developer workstation.</p></div>
+  </div>
+  <p class="pending"><b>Still open:</b> the first live Azure deployment. That review was internal, not an independent audit. AWS is mapped but not built.</p>
+</section>
+
+<section class="band license" id="license">
+  <h2>Free to run. Not free to resell.</h2>
+  <p class="sub">The code is public under a source-available license. That is not the same as open source: commercial resale needs our agreement.</p>
+  <div class="terms">
+    <div>
+      <h3>No charge</h3>
+      <ul>
+        <li>Read, test, change and share the code</li>
+        <li>Run it in production inside your own organization</li>
+        <li>Build and sell your own agents with the SDKs</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Give back</h3>
+      <ul>
+        <li>Send changes to the project within 30 days of using them in production or sharing them</li>
+        <li>Keep your own configuration and extensions private</li>
+      </ul>
+    </div>
+    <div class="paid">
+      <h3>Commercial license</h3>
+      <ul>
+        <li>Sell it or include it in a product</li>
+        <li>Host or manage it for other companies</li>
+        <li>Build something that competes with it</li>
+      </ul>
+      <a class="btn" href="mailto:licensing@gatewaygovernance.ai">Ask about licensing</a>
+    </div>
+  </div>
+  <p class="fine">This is a summary. The LICENSE file in the repository is what applies.</p>
+</section>
+</main>
+
+<footer class="band">
+  <p><b>GatewayGovernance</b><br>Copyright 2026 Bryan Ray</p>
+  <nav aria-label="Footer">
+    <a href="https://github.com/gatewaygovernance/gatewaygovernance">Source code</a>
+    <a href="https://github.com/gatewaygovernance/gatewaygovernance/blob/main/LICENSE">License</a>
+    <a href="https://github.com/gatewaygovernance/gatewaygovernance/security/policy">Report a vulnerability</a>
+    <a href="https://github.com/gatewaygovernance/gatewaygovernance/blob/main/CONTRIBUTING.md">Contribute</a>
+  </nav>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "GatewayGovernance LLM Gateway",
+    "description": "OpenAI- and Anthropic-compatible model endpoints for agents, with policy, inspection, budgets and audit; and the admin plane, which answers only on the admin port.",
+    "license": {
+      "name": "GatewayGovernance Source-Available License 1.0",
+      "identifier": "LicenseRef-GatewayGovernance-1.0"
+    },
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "The service's own address (in-cluster, or through the ingress)."
+    }
+  ],
+  "paths": {
+    "/v1/chat/completions": {
+      "post": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Chat completion (OpenAI wire format, streaming or not)",
+        "description": "The OpenAI Chat Completions request and response, routed to the bound provider for the requested catalog model. See docs/api/llm-gateway.md.",
+        "operationId": "post_v1_chat_completions",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/embeddings": {
+      "post": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Embeddings (OpenAI wire format)",
+        "operationId": "post_v1_embeddings",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Models the calling agent may use",
+        "operationId": "get_v1_models",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/admin/v1/controls": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "GET /admin/v1/controls",
+        "description": "Requires the `llm-gateway.admin` policy (see the API guide for their roles).",
+        "operationId": "get_admin_v1_controls",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlsReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/admin/v1/bindings": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "GET /admin/v1/bindings",
+        "description": "Requires the `llm-gateway.admin` policy (see the API guide for their roles).",
+        "operationId": "get_admin_v1_bindings",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AnonymousTypeOfstringAndstringAndstringAndstringAndstringAndstringAndstring"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnonymousTypeOfstringAndstringAndstringAndstringAndstringAndstringAndstring": {
+        "required": [
+          "model",
+          "version",
+          "adapter",
+          "region",
+          "endpoint",
+          "upstreamModel",
+          "priced"
+        ],
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "version": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "adapter": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "region": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "endpoint": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "upstreamModel": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "priced": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ControlExceptionReport": {
+        "required": [
+          "id",
+          "expires",
+          "confirmed"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "expires": {
+            "type": "string",
+            "format": "date"
+          },
+          "confirmed": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          }
+        }
+      },
+      "ControlOverrideReport": {
+        "required": [
+          "kind",
+          "target",
+          "mode",
+          "source",
+          "exception",
+          "notApplicable"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "exception": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ControlExceptionReport"
+              }
+            ]
+          },
+          "notApplicable": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ControlReport": {
+        "required": [
+          "id",
+          "title",
+          "mode",
+          "source",
+          "exception",
+          "notApplicable",
+          "overrides",
+          "allowPolicyOverrides"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "exception": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ControlExceptionReport"
+              }
+            ]
+          },
+          "notApplicable": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "overrides": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ControlOverrideReport"
+            }
+          },
+          "allowPolicyOverrides": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ControlsReport": {
+        "required": [
+          "component",
+          "version",
+          "environment",
+          "fileSha256",
+          "profiles",
+          "controls",
+          "warnings",
+          "generatedAt",
+          "integrations"
+        ],
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "version": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "environment": {
+            "type": "string"
+          },
+          "fileSha256": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "profiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ControlReport"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "integrations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "description": "An access token from a trusted identity provider for this API's audience; app roles in the roles claim.",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Models"
+    },
+    {
+      "name": "Admin"
+    }
+  ]
+}

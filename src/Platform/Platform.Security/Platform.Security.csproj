@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Security primitives shared by the registry and gateways (prompt-injection scanning, hashing helpers). No dependencies. -->
+  <PropertyGroup>
+    <RootNamespace>Platform.Security</RootNamespace>
+  </PropertyGroup>
+</Project>

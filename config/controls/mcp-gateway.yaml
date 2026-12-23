@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=./controls.schema.json
+# MCP gateway controls (ADR-0011). Every control not listed here runs at its default, enforce. List a control only to
+# change it, and justify every lowering: an exception ({ id, expires }, at most 90 days or less if a profile says so)
+# for a temporary deviation, or notApplicable for a permanent fact (mode off only). Validate before deploying with the
+# image being deployed:  docker run <gateway-image> --validate-controls /config/controls --confirm-exceptions
+#
+# Controls (targets in brackets):
+#   EB-02 token scopes [providers]            HI-05 token claim screening [providers] (settings: packs, ignoredFindings)
+#   ID-01 no regulated tools outside prod [agents]
+#   MG-01 backend mTLS (component-wide)       MG-02 default deny [agents] (never off; allowPolicyOverrides for shadow)
+#   MG-05 rate ceilings [agents] (allowPolicyOverrides for shadow)     MG-06 result inspection [servers]
+#   PL-01 manifest pinning [servers]          SP-07 admin MFA
+#   AS-01 subject meets its persona's identity provider and assurance levels [agents]
+#   PL-09 writing tools need the person's approval token at tiers that require it [agents] (settings: maxAgeSeconds, 300)
+#   PL-10 tier session limit on MCP sessions and the person's authentication [agents]
+# With Integrations:Policy: registry, every exception must also be approved in the registry (/v1/control-exceptions);
+# an unconfirmed exception does not apply.
+component: mcp-gateway
+
+# Compliance profiles whose requiredControls apply (files under Controls:ProfilesDirectory). None by default.
+profiles: []
+
+controls: {}
+
+overrides:
+  providers:
+    legacy-saas:
+      EB-02: { mode: off, notApplicable: "SAML assertions from this IdP carry no scope attribute; IAM owns the issuer." }

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Evaluation harness (ADR-0022): versioned datasets with PHI scans and sign-off, deterministic and judge
+       scorers over the evaluation dimensions, runs through the agent's production path, per-tier gates, and hashed
+       result artifacts linked to everything that produced them. -->
+  <PropertyGroup>
+    <RootNamespace>Evaluation.Harness</RootNamespace>
+    <Version>1.0.0</Version>
+    <IsPackable>true</IsPackable>
+    <PackageId>Evaluation.Harness</PackageId>
+    <Description>The evaluation harness for agents behind the GatewayGovernance gateways.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="JsonSchema.Net" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Agent\Agent.Sdk\Agent.Sdk.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Guardrail\Platform.Guardrail.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Observability\Platform.Observability.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Security\Platform.Security.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Evaluation.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Rate limiting layer: distributed per-agent and per-tool sliding-window ceilings with throttling, auto-suspend and sponsor alerts (MG-05). -->
+  <PropertyGroup>
+    <RootNamespace>Gateway.RateLimiting</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Gateway.Core\Gateway.Core.csproj" />
+    <ProjectReference Include="..\Gateway.Policy\Gateway.Policy.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gateway.UnitTests" />
+  </ItemGroup>
+</Project>

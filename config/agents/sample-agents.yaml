@@ -1,0 +1,53 @@
+# Sample bulk-import document for the registration campaign (HIPAA vocabulary).
+# Import with: POST /v1/import?dryRun=true  (then without dryRun to apply). Re-importing is idempotent.
+# Natural keys: persons by email, themes and vendors by name, agents by externalKey.
+
+persons:
+  - { displayName: Dana Sponsor,   email: dana.sponsor@example.test }
+  - { displayName: Omar Operator,  email: omar.operator@example.test }
+  - { displayName: Riley Reviewer, email: riley.reviewer@example.test }
+
+themes:
+  - { name: Claims,              description: Claims processing and adjudication }
+  - { name: Claims Adjudication, parent: Claims }
+  - { name: Prior Auth }
+
+vendors:
+  - name: Example Model Provider
+    agreements:
+      - { type: baa, status: active, effectiveDate: "2026-01-01", expiryDate: "2027-12-31", documentReference: "CLM-0001" }
+
+agents:
+  - externalKey: claims-lookup-agent
+    name: Claims Lookup Agent
+    sponsorEmail: dana.sponsor@example.test
+    operatorEmail: omar.operator@example.test
+    reviewerEmail: riley.reviewer@example.test
+    class: application
+    riskTier: 3
+    sensitiveDataCategories: [phi]
+    theme: Claims Adjudication
+    createdVia: engineering-pipeline
+    registrationCommit: 3f2a9c1
+    environments:
+      - { type: prod,    identityPrincipalId: spn-claims-lookup-prod }
+      - { type: staging, identityPrincipalId: spn-claims-lookup-stg }
+    modelsUsed:
+      - { vendor: Example Model Provider, modelId: model-large }
+    connectors:
+      - { mcpServerKey: claims-mcp, sdkVersion: "1.4.0" }
+
+  - externalKey: formulary-search-agent
+    name: Formulary Search Agent
+    sponsorEmail: dana.sponsor@example.test
+    class: enterprise
+    riskTier: 1
+    sensitiveDataCategories: []
+    theme: Prior Auth
+    createdVia: low-code
+    environments:
+      - { type: prod, identityPrincipalId: spn-formulary-prod }
+    modelsUsed:
+      - { vendor: Example Model Provider, modelId: model-small }
+    connectors:
+      - { mcpServerKey: formulary-mcp }   # enterprise (low-code) agents may use catalog connectors only (ID-06): apply config/servers first

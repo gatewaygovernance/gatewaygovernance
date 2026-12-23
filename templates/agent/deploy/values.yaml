@@ -1,0 +1,70 @@
+# The agent on the platform-service chart (ADR-0021). Environment overrides (identities, Key Vault, issuer
+# configuration, gateway and channel URLs) come from the GitOps repository's values-<env>.yaml.
+# AR-F02: a containerized API service on the standard platform. AR-N02: stateless pods, state in the platform store.
+# AR-02: egress only to the LLM gateway, the MCP gateway, the identity authority, the prompt store, the state store, the
+# registry (the agent's own terms) and the handoff channel; never to a model provider or a connector.
+name: claims-assistant
+
+image:
+  repository: acr.example.azurecr.io/claims-assistant
+
+replicas: 3
+autoscaling: { enabled: true, minReplicas: 3, maxReplicas: 9, targetCPUUtilization: 60 }
+
+ports:
+  - { name: http, containerPort: 8080 }
+probePort: http
+
+# Workload identity federation (AR-01): the platform projects a signed token into the pod; no secret is mounted for it.
+workloadIdentity:
+  clientId: ""    # set per environment; also AgentIdentity__ClientId
+  tenantId: ""
+
+env:
+  Agent__Environment: prod
+  AgentIdentity__FederatedTokenFile: /var/run/secrets/tokens/workload-token
+  State__Store: Redis
+  Audit__Transport: EventHubs
+  ConfigDirectory: /config/agent
+  SecretsDirectory: /mnt/secrets
+
+configFiles:
+  mountPath: /config/agent
+  files: {}   # identity-providers.yaml (issuers trusted for people, audience api://claims-assistant), handoff channels
+
+keyVault:
+  name: ""
+  objects:
+    - { objectName: redis-connection, objectType: secret, fileName: State__RedisConnectionString }
+    - { objectName: claims-assistant-state-key, objectType: secret, fileName: Agent__Conversation__EncryptionKey }
+    - { objectName: telemetry-subject-hmac, objectType: secret, fileName: Telemetry__SubjectHmacKey }
+
+networkPolicy:
+  ingress:
+    # The portal or front door that serves this agent's users.
+    - from:
+        - namespaceSelector: { matchLabels: { mcp.example/role: agent-frontend } }
+      ports: [8080]
+  egress:
+    # The LLM gateway and the MCP gateway (AR-02, AR-F03).
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: llm-gateway } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: llm-gateway } }
+      ports: [8080]
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-gateway } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: mcp-gateway } }
+      ports: [8080]
+    # The registry, for the agent's own contract terms (handoff routes).
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-registry } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: registry } }
+      ports: [8080]
+    # Private endpoints: Redis (10000), Event Hubs (5671, 443), Key Vault (443).
+    - to:
+        - ipBlock: { cidr: 10.20.8.0/24 }
+      ports: [443, 5671, 10000]
+    # The identity authority, the prompt store and the handoff channel, by name through the egress gateway.
+    - to:
+        - ipBlock: { cidr: 10.20.9.4/32 }
+      ports: [3128]

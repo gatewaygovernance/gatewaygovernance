@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=./controls.schema.json
+# AI Registry controls (ADR-0011). Every control not listed here runs at its default, enforce. The registry's active
+# compliance profiles (ComplianceProfiles:Active) apply automatically. Validate before deploying with the image being
+# deployed:  docker run <registry-image> --validate-controls /config/controls --confirm-exceptions
+#
+# Controls: SP-07 MFA for people making changes, ID-01 no regulated grants outside production (per agent external
+# key), ID-04 agent class follows the creation path (per agent external key), ID-06 enterprise agents stay inside their class (per agent external key), MG-08 configuration only through the
+# pipeline, MS-03 tools declare writes, scope and data classes (per server key), LC-04 reconciliation suspends an
+# identity whose directory principal contradicts the registry (per agent external key; audit reports only). Every
+# exception must be approved in the registry (/v1/control-exceptions) before it applies.
+component: registry
+
+controls: {}

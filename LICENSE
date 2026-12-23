@@ -1,0 +1,188 @@
+GatewayGovernance Source-Available License 1.0
+SPDX identifier: LicenseRef-GatewayGovernance-1.0
+
+Copyright 2026 Bryan Ray
+
+In short: you may read, run, change and share this software, and a business may
+run it for its own operations at no charge. You may not sell it, host it for
+others, or build a competing product from it without a commercial license. When
+you change it, the changes come back to the project. This summary is not part
+of the terms. The terms below are.
+
+
+1. Definitions
+
+"Licensor" means Bryan Ray, or whoever Bryan Ray assigns the rights in the
+Software to.
+
+"Software" means the source code, configuration, templates, documentation and
+binaries distributed under this license, and any part of them.
+
+"You" means the person or legal entity exercising rights under this license,
+together with every entity that controls it, is controlled by it, or is under
+common control with it.
+
+"Modification" means any work based on the Software, including a changed,
+translated or ported version of any part of it. It does not include an
+Extension, or Your Configuration.
+
+"Extension" means a separate work that interacts with the Software only through
+its published APIs, network protocols, plug-in interfaces or SDKs, and that
+contains no part of the Software other than unmodified SDK libraries and code
+generated from the templates in the "templates" directory.
+
+"Your Configuration" means Your policies, settings, credentials, infrastructure
+parameters and data.
+
+"Project Repository" means the public repository the Licensor designates for
+the Software, currently https://github.com/gatewaygovernance/gatewaygovernance.
+
+"Production Use" means use in Your live operations, as opposed to development,
+testing or evaluation.
+
+
+2. Copyright license
+
+Subject to these terms, the Licensor grants You a worldwide, royalty-free,
+non-exclusive, non-transferable, non-sublicensable license to use, copy,
+modify and distribute the Software. Everyone who receives a copy from You
+receives a license directly from the Licensor under these same terms.
+
+
+3. Patent license
+
+Subject to these terms, the Licensor grants You a license under any patent
+claims the Licensor can license that the Software, as provided by the Licensor,
+necessarily infringes, for the uses this license permits. If You claim in
+writing that the Software infringes a patent, Your patent license ends
+immediately.
+
+
+4. What You may do without a commercial license
+
+You may, including as a for-profit business:
+
+a. run the Software in production for Your own internal operations;
+
+b. use the Software to govern agents, tools and models that You operate, even
+   when those agents serve Your customers;
+
+c. build and sell Extensions and AI agents, including ones that contain
+   unmodified SDK libraries and code generated from the templates, as long as
+   they are not a use that section 5 restricts;
+
+d. engage contractors to install, change or operate the Software for You, if
+   they do so only for Your benefit and under these terms; and
+
+e. study, evaluate, test, teach with and research the Software.
+
+
+5. What requires a commercial license
+
+Without a separate written license from the Licensor, You may not:
+
+a. sell, rent, lease or sublicense the Software or a Modification, or charge
+   for access to either;
+
+b. provide the Software or a Modification to third parties as a hosted,
+   managed or embedded service in which they use or benefit from a substantial
+   part of its functionality, other than as section 4(b) allows;
+
+c. include the Software or a Modification in a product or service that You
+   offer to third parties, other than as section 4 allows;
+
+d. use the Software or a Modification to develop or provide a product or
+   service that competes with the Software, or with a product or service the
+   Licensor offers that is based on the Software, whether or not You charge for
+   it; or
+
+e. remove, hide or alter any license, copyright or other notice in the
+   Software.
+
+
+6. Modifications come back to the project
+
+a. When. If You put a Modification into Production Use, or give it to anyone
+   outside Your organization, You must submit its complete source code to the
+   project within 30 days.
+
+b. How. Submit it as a pull request to the Project Repository. If the Project
+   Repository is unavailable, publish the source code under this license at a
+   public location and notify the Licensor.
+
+c. What is not included. You do not have to submit Extensions, Your
+   Configuration, personal data, or Modifications used only for development,
+   testing or evaluation.
+
+d. Security. If a Modification fixes or reveals a vulnerability, report it
+   privately as SECURITY.md describes. The 30 days start when the Licensor
+   confirms that public disclosure is safe, or 90 days after Your report,
+   whichever comes first.
+
+e. License back. You grant the Licensor a perpetual, worldwide, irrevocable,
+   royalty-free, non-exclusive license, with the right to sublicense through
+   multiple tiers, to use, copy, modify, distribute and otherwise exploit every
+   Modification that this section requires You to submit, under any terms,
+   including commercial terms, and under any patent claims You can license that
+   the Modification necessarily infringes. You keep Your copyright.
+
+f. No duty to merge. The Licensor may accept, change or decline a submission.
+   Submitting it satisfies this section either way.
+
+
+7. Conditions on sharing copies
+
+If You give anyone a copy of the Software or a Modification, You must:
+
+a. give it without charge and under this license, with no added restrictions;
+
+b. include this license, the NOTICE file and all copyright notices; and
+
+c. state prominently that You changed the Software, if You did.
+
+
+8. Names and marks
+
+This license grants no right to use the names "GatewayGovernance" or
+"gatewaygovernance.ai", or any logo of the project, except to state truthfully
+where the Software came from. A Modification You share must not be presented as
+the official project.
+
+
+9. Commercial licenses
+
+To request rights beyond this license, write to
+licensing@gatewaygovernance.ai. Only a written agreement signed by the Licensor
+grants them.
+
+
+10. Termination
+
+If You breach these terms, Your licenses end. They are reinstated if You cure
+the breach within 30 days of learning of it, unless You have breached these
+terms before. On termination You must stop using the Software and destroy Your
+copies. Sections 6(e), 8, 10, 11 and 12 survive.
+
+
+11. No warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OR CONDITION OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, TITLE AND NON-INFRINGEMENT. USING THE SOFTWARE DOES NOT BY ITSELF MAKE
+YOU SECURE OR COMPLIANT WITH ANY LAW OR STANDARD.
+
+
+12. Limitation of liability
+
+TO THE EXTENT THE LAW ALLOWS, THE LICENSOR WILL NOT BE LIABLE TO YOU FOR ANY
+DAMAGES ARISING FROM THESE TERMS OR FROM THE SOFTWARE, UNDER ANY LEGAL THEORY,
+EVEN IF ADVISED OF THEIR POSSIBILITY.
+
+
+13. General
+
+Third-party components keep their own licenses, listed in NOTICE, and nothing
+here limits Your rights under them. If a court finds a term unenforceable, that
+term is limited to the minimum extent necessary and the rest remains in effect.
+A failure to enforce a term is not a waiver of it. Nothing here limits rights
+the law gives You that cannot be limited by contract, such as fair use.

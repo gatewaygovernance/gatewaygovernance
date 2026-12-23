@@ -1,0 +1,17 @@
+// DET-009 Prompt-injection findings above the agent's baseline (AU-03, ADR-0017, PL-04). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
+// Injection findings in the last hour more than 3 standard deviations above the agent's 14-day hourly baseline, or any
+// hour with five or more for an agent without history. Tool results are where indirect injection arrives.
+// OCSF: Detection Finding (2004); severity high.
+let findings = AuditEvents
+    | where Timestamp > ago(14d) and EventType == "llm.request"
+    | mv-expand Finding = bag_keys(InspectionViolations) to typeof(string)
+    | where Finding startswith "llm.prompt:prompt-injection/"
+    | summarize Findings = count() by AgentId, Hour = bin(Timestamp, 1h);
+let baseline = findings
+    | where Hour < bin(now(), 1h)
+    | summarize Mean = avg(Findings), Deviation = stdev(Findings), Hours = count() by AgentId;
+findings
+| where Hour == bin(now(), 1h)
+| join kind=leftouter baseline on AgentId
+| where (Hours >= 24 and Findings > Mean + 3 * max_of(Deviation, 1.0)) or (isnull(Hours) and Findings >= 5)
+| project AgentId, Findings, Mean, Deviation

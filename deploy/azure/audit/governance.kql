@@ -1,0 +1,94 @@
+// Snapshot properties are camelCase (registry JSON); lifecycle states are lower-case (e.g. "active").
+// Governance reporting view (plan item 6.14, RG-I04): registry inventory joined with control-plane activity, from the
+// audit database alone. The registry's chained trail is exported to the same pipeline, so the latest snapshot of
+// each agent is reconstructed from registry.change events (no separate export). Power BI connects to these functions.
+
+// Current agent inventory: latest snapshot per agent from the registry trail.
+.create-or-alter function with (folder = "Governance", docstring = "Current registered agents from the registry trail")
+AgentInventory() {
+    AuditEvents
+    | where EventType == "registry.change" and EntityType == "Agent"
+    | summarize arg_max(ChainSequence, After) by EntityId
+    | extend Agent = parse_json(After)
+    | where isnotnull(Agent)
+    | project AgentId = toguid(EntityId),
+              ExternalKey = tostring(Agent.externalKey),
+              Name = tostring(Agent.name),
+              LifecycleState = tostring(Agent.lifecycleState),
+              SponsorId = toguid(Agent.sponsorId),
+              ThemeId = toguid(Agent.businessThemeId),
+              SensitiveCategories = Agent.sensitiveDataCategories
+}
+
+// Weekly control-plane activity per agent: calls, denials, inspection outcomes, break-glass use.
+.create-or-alter function with (folder = "Governance", docstring = "Weekly gateway activity per agent")
+AgentActivity(weeks: int = 12) {
+    AuditEvents
+    | where EventType == "mcp.request" and Timestamp > ago(weeks * 7d) and isnotnull(AgentId)
+    | summarize Calls = countif(Method == "tools/call"),
+                Denied = countif(Decision == "deny"),
+                Throttled = countif(Decision == "throttle"),
+                InspectionBlocked = countif(InspectionOutcome == "blocked"),
+                InspectionFlagged = countif(InspectionOutcome == "flagged"),
+                BreakGlassCalls = countif(BreakGlass)
+        by AgentId, Week = startofweek(Timestamp)
+}
+
+// The governance view: inventory with activity (agents with no traffic still appear).
+.create-or-alter function with (folder = "Governance", docstring = "Inventory joined with weekly activity")
+GovernanceView(weeks: int = 12) {
+    AgentInventory()
+    | join kind=leftouter (AgentActivity(weeks)) on AgentId
+    | project-away AgentId1
+}
+
+// Registration campaign (RG-A01): registered agents by lifecycle state over time.
+.create-or-alter function with (folder = "Governance", docstring = "Agents by lifecycle state per week")
+RegistrationProgress() {
+    AuditEvents
+    | where EventType == "registry.change" and EntityType == "Agent"
+    | extend State = tostring(parse_json(After).lifecycleState), Week = startofweek(Timestamp)
+    | summarize arg_max(ChainSequence, State) by EntityId, Week
+    | summarize Agents = dcount(EntityId) by Week, State
+}
+
+// Migration wave tracker (plan item 7.3, MG-A01): per active agent, whether its MCP traffic now flows through the
+// gateway. An agent counts as migrated once it has gateway tool calls in the window; shadow-mode agents are listed
+// with their would-be denials so contracts can be tuned before the shadow period ends.
+.create-or-alter function with (folder = "Migration", docstring = "Active agents and their gateway migration status")
+MigrationStatus(lookbackDays: int = 7) {
+    let traffic = AuditEvents
+        | where EventType == "mcp.request" and Method == "tools/call" and Timestamp > ago(lookbackDays * 1d) and isnotnull(AgentId)
+        | summarize GatewayCalls = count(),
+                    ShadowWouldDeny = countif(Reason startswith "shadow:"),
+                    LastSeen = max(Timestamp)
+            by AgentId;
+    AgentInventory()
+    | where LifecycleState == "active"
+    | join kind=leftouter (traffic) on AgentId
+    | project-away AgentId1
+    | extend GatewayCalls = coalesce(GatewayCalls, 0), ShadowWouldDeny = coalesce(ShadowWouldDeny, 0)
+    | extend Status = case(GatewayCalls == 0, "not-migrated", ShadowWouldDeny > 0, "shadow", "migrated")
+}
+
+// MCP servers whose direct access can be closed (MG-01, deploy/helm/mcp-server-isolation): every active agent with an
+// approved contract granting the server is migrated. Drives `isolate: true` in the wave tracker of the config repo.
+.create-or-alter function with (folder = "Migration", docstring = "Servers ready for gateway-only network isolation")
+ServerIsolationReadiness(lookbackDays: int = 7) {
+    let contracts = AuditEvents
+        | where EventType == "registry.change" and EntityType == "AccessContract"
+        | summarize arg_max(ChainSequence, After) by EntityId
+        | extend Contract = parse_json(After)
+        | where tostring(Contract.status) == "approved"
+        | mv-expand Grant = Contract.grants
+        | project AgentId = toguid(Contract.agentId), ServerKey = tostring(Grant.serverKey)
+        | distinct AgentId, ServerKey;
+    MigrationStatus(lookbackDays)
+    | join kind=inner (contracts) on AgentId
+    | summarize Agents = dcount(AgentId),
+                NotMigrated = dcountif(AgentId, Status == "not-migrated"),
+                InShadow = dcountif(AgentId, Status == "shadow"),
+                Pending = make_set_if(Name, Status != "migrated")
+        by ServerKey
+    | extend ReadyToIsolate = NotMigrated == 0 and InShadow == 0
+}

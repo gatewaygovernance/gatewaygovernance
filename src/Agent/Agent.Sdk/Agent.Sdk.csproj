@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Agent SDK (ADR-0021, AR-F04): the agent-side primitives, implemented once. An agent built on it writes its prompt
+       and its turn policy only; identity, both gateway clients, the bounded loop, state, handoff and telemetry are here. -->
+  <PropertyGroup>
+    <RootNamespace>Agent.Sdk</RootNamespace>
+    <Version>1.0.0</Version>
+    <IsPackable>true</IsPackable>
+    <PackageId>Agent.Sdk</PackageId>
+    <Description>The agent-side primitives for agents behind the GatewayGovernance gateways.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\Platform.Audit\Platform.Audit.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Configuration\Platform.Configuration.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Identity\Platform.Identity.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Observability\Platform.Observability.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Policy\Platform.Policy.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Security\Platform.Security.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.State\Platform.State.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Agent.Sdk.Tests" />
+  </ItemGroup>
+</Project>

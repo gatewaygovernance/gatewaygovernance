@@ -1,0 +1,58 @@
+# Agent pipeline (ADR-0021). The endpoint guardrail runs in mcp-guardrail.yml; every other gate is in build/gates.sh,
+# shared with azure-pipelines.yml. On main the image is built, scanned (fixable critical or high findings block the release), pushed by digest, signed and SBOM-attested.
+# Deployment is GitOps: the signed digest is promoted through the environments' values files, never pushed from here.
+name: agent
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 * * *"   # nightly: new vulnerabilities appear without code changes
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with: { global-json-file: global.json }
+      - run: bash build/gates.sh artifacts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with: { name: gates, path: "artifacts\n**/TestResults/*.trx" }
+
+  image:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write     # OIDC: registry login and keyless signing; no stored credentials
+      packages: write
+    env:
+      IMAGE: ${{ vars.REGISTRY }}/${{ github.event.repository.name }}:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: gates, path: artifacts }
+      - name: Registry login (OIDC)
+        run: echo "Log in to ${{ vars.REGISTRY }} with the pipeline's workload identity."
+      - run: docker build -t "$IMAGE" .
+      - name: Scan (fail on fixable critical/high)
+        uses: aquasecurity/trivy-action@915b19bbe73b92a6cf82a1bc12b087c9a19a5fe2 # v0.28.0
+        with: { image-ref: "${{ env.IMAGE }}", severity: "CRITICAL,HIGH", ignore-unfixed: true, exit-code: "1" }
+      - id: push
+        run: |
+          docker push "$IMAGE"
+          echo "digest=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE")" >> "$GITHUB_OUTPUT"
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
+      - name: Sign and attest
+        run: |
+          cosign sign --yes "${{ steps.push.outputs.digest }}"
+          cosign attest --yes --type cyclonedx --predicate artifacts/agent.cdx.json "${{ steps.push.outputs.digest }}"

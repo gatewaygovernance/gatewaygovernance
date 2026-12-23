@@ -1,0 +1,6 @@
+# Lint rules for the published OpenAPI descriptions (docs/api/openapi), checked in CI (docs workflow).
+extends:
+  - recommended
+rules:
+  # Tags group operations by area; their names are self-explanatory and the API guides describe each area.
+  tag-description: off

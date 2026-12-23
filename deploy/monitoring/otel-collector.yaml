@@ -1,0 +1,81 @@
+# OpenTelemetry Collector for the control plane (ADR-0023 decisions 2 and 3).
+#
+# - Two receivers: platform components (gateways, guardrail, registry) export to :4318, which a NetworkPolicy
+#   (otel-collector-networkpolicy.yaml, applied with the collector) makes reachable only from platform namespaces;
+#   agents and MCP servers export to :4319. Each pipeline overwrites gatewaygovernance.source.trust, so no workload can
+#   claim to be a gateway.
+# - Durability: a file-backed sending queue and unbounded retry hold spans while the control plane is down or answers
+#   503 (CP-N02, OB-N02). Audit events never pass through here; they go to the SIEM (OB-I04).
+# - The collector authenticates with its own workload identity (Azure workload identity federation, no secret), which
+#   holds Observability.Ingest and Observability.Ingest.Workload. The workload identity webhook sets the AZURE_* values.
+#   Another identity provider: replace azureauth with oauth2client (client credentials).
+# - Application logging stays on your existing logging platform (CP-I04); add its exporter to a separate pipeline if traces are mirrored.
+extensions:
+  file_storage/queue:
+    directory: /var/lib/otelcol/queue
+    create_directory: true
+  azureauth:
+    workload_identity:
+      client_id: ${env:AZURE_CLIENT_ID}
+      tenant_id: ${env:AZURE_TENANT_ID}
+      federated_token_file: ${env:AZURE_FEDERATED_TOKEN_FILE}
+    scopes: ["api://mcp-observability/.default"]
+  health_check: { endpoint: 0.0.0.0:13133 }   # kubelet probes; the network policy admits no other caller
+
+# Both receivers serve TLS with the collector's certificate from the internal CA (docs/operations/in-cluster-transport.md),
+# mounted at /etc/collector-tls by deploy/helm/otel-collector; exporters send to https://otel-collector.otel-collector.svc.
+receivers:
+  otlp/platform:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+        tls: { cert_file: /etc/collector-tls/tls.crt, key_file: /etc/collector-tls/tls.key, min_version: "1.2" }
+  otlp/workloads:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4319
+        tls: { cert_file: /etc/collector-tls/tls.crt, key_file: /etc/collector-tls/tls.key, min_version: "1.2" }
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+    spike_limit_percentage: 20
+  resource/platform:
+    attributes:
+      - { key: gatewaygovernance.source.trust, value: platform, action: upsert }
+  resource/workloads:
+    attributes:
+      - { key: gatewaygovernance.source.trust, value: workload, action: upsert }
+  batch:
+    send_batch_size: 512
+    timeout: 2s
+
+exporters:
+  otlphttp/control-plane:
+    endpoint: https://observability.mcp-observability.svc.cluster.local:8080   # TLS in the service (docs/operations/in-cluster-transport.md)
+    encoding: proto
+    compression: gzip
+    auth: { authenticator: azureauth }
+    tls: { ca_file: /etc/collector-tls/ca.crt, min_version: "1.2" }
+    retry_on_failure:
+      enabled: true
+      initial_interval: 5s
+      max_interval: 60s
+      max_elapsed_time: 0          # never give up; the persistent queue bounds memory
+    sending_queue:
+      enabled: true
+      storage: file_storage/queue
+      queue_size: 200000
+
+service:
+  extensions: [file_storage/queue, azureauth, health_check]
+  pipelines:
+    traces/platform:
+      receivers: [otlp/platform]
+      processors: [memory_limiter, resource/platform, batch]
+      exporters: [otlphttp/control-plane]
+    traces/workloads:
+      receivers: [otlp/workloads]
+      processors: [memory_limiter, resource/workloads, batch]
+      exporters: [otlphttp/control-plane]

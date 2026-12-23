@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- The control-plane UI (ADR-0023 decision 10, CP-I05): server-rendered pages over the control-plane API, signed in
+       with the workforce identity provider. Tokens stay on the server (backend for frontend); the browser holds only an
+       encrypted session cookie and runs no script. -->
+  <PropertyGroup>
+    <RootNamespace>Observability.Web</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Observability.Core\Observability.Core.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Configuration\Platform.Configuration.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Connections\Platform.Connections.csproj" />
+  </ItemGroup>
+</Project>

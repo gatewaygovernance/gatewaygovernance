@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The gateway policy contract (ADR-0011 decision 4): the effective policy a gateway enforces, whichever source produces it (the AI Registry, or a static policy file for a standalone gateway). Owned by neither component. -->
+  <PropertyGroup>
+    <RootNamespace>Platform.Policy</RootNamespace>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+</Project>

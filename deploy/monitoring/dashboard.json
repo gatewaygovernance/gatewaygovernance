@@ -1,0 +1,98 @@
+{
+  "title": "MCP Gateway & Registry",
+  "uid": "mcp-platform",
+  "description": "Plan item 6.6: traffic, latency, errors, cache, rate limiting, inspection, enforcement, audit pipeline, propagation and per-agent traffic. Azure Managed Grafana over Azure Monitor managed Prometheus.",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": { "from": "now-6h", "to": "now" },
+  "refresh": "1m",
+  "templating": {
+    "list": [
+      { "name": "datasource", "type": "datasource", "query": "prometheus", "current": {} }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "Requests per second by decision",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [{ "expr": "sum by (decision) (rate(mcp_gateway_decisions_total[5m]))", "legendFormat": "{{decision}}" }]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Gateway latency (ms) - budget 50 ms at p99",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "unit": "ms", "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "red", "value": 50 }] } } },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum by (le) (rate(mcp_gateway_request_duration_milliseconds_bucket[5m])))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, sum by (le) (rate(mcp_gateway_request_duration_milliseconds_bucket[5m])))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.99, sum by (le) (rate(mcp_gateway_request_duration_milliseconds_bucket[5m])))", "legendFormat": "p99" }
+      ]
+    },
+    {
+      "id": 3, "type": "stat", "title": "Error ratio (5m)",
+      "gridPos": { "x": 0, "y": 8, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "unit": "percentunit", "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "red", "value": 0.01 }] } } },
+      "targets": [{ "expr": "mcp_gateway:error_ratio:5m" }]
+    },
+    {
+      "id": 4, "type": "stat", "title": "Policy cache hit ratio (L1 + L2)",
+      "gridPos": { "x": 6, "y": 8, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "unit": "percentunit" } },
+      "targets": [{ "expr": "sum(rate(mcp_gateway_policy_lookups_total{source=~\"l1|l2\"}[10m])) / sum(rate(mcp_gateway_policy_lookups_total[10m]))" }]
+    },
+    {
+      "id": 5, "type": "stat", "title": "Audit backlog",
+      "gridPos": { "x": 12, "y": 8, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "orange", "value": 1000 }, { "color": "red", "value": 5000 }] } } },
+      "targets": [{ "expr": "max(platform_audit_backlog{sink=\"Audit\"})" }]
+    },
+    {
+      "id": 6, "type": "stat", "title": "Change propagation backlog (registry outbox)",
+      "gridPos": { "x": 18, "y": 8, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [{ "expr": "max(registry_outbox_pending)" }]
+    },
+    {
+      "id": 7, "type": "timeseries", "title": "Refusals by reason (rate limits, enforcement, identity, policy)",
+      "gridPos": { "x": 0, "y": 12, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [{ "expr": "sum by (reason) (rate(mcp_gateway_decisions_total{decision=~\"deny|throttle\"}[5m]))", "legendFormat": "{{reason}}" }]
+    },
+    {
+      "id": 8, "type": "timeseries", "title": "Inspection outcomes",
+      "gridPos": { "x": 12, "y": 12, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [{ "expr": "sum by (outcome) (rate(mcp_gateway_inspection_outcomes_total[5m]))", "legendFormat": "{{outcome}}" }]
+    },
+    {
+      "id": 9, "type": "table", "title": "Top agents by traffic (1h)",
+      "gridPos": { "x": 0, "y": 20, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [{ "expr": "topk(20, sum by (agent) (increase(mcp_gateway_decisions_total[1h])))", "format": "table", "instant": true }]
+    },
+    {
+      "id": 10, "type": "timeseries", "title": "Security events: enforcement changes, manifest mismatches, circuits opened",
+      "gridPos": { "x": 12, "y": 20, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [
+        { "expr": "sum by (level) (increase(mcp_gateway_enforcement_changes_total[15m]))", "legendFormat": "enforcement {{level}}" },
+        { "expr": "sum(increase(mcp_gateway_manifest_verdicts_total{status=\"mismatch\"}[15m]))", "legendFormat": "manifest mismatch" },
+        { "expr": "sum(increase(mcp_gateway_backend_circuits_opened_total[15m]))", "legendFormat": "circuits opened" }
+      ]
+    },
+    {
+      "id": 11, "type": "stat", "title": "Registry: expiring agreements / attestations / active break-glass",
+      "gridPos": { "x": 0, "y": 28, "w": 24, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [
+        { "expr": "max(registry_agreements_expiring)", "legendFormat": "agreements expiring (30d)" },
+        { "expr": "max(registry_attestations_expiring)", "legendFormat": "attestations expiring (30d)" },
+        { "expr": "max(registry_break_glass_active)", "legendFormat": "break-glass active" }
+      ]
+    }
+  ]
+}

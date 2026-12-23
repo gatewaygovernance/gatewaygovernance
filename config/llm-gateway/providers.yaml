@@ -1,0 +1,47 @@
+# Provider bindings for the LLM gateway (ADR-0017 decision 3), delivered by the pipeline and loaded with
+# ConfigDirectory. Each binding serves one registry catalog model version; bindings of the same model version are
+# failover targets in file order (never a different model). Prices are per million tokens in one currency and are
+# owned here, reviewed in the pipeline (resolved question 7). Provider keys are mounted secrets under
+# ProviderSecrets:Directory; agents never see them, and their own credentials are never forwarded.
+bindings:
+  - model: example-chat-large          # registry model catalog key
+    version: "2026-09-01"              # must be one of the catalog versions
+    adapter: openai-compatible
+    endpoint: https://models.example/v1
+    upstreamModel: chat-large-2026-09-01
+    credential: { secretRef: model-vendor-key, header: Authorization, scheme: Bearer }
+    region: eu-west
+    limits: { maxInputTokens: 128000, defaultMaxOutputTokens: 2048, maxOutputTokens: 8192 }
+    pricing: { currency: USD, inputPer1M: 2.50, outputPer1M: 10.00, cachedInputPer1M: 1.25 }
+
+  - model: example-chat-large          # failover: same model and version, another region
+    version: "2026-09-01"
+    adapter: openai-compatible
+    endpoint: https://models-us.example/v1
+    upstreamModel: chat-large-2026-09-01
+    credential: { secretRef: model-vendor-key-us }
+    region: us-east
+    limits: { maxInputTokens: 128000, defaultMaxOutputTokens: 2048, maxOutputTokens: 8192 }
+    pricing: { currency: USD, inputPer1M: 2.50, outputPer1M: 10.00, cachedInputPer1M: 1.25 }
+
+  - model: example-chat-azure          # Azure OpenAI: deployment path and api-version through the binding
+    version: "2026-06-01"
+    adapter: openai-compatible
+    endpoint: https://example-resource.openai.azure.com/openai/deployments/chat-prod
+    upstreamModel: chat-prod
+    query: { api-version: "2026-06-01" }
+    # No key: the gateway presents its workload identity's token (Cognitive Services OpenAI User on the account).
+    # A key-based account uses { secretRef: azure-openai-key, header: api-key, scheme: "" } instead.
+    credential: { scope: "https://cognitiveservices.azure.com/.default" }
+    region: westeurope
+    pricing: { currency: USD, inputPer1M: 2.50, outputPer1M: 10.00 }
+
+  - model: example-chat-anthropic      # Anthropic Messages: the key goes in x-api-key, with no scheme
+    version: "2026-05-01"
+    adapter: anthropic
+    endpoint: https://api.anthropic.example/v1
+    upstreamModel: chat-model-2026-05-01
+    credential: { secretRef: anthropic-key, header: x-api-key, scheme: "" }
+    region: global
+    limits: { maxInputTokens: 200000, defaultMaxOutputTokens: 2048, maxOutputTokens: 8192 }
+    pricing: { currency: USD, inputPer1M: 3.00, outputPer1M: 15.00, cachedInputPer1M: 0.30 }

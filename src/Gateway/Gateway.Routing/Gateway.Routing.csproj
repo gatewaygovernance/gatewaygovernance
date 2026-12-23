@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Routing layer: tools/list and tools/call handlers, backend MCP client (streamable HTTP), mTLS backend connections. -->
+  <PropertyGroup>
+    <RootNamespace>Gateway.Routing</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="JsonSchema.Net" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Gateway.Core\Gateway.Core.csproj" />
+    <ProjectReference Include="..\Gateway.Identity\Gateway.Identity.csproj" />
+    <ProjectReference Include="..\Gateway.Inspection\Gateway.Inspection.csproj" />
+    <ProjectReference Include="..\Gateway.Policy\Gateway.Policy.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Observability\Platform.Observability.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gateway.UnitTests" />
+  </ItemGroup>
+</Project>

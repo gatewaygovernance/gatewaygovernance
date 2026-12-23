@@ -1,0 +1,31 @@
+<Project>
+  <!-- Shared build settings for every project in the repository. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <IsPackable>false</IsPackable>
+    <!-- Every public type and member must carry an XML doc comment (CS1591 is an error via TreatWarningsAsErrors). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Package metadata for the published SDKs (build/pack-sdk.sh). -->
+    <Authors>GatewayGovernance contributors</Authors>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <Copyright>Copyright 2026 Bryan Ray</Copyright>
+    <PackageProjectUrl>https://github.com/gatewaygovernance/gatewaygovernance</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/gatewaygovernance/gatewaygovernance</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <!-- The license and notices travel inside every package. Image builds do not copy them, hence the condition. -->
+  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)LICENSE')">
+    <None Include="$(MSBuildThisFileDirectory)LICENSE;$(MSBuildThisFileDirectory)NOTICE" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+
+  <!-- Test projects are documented by convention but not enforced by the compiler. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('Tests'))">
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,17 @@
+<Project>
+  <!-- Central package versions for the connector. McpServer.Sdk carries the approved MCP SDK; adding another MCP SDK
+       needs a deviation ADR (MS-G01). -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="McpServer.Sdk" Version="1.0.0" />
+    <PackageVersion Include="McpServer.Sdk.Testing" Version="1.0.0" />
+    <!-- Transitive: raised past CVE-2026-128145. -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+// DET-002 Volume deviation from the agent's baseline (AU-03, TD-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
+// Calls in the last hour more than 4 standard deviations above the agent's 14-day hourly baseline.
+let hourly = AuditEvents
+    | where Timestamp > ago(14d) and EventType == "mcp.request" and Method == "tools/call"
+    | summarize Calls = count() by AgentId, Hour = bin(Timestamp, 1h);
+let baseline = hourly
+    | where Hour < bin(now(), 1h)
+    | summarize Mean = avg(Calls), Deviation = stdev(Calls), Hours = count() by AgentId;
+hourly
+| where Hour == bin(now(), 1h)
+| join kind=inner baseline on AgentId
+| where Hours >= 24 and Calls > Mean + 4 * max_of(Deviation, 1.0)
+| project AgentId, Calls, Mean, Deviation

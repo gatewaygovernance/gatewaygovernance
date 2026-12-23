@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcp-gateway/schemas/controls.json",
+  "title": "Component controls file",
+  "description": "Modes, exceptions and settings for one component's controls (ADR-0011). Structure only: which control ids, targets and settings a component accepts is checked by the component itself with --validate-controls.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["component"],
+  "properties": {
+    "component": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "profiles": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" } },
+    "controls": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/controlId" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": { "$ref": "#/$defs/mode" },
+          "exception": { "$ref": "#/$defs/exception" },
+          "notApplicable": { "type": "string", "minLength": 1 },
+          "settings": { "type": "object" },
+          "allowPolicyOverrides": { "type": "boolean", "description": "Let a contract's shadow period lower this control to audit for that agent." }
+        }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "propertyNames": { "enum": ["agents", "servers", "providers", "models"] },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/controlId" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode"],
+            "properties": {
+              "mode": { "$ref": "#/$defs/mode" },
+              "exception": { "$ref": "#/$defs/exception" },
+              "notApplicable": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "controlId": { "type": "string", "pattern": "^[A-Z]{2,3}-[A-Z0-9]{1,4}$" },
+    "mode": { "enum": ["enforce", "audit", "off"] },
+    "exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "expires"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "expires": { "type": "string", "format": "date" }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+@page "/traces"
+@model SearchModel
+@{
+    ViewData["Title"] = "Traces";
+    var labels = new Dictionary<string, string>
+    {
+        ["agentId"] = "Agent id", ["session"] = "Session", ["persona"] = "Persona", ["subject"] = "Subject (pseudonym)", ["environment"] = "Environment",
+        ["model"] = "Model", ["promptVersion"] = "Prompt version", ["tool"] = "Tool", ["server"] = "MCP server", ["kind"] = "Span kind",
+        ["decision"] = "Decision", ["reason"] = "Reason code", ["from"] = "From (ISO time)", ["to"] = "To (ISO time)",
+    };
+}
+<h1>Traces</h1>
+<form method="get" class="search">
+    @foreach (var (name, label) in labels)
+    {
+        <label>@label <input name="@name" value="@Model.Query.GetValueOrDefault(name)" /></label>
+    }
+    <label>Errors
+        <select name="error">
+            <option value="">any</option>
+            <option value="true" selected="@(Model.Query.GetValueOrDefault("error") == "true")">only errors</option>
+            <option value="false" selected="@(Model.Query.GetValueOrDefault("error") == "false")">no errors</option>
+        </select>
+    </label>
+    <button type="submit">Search</button>
+</form>
+<partial name="_Problem" model="Model.Problem" />
+@if (Model.Traces is { } traces)
+{
+    @if (traces.Count == 0)
+    {
+        <p>No traces match.</p>
+    }
+    else
+    {
+        <table>
+            <thead><tr><th scope="col">Trace</th><th scope="col">Agent</th><th scope="col">Persona</th><th scope="col">Session</th><th scope="col">Started (UTC)</th><th scope="col">Duration</th><th scope="col">Verified</th></tr></thead>
+            <tbody>
+            @foreach (var t in traces)
+            {
+                <tr>
+                    <td><a href="/traces/@t.TraceId"><code>@t.TraceId</code></a></td>
+                    <td>@t.AgentKey</td>
+                    <td>@t.Persona</td>
+                    <td>@t.SessionId</td>
+                    <td>@t.StartedAt.UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)</td>
+                    <td>@((t.EndedAt - t.StartedAt).TotalMilliseconds.ToString("0", CultureInfo.InvariantCulture)) ms</td>
+                    <td>@(t.Verified ? "platform" : "workload")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+}

@@ -1,0 +1,171 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "svc.name" . }}
+  labels: {{- include "svc.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicas }}
+  {{- end }}
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: {{ .Values.rollout.maxSurge }}
+      maxUnavailable: {{ .Values.rollout.maxUnavailable }}
+  selector:
+    matchLabels: {{- include "svc.selector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "svc.labels" . | nindent 8 }}
+        azure.workload.identity/use: "true"
+      annotations:
+        {{- $restartFiles := dict }}
+        {{- range $name, $body := .Values.configFiles.files }}
+        {{- if not (has $name ($.Values.configFiles.liveReload | default list)) }}{{ $_ := set $restartFiles $name $body }}{{ end }}
+        {{- end }}
+        checksum/config: {{ toJson (dict "mountPath" .Values.configFiles.mountPath "files" $restartFiles) | sha256sum }}
+        checksum/controls: {{ toJson .Values.controls | sha256sum }}
+        checksum/policy: {{ .Values.policyFile | sha256sum }}
+    spec:
+      serviceAccountName: {{ include "svc.name" . }}
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: {{ add .Values.preStopSleepSeconds .Values.shutdownTimeoutSeconds 5 }}
+      securityContext: {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      topologySpreadConstraints:
+        - maxSkew: {{ .Values.topologySpread.maxSkew }}
+          topologyKey: {{ .Values.topologySpread.zoneKey }}
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels: {{- include "svc.selector" . | nindent 14 }}
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {{- include "svc.selector" . | nindent 14 }}
+      containers:
+        - name: {{ include "svc.name" . }}
+          image: {{ include "svc.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext: {{- toYaml .Values.securityContext | nindent 12 }}
+          ports: {{- toYaml .Values.ports | nindent 12 }}
+          env:
+            {{- with .Values.shutdownTimeoutEnv }}
+            - name: {{ . }}
+              value: {{ printf "00:00:%02d" (int $.Values.shutdownTimeoutSeconds) | quote }}
+            {{- end }}
+            {{- range $key, $value := .Values.env }}
+            - name: {{ $key }}
+              value: {{ $value | quote }}
+            {{- end }}
+            {{- if .Values.controls.file }}
+            - name: Controls__File
+              value: {{ printf "/config/controls/%s.yaml" (required "controls.component is required with controls.file" .Values.controls.component) | quote }}
+            {{- if .Values.controls.profiles }}
+            - name: Controls__ProfilesDirectory
+              value: /config/controls/profiles
+            {{- end }}
+            {{- end }}
+            {{- if .Values.policyFile }}
+            - name: Integrations__PolicyFile
+              value: /config/policy/effective-policy.yaml
+            {{- end }}
+            {{- if .Values.tls.enabled }}
+            # Kestrel endpoints replace ASPNETCORE_HTTP_PORTS: every container port serves HTTPS only.
+            {{- range .Values.ports }}
+            - name: {{ printf "Kestrel__Endpoints__%s__Url" (.name | replace "-" "_") }}
+              value: {{ printf "https://+:%v" .containerPort | quote }}
+            {{- end }}
+            - name: Kestrel__Certificates__Default__Path
+              value: /etc/platform-tls/tls.crt
+            - name: Kestrel__Certificates__Default__KeyPath
+              value: /etc/platform-tls/tls.key
+            # The internal CA is trusted in addition to the image's system roots (external calls keep working).
+            - name: SSL_CERT_DIR
+              value: /etc/ssl/certs:/etc/platform-tls/ca
+            {{- end }}
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          startupProbe:
+            httpGet: { path: /healthz, port: {{ .Values.probePort }}, scheme: {{ ternary "HTTPS" "HTTP" .Values.tls.enabled }} }
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: { path: /healthz, port: {{ .Values.probePort }}, scheme: {{ ternary "HTTPS" "HTTP" .Values.tls.enabled }} }
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet: { path: /readyz, port: {{ .Values.probePort }}, scheme: {{ ternary "HTTPS" "HTTP" .Values.tls.enabled }} }
+            periodSeconds: 5
+            failureThreshold: 2
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: {{ .Values.preStopSleepSeconds }}
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            {{- if .Values.configFiles.mountPath }}
+            - { name: config, mountPath: {{ .Values.configFiles.mountPath }}, readOnly: true }
+            {{- end }}
+            {{- if .Values.controls.file }}
+            - { name: controls, mountPath: /config/controls, readOnly: true }
+            {{- end }}
+            {{- if .Values.policyFile }}
+            - { name: policy, mountPath: /config/policy, readOnly: true }
+            {{- end }}
+            {{- if .Values.keyVault.objects }}
+            - { name: secrets, mountPath: /mnt/secrets, readOnly: true }
+            {{- end }}
+            {{- if .Values.tls.enabled }}
+            - { name: tls, mountPath: /etc/platform-tls, readOnly: true }
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir: { medium: Memory, sizeLimit: 64Mi }
+        {{- if .Values.configFiles.mountPath }}
+        - name: config
+          configMap:
+            name: {{ include "svc.name" . }}-config
+        {{- end }}
+        {{- if .Values.controls.file }}
+        - name: controls
+          projected:
+            sources:
+              - configMap:
+                  name: {{ include "svc.name" . }}-controls
+                  items:
+                    - { key: controls.yaml, path: {{ printf "%s.yaml" .Values.controls.component }} }
+              {{- if .Values.controls.profiles }}
+              - configMap:
+                  name: {{ include "svc.name" . }}-controls
+                  items:
+                    {{- range $file, $content := .Values.controls.profiles }}
+                    - { key: {{ printf "profile-%s" $file }}, path: {{ printf "profiles/%s" $file }} }
+                    {{- end }}
+              {{- end }}
+        {{- end }}
+        {{- if .Values.policyFile }}
+        - name: policy
+          configMap:
+            name: {{ include "svc.name" . }}-policy
+            items:
+              - { key: effective-policy.yaml, path: effective-policy.yaml }
+        {{- end }}
+        {{- if .Values.keyVault.objects }}
+        - name: secrets
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: {{ include "svc.name" . }}-keyvault
+        {{- end }}
+        {{- if .Values.tls.enabled }}
+        - name: tls
+          secret:
+            secretName: {{ include "svc.name" . }}-tls
+            defaultMode: 0440
+            items:
+              - { key: tls.crt, path: tls.crt }
+              - { key: tls.key, path: tls.key }
+              - { key: ca.crt, path: ca/ca.crt }
+        {{- end }}

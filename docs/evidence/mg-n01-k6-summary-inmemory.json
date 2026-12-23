@@ -1,0 +1,171 @@
+{
+    "root_group": {
+        "groups": {},
+        "checks": {
+                "status 200": {
+                    "path": "::status 200",
+                    "id": "fad9fa412b86fcb03bee97c80dcd61f1",
+                    "passes": 18001,
+                    "fails": 0,
+                    "name": "status 200"
+                },
+                "has result": {
+                    "passes": 18001,
+                    "fails": 0,
+                    "name": "has result",
+                    "path": "::has result",
+                    "id": "69bdbb6f4f21f6c47ba04b66e4d77ae4"
+                }
+            },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "metrics": {
+        "iterations": {
+            "count": 18001,
+            "rate": 298.86030949831166
+        },
+        "checks": {
+            "passes": 36002,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_sending": {
+            "max": 0.329674,
+            "avg": 0.02267399483448115,
+            "min": 0.007178,
+            "med": 0.021524,
+            "p(90)": 0.027850700000000003,
+            "p(95)": 0.030744549999999995,
+            "p(99)": 0.04732281000000008
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(99)": 2.1055825800000023,
+            "max": 83.886176,
+            "avg": 1.1527559500666515,
+            "min": 0.627598,
+            "med": 1.066276,
+            "p(90)": 1.5365609000000002,
+            "p(95)": 1.7096390499999998
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0
+        },
+        "data_received": {
+            "count": 4297823,
+            "rate": 71354.29764729529
+        },
+        "http_req_blocked": {
+            "avg": 0.01073186775161084,
+            "min": 0.001984,
+            "med": 0.003122,
+            "p(90)": 0.004194,
+            "p(95)": 0.004688849999999998,
+            "p(99)": 0.021190190000000032,
+            "max": 4.794642
+        },
+        "vus_max": {
+            "value": 60,
+            "min": 60,
+            "max": 60
+        },
+        "checks{kind:call}": {
+            "fails": 0,
+            "passes": 36002,
+            "thresholds": {
+                "rate>0.999": false
+            },
+            "value": 1
+        },
+        "http_req_duration": {
+            "p(95)": 1.7096390499999998,
+            "p(99)": 2.1055825800000023,
+            "max": 83.886176,
+            "avg": 1.1527559500666515,
+            "min": 0.627598,
+            "med": 1.066276,
+            "p(90)": 1.5365609000000002
+        },
+        "http_req_waiting": {
+            "max": 83.753777,
+            "avg": 1.0892911729060222,
+            "min": 0.572993,
+            "med": 1.002949,
+            "p(90)": 1.4630989000000003,
+            "p(95)": 1.6314568499999997,
+            "p(99)": 1.997714950000002
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 1
+        },
+        "http_reqs": {
+            "rate": 298.91011678282337,
+            "count": 18004
+        },
+        "http_req_receiving": {
+            "max": 0.610379,
+            "avg": 0.04079078232614983,
+            "min": 0.01142,
+            "med": 0.0374695,
+            "p(90)": 0.055196800000000004,
+            "p(95)": 0.06314189999999999,
+            "p(99)": 0.09508365000000006
+        },
+        "iteration_duration": {
+            "p(99)": 2.344567,
+            "max": 32.29658,
+            "avg": 1.2649390388311674,
+            "min": 0.720887,
+            "med": 1.179463,
+            "p(90)": 1.669,
+            "p(95)": 1.852836
+        },
+        "http_req_duration{kind:call}": {
+            "p(90)": 1.535793,
+            "p(95)": 1.708779,
+            "p(99)": 2.100827,
+            "max": 55.804019,
+            "avg": 1.1465925791900458,
+            "min": 0.627598,
+            "med": 1.066237,
+            "thresholds": {
+                "p(99)<50": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 18004,
+            "value": 0
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 2.48375,
+            "avg": 0.006872043768051545,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0
+        },
+        "data_sent": {
+            "count": 29788569,
+            "rate": 494562.5771263715
+        }
+    },
+    "setup_data": {
+        "session": "K3rUsdGfyAeZVqwyShr-HK0smcZRP4SYNJ7pD0pRoBI",
+        "tokens": {
+            "subject": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjM0NzhhNTg4NGMzNjQ2OTVhZmE0YTgyOGU4ZTgwNmJlIiwidHlwIjoiSldUIn0.eyJhdWQiOiJtY3AtZ2F0ZXdheSIsImlzcyI6Imh0dHBzOi8vaHVtYW5zLnRlc3QiLCJleHAiOjE3OTEwNTA5MDMsImlhdCI6MTc5MTA0MzcwMywibmJmIjoxNzkxMDQzNzAzLCJwZXJzb25hIjoicGhhcm1hY3lfdXNlciIsInN1YiI6Imh1bWFuLTEifQ.OkurdAyTxvwOVo7xMECiYH7acHSbrfQIvrYfbZTukjMsKFDRG-i1CoB0WKrI9VPzJMuAu-9ki0QziYaa6xSjaK6cKkBbyyFe5oPztAvg7qb2gvPDF1hjpwvsthHsc-EClM9cmnMaaCNl-BdyRS8snfqsn4OEuW1fVlCnoIRJ3rYdRHhT9jqnmIiWi3R4noiWutHWz8QxifJwdmVUnxphnCnXC1VFvxE1p_S8cX1eCChARtTb9fr0c-5KYI9RmG-KOKJ8dR5pnpIeWTDYgsoT11TW_ISvjrrIhjXfflZwup9TH9o1RPW22gNvZb1p90gmKDnvcD_vsmgcuTQWef7O_w",
+            "actor": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjNmMzc2NzM3Y2Q2NTQ0MWE5N2MyZjNjMTFkNGIwNGQzIiwidHlwIjoiSldUIn0.eyJhdWQiOiJtY3AtZ2F0ZXdheSIsImlzcyI6Imh0dHBzOi8vYWdlbnRzLnRlc3QiLCJleHAiOjE3OTEwNTA5MDMsImlhdCI6MTc5MTA0MzcwMywibmJmIjoxNzkxMDQzNzAzLCJzdWIiOiJzcG4tbG9hZCJ9.0F4m_buB_VJxHAT1p5yHj_OMZVSnxYVWgdkt1q4TxA8tb0X8c_ZOhI32R81g3h4cca9MFf5HFfFy2XbmEKusjsJHac9ojxgCMJ9304RG8jnBja2aaUOXoIq_KzWwNkJHVOZI5KqCJJh4foyPd-XqmGrxXW279pgj2uEsHoBePdaXDOUozNLyxJq3MsoIPkd4o8gPKpww5DhbbJvWCbF5RGPXewtyvWzPtcaOPA-EP91oF5A0s0xY4mmiWiDo2mYmNU67WqZIkpJPhqjrB2L6PbUKUEZ9wkZq22ScCjcCRFH_9DUvL2W_Wh7DrD0ZRFw9Lfra0wH-0bjzTSL_-0K7mg"
+        },
+        "version": "2025-11-25"
+    }
+}

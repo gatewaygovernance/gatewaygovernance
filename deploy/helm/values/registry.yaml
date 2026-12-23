@@ -1,0 +1,74 @@
+# Registry API on the platform-service chart.
+name: registry
+
+image:
+  repository: acr.example.azurecr.io/mcp-registry
+
+resources:
+  requests: { cpu: 250m, memory: 384Mi }
+  limits: { memory: 1Gi }
+
+autoscaling:
+  minReplicas: 3
+  maxReplicas: 6
+
+ports:
+  - { name: http, containerPort: 8080 }
+probePort: http
+services:
+  - { suffix: "", port: 8080, targetPort: http }
+
+env:
+  Registry__ApplyMigrationsOnStartup: "false"   # migrations run as a pipeline step, not on every pod start
+  Messaging__Provider: ServiceBus
+  AuditPipeline__Export__Transport: EventHubs
+  Registry__Provisioning__Adapter: external     # ADR-0012: identities live in your IdP; revocations wait for owner confirmation
+  Lifecycle__Interval: "00:15:00"               # expiry, recertification, sponsor-departure and retirement sweep
+  Catalog__ApprovedStackPath: /config/catalog/approved-stack.yaml   # ADR-0013 MS-16; unset reports servers as unevaluated
+  # Catalog__Attestation__TrustedKeys__<keyId>: /config/catalog/<keyId>.pem   # MG-F08 build signing keys (public)
+  AuditPipeline__QueryStore: Adx
+  Reconciliation__CheckResources: "true"         # ADR-0024: read agent identities from Azure Resource Graph (Reader on their subscriptions)
+  SecretsDirectory: /mnt/secrets
+
+keyVault:
+  name: ""
+  objects:
+    - { objectName: registry-db-connection, objectType: secret, fileName: ConnectionStrings__Registry }
+
+networkPolicy:
+  ingress:
+    # Gateways (policy API), the GitOps pipeline runners and operators (through the internal ingress).
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-gateway } }
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: ingress-internal } }
+      ports: [8080]
+  egress:
+    # Platform traces to the collector's platform receiver (OTEL_EXPORTER_OTLP_ENDPOINT).
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: otel-collector } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: otel-collector } }
+      ports: [4318]
+    # PostgreSQL, Service Bus, Event Hubs, Key Vault, ADX private endpoints.
+    - to:
+        - ipBlock: { cidr: 10.20.8.0/24 }
+      ports: [443, 5432, 5671]
+    # Entra ID / Microsoft Graph and Azure Resource Manager (reconciliation) through the egress proxy.
+    - to:
+        - ipBlock: { cidr: 10.20.9.4/32 }
+      ports: [3128]
+    # Gateway admin API (reconciliation of enforcement state).
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-gateway } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: mcp-gateway } }
+      ports: [8081]
+
+controls:
+  component: registry
+  file: ""    # config/controls/registry.yaml, set by the GitOps repository (ADR-0011)
+  profiles: {}
+
+# ADR-0013: the approved-stack policy (config/approved-stack.yaml) and the public keys build pipelines sign manifests
+# with, set by the GitOps repository.
+configFiles:
+  mountPath: /config/catalog
+  files: {}   # approved-stack.yaml: <contents>, ci-2026.pem: <public key>

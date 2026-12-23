@@ -1,0 +1,22 @@
+title: MCP gateway token replay or untrusted issuer
+id: 6f1e2a40-4c55-4f0e-9a51-7f6b0c1d0005
+status: experimental
+description: Any token replay or token from an untrusted issuer presented to the gateway (DET-005, AU-03).
+author: Registry.DetectionOwner
+references:
+  - docs/runbooks/incident-compromised-identity.md
+logsource:
+  product: mcp-platform
+  service: audit
+detection:
+  selection:
+    EventType: mcp.request
+    Reason:
+      - token_replayed
+      - issuer_not_trusted
+  condition: selection
+fields: [AgentPrincipal, SubjectId, Reason, TraceId]
+falsepositives:
+  - Identity provider key rotation not yet reflected in gateway trust configuration
+level: high
+tags: [attack.credential_access, attack.t1550]

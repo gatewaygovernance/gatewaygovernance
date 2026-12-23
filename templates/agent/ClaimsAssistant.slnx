@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ClaimsAssistant/ClaimsAssistant.csproj" />
+  <Project Path="tests/ClaimsAssistant.Tests/ClaimsAssistant.Tests.csproj" />
+</Solution>

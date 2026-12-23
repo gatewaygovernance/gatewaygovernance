@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Guardrail library (ADR-0015): sensitive-data detector packs, entity recognition and the versioned guardrail
+       contract, shared by the MCP gateway, the LLM gateway and the standalone guardrail service. No gateway dependency. -->
+  <PropertyGroup>
+    <RootNamespace>Platform.Guardrail</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Platform.Security\Platform.Security.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gateway.UnitTests" />
+    <InternalsVisibleTo Include="Guardrail.Evaluation" />
+  </ItemGroup>
+</Project>

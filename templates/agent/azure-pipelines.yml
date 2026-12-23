@@ -1,0 +1,73 @@
+# Agent pipeline for Azure DevOps (ADR-0021, AR-I04): the same gates as the GitHub workflow, from
+# build/gates.sh. Add the organisation's SonarQube quality-gate task after the gates when the project uses it. The evaluation gate is part of the tests; a
+# failed gate fails the run, and the image stage never runs.
+trigger: { branches: { include: [main] } }
+pr: { branches: { include: ["*"] } }
+schedules:
+  - { cron: "0 5 * * *", displayName: nightly, branches: { include: [main] }, always: true }
+
+pool: { vmImage: ubuntu-latest }
+
+# The platform repository's step templates (the agent identity template, ADR-0024).
+resources:
+  repositories:
+    - { repository: platform, type: git, name: platform/gatewaygovernance, ref: refs/heads/main }
+
+# One identity per environment, provisioned as that environment is deployed (ID-01, ID-03). Set the registry ids and
+# each cluster's OIDC issuer as pipeline variables.
+parameters:
+  - name: environments
+    type: object
+    default:
+      - { name: dev, issuer: $(devClusterIssuer) }
+      - { name: prod, issuer: $(prodClusterIssuer) }
+
+stages:
+  - stage: gates
+    jobs:
+      - job: gates
+        steps:
+          - task: UseDotNet@2
+            inputs: { useGlobalJson: true }
+          - script: bash build/gates.sh $(Build.ArtifactStagingDirectory)
+            displayName: Release gates
+          - task: PublishBuildArtifacts@1
+            inputs: { PathtoPublish: $(Build.ArtifactStagingDirectory), ArtifactName: gates }
+
+  - stage: image
+    dependsOn: gates
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job: image
+        steps:
+          - script: docker build -t $(registry)/$(Build.Repository.Name):$(Build.SourceVersion) .
+            displayName: Build
+          - script: >
+              docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.57.1 image
+              --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 $(registry)/$(Build.Repository.Name):$(Build.SourceVersion)
+            displayName: Scan (fail on fixable critical/high)
+          - script: docker push $(registry)/$(Build.Repository.Name):$(Build.SourceVersion)
+            displayName: Push (then sign the digest with the organisation's signing task)
+
+  - stage: identity
+    dependsOn: image
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      # A deployment job per environment, so the environment's approvals and the provisioning service connection's
+      # checks gate every identity change.
+      - ${{ each environment in parameters.environments }}:
+          - deployment: identity_${{ environment.name }}
+            environment: agent-identity-${{ environment.name }}
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - checkout: platform
+                    - template: build/agent-identity-task.yml@platform
+                      parameters:
+                        agentKey: claims-assistant
+                        registryId: $(registryAgentId)
+                        sponsorId: $(registrySponsorId)
+                        environment: ${{ environment.name }}
+                        clusterIssuer: ${{ environment.issuer }}
+                        namespace: agents

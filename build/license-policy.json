@@ -1,0 +1,40 @@
+{
+  "description": "OSS license policy for shipped components (MG-O04, PCI DSS 6.3.2). Every component in the SBOM must resolve to an allowed license; anything unknown or denied fails the build. Exceptions need an approval reference.",
+  "allowed": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "PostgreSQL",
+    "MS-PL",
+    "Unlicense",
+    "0BSD"
+  ],
+  "denied": [
+    "GPL",
+    "AGPL",
+    "LGPL",
+    "SSPL",
+    "BUSL",
+    "OSMF",
+    "CC-BY-NC",
+    "Commons-Clause"
+  ],
+  "urlLicenses": {
+    "https://github.com/dotnet/corefx/blob/master/LICENSE.TXT": "MIT",
+    "https://github.com/dotnet/runtime/blob/main/LICENSE.TXT": "MIT"
+  },
+  "exceptions": [
+    {
+      "component": "Microsoft.Graph@6.7.0",
+      "license": "MIT",
+      "reference": "Verified from the package's embedded LICENSE.txt (MIT) on 2026-10-03; NuGet metadata uses a license file, not an expression."
+    },
+    {
+      "component": "Microsoft.Graph.Core@4.0.1",
+      "license": "MIT",
+      "reference": "Verified from the package's embedded LICENSE.txt (MIT) on 2026-10-03."
+    }
+  ]
+}

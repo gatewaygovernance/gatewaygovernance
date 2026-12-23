@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- LLM gateway budget state (ADR-0017 decision 6): calendar-window counters reserved conditionally and settled with
+       reported usage, and the append-only usage ledger, in PostgreSQL (in memory for development only). -->
+  <PropertyGroup>
+    <RootNamespace>LlmGateway.Budgets</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LlmGateway.UnitTests" />
+  </ItemGroup>
+</Project>

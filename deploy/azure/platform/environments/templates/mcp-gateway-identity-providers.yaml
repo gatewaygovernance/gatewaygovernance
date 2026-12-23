@@ -1,0 +1,11 @@
+# Identity providers for the MCP gateway in an Azure deployment (rendered by install-cluster.sh; see config/idp for
+# every provider type). Agents present Entra workload tokens; people present Entra workforce tokens. Entra v2 tokens
+# carry the API's client id as aud, so both the id and the api:// URI are accepted.
+identityProviders:
+  - id: entra
+    type: entra
+    tenantId: "${TENANT_ID}"
+    audiences: ["${MCP_GATEWAY_APP_ID}", "api://mcp-gateway"]
+    roles: [actor, subject]
+    requiredScopes: [Mcp.Invoke]
+    maxTokenLifetime: "1.00:00:00"

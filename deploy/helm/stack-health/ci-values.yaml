@@ -1,0 +1,5 @@
+# Lint and render values (CI): not a deployment.
+image: { repository: acr.example.azurecr.io/mcp-stack-health, digest: "sha256:0000000000000000000000000000000000000000000000000000000000000000" }
+workloadIdentity: { clientId: "00000000-0000-0000-0000-000000000000", tenantId: "00000000-0000-0000-0000-000000000000" }
+images:
+  - { name: mcp-gateway, reference: "acr.example.azurecr.io/mcp-gateway@sha256:0000000000000000000000000000000000000000000000000000000000000000" }

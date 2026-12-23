@@ -1,0 +1,26 @@
+title: MCP agent calling tools outside its contract across servers
+id: 6f1e2a40-4c55-4f0e-9a51-7f6b0c1d0004
+status: experimental
+description: Five or more requests for ungranted or unknown capabilities within 15 minutes (DET-004, AU-03).
+author: Registry.DetectionOwner
+references:
+  - docs/runbooks/incident-compromised-identity.md
+logsource:
+  product: mcp-platform
+  service: audit
+detection:
+  selection:
+    EventType: mcp.request
+    Decision: deny
+    Reason:
+      - not_granted
+      - tool_unknown
+      - prompt_unknown
+      - resource_unknown
+  condition: selection | count(ServerKey) by AgentId > 1
+timeframe: 15m
+fields: [AgentId, ServerKey, Tool]
+falsepositives:
+  - Agent deployed ahead of its contract
+level: medium
+tags: [attack.discovery]

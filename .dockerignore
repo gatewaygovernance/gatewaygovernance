@@ -1,0 +1,12 @@
+# Build context hygiene: only sources, configuration and build files reach the image builder.
+**/bin/
+**/obj/
+**/TestResults/
+.git/
+.vs/
+.idea/
+.claude/
+docs/evidence/
+**/*.user
+**/appsettings.*.local.json
+**/.env

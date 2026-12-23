@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=./profile.schema.json
+# HIPAA Security & Privacy Rules profile (production target).
+id: hipaa
+name: HIPAA Security and Privacy Rules
+version: 1
+description: Protected health information handled by covered entities and business associates.
+
+dataCategories:
+  - id: phi
+    name: Protected Health Information
+    regulated: true
+    requiredVendorAgreements: [baa]
+
+dataClasses:
+  - { id: claims,             category: phi,  sensitivity: restricted }
+  - { id: eligibility,        category: phi,  sensitivity: restricted }
+  - { id: clinical,           category: phi,  sensitivity: restricted }
+  - { id: prescription,       category: phi,  sensitivity: restricted }
+  - { id: demographics,       category: phi,  sensitivity: restricted }
+  - { id: formulary,          category: null, sensitivity: internal }
+  - { id: provider-directory, category: null, sensitivity: public }
+
+personas: [internal_analyst, pharmacy_user, prescriber, member, system]
+
+vendorAgreementTypes:
+  - { id: baa, name: Business Associate Agreement, citation: "45 CFR 164.308(b)(1), 164.504(e)" }
+
+retention:
+  minimumYears: 6
+  immutable: true
+  citation: "45 CFR 164.316(b)(2)(i)"
+
+riskTierRules:
+  - { tier: 1, requiredApprovals: 1, requiredApproverRoles: [Registry.Approver] }
+  - { tier: 2, requiredApprovals: 1, requiredApproverRoles: [Registry.Approver] }
+  - { tier: 3, requiredApprovals: 2, requiredApproverRoles: [Registry.Approver, PrivacyOfficer] }
+  - { tier: 4, requiredApprovals: 3, requiredApproverRoles: [Registry.Approver, PrivacyOfficer, SecurityOfficer] }
+
+# Detector packs run on every tool result. Each finding kind maps to the data class it reveals; a finding whose class is
+# not granted to the caller's persona is a leak, handled by the mode (block, redact, flag, sample). Unmapped kinds are
+# always leaks.
+detectors:
+  - pack: health-record
+    defaultMode: block
+    findings:
+      medical-record-number: clinical
+      member-id: eligibility
+      diagnosis-code: clinical
+      drug-code: prescription
+      date-of-birth: demographics
+  - pack: health-identifiers             # ADR-0015 GR-F01
+    defaultMode: block
+    findings:
+      npi: provider-directory
+      rx-number: prescription
+      claim-number: claims
+  - pack: common-pii
+    defaultMode: flag
+    findings:
+      ssn: demographics
+      email: demographics
+      phone: demographics
+
+breakGlass:
+  maxDurationMinutes: 240
+  requiredApprovals: 2
+  citation: "45 CFR 164.312(a)(2)(ii)"
+
+auditRequiredFields: [agentId, subjectId, persona, tool, serverVersion, dataClasses, decision, traceId]
+
+# Telemetry never captures model prompts or completions under this regime (ADR-0017 decision 8).
+contentCapture: forbidden
+
+controlCitations:
+  MG-02: ["45 CFR 164.312(a)(1)", "45 CFR 164.502(b)"]
+  MG-06: ["45 CFR 164.312(c)(1)", "45 CFR 164.502(b)"]
+  MG-07: ["45 CFR 164.312(b)", "45 CFR 164.316(b)(2)(i)"]
+  MG-09: ["45 CFR 164.312(a)(1)", "45 CFR 164.312(d)"]
+  RG-01: ["45 CFR 164.308(a)(4)", "45 CFR 164.308(b)(1)"]
+  RG-03: ["45 CFR 164.312(b)", "45 CFR 164.312(c)(1)"]
+  RG-04: ["45 CFR 164.316(b)(2)(i)"]
+
+# Controls this regime requires of every component that implements them (ADR-0011). Starter mapping: review with
+# compliance before relying on it. Controls a component does not implement are ignored by that component.
+requiredControls:
+  - { control: HI-05, minimumMode: enforce, exceptionsAllowed: false }   # no sensitive data in token claims
+  - { control: ID-01, minimumMode: enforce, exceptionsAllowed: false }   # no regulated data outside production
+  - { control: EB-02, minimumMode: enforce, exceptionsAllowed: true }    # token scopes
+  - { control: SP-07, minimumMode: enforce, exceptionsAllowed: true }    # MFA for privileged changes
+
+# Control floors per risk tier (ADR-0012): from tier 3 no shadow or audit relaxation of default deny, rate ceilings or
+# result inspection, and every call to a writing tool needs the person's approval token; tier 4 also pins manifests
+# and the non-production rule, and limits sessions to 30 minutes. Starter mapping: review with compliance.
+tierControls:
+  - { tier: 3, floors: { MG-02: enforce, MG-05: enforce, MG-06: enforce }, requireHumanApprovalForWrites: true }
+  - { tier: 4, floors: { MG-02: enforce, MG-05: enforce, MG-06: enforce, ID-01: enforce, PL-01: enforce }, requireHumanApprovalForWrites: true, maxSessionMinutes: 30 }

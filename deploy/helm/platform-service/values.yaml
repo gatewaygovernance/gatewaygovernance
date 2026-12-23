@@ -1,0 +1,106 @@
+# Defaults shared by every platform service. Service-specific values: deploy/helm/values/<service>.yaml.
+# Environment overrides live in the GitOps repository. Secrets never appear in values: they come from Key Vault through
+# the Secrets Store CSI driver and workload identity.
+
+name: ""            # service name (required), e.g. mcp-gateway
+
+image:
+  repository: ""
+  tag: ""           # defaults to the chart appVersion; release pipelines pin the signed digest instead
+  digest: ""        # sha256:...
+  pullPolicy: IfNotPresent
+
+# HA (MG-O01, MG-N02): at least three replicas across zones; at most one unavailable during voluntary disruptions.
+replicas: 3
+podDisruptionBudget:
+  maxUnavailable: 1
+topologySpread:
+  zoneKey: topology.kubernetes.io/zone
+  maxSkew: 1
+
+# Scale-out on demand (MG-N03): CPU HPA up to 3x steady state.
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 9
+  targetCPUUtilization: 60
+
+resources:
+  requests: { cpu: 250m, memory: 256Mi }
+  limits: { memory: 1Gi }
+
+# Zero-downtime rollouts (6.3): new pods ready before old ones stop; leaving pods drop out of the load balancer
+# (preStop + readiness) and finish in-flight requests within the shutdown timeout.
+rollout:
+  maxSurge: 1
+  maxUnavailable: 0
+preStopSleepSeconds: 10
+shutdownTimeoutSeconds: 30
+shutdownTimeoutEnv: ""   # environment variable receiving the shutdown timeout (hh:mm:ss), if the app reads one
+
+# Container ports; the probe port serves /healthz and /readyz.
+ports:
+  - { name: http, containerPort: 8080 }
+probePort: http
+
+# Services: one ClusterIP service per entry (suffix appended to the name).
+services:
+  - { suffix: "", port: 8080, targetPort: http }
+
+# In-cluster TLS (docs/operations/in-cluster-transport.md): every listener in ports serves HTTPS with a cert-manager
+# certificate from the internal CA, probes use HTTPS, and the CA is trusted alongside the system roots. Turn it off
+# only where a mesh terminates TLS for the pod and the service URLs are changed to match.
+tls:
+  enabled: true
+  issuer: { kind: ClusterIssuer, name: platform-internal-ca }
+  duration: 2160h       # 90 days
+  renewBefore: 720h     # 30 days
+
+workloadIdentity:
+  clientId: ""
+  tenantId: ""
+
+# Non-secret settings as environment variables (double underscores separate configuration levels).
+env: {}
+
+# Version-controlled configuration files mounted read-only (rendered into a ConfigMap).
+configFiles:
+  mountPath: ""     # e.g. /config/idp; empty disables the mount
+  files: {}
+  # Files the service re-reads while running (ConfigReloadInterval): a change to them updates the ConfigMap without
+  # restarting the pods. A change to any other file rolls the pods.
+  liveReload: []
+
+# The component's controls file (ADR-0011), mounted at /config/controls/<component>.yaml and named in Controls__File.
+# Empty means no file: every control runs at its default (enforce). Profiles given here are mounted at
+# /config/controls/profiles (Controls__ProfilesDirectory); without them a component uses its own profile directory, if
+# it has one (the registry's ComplianceProfiles:Directory). The pipeline runs the image with --validate-controls first.
+controls:
+  component: ""     # mcp-gateway, registry, ...
+  file: ""          # contents of controls/<component>.yaml from the GitOps repository
+  profiles: {}      # compliance profile files (<id>.yaml: contents) the controls file names
+
+# Static policy for a gateway deployed without the AI Registry (ADR-0011): mounted at
+# /config/policy/effective-policy.yaml and named in Integrations__PolicyFile. Use with env Integrations__Policy: file
+# and no Registry__BaseUrl. Empty means the gateway takes policy from the registry.
+policyFile: ""
+
+# Key Vault objects mounted at /mnt/secrets (files named like configuration keys are read as configuration). A Key
+# Vault certificate mounted as a PKCS#12 file needs objectType: secret, objectFormat: pfx, objectEncoding: base64.
+keyVault:
+  name: ""
+  objects: []
+
+# Default-deny network policy with explicit allowlists. DNS egress is always allowed.
+networkPolicy:
+  enabled: true
+  ingress: []       # list of { from: [...peers], ports: [8080] }
+  egress: []        # list of { to: [...peers], ports: [443] }
+
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile: { type: RuntimeDefault }
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities: { drop: ["ALL"] }

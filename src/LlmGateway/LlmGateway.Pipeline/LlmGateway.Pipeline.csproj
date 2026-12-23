@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- LLM gateway core (ADR-0017): the internal request shape, the staged pipeline (audit, identity, policy, enforcement,
+       validation, routing, inspection, upstream call), its controls, and the provider contract. References only Platform.*. -->
+  <PropertyGroup>
+    <RootNamespace>LlmGateway.Pipeline</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LlmGateway.Budgets\LlmGateway.Budgets.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Alerts\Platform.Alerts.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Audit\Platform.Audit.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Configuration\Platform.Configuration.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Controls\Platform.Controls.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Guardrail\Platform.Guardrail.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Identity\Platform.Identity.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Messaging\Platform.Messaging.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Observability\Platform.Observability.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Policy\Platform.Policy.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Policy.Client\Platform.Policy.Client.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.State\Platform.State.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LlmGateway.UnitTests" />
+  </ItemGroup>
+</Project>

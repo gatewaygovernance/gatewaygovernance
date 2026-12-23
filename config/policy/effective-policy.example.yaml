@@ -1,0 +1,43 @@
+# Static policy for an MCP gateway deployed without the AI Registry (ADR-0011 decision 4). Use it with:
+#   Integrations:Policy: file
+#   Integrations:PolicyFile: /config/policy/effective-policy.yaml
+# This gives enforcement without the registry's governance (approvals, lifecycle, attestation, reconciliation); the
+# effective-controls report says so. Changes are reviewed in git and applied by a rollout.
+#
+# The catalog is written once under `servers`; each agent lists its grants by server key and capability name. A
+# capability without `manifestHash` is pinned to the definition below, so a server that later advertises a different
+# definition is refused (rug-pull defence). Schemas may be written as YAML.
+
+servers:
+  - key: orders-mcp
+    name: Orders MCP
+    endpoint: https://orders-mcp.internal.example/mcp
+    version: 1.0.0
+    tokenAudience: api://orders-mcp
+    credentialForwarding: token-exchange      # token-exchange | passthrough-mtls | gateway-injected
+    handlesRegulatedData: false
+    tools:
+      - name: order_status
+        description: Returns the status of an order by order number.
+        inputSchema:
+          type: object
+          properties:
+            orderId: { type: string, maxLength: 32 }
+          required: [orderId]
+          additionalProperties: false
+        dataClasses: [orders]
+        sensitiveCategories: []
+        requiredScope: orders.read           # scope requested from the server during token exchange
+        attested: true
+
+# Optional: compliance settings applied to every agent (detectors, audit fields, retention).
+# compliance: { profileIds: [], detectors: [], auditRequiredFields: [], retentionYears: 1, immutableRetention: false }
+
+agents:
+  - externalKey: support-assistant
+    name: Customer support assistant
+    principalId: 00000000-0000-0000-0000-000000000001   # the agent's workload identity (token subject)
+    environment: prod
+    agentCallsPerMinute: 120
+    grants:
+      - { persona: support_agent, serverKey: orders-mcp, toolName: order_status, dataClasses: [orders], callsPerMinute: 30 }

@@ -1,0 +1,19 @@
+// DET-011 Spend velocity against the agent's baseline (AU-03, ADR-0017, LG-04). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
+// Spend in the last hour more than 4 standard deviations above the agent's 14-day hourly baseline, any exhausted
+// budget, or any budget at 100 %. OCSF: API Activity (6003), denied; severity medium.
+let hourly = AuditEvents
+    | where Timestamp > ago(14d) and EventType == "llm.request" and isnotnull(Cost)
+    | summarize Spend = sum(Cost) by AgentId, Currency, Hour = bin(Timestamp, 1h);
+let baseline = hourly
+    | where Hour < bin(now(), 1h)
+    | summarize Mean = avg(Spend), Deviation = stdev(Spend), Hours = count() by AgentId, Currency;
+let velocity = hourly
+    | where Hour == bin(now(), 1h)
+    | join kind=inner baseline on AgentId, Currency
+    | where Hours >= 24 and Spend > Mean + 4 * max_of(Deviation, todecimal(0.01))
+    | project AgentId, Signal = "spend_velocity", Spend, Mean, Currency;
+let exhausted = AuditEvents
+    | where Timestamp > ago(1h) and EventType == "llm.request" and (Reason == "budget_exhausted" or BudgetUtilization >= 1.0)
+    | summarize Events = count() by AgentId
+    | project AgentId, Signal = "budget_exhausted", Spend = todecimal(Events), Mean = todecimal(0), Currency = "";
+union velocity, exhausted

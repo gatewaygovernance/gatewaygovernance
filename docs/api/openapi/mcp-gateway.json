@@ -1,0 +1,548 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "GatewayGovernance MCP Gateway",
+    "description": "The MCP endpoint (Streamable HTTP, JSON-RPC; see docs/api/mcp-gateway.md for the protocol) and the admin plane, which answers only on the admin port.",
+    "license": {
+      "name": "GatewayGovernance Source-Available License 1.0",
+      "identifier": "LicenseRef-GatewayGovernance-1.0"
+    },
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "The service's own address (in-cluster, or through the ingress)."
+    }
+  ],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "tags": [
+          "MCP"
+        ],
+        "summary": "Send an MCP JSON-RPC message (Streamable HTTP)",
+        "description": "One JSON-RPC request, notification or response per POST, as an agent (actor token) on behalf of a subject. Answers application/json or text/event-stream. See docs/api/mcp-gateway.md.",
+        "operationId": "post_mcp",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "MCP"
+        ],
+        "summary": "End an MCP session",
+        "operationId": "delete_mcp",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "MCP"
+        ],
+        "summary": "Not supported: the gateway opens no server-initiated stream (405)",
+        "operationId": "get_mcp",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/.well-known/oauth-protected-resource": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "OAuth protected resource metadata (RFC 9728): accepted issuers and scopes",
+        "operationId": "get_well_known_oauth_protected_resource",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/admin/v1/enforcement/agents/{agentId}": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "PUT /admin/v1/enforcement/agents/{agentId}",
+        "description": "Requires the `gateway-admin-read` and `gateway-admin` policies (see the API guide for their roles).",
+        "operationId": "put_admin_v1_enforcement_agents_agentId",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnforcementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "DELETE /admin/v1/enforcement/agents/{agentId}",
+        "description": "Requires the `gateway-admin-read` and `gateway-admin` policies (see the API guide for their roles).",
+        "operationId": "delete_admin_v1_enforcement_agents_agentId",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/admin/v1/enforcement/global": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "PUT /admin/v1/enforcement/global",
+        "description": "Requires the `gateway-admin-read` and `gateway-admin` policies (see the API guide for their roles).",
+        "operationId": "put_admin_v1_enforcement_global",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DenyAllRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/admin/v1/policy-cache/flush": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "POST /admin/v1/policy-cache/flush",
+        "description": "Requires the `gateway-admin-read` and `gateway-admin` policies (see the API guide for their roles).",
+        "operationId": "post_admin_v1_policy_cache_flush",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/admin/v1/enforcement": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "GET /admin/v1/enforcement",
+        "description": "Requires the `gateway-admin-read` policy (see the API guide for their roles).",
+        "operationId": "get_admin_v1_enforcement",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EnforcementAction"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
+    "/admin/v1/controls": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "GET /admin/v1/controls",
+        "description": "Requires the `gateway-admin-read` policy (see the API guide for their roles).",
+        "operationId": "get_admin_v1_controls",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlsReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ControlExceptionReport": {
+        "required": [
+          "id",
+          "expires",
+          "confirmed"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "expires": {
+            "type": "string",
+            "format": "date"
+          },
+          "confirmed": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          }
+        }
+      },
+      "ControlOverrideReport": {
+        "required": [
+          "kind",
+          "target",
+          "mode",
+          "source",
+          "exception",
+          "notApplicable"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "exception": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ControlExceptionReport"
+              }
+            ]
+          },
+          "notApplicable": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ControlReport": {
+        "required": [
+          "id",
+          "title",
+          "mode",
+          "source",
+          "exception",
+          "notApplicable",
+          "overrides",
+          "allowPolicyOverrides"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "exception": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ControlExceptionReport"
+              }
+            ]
+          },
+          "notApplicable": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "overrides": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ControlOverrideReport"
+            }
+          },
+          "allowPolicyOverrides": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ControlsReport": {
+        "required": [
+          "component",
+          "version",
+          "environment",
+          "fileSha256",
+          "profiles",
+          "controls",
+          "warnings",
+          "generatedAt",
+          "integrations"
+        ],
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "version": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "environment": {
+            "type": "string"
+          },
+          "fileSha256": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "profiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ControlReport"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "integrations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "DenyAllRequest": {
+        "required": [
+          "denyAll",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "denyAll": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "EnforcementAction": {
+        "required": [
+          "agentId",
+          "level",
+          "reason",
+          "setBy",
+          "setAt",
+          "expiresAt"
+        ],
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "level": {
+            "$ref": "#/components/schemas/EnforcementLevel"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "setBy": {
+            "type": "string"
+          },
+          "setAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "EnforcementLevel": {
+        "enum": [
+          "Normal",
+          "Throttled",
+          "Suspended",
+          "Denied"
+        ]
+      },
+      "EnforcementRequest": {
+        "required": [
+          "level",
+          "reason",
+          "expiresAt"
+        ],
+        "type": "object",
+        "properties": {
+          "level": {
+            "$ref": "#/components/schemas/EnforcementLevel"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "description": "An access token from a trusted identity provider for this API's audience; app roles in the roles claim.",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "MCP"
+    },
+    {
+      "name": "Discovery"
+    },
+    {
+      "name": "Admin"
+    }
+  ]
+}

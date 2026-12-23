@@ -1,0 +1,13 @@
+{{- range .Values.services }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "svc.name" $ }}{{ .suffix }}
+  labels: {{- include "svc.labels" $ | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector: {{- include "svc.selector" $ | nindent 4 }}
+  ports:
+    - { name: {{ .targetPort }}, port: {{ .port }}, targetPort: {{ .targetPort }} }
+{{- end }}

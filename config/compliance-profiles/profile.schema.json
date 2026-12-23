@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcp-gateway/schemas/compliance-profile.json",
+  "title": "Compliance profile",
+  "description": "Declares the vocabulary and rules one regulatory regime contributes to the registry and gateways.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "version", "dataCategories", "dataClasses", "personas", "vendorAgreementTypes", "retention"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "description": { "type": "string" },
+    "dataCategories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "regulated"],
+        "properties": {
+          "id": { "$ref": "#/$defs/identifier" },
+          "name": { "type": "string" },
+          "regulated": { "type": "boolean" },
+          "requiredVendorAgreements": { "type": "array", "items": { "$ref": "#/$defs/identifier" } }
+        }
+      }
+    },
+    "dataClasses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "sensitivity"],
+        "properties": {
+          "id": { "$ref": "#/$defs/identifier" },
+          "category": { "type": ["string", "null"] },
+          "sensitivity": { "enum": ["public", "internal", "confidential", "restricted"] }
+        }
+      }
+    },
+    "personas": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_]+$" } },
+    "vendorAgreementTypes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "$ref": "#/$defs/identifier" },
+          "name": { "type": "string" },
+          "citation": { "type": "string" }
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimumYears", "immutable"],
+      "properties": {
+        "minimumYears": { "type": "integer", "minimum": 0 },
+        "maximumYears": { "type": ["integer", "null"], "minimum": 0 },
+        "immutable": { "type": "boolean" },
+        "citation": { "type": "string" }
+      }
+    },
+    "riskTierRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tier", "requiredApprovals"],
+        "properties": {
+          "tier": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "requiredApprovals": { "type": "integer", "minimum": 0 },
+          "requiredApproverRoles": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "detectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pack", "defaultMode"],
+        "properties": {
+          "pack": { "$ref": "#/$defs/identifier" },
+          "defaultMode": { "enum": ["sample", "flag", "redact", "block"] },
+          "findings": {
+            "description": "Finding kind produced by the pack -> data class (defined in this profile) it reveals.",
+            "type": "object",
+            "propertyNames": { "$ref": "#/$defs/identifier" },
+            "additionalProperties": { "$ref": "#/$defs/identifier" }
+          }
+        }
+      }
+    },
+    "breakGlass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxDurationMinutes", "requiredApprovals"],
+      "properties": {
+        "maxDurationMinutes": { "type": "integer", "minimum": 1 },
+        "requiredApprovals": { "type": "integer", "minimum": 1 },
+        "citation": { "type": "string" }
+      }
+    },
+    "auditRequiredFields": { "type": "array", "items": { "type": "string" } },
+    "contentCapture": { "enum": ["permitted", "forbidden"], "description": "Whether telemetry may ever capture model prompts and completions (ADR-0017 decision 8)." },
+    "controlCitations": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "requiredControls": {
+      "description": "Controls this regime requires (ADR-0011). Components refuse a controls file that sets one below minimumMode, unless exceptionsAllowed and an approved exception is given.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["control"],
+        "properties": {
+          "control": { "type": "string", "pattern": "^[A-Z]{2,3}-[A-Z0-9]{1,4}$" },
+          "minimumMode": { "enum": ["audit", "enforce"], "default": "enforce" },
+          "exceptionsAllowed": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "assuranceRequirements": {
+      "description": "Minimum persona assurance (NIST SP 800-63 IAL/AAL/FAL, 1-3) for grants over a regulated category (ADR-0012).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category"],
+        "properties": {
+          "category": { "$ref": "#/$defs/identifier" },
+          "ial": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "aal": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "fal": { "type": "integer", "minimum": 1, "maximum": 3 }
+        }
+      }
+    },
+    "riskAxes": {
+      "description": "Risk axis scoring (ADR-0012): value to score 1-4 per axis. Unset values keep the platform defaults; profiles compose to the highest score.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "persona": { "$ref": "#/$defs/axisScores" },
+        "data": { "$ref": "#/$defs/axisScores" },
+        "action": { "$ref": "#/$defs/axisScores" },
+        "outputImpact": { "$ref": "#/$defs/axisScores" },
+        "channel": { "$ref": "#/$defs/axisScores" }
+      }
+    },
+    "tierControls": {
+      "description": "Control floors and requirements per risk tier (ADR-0012): the lowest mode a control may run at for an agent of that tier, write approval and session limit. A higher tier may only add or raise them.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tier", "floors"],
+        "properties": {
+          "tier": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "floors": {
+            "type": "object",
+            "propertyNames": { "pattern": "^[A-Z]{2,3}-[A-Z0-9]{1,4}$" },
+            "additionalProperties": { "enum": ["audit", "enforce"] }
+          },
+          "requireHumanApprovalForWrites": {
+            "description": "Every call to a writing tool needs an approval token from the person, bound to the tool and its arguments. A higher tier may not drop it.",
+            "type": "boolean"
+          },
+          "maxSessionMinutes": {
+            "description": "Longest an MCP session, or the person's authentication, may last for the agent. A higher tier may only shorten it.",
+            "type": "integer", "minimum": 5, "maximum": 1440
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "description": "Lifecycle timings (ADR-0012): expiry and recertification per agent class, and grace periods. Unset values keep the platform defaults (enterprise 90/90 days, application recertify 365 days, 5 business days, 30 days); several profiles combine shortest-wins.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enterprise": { "$ref": "#/$defs/classLifecycle" },
+        "application": { "$ref": "#/$defs/classLifecycle" },
+        "sponsorDepartureGraceBusinessDays": { "$ref": "#/$defs/days" },
+        "personaReviewGraceDays": { "$ref": "#/$defs/days" }
+      }
+    },
+    "maxExceptionDays": {
+      "description": "Longest control exception this regime allows; may only lower the platform limit (90 days).",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 365
+    }
+  },
+  "$defs": {
+    "days": { "type": "integer", "minimum": 1, "maximum": 3650 },
+    "classLifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expiresAfterDays": { "$ref": "#/$defs/days" },
+        "recertifyEveryDays": { "$ref": "#/$defs/days" }
+      }
+    },
+    "axisScores": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 4 } },
+    "identifier": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+  }
+}

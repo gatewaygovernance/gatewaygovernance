@@ -1,0 +1,13 @@
+// DET-005 Authentication anomalies (AU-03, TD-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
+// Token replay or untrusted issuers (any occurrence), invalid-token bursts, and one human subject behind many agents.
+let failures = AuditEvents
+    | where Timestamp > ago(1h) and EventType == "mcp.request" and Reason in ("token_replayed", "issuer_not_trusted", "token_invalid")
+    | summarize Count = count(), Reasons = make_set(Reason) by AgentPrincipal
+    | where Reasons has_any ("token_replayed", "issuer_not_trusted") or Count >= 20
+    | extend Kind = "token-failures", Subject = "";
+let fanout = AuditEvents
+    | where Timestamp > ago(1h) and EventType == "mcp.request" and isnotempty(SubjectId)
+    | summarize Agents = dcount(AgentId) by SubjectId
+    | where Agents >= 5
+    | project Kind = "subject-fanout", Subject = SubjectId, Count = Agents, AgentPrincipal = "", Reasons = dynamic([]);
+union failures, fanout

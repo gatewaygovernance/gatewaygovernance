@@ -1,0 +1,41 @@
+# MCP server registration (config-as-code, MG-F06). Applied by the pipeline principal; activation is an approver action.
+key: claims-mcp
+name: Claims MCP
+endpoint: https://claims-mcp.internal/mcp
+version: 1.4.0
+ownerEmail: dana.sponsor@example.test
+tokenAudience: api://claims-mcp
+forwarding: token-exchange
+stack:                                  # ADR-0013: judged against config/approved-stack.yaml (MS-16)
+  sdk: { name: modelcontextprotocol-csharp, version: 2.2.0 }
+  scaffold: 1.4.0
+  protocolVersion: 2026-07-28
+tools:
+  - name: claims_lookup
+    description: Looks up a pharmacy claim by claim number and returns status, amounts and adjudication date.
+    inputSchema: '{"type":"object","properties":{"claimId":{"type":"string","pattern":"^[A-Z0-9]{8,20}$"}},"required":["claimId"],"additionalProperties":false}'
+    outputSchema: '{"type":"object","properties":{"status":{"type":"string"},"amount":{"type":"number"}}}'
+    dataClasses: [claims]
+    requiredScope: claims.read
+    writes: false                       # MS-03 (ADR-0013): every tool declares whether it changes state
+    defaultCallsPerMinute: 60
+    attestationStatus: attested
+prompts:
+  - name: summarize_claim
+    description: Summarizes a pharmacy claim for a pharmacist in plain language.
+    arguments:
+      - name: claimId
+        description: Claim number.
+        required: true
+    dataClasses: [claims]
+    requiredScope: claims.read
+    attestationStatus: attested
+resources:
+  # A template: each {variable} matches exactly one path segment.
+  - name: claim_record
+    uriTemplate: claims://claims/{claimId}
+    description: The adjudication record of one claim.
+    mimeType: application/json
+    dataClasses: [claims]
+    requiredScope: claims.read
+    attestationStatus: attested

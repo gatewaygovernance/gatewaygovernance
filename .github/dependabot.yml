@@ -1,0 +1,23 @@
+# Dependency updates (ADR-0027): Dependabot proposes version bumps; CI, the supply-chain gate and the stack health
+# scan check each one. Third-party images and charts pinned in deploy/versions.env are bumped by hand (Dependabot
+# does not read that file); the daily stack health scan says when one needs it.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 10
+    groups:
+      microsoft:
+        patterns: ["Microsoft.*", "System.*", "Azure.*"]
+      opentelemetry:
+        patterns: ["OpenTelemetry*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+  - package-ecosystem: docker
+    directory: /deploy/docker
+    schedule: { interval: weekly, day: monday }
+  - package-ecosystem: pip
+    directory: /docs
+    schedule: { interval: monthly }

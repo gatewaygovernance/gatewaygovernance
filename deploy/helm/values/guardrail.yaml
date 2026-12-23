@@ -1,0 +1,42 @@
+# Guardrail service on the platform-service chart (ADR-0015 service mode). Optional: deploy it only when gateways should
+# share one central guardrail; point them at it with Inspection__Guardrail__Endpoint: https://guardrail.<ns>.svc.cluster.local:8080/v1/inspect
+# and Inspection__Guardrail__Scope: api://mcp-guardrail/.default (callers authenticate with their workload identity).
+name: guardrail
+
+image:
+  repository: acr.example.azurecr.io/mcp-guardrail
+
+resources:
+  requests: { cpu: 250m, memory: 256Mi }
+  limits: { memory: 768Mi }
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 6
+
+ports:
+  - { name: http, containerPort: 8080 }
+probePort: http
+services:
+  - { suffix: "", port: 8080, targetPort: http }
+
+env:
+  Authentication__Authority: https://login.example/tenant/v2.0   # any OIDC issuer; callers need the Guardrail.Inspect role
+  Authentication__Audience: api://mcp-guardrail
+  Guardrail__DefaultAction: block
+  # Guardrail__PresidioEndpoint: http://presidio-analyzer:3000   # optional entity recognition (ADR-0015 decision 2)
+  # Guardrail__SafetyClassifier__Endpoint: http://safety-classifier:8080/classify   # optional model-based content safety (ADR-0019)
+
+networkPolicy:
+  ingress:
+    # MCP and LLM gateways only.
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-gateway } }
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: llm-gateway } }
+      ports: [8080]
+  egress:
+    # Platform traces to the collector's platform receiver (OTEL_EXPORTER_OTLP_ENDPOINT).
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: otel-collector } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: otel-collector } }
+      ports: [4318]

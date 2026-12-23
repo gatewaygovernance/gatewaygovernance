@@ -1,0 +1,61 @@
+{{- if .Values.egress.enabled }}
+{{- $hostOnly := list }}
+{{- range .Values.egress.allow }}
+{{- if not .cidr }}{{- $hostOnly = append $hostOnly . }}{{- end }}
+{{- end }}
+{{- if and $hostOnly (not .Values.egress.fqdn.enabled) }}
+{{- fail (printf "egress entries without cidr (%v) need egress.fqdn.enabled and an FQDN-aware CNI; refusing to render an egress policy that would block or allow them silently" (len $hostOnly)) }}
+{{- end }}
+# MS-11 / MS-F11 (ADR-0013): egress default-deny for the namespace, then DNS and the declared destinations only.
+# Generated values: Registry.ConfigApplier --emit-egress-values <server-key>.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mcp-server-egress
+  labels: {{- include "iso.labels" . | nindent 4 }}
+spec:
+  podSelector: {{- toYaml .Values.podSelector | nindent 4 }}
+  policyTypes: [Egress]
+  egress:
+    # DNS
+    - to:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: {{ .Values.egress.dns.namespace }} }
+          podSelector:
+            matchLabels: {{- toYaml .Values.egress.dns.podLabels | nindent 14 }}
+      ports:
+        - { port: 53, protocol: UDP }
+        - { port: 53, protocol: TCP }
+    {{- range .Values.egress.allow }}
+    {{- if .cidr }}
+    # {{ .host }}
+    - to:
+        - ipBlock: { cidr: {{ .cidr | quote }} }
+      ports:
+        - { port: {{ .port }}, protocol: TCP }
+    {{- end }}
+    {{- end }}
+{{- if $hostOnly }}
+---
+# Host-only destinations, matched by name (requires Cilium or another CNI implementing CiliumNetworkPolicy toFQDNs).
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: mcp-server-egress-fqdn
+  labels: {{- include "iso.labels" . | nindent 4 }}
+spec:
+  endpointSelector: {{- if .Values.podSelector.matchLabels }} { matchLabels: {{ toJson .Values.podSelector.matchLabels }} }{{- else }} {}{{- end }}
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: {{ .Values.egress.dns.namespace }}
+      toPorts:
+        - ports: [{ port: "53", protocol: ANY }]
+          rules: { dns: [{ matchPattern: "*" }] }
+    {{- range $hostOnly }}
+    - toFQDNs: [{ matchName: {{ .host | quote }} }]
+      toPorts:
+        - ports: [{ port: {{ .port | quote }}, protocol: TCP }]
+    {{- end }}
+{{- end }}
+{{- end }}

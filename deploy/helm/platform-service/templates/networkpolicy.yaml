@@ -1,0 +1,31 @@
+{{- if .Values.networkPolicy.enabled }}
+# Default deny for the service's pods, then explicit allowlists (6.11, MG-01). DNS egress is always allowed; every
+# other peer and port must be listed in the service's values.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "svc.name" . }}
+  labels: {{- include "svc.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "svc.selector" . | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    {{- range .Values.networkPolicy.ingress }}
+    - from: {{- toYaml .from | nindent 8 }}
+      ports: {{- include "svc.ports" .ports | nindent 8 }}
+    {{- end }}
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: kube-system }
+          podSelector:
+            matchLabels: { k8s-app: kube-dns }
+      ports:
+        - { port: 53, protocol: UDP }
+        - { port: 53, protocol: TCP }
+    {{- range .Values.networkPolicy.egress }}
+    - to: {{- toYaml .to | nindent 8 }}
+      ports: {{- include "svc.ports" .ports | nindent 8 }}
+    {{- end }}
+{{- end }}

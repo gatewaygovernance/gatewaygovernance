@@ -1,0 +1,6 @@
+// DET-004 Tool sequence outside the contract (AU-03, TD-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
+// An agent asking for tools it is not granted, across several servers within 15 minutes (enumeration or a confused deputy).
+AuditEvents
+| where Timestamp > ago(1h) and EventType == "mcp.request" and Decision == "deny" and Reason in ("not_granted", "tool_unknown", "prompt_unknown", "resource_unknown")
+| summarize Attempts = count(), Servers = dcount(ServerKey), Tools = make_set(Tool, 20) by AgentId, Window = bin(Timestamp, 15m)
+| where Attempts >= 5 and Servers >= 2

@@ -1,0 +1,23 @@
+title: LLM gateway regulated data in model traffic
+id: 6f1e2a40-4c55-4f0e-9a51-7f6b0c1d0010
+status: experimental
+description: A completion was withheld, or prompt data did not fit the model or was regulated outside production (DET-010).
+author: Registry.DetectionOwner
+references:
+  - docs/runbooks/llm-gateway.md
+logsource:
+  product: mcp-platform
+  service: audit
+detection:
+  selection:
+    EventType: llm.request
+    Reason:
+      - completion_blocked
+      - data_class_mismatch
+      - regulated_data_outside_production
+  condition: selection
+fields: [AgentId, Persona, Model, Reason, TraceId]
+falsepositives:
+  - Synthetic test data that matches a detector
+level: high
+tags: [attack.exfiltration]

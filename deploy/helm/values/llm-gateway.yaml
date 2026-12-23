@@ -1,0 +1,95 @@
+# LLM Gateway on the platform-service chart (ADR-0017 decision 11). Environment overrides (namespace CIDRs,
+# identities, Key Vault, IdP files, provider bindings) come from the GitOps repository's values-<env>.yaml.
+name: llm-gateway
+
+image:
+  repository: acr.example.azurecr.io/llm-gateway
+
+resources:
+  requests: { cpu: 500m, memory: 512Mi }
+  limits: { memory: 1Gi }
+
+ports:
+  - { name: http, containerPort: 8080 }
+  - { name: admin, containerPort: 8081 }
+probePort: http
+
+# The agent API is reached from agent namespaces; the admin plane is a separate ClusterIP service on its own port,
+# reachable only from the operations network (SP-07).
+services:
+  - { suffix: "", port: 8080, targetPort: http }
+  - { suffix: "-admin", port: 8081, targetPort: admin }
+
+env:
+  # Every integration is explicit; contradictory settings refuse startup (ADR-0017 decision 11).
+  Integrations__Policy: registry        # registry | file
+  Integrations__Credentials: registry   # registry | file
+  Integrations__Guardrail: library      # library | service (Inspection__Guardrail__Endpoint and __Scope, e.g. api://mcp-guardrail/.default)
+  Integrations__Budgets: postgres       # postgres | memory (refused in prod)
+  LlmGateway__Environment: prod
+  Registry__BaseUrl: https://registry.mcp-registry.svc.cluster.local:8080
+  Registry__AuthMode: ManagedIdentity
+  State__Store: Redis
+  Messaging__Provider: ServiceBus
+  Audit__Transport: EventHubs
+  ASPNETCORE_HTTP_PORTS: "8080;8081"   # both listeners; admin endpoints answer only on 8081 (SP-07)
+  Admin__Port: "8081"
+  ProviderSecrets__Directory: /mnt/secrets
+  # ConnectionStrings__Budgets and Telemetry__SubjectHmacKey (the MCP gateway's key, so pseudonyms correlate) come
+  # from Key Vault.
+  ConfigDirectory: /config/llm-gateway
+  SecretsDirectory: /mnt/secrets
+
+configFiles:
+  mountPath: /config/llm-gateway
+  files: {}   # providers.yaml and identity-providers.yaml (config/llm-gateway: its own audience), set by the GitOps repository
+  liveReload: [providers.yaml]   # routing changes apply within ConfigReloadInterval, with no restart (LG-F03)
+
+controls:
+  component: llm-gateway
+  file: ""    # config/controls/llm-gateway.yaml, set by the GitOps repository (ADR-0011)
+  profiles: {}
+
+keyVault:
+  name: ""
+  objects:
+    - { objectName: redis-connection, objectType: secret, fileName: State__RedisConnectionString }
+    - { objectName: llm-budgets-connection, objectType: secret, fileName: ConnectionStrings__Budgets }
+    - { objectName: telemetry-subject-hmac, objectType: secret, fileName: Telemetry__SubjectHmacKey }
+    # Provider keys, named by each binding's credential.secretRef. Agents never see them.
+    - { objectName: model-vendor-key, objectType: secret, fileName: model-vendor-key }
+
+networkPolicy:
+  ingress:
+    # Agents only.
+    - from:
+        - namespaceSelector: { matchLabels: { mcp.example/role: agent } }
+      ports: [8080]
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: operations } }
+      ports: [8081]
+  egress:
+    # Platform traces to the collector's platform receiver (OTEL_EXPORTER_OTLP_ENDPOINT).
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: otel-collector } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: otel-collector } }
+      ports: [4318]
+    # Registry gateway API.
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-registry } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: registry } }
+      ports: [8080]
+    # Guardrail service, when Integrations__Guardrail is service.
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-guardrail } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: guardrail } }
+      ports: [8080]
+    # Private endpoints: Redis (10000), PostgreSQL (5432), Service Bus / Event Hubs (5671, 443), Key Vault (443).
+    - to:
+        - ipBlock: { cidr: 10.20.8.0/24 }
+      ports: [443, 5432, 5671, 10000]
+    # Model providers and identity providers, by name, through the adopter's egress gateway or an FQDN-aware CNI
+    # (resolved question 6): plain NetworkPolicy cannot name hosts.
+    - to:
+        - ipBlock: { cidr: 10.20.9.4/32 }
+      ports: [3128]

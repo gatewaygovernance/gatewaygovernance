@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Upstream adapters behind IModelProvider (ADR-0017 decision 3): openai-compatible (OpenAI, Azure OpenAI, vLLM, TGI, Ollama) and anthropic. -->
+  <PropertyGroup>
+    <RootNamespace>LlmGateway.Providers</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LlmGateway.Pipeline\LlmGateway.Pipeline.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LlmGateway.UnitTests" />
+  </ItemGroup>
+</Project>

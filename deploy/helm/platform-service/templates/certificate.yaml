@@ -1,0 +1,24 @@
+{{- if .Values.tls.enabled }}
+# In-cluster TLS (docs/operations/in-cluster-transport.md): one certificate from the internal CA for every service name.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "svc.name" . }}-tls
+  labels: {{- include "svc.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "svc.name" . }}-tls
+  duration: {{ .Values.tls.duration }}
+  renewBefore: {{ .Values.tls.renewBefore }}
+  privateKey: { algorithm: ECDSA, size: 256, rotationPolicy: Always }
+  usages: [server auth]
+  dnsNames:
+    {{- range .Values.services }}
+    {{- $service := printf "%s%s" (include "svc.name" $) .suffix }}
+    - {{ printf "%s.%s.svc.cluster.local" $service $.Release.Namespace }}
+    - {{ printf "%s.%s.svc" $service $.Release.Namespace }}
+    {{- end }}
+  issuerRef:
+    kind: {{ .Values.tls.issuer.kind }}
+    name: {{ required "tls.issuer.name is required with tls.enabled" .Values.tls.issuer.name }}
+    group: cert-manager.io
+{{- end }}

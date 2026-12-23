@@ -1,0 +1,25 @@
+# ArgoCD notification triggers for the MCP platform (plan item 6.4): any drift (a resource out of sync with git, e.g. a
+# manual change) and any failed sync page the on-call channel. Self-heal reverts the drift; the alert records it.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-notifications-cm
+  namespace: argocd
+data:
+  trigger.on-drift: |
+    - description: Live state differs from git (manual change or failed apply); self-heal will revert it.
+      send: [mcp-drift]
+      when: app.status.sync.status == 'OutOfSync'
+      oncePer: app.status.sync.revision + app.status.reconciledAt
+  trigger.on-sync-failed: |
+    - description: Sync failed.
+      send: [mcp-sync-failed]
+      when: app.status.operationState != nil and app.status.operationState.phase in ['Error', 'Failed']
+  template.mcp-drift: |
+    message: |
+      DRIFT: {{.app.metadata.name}} is OutOfSync with {{.app.spec.sources}} at {{.app.status.reconciledAt}}.
+      Resources: {{range .app.status.resources}}{{if eq .status "OutOfSync"}}{{.kind}}/{{.name}} {{end}}{{end}}
+      Self-heal will restore the git state. Investigate who changed the cluster (runbook: docs/runbooks/gitops-drift.md).
+  template.mcp-sync-failed: |
+    message: |
+      SYNC FAILED: {{.app.metadata.name}} ({{.app.status.operationState.message}}).

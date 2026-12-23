@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Registry integration specific to the MCP gateway: wires the shared registry policy client (Platform.Policy.Client) and confirms controls-file exceptions with the registry. -->
+  <PropertyGroup>
+    <RootNamespace>Gateway.Registry.Client</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Gateway.Core\Gateway.Core.csproj" />
+  </ItemGroup>
+</Project>

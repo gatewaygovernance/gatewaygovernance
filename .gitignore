@@ -1,0 +1,21 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+TestResults/
+*.DotSettings.user
+.env
+appsettings.*.local.json
+artifacts/
+
+# Local review material
+review/
+
+# Rendered OpenAPI references (docs workflow)
+docs/api/reference/
+site/
+
+# Local Cloudflare state
+.wrangler/

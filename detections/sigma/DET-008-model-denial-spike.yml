@@ -1,0 +1,21 @@
+title: LLM gateway model denial spike
+id: 6f1e2a40-4c55-4f0e-9a51-7f6b0c1d0008
+status: experimental
+description: An agent is refused ten or more models outside its allowlist within an hour (DET-008).
+author: Registry.DetectionOwner
+references:
+  - docs/runbooks/llm-gateway.md
+logsource:
+  product: mcp-platform
+  service: audit
+detection:
+  selection:
+    EventType: llm.request
+    Reason: model_not_allowed
+  condition: selection | count() by AgentId > 9
+timeframe: 1h
+fields: [AgentId, Model, TraceId]
+falsepositives:
+  - A deployment pointing at a model its contract does not reach yet
+level: high
+tags: [attack.discovery]

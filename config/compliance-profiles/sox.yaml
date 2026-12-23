@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=./profile.schema.json
+# STARTER TEMPLATE - SOX IT general controls. Confirm retention and approver roles with Internal Audit before activating.
+id: sox
+name: Sarbanes-Oxley IT General Controls (starter)
+version: 1
+description: Financial-reporting systems subject to SOX section 404 ITGC testing.
+
+dataCategories:
+  - id: financial-record
+    name: Financial Reporting Records
+    regulated: true
+    requiredVendorAgreements: [soc1-type2]
+
+dataClasses:
+  - { id: gl-entry,          category: financial-record, sensitivity: confidential }
+  - { id: financial-close,   category: financial-record, sensitivity: restricted }
+
+personas: [controller, accountant, auditor, system]
+
+vendorAgreementTypes:
+  - { id: soc1-type2, name: SOC 1 Type II Report, citation: "AICPA SSAE 18" }
+
+retention:
+  minimumYears: 7
+  immutable: true
+  citation: "17 CFR 210.2-06; organizational records policy"
+
+riskTierRules:
+  - { tier: 3, requiredApprovals: 2, requiredApproverRoles: [Registry.Approver, ControlOwner] }
+  - { tier: 4, requiredApprovals: 2, requiredApproverRoles: [Registry.Approver, ControlOwner] }
+
+detectors: []
+
+auditRequiredFields: [agentId, subjectId, tool, decision, traceId]
+
+controlCitations:
+  MG-08: ["SOX 404 ITGC - Change Management"]
+  RG-03: ["SOX 404 ITGC - Change Management"]
+  MG-09: ["SOX 404 ITGC - Logical Access"]
+
+# Controls this regime requires (ADR-0011). Starter mapping: review with compliance before relying on it.
+requiredControls:
+  - { control: SP-07, minimumMode: enforce, exceptionsAllowed: true }   # MFA for changes to financially relevant systems

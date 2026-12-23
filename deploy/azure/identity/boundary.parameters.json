@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environments": {
+      "value": [
+        { "name": "dev", "issuers": [ "https://eastus2.oic.prod-aks.azure.com/00000000-0000-0000-0000-000000000000/dev-cluster/" ], "provisionerPrincipalId": "00000000-0000-0000-0000-000000000001" },
+        { "name": "staging", "issuers": [ "https://eastus2.oic.prod-aks.azure.com/00000000-0000-0000-0000-000000000000/staging-cluster/" ], "provisionerPrincipalId": "00000000-0000-0000-0000-000000000002" },
+        { "name": "prod", "issuers": [ "https://eastus2.oic.prod-aks.azure.com/00000000-0000-0000-0000-000000000000/prod-cluster/" ], "provisionerPrincipalId": "00000000-0000-0000-0000-000000000003" }
+      ]
+    }
+  }
+}

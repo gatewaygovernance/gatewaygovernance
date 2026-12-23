@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=./profile.schema.json
+# STARTER TEMPLATE - NIST SP 800-53 Rev. 5 moderate baseline for federal information systems. Confirm data classes,
+# retention and approver roles with the agency ISSO and records officer before activating.
+id: nist-800-53
+name: NIST SP 800-53 Rev. 5 Moderate Baseline (starter)
+version: 1
+description: Controlled unclassified information and personally identifiable information in federal information systems.
+
+dataCategories:
+  - id: cui
+    name: Controlled Unclassified Information
+    regulated: true
+    requiredVendorAgreements: [fedramp-authorization]
+  - id: federal-pii
+    name: Personally Identifiable Information (Privacy Act)
+    regulated: true
+    requiredVendorAgreements: [fedramp-authorization]
+
+dataClasses:
+  - { id: controlled-unclassified, category: cui,         sensitivity: confidential }
+  - { id: taxpayer-id,             category: cui,         sensitivity: restricted }
+  - { id: identity-document,       category: federal-pii, sensitivity: restricted }
+  - { id: personal-identifier,     category: federal-pii, sensitivity: restricted }
+  - { id: contact-info,            category: federal-pii, sensitivity: confidential }
+  - { id: public-record,           category: null,        sensitivity: public }
+
+personas: [caseworker, analyst, contractor, auditor, public_user, system]
+
+vendorAgreementTypes:
+  - { id: fedramp-authorization, name: FedRAMP Authorization (Moderate or higher), citation: "NIST SP 800-53 Rev. 5 SA-9" }
+  - { id: isa,                   name: Interconnection Security Agreement,           citation: "NIST SP 800-53 Rev. 5 CA-3" }
+
+# AU-11 leaves the period to the organization; OMB M-21-31 sets 12 months active plus 18 months cold storage for logs
+# (30 months), rounded up to whole years here.
+retention:
+  minimumYears: 3
+  immutable: true
+  citation: "NIST SP 800-53 Rev. 5 AU-11; OMB M-21-31"
+
+riskTierRules:
+  - { tier: 1, requiredApprovals: 1, requiredApproverRoles: [Registry.Approver] }
+  - { tier: 2, requiredApprovals: 1, requiredApproverRoles: [Registry.Approver] }
+  - { tier: 3, requiredApprovals: 2, requiredApproverRoles: [Registry.Approver, SystemSecurityOfficer] }
+  - { tier: 4, requiredApprovals: 3, requiredApproverRoles: [Registry.Approver, SystemSecurityOfficer, AuthorizingOfficial] }
+
+# classification-marking is deliberately unmapped: a classified banner or portion marking in an unclassified system is
+# spillage, so it is always a leak whatever the persona.
+detectors:
+  - pack: government-id
+    defaultMode: block
+    findings:
+      passport-number: identity-document
+      driver-license-number: identity-document
+      itin: taxpayer-id
+      ein: taxpayer-id
+      control-marking: controlled-unclassified
+  - pack: common-pii
+    defaultMode: flag
+    findings:
+      ssn: personal-identifier
+      email: contact-info
+      phone: contact-info
+
+breakGlass:
+  maxDurationMinutes: 120
+  requiredApprovals: 2
+  citation: "NIST SP 800-53 Rev. 5 AC-2(2)"
+
+auditRequiredFields: [agentId, subjectId, persona, tool, dataClasses, decision, traceId, sourceAddress]
+
+controlCitations:
+  MG-01: ["NIST SP 800-53 Rev. 5 AC-4", "NIST SP 800-53 Rev. 5 SC-7"]
+  MG-02: ["NIST SP 800-53 Rev. 5 AC-3", "NIST SP 800-53 Rev. 5 AC-6"]
+  MG-04: ["NIST SP 800-53 Rev. 5 AC-2"]
+  MG-05: ["NIST SP 800-53 Rev. 5 SC-5"]
+  MG-06: ["NIST SP 800-53 Rev. 5 SI-4", "NIST SP 800-53 Rev. 5 SI-10"]
+  MG-07: ["NIST SP 800-53 Rev. 5 AU-2", "NIST SP 800-53 Rev. 5 AU-3", "NIST SP 800-53 Rev. 5 AU-9", "NIST SP 800-53 Rev. 5 AU-11"]
+  MG-08: ["NIST SP 800-53 Rev. 5 CM-3", "NIST SP 800-53 Rev. 5 CM-5"]
+  MG-09: ["NIST SP 800-53 Rev. 5 AC-2", "NIST SP 800-53 Rev. 5 IA-5", "NIST SP 800-53 Rev. 5 SC-28"]
+  MG-10: ["NIST SP 800-53 Rev. 5 SC-23"]
+  RG-01: ["NIST SP 800-53 Rev. 5 IA-3", "NIST SP 800-53 Rev. 5 SA-9"]
+  RG-03: ["NIST SP 800-53 Rev. 5 AU-9", "NIST SP 800-53 Rev. 5 AC-5"]
+  RG-04: ["NIST SP 800-53 Rev. 5 AU-11"]
+
+# Controls this regime requires of every component that implements them (ADR-0011). Starter mapping: confirm with the
+# agency ISSO. Controls a component does not implement are ignored by that component.
+requiredControls:
+  - { control: HI-05, minimumMode: enforce, exceptionsAllowed: false }   # no CUI or PII in token claims
+  - { control: ID-01, minimumMode: enforce, exceptionsAllowed: false }   # no CUI outside production (CM-7, SA-3)
+  - { control: EB-02, minimumMode: enforce, exceptionsAllowed: true }    # least privilege for tokens (AC-6)
+  - { control: SP-07, minimumMode: enforce, exceptionsAllowed: false }   # MFA for privileged accounts (IA-2(1))
+
+# Control floors per risk tier (ADR-0012): from tier 3 no shadow or audit relaxation of default deny, rate ceilings or
+# result inspection, and every call to a writing tool needs the person's approval token; tier 4 also pins manifests
+# and the non-production rule, and limits sessions to 30 minutes. Starter mapping: review with compliance.
+tierControls:
+  - { tier: 3, floors: { MG-02: enforce, MG-05: enforce, MG-06: enforce }, requireHumanApprovalForWrites: true }
+  - { tier: 4, floors: { MG-02: enforce, MG-05: enforce, MG-06: enforce, ID-01: enforce, PL-01: enforce }, requireHumanApprovalForWrites: true, maxSessionMinutes: 30 }

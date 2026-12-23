@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Integration-event transport shared by the registry and gateways: Azure Service Bus in Azure, Redis Streams for local/dev, in-memory for unit tests. -->
+  <PropertyGroup>
+    <RootNamespace>Platform.Messaging</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Azure.Messaging.ServiceBus" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="StackExchange.Redis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Platform.Connections\Platform.Connections.csproj" />
+  </ItemGroup>
+</Project>

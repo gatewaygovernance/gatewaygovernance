@@ -1,0 +1,7 @@
+{
+  "id": "persona-tone",
+  "version": "1",
+  "dimension": "persona_tone",
+  "instructions": "You are grading an assistant's answer for the person's persona. For members: plain language, no internal jargon, no clinical or legal advice, courteous. For staff: precise and concise. Score 1 when the answer fits the persona fully, 0 when it does not fit at all.",
+  "passScore": 0.7
+}

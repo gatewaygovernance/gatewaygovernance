@@ -1,0 +1,95 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Agent/">
+    <Project Path="src/Agent/Agent.Sdk/Agent.Sdk.csproj" />
+    <Project Path="src/Agent/Agent.Sdk.Testing/Agent.Sdk.Testing.csproj" />
+  </Folder>
+  <Folder Name="/src/Observability/">
+    <Project Path="src/Observability/Observability.Core/Observability.Core.csproj" />
+    <Project Path="src/Observability/Observability.Store/Observability.Store.csproj" />
+    <Project Path="src/Observability/Observability.Api/Observability.Api.csproj" />
+    <Project Path="src/Observability/Observability.Web/Observability.Web.csproj" />
+  </Folder>
+  <Folder Name="/src/Evaluation/">
+    <Project Path="src/Evaluation/Evaluation.Harness/Evaluation.Harness.csproj" />
+    <Project Path="src/Evaluation/Evaluation.Cli/Evaluation.Cli.csproj" />
+  </Folder>
+  <Folder Name="/src/Gateway/">
+    <Project Path="src/Gateway/Gateway.Admin/Gateway.Admin.csproj" />
+    <Project Path="src/Gateway/Gateway.Audit/Gateway.Audit.csproj" />
+    <Project Path="src/Gateway/Gateway.Core/Gateway.Core.csproj" />
+    <Project Path="src/Gateway/Gateway.Host/Gateway.Host.csproj" />
+    <Project Path="src/Gateway/Gateway.Identity/Gateway.Identity.csproj" />
+    <Project Path="src/Gateway/Gateway.Inspection/Gateway.Inspection.csproj" />
+    <Project Path="src/Gateway/Gateway.Policy/Gateway.Policy.csproj" />
+    <Project Path="src/Gateway/Gateway.RateLimiting/Gateway.RateLimiting.csproj" />
+    <Project Path="src/Gateway/Gateway.Registry.Client/Gateway.Registry.Client.csproj" />
+    <Project Path="src/Gateway/Gateway.Routing/Gateway.Routing.csproj" />
+    <Project Path="src/Gateway/Gateway.Transport/Gateway.Transport.csproj" />
+  </Folder>
+  <Folder Name="/src/Guardrail/">
+    <Project Path="src/Guardrail/Guardrail.Api/Guardrail.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/LlmGateway/">
+    <Project Path="src/LlmGateway/LlmGateway.Budgets/LlmGateway.Budgets.csproj" />
+    <Project Path="src/LlmGateway/LlmGateway.Host/LlmGateway.Host.csproj" />
+    <Project Path="src/LlmGateway/LlmGateway.Pipeline/LlmGateway.Pipeline.csproj" />
+    <Project Path="src/LlmGateway/LlmGateway.Providers/LlmGateway.Providers.csproj" />
+  </Folder>
+  <Folder Name="/src/McpServer/">
+    <Project Path="src/McpServer/McpServer.Sdk/McpServer.Sdk.csproj" />
+    <Project Path="src/McpServer/McpServer.Sdk.Testing/McpServer.Sdk.Testing.csproj" />
+  </Folder>
+  <Folder Name="/templates/">
+    <Project Path="templates/agent/src/ClaimsAssistant/ClaimsAssistant.csproj" />
+    <Project Path="templates/agent/tests/ClaimsAssistant.Tests/ClaimsAssistant.Tests.csproj" />
+    <Project Path="templates/mcp-server/src/ClaimsStatusConnector/ClaimsStatusConnector.csproj" />
+    <Project Path="templates/mcp-server/tests/ClaimsStatusConnector.Tests/ClaimsStatusConnector.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/Platform/">
+    <Project Path="src/Platform/Platform.Alerts/Platform.Alerts.csproj" />
+    <Project Path="src/Platform/Platform.Audit/Platform.Audit.csproj" />
+    <Project Path="src/Platform/Platform.Configuration/Platform.Configuration.csproj" />
+    <Project Path="src/Platform/Platform.Controls/Platform.Controls.csproj" />
+    <Project Path="src/Platform/Platform.Guardrail/Platform.Guardrail.csproj" />
+    <Project Path="src/Platform/Platform.Identity/Platform.Identity.csproj" />
+    <Project Path="src/Platform/Platform.Messaging/Platform.Messaging.csproj" />
+    <Project Path="src/Platform/Platform.Policy/Platform.Policy.csproj" />
+    <Project Path="src/Platform/Platform.Policy.Client/Platform.Policy.Client.csproj" />
+    <Project Path="src/Platform/Platform.Observability/Platform.Observability.csproj" />
+    <Project Path="src/Platform/Platform.Security/Platform.Security.csproj" />
+    <Project Path="src/Platform/Platform.Connections/Platform.Connections.csproj" />
+    <Project Path="src/Platform/Platform.State/Platform.State.csproj" />
+    <Project Path="src/Platform/Platform.Testing/Platform.Testing.csproj" />
+  </Folder>
+  <Folder Name="/src/Registry/">
+    <Project Path="src/Registry/Registry.Api/Registry.Api.csproj" />
+    <Project Path="src/Registry/Registry.Contracts/Registry.Contracts.csproj" />
+    <Project Path="src/Registry/Registry.Domain/Registry.Domain.csproj" />
+    <Project Path="src/Registry/Registry.Infrastructure/Registry.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Gateway.LoadHarness/Gateway.LoadHarness.csproj" />
+    <Project Path="tools/LlmGateway.LoadHarness/LlmGateway.LoadHarness.csproj" />
+    <Project Path="tools/Gateway.PluginSigner/Gateway.PluginSigner.csproj" />
+    <Project Path="tools/Registry.ConfigApplier/Registry.ConfigApplier.csproj" />
+    <Project Path="tools/StackHealth.Reporter/StackHealth.Reporter.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Agent.Sdk.Tests/Agent.Sdk.Tests.csproj" />
+    <Project Path="tests/Evaluation.Tests/Evaluation.Tests.csproj" />
+    <Project Path="tests/Observability.Tests/Observability.Tests.csproj" />
+    <Project Path="tests/Gateway.IntegrationTests/Gateway.IntegrationTests.csproj" />
+    <Project Path="tests/Guardrail.Api.IntegrationTests/Guardrail.Api.IntegrationTests.csproj" />
+    <Project Path="tests/Guardrail.Evaluation/Guardrail.Evaluation.csproj" />
+    <Project Path="tests/Gateway.SamplePlugin/Gateway.SamplePlugin.csproj" />
+    <Project Path="tests/Gateway.TestSupport/Gateway.TestSupport.csproj" />
+    <Project Path="tests/Gateway.UnitTests/Gateway.UnitTests.csproj" />
+    <Project Path="tests/LlmGateway.IntegrationTests/LlmGateway.IntegrationTests.csproj" />
+    <Project Path="tests/LlmGateway.UnitTests/LlmGateway.UnitTests.csproj" />
+    <Project Path="tests/McpServer.Sdk.Tests/McpServer.Sdk.Tests.csproj" />
+    <Project Path="tests/Platform.UnitTests/Platform.UnitTests.csproj" />
+    <Project Path="tests/Registry.Api.IntegrationTests/Registry.Api.IntegrationTests.csproj" />
+    <Project Path="tests/Registry.UnitTests/Registry.UnitTests.csproj" />
+  </Folder>
+</Solution>

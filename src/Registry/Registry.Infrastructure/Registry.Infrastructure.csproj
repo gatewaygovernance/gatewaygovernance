@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Persistence (EF Core + PostgreSQL), immutable audit trail, outbox, and compliance-profile loading. -->
+  <PropertyGroup>
+    <RootNamespace>Registry.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <!-- Pinned so the EF Core patch level matches EF Core Design rather than Npgsql's minimum. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="YamlDotNet" />
+    <PackageReference Include="Microsoft.Graph" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Registry.Contracts\Registry.Contracts.csproj" />
+    <ProjectReference Include="..\Registry.Domain\Registry.Domain.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Messaging\Platform.Messaging.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Audit\Platform.Audit.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Controls\Platform.Controls.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Registry.UnitTests" />
+  </ItemGroup>
+</Project>

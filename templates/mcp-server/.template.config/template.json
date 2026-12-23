@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "GatewayGovernance",
+  "classifications": [
+    "MCP",
+    "Connector",
+    "Web"
+  ],
+  "identity": "GatewayGovernance.McpServer.Connector",
+  "name": "Secure MCP connector",
+  "shortName": "secure-mcp-connector",
+  "description": "An MCP server (connector) on the McpServer SDK: gateway-only access, token validation, dual-token authorization, persona projection, audit, telemetry, tests and pipeline pre-wired (ADR-0020).",
+  "sourceName": "ClaimsStatusConnector",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sources": [
+    {
+      "exclude": [
+        ".template.config/**",
+        "**/bin/**",
+        "**/obj/**"
+      ],
+      "rename": {
+        "nuget.template.config": "nuget.config"
+      }
+    }
+  ]
+}

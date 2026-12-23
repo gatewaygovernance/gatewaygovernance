@@ -1,0 +1,48 @@
+# Reusable agent endpoint guardrail (plan item 7.5). Agent repositories call this workflow from their CI; it fails the
+# build when an MCP client points anywhere but the gateway. Registered MCP server hosts come from the server
+# registrations in the GitOps configuration repository; agent repositories never maintain their own copy.
+name: agent-endpoint-guardrail
+
+on:
+  workflow_call:
+    inputs:
+      gateway-host:
+        description: Gateway host name agents must use.
+        type: string
+        default: mcp-gateway.example.com
+      paths:
+        description: Space-separated paths to scan.
+        type: string
+        default: .
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: platform/mcp-gateway
+          path: .mcp-gateway
+          sparse-checkout: build/check_agent_endpoints.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: platform/mcp-config
+          path: .mcp-config
+          sparse-checkout: servers
+      - name: Check MCP endpoints
+        # Inputs pass through the environment, never interpolated into the script.
+        env:
+          GATEWAY_HOST: ${{ inputs.gateway-host }}
+          SCAN_PATHS: ${{ inputs.paths }}
+        run: |
+          read -ra paths <<< "$SCAN_PATHS"
+          python3 .mcp-gateway/build/check_agent_endpoints.py \
+            --gateway-host "$GATEWAY_HOST" \
+            --servers-config .mcp-config/servers \
+            --exclude .mcp-gateway --exclude .mcp-config \
+            "${paths[@]}"

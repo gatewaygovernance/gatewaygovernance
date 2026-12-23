@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- PostgreSQL store of the control plane (ADR-0023): spans with typed columns, trace attribution, feedback, online
+       scores and packs; idempotent writes, retention purge and storage reporting. -->
+  <PropertyGroup>
+    <RootNamespace>Observability.Store</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Observability.Core\Observability.Core.csproj" />
+  </ItemGroup>
+</Project>

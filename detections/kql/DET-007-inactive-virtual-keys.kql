@@ -1,0 +1,8 @@
+// DET-007 Inactive or unknown virtual keys (AU-03, ADR-0017). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
+// The same refused key (by fingerprint, never the key) presented five or more times in 15 minutes: a leaked, revoked
+// or guessed key in use. OCSF: Authentication (3002), failure; severity medium.
+AuditEvents
+| where Timestamp > ago(15m) and EventType == "llm.request" and Reason == "credential_invalid"
+| summarize Attempts = count(), First = min(Timestamp), Last = max(Timestamp), Traces = make_set(TraceId, 10)
+    by CredentialId, SourceAddress
+| where Attempts >= 5

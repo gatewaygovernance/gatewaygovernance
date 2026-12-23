@@ -1,0 +1,10 @@
+// DET-010 Regulated data in model traffic (AU-03, ADR-0017, PL-05, PL-07, ID-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
+// A completion withheld, a completion redacted, a prompt finding that did not fit the model's data classes, or a
+// regulated finding outside production. Each is reported. OCSF: Detection Finding (2004); severity high.
+AuditEvents
+| where Timestamp > ago(1h) and EventType == "llm.request"
+| mv-apply Finding = bag_keys(InspectionViolations) to typeof(string) on (
+    summarize CompletionRedactions = countif(Finding startswith "llm.completion:"))
+| where Reason in ("completion_blocked", "data_class_mismatch", "regulated_data_outside_production")
+    or (InspectionOutcome == "redacted" and CompletionRedactions > 0)
+| project Timestamp, AgentId, Persona, Model, ModelVersion, Decision, Reason, InspectionOutcome, InspectionViolations, TraceId

@@ -1,0 +1,23 @@
+# Personas (ADR-0012): the classes of people agents act for. They belong to the organisation, not to a regulation;
+# compliance profiles only constrain them (e.g. assuranceRequirements for regulated categories). Applied by the
+# ConfigApplier before contracts. A grant may target only a live persona, and only within its regulatedCategories.
+personas:
+  - id: pharmacy_user
+    name: Pharmacy staff
+    audience: internal
+    identityProvider: entra-corporate
+    assurance: { ial: 2, aal: 2, fal: 2 }   # NIST SP 800-63
+    regulatedCategories: [phi]
+    ownerEmail: dana.sponsor@example.test
+    reviewBy: 2027-06-30
+    status: live
+
+  - id: member
+    name: Health plan member
+    audience: external
+    identityProvider: keycloak-external
+    assurance: { ial: 2, aal: 2, fal: 2 }
+    regulatedCategories: [phi]
+    ownerEmail: dana.sponsor@example.test
+    reviewBy: 2027-06-30
+    status: live

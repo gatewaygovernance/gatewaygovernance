@@ -1,0 +1,21 @@
+title: MCP guardrail prompt-injection block
+id: 6f1e2a40-4c55-4f0e-9a51-7f6b0c1d0006
+status: experimental
+description: A tool result was blocked for prompt injection (DET-006, GR-I02).
+author: Registry.DetectionOwner
+references:
+  - docs/runbooks/incident-regulated-data.md
+logsource:
+  product: mcp-platform
+  service: audit
+detection:
+  selection:
+    EventType: guardrail.decision
+    Decision: blocked
+    Reason|contains: prompt-injection/
+  condition: selection
+fields: [AgentId, ServerKey, Tool, TraceId]
+falsepositives:
+  - Documentation tools that quote injection examples
+level: high
+tags: [attack.initial_access]

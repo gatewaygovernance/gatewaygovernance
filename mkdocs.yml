@@ -1,0 +1,144 @@
+# Documentation site (docs/contributing/documentation.md): MkDocs Material over docs/, with the OpenAPI references
+# rendered by Redocly into docs/api/reference at build time (.github/workflows/docs.yml).
+site_name: GatewayGovernance
+site_description: Governed, auditable AI agents - gateways, registry, guardrails and observability.
+site_url: https://gatewaygovernance.github.io/gatewaygovernance/
+repo_url: https://github.com/gatewaygovernance/gatewaygovernance
+repo_name: gatewaygovernance/gatewaygovernance
+edit_uri: edit/main/docs/
+copyright: Copyright 2026 Bryan Ray. GatewayGovernance Source-Available License 1.0.
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: { icon: material/brightness-7, name: Dark mode }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: { icon: material/brightness-4, name: Light mode }
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist: { custom_checkbox: true }
+  - pymdownx.superfences:
+      custom_fences:
+        - { name: mermaid, class: mermaid, format: !!python/name:pymdownx.superfences.fence_code_format }
+
+plugins:
+  - search
+
+# Many pages link to files outside docs/ (config, deploy, src); those links resolve on GitHub, not in the site.
+validation:
+  links:
+    not_found: info
+    unrecognized_links: info
+    anchors: warn
+
+exclude_docs: |
+  evidence/*.json
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Architecture: getting-started/architecture.md
+      - Local development: getting-started/local-development.md
+  - Deploy:
+      - Azure infrastructure: deploy/azure.md
+      - Cluster install: deploy/cluster-install.md
+      - Live test plan: deploy/live-test.md
+      - Partial deployments: deploy/partial.md
+      - Standalone MCP gateway: operations/standalone-gateway.md
+      - AWS: deploy/aws.md
+      - Migration playbook: migration/playbook.md
+  - API reference:
+      - Overview: api/README.md
+      - MCP gateway: api/mcp-gateway.md
+      - LLM gateway: api/llm-gateway.md
+      - Registry: api/registry.md
+      - Control plane: api/control-plane.md
+      - Guardrail: api/guardrail.md
+      - Error contract: api/error-contract.md
+      - Audit schema: api/audit-schema.md
+  - Operations:
+      - Stack health: operations/stack-health.md
+      - In-cluster transport: operations/in-cluster-transport.md
+      - Supply chain: operations/supply-chain.md
+      - Credential inventory: operations/credential-inventory.md
+      - Credential lifetimes: operations/credential-lifetimes.md
+      - Disaster recovery: operations/disaster-recovery.md
+      - Evaluation runbook: evaluation/runbook.md
+  - Runbooks:
+      - Index: runbooks/README.md
+      - "Agent Lifecycle: Retirement, Departed Sponsors, Recertification (ADR-0012)": runbooks/agent-lifecycle.md
+      - "Audit Pipeline Outage": runbooks/audit-pipeline-outage.md
+      - "Break-Glass (Emergency Access)": runbooks/break-glass.md
+      - "Policy Cache Flush": runbooks/cache-flush.md
+      - "Denying or Suspending an Agent (EP-01) and Global Deny-All": runbooks/ep01-deny.md
+      - "Gateway Restart and Error Rate": runbooks/gateway-restart.md
+      - "GitOps Drift or Sync Failure": runbooks/gitops-drift.md
+      - "Identity Provider Outage": runbooks/idp-outage.md
+      - "Incident: Compromised Agent Identity (TD-03)": runbooks/incident-compromised-identity.md
+      - "Incident: Regulated-Data Event (TD-03)": runbooks/incident-regulated-data.md
+      - "Incident: Upstream or Model Outage (TD-03)": runbooks/incident-upstream-outage.md
+      - "Incident: Wrong Answer to an External User (TD-03)": runbooks/incident-wrong-answer.md
+      - "Inspection Block Spike": runbooks/inspection-blocks.md
+      - "Latency Above Budget": runbooks/latency.md
+      - "LLM Gateway: Provider Outage, Budget Exhaustion and Model-Traffic Detections (TD-03, ADR-0017)": runbooks/llm-gateway.md
+      - "Control Plane: Ingestion, Drift and Budget Alerts, Access, Replay and Retention (CP-O03, ADR-0023)": runbooks/observability.md
+      - "Compliance Profile Change and Vendor Agreement Expiry": runbooks/profile-change.md
+      - "Registry Unreachable or Change Propagation Lagging": runbooks/registry-failover.md
+      - "MCP Server Registration, Manifest Mismatch, Circuit Open, Attestation Expiry": runbooks/server-registration.md
+  - Security:
+      - November 2026 audit: security/audit-2026-11.md
+      - Penetration test scope: security/pentest-scope.md
+      - Specification watch: spec-watch.md
+      - "Evidence: MCP gateway latency": evidence/MG-N01-latency.md
+      - "Evidence: LLM gateway latency": evidence/LG-N01-latency.md
+  - Decisions:
+      - "ADR-0001: Target .NET 10 LTS": adr/0001-dotnet-10-lts.md
+      - "ADR-0002: Credential Forwarding: Token Exchange Target, Passthrough + mTLS Fallback": adr/0002-token-forwarding-and-mtls.md
+      - "ADR-0003: Registration-First Sequencing (Phase 0A / 0B Split)": adr/0003-registration-first-sequencing.md
+      - "ADR-0004: Registry Is a First-Party System of Record (Closes D2)": adr/0004-registry-system-of-record.md
+      - "ADR-0005: Compliance Profiles (Industry-Agnostic Control Model)": adr/0005-compliance-profiles.md
+      - "ADR-0006: Audit Is a Control: Payload-Free Events, Fail-Closed Sink, Write-Once Archive": adr/0006-audit-pipeline.md
+      - "ADR-0007: Tool Composition: Isolated Backend Sessions, In-Band Manifest Verification": adr/0007-tool-composition.md
+      - "ADR-0008: Migration Shadow Mode and Closing the Direct Path": adr/0008-migration-shadow-mode.md
+      - "ADR-0009: Adopting MCP 2026-07-28 (Stateless Protocol) Alongside Session-Based Revisions": adr/0009-mcp-2026-07-28.md
+      - "ADR-0010: Governing Prompts and Resources Like Tools": adr/0010-prompt-and-resource-governance.md
+      - "ADR-0011: Control Configuration Model for a Modular Stack": adr/0011-control-configuration.md
+      - "ADR-0012: Agent Identity, Personas and Risk Tiers": adr/0012-identity-personas-and-risk-tiers.md
+      - "ADR-0013: Catalog and Connector Conformance": adr/0013-catalog-conformance.md
+      - "ADR-0014: Gateway Telemetry in the Control-Plane Schema": adr/0014-gateway-telemetry.md
+      - "ADR-0015: Guardrail Component": adr/0015-guardrail-component.md
+      - "ADR-0016: Registry Prerequisites for the LLM Gateway and Agent Runtime": adr/0016-registry-prerequisites-llm-gateway.md
+      - "ADR-0017: LLM Gateway": adr/0017-llm-gateway.md
+      - "ADR-0018: Logging and Audit Completeness": adr/0018-logging-and-audit-completeness.md
+      - "ADR-0019: Content Safety on Answers": adr/0019-content-safety.md
+      - "ADR-0020: MCP Server SDK and Connector Scaffold": adr/0020-mcp-server-sdk.md
+      - "ADR-0021: Agent SDK and Reference Agent": adr/0021-agent-sdk.md
+      - "ADR-0022: Evaluation Harness and Release Gate": adr/0022-evaluation-harness.md
+      - "ADR-0023: Agent Observability Backend and Control Plane": adr/0023-observability-control-plane.md
+      - "ADR-0024: Agent Identity Templates and the Identity Boundary": adr/0024-agent-identity-templates.md
+      - "ADR-0025: Secret Access Correlated to Agent and Trace": adr/0025-secret-access-correlation.md
+      - "ADR-0026: Azure Reference Deployment, Private and Passwordless": adr/0026-azure-reference-deployment.md
+      - "ADR-0027: Stack Health, Continuous Vulnerability Scanning": adr/0027-stack-health-scanning.md
+      - "ADR-0028: OCSF for the SIEM Stream": adr/0028-ocsf-siem-format.md
+  - Contributing:
+      - Contributing: contributing/README.md
+      - Documentation: contributing/documentation.md

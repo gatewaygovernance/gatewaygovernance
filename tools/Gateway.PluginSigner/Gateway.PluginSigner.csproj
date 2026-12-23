@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Release-pipeline tool: creates plugin signing keys and signs identity-provider plugin assemblies (plan item 3.12). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Gateway.PluginSigner</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Gateway\Gateway.Identity\Gateway.Identity.csproj" />
+  </ItemGroup>
+</Project>

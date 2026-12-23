@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- The connector: tools and upstream clients only. Security primitives come from McpServer.Sdk (MS-F10). -->
+  <PropertyGroup>
+    <RootNamespace>ClaimsStatusConnector</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(SdkFromSource)' == 'true'">
+    <ProjectReference Include="$(PlatformSdkSource)McpServer.Sdk/McpServer.Sdk.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SdkFromSource)' != 'true'">
+    <PackageReference Include="McpServer.Sdk" />
+  </ItemGroup>
+</Project>

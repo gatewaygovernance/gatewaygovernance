@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "namePrefix": { "value": "mcpprod" },
+    "retentionYears": { "value": 6 },
+    "senderPrincipalIds": { "value": ["<gateway-managed-identity-object-id>", "<registry-managed-identity-object-id>"] },
+    "viewerPrincipalIds": { "value": ["<registry-managed-identity-object-id>"] }
+  },
+  "metadata": {
+    "activeComplianceProfiles": ["hipaa"],
+    "note": "retentionYears must be at least the composed retention of activeComplianceProfiles (checked by AuditInfrastructureTests)."
+  }
+}

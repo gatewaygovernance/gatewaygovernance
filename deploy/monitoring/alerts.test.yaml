@@ -1,0 +1,167 @@
+# Unit tests for alerts.yaml (plan item 6.7: "alert test fires each rule"). Run:
+#   docker run --rm -v "$PWD/deploy/monitoring:/w" --entrypoint promtool prom/prometheus test rules /w/alerts.test.yaml
+rule_files: [alerts.yaml]
+evaluation_interval: 1m
+
+tests:
+  - interval: 1m
+    input_series:
+      - { series: 'mcp_gateway_request_duration_milliseconds_bucket{le="50"}', values: '0+10x30' }
+      - { series: 'mcp_gateway_request_duration_milliseconds_bucket{le="100"}', values: '0+100x30' }
+      - { series: 'mcp_gateway_request_duration_milliseconds_bucket{le="+Inf"}', values: '0+100x30' }
+      - { series: 'mcp_gateway_decisions_total{decision="error"}', values: '0+5x30' }
+      - { series: 'mcp_gateway_decisions_total{decision="allow"}', values: '0+95x30' }
+      - { series: 'kube_deployment_status_replicas_available{deployment="mcp-gateway"}', values: '2x30' }
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: GatewayLatencyP99High
+        exp_alerts:
+          - exp_labels: { severity: page, requirement: MG-N01 }
+            exp_annotations: { summary: "Gateway p99 latency is 99.44 ms (budget 50 ms).", runbook: docs/runbooks/latency.md }
+      - eval_time: 20m
+        alertname: GatewayErrorRateHigh
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations: { summary: "5% of gateway requests end in error.", runbook: docs/runbooks/gateway-restart.md }
+      - eval_time: 10m
+        alertname: GatewayReplicasBelowMinimum
+        exp_alerts:
+          - exp_labels: { severity: page, requirement: MG-O01, deployment: mcp-gateway }
+            exp_annotations: { summary: "Only 2 gateway replicas are available (minimum 3).", runbook: docs/runbooks/gateway-restart.md }
+
+  - interval: 1m
+    input_series:
+      - { series: 'mcp_gateway_policy_lookups_total{source="stale"}', values: '0+1x40' }
+      - { series: 'mcp_gateway_policy_lookups_total{source="registry"}', values: '0+60x40' }
+      - { series: 'mcp_gateway_policy_lookups_total{source="l1"}', values: '0+39x40' }
+      - { series: 'platform_audit_backlog{sink="Audit"}', values: '6000x40' }
+      - { series: 'mcp_gateway_decisions_total{reason="audit_unavailable"}', values: '0+10x40' }
+      - { series: 'mcp_gateway_backend_circuits_opened_total', values: '0 0 1 1 1 1 1 1' }
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: RegistryUnreachable
+        exp_alerts:
+          - exp_labels: { severity: page, requirement: RG-N01 }
+            exp_annotations: { summary: "Gateways are serving stale policy or failing closed because the registry is unreachable.", runbook: docs/runbooks/registry-failover.md }
+      - eval_time: 30m
+        alertname: PolicyCacheMissSpike
+        exp_alerts:
+          - exp_labels: { severity: warn }
+            exp_annotations: { summary: "Over half of policy lookups go to the registry (cache flushes, churn, or Redis trouble).", runbook: docs/runbooks/cache-flush.md }
+      - eval_time: 5m
+        alertname: AuditBacklogHigh
+        exp_alerts:
+          - exp_labels: { severity: page, requirement: MG-07 }
+            exp_annotations: { summary: "Audit backlog is 6000 events; gateways fail closed at the threshold.", runbook: docs/runbooks/audit-pipeline-outage.md }
+      - eval_time: 5m
+        alertname: AuditFailingClosed
+        exp_alerts:
+          - exp_labels: { severity: page, requirement: MG-07 }
+            exp_annotations: { summary: "Gateways are refusing traffic because the audit pipeline is down.", runbook: docs/runbooks/audit-pipeline-outage.md }
+      - eval_time: 5m
+        alertname: BackendCircuitOpened
+        exp_alerts:
+          - exp_labels: { severity: warn }
+            exp_annotations: { summary: "A backend MCP server failed repeatedly; its tools fail fast while the circuit is open.", runbook: docs/runbooks/server-registration.md }
+
+  - interval: 1m
+    input_series:
+      - { series: 'mcp_gateway_enforcement_changes_total{level="denied"}', values: '0 0 1 1 1 1' }
+      - { series: 'mcp_gateway_inspection_outcomes_total{outcome="blocked"}', values: '0+10x30' }
+      - { series: 'mcp_gateway_inspection_outcomes_total{outcome="passed"}', values: '0+90x30' }
+      - { series: 'mcp_gateway_manifest_verdicts_total{status="mismatch"}', values: '0 0 1 1 1 1' }
+      - { series: 'registry_break_glass_active', values: '1x10' }
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: EnforcementDenyActivated
+        exp_alerts:
+          - exp_labels: { severity: page, requirement: EP-01, level: denied }
+            exp_annotations: { summary: "An agent was denied or suspended, or global deny-all was switched on (denied).", runbook: docs/runbooks/ep01-deny.md }
+      - eval_time: 25m
+        alertname: InspectionBlockSpike
+        exp_alerts:
+          - exp_labels: { severity: page, requirement: MG-06 }
+            exp_annotations: { summary: "10% of tool results are being blocked by inspection.", runbook: docs/runbooks/inspection-blocks.md }
+      - eval_time: 4m
+        alertname: ToolManifestMismatch
+        exp_alerts:
+          - exp_labels: { severity: page, requirement: C7, status: mismatch }
+            exp_annotations: { summary: "A server advertises a tool differently from its pinned manifest (possible rug pull); the tool is withheld.", runbook: docs/runbooks/server-registration.md }
+      - eval_time: 5m
+        alertname: BreakGlassActive
+        exp_alerts:
+          - exp_labels: { severity: info }
+            exp_annotations: { summary: "1 break-glass grant(s) in force; post-incident review required.", runbook: docs/runbooks/break-glass.md }
+
+  - interval: 1m
+    input_series:
+      - { series: 'registry_agreements_expiring', values: '2x90' }
+      - { series: 'registry_attestations_expiring', values: '3x90' }
+      - { series: 'registry_outbox_pending', values: '150x90' }
+      - { series: 'registry_audit_export_lag', values: '2000x90' }
+    alert_rule_test:
+      - eval_time: 70m
+        alertname: VendorAgreementsExpiring
+        exp_alerts:
+          - exp_labels: { severity: warn, requirement: RG-01 }
+            exp_annotations: { summary: "2 vendor agreement(s) expire within 30 days; agents depending on them will lose approval.", runbook: docs/runbooks/profile-change.md }
+      - eval_time: 70m
+        alertname: AttestationsExpiring
+        exp_alerts:
+          - exp_labels: { severity: warn, requirement: RG-01 }
+            exp_annotations: { summary: "3 agent attestation(s) expire within 30 days.", runbook: docs/runbooks/server-registration.md }
+      - eval_time: 15m
+        alertname: ChangePropagationLag
+        exp_alerts:
+          - exp_labels: { severity: page, requirement: RG-N02 }
+            exp_annotations: { summary: "150 registry change events are waiting to be published; gateways may enforce stale contracts.", runbook: docs/runbooks/registry-failover.md }
+      - eval_time: 20m
+        alertname: AuditExportLag
+        exp_alerts:
+          - exp_labels: { severity: warn, requirement: RG-04 }
+            exp_annotations: { summary: "2000 registry audit entries are not yet in the write-once archive.", runbook: docs/runbooks/audit-pipeline-outage.md }
+
+  # ADR-0012 lifecycle backlog and AU-I01 source inactivity.
+  - interval: 1m
+    input_series:
+      - { series: 'registry_lifecycle_revocations_pending', values: '2x1700' }
+      - { series: 'registry_lifecycle_lapsed_active', values: '1x1700' }
+      - { series: 'registry_audit_export_lag', values: '500x1700' }
+      - { series: 'registry_reconciliation_age_seconds', values: '9000x1700' }
+      - { series: 'mcp_gateway_decisions_total{job="mcp-gateway"}', values: '0+100x1700' }
+      - { series: 'platform_audit_events_delivered_total{job="mcp-gateway",sink="Audit"}', values: '50x1700' }
+      - { series: 'llm_gateway_requests_total{job="llm-gateway"}', values: '0+100x1700' }
+      - { series: 'registry_directory_events_received_total', values: '0+5x60 300x1700' }
+    alert_rule_test:
+      - eval_time: 26h
+        alertname: LifecycleRevocationsPending
+        exp_alerts:
+          - exp_labels: { severity: warn, requirement: LC-02 }
+            exp_annotations: { summary: "2 credential revocation(s) for retired or departed-sponsor agents await their owner's confirmation.", runbook: docs/runbooks/agent-lifecycle.md }
+      - eval_time: 2h
+        alertname: LifecycleSweepStalled
+        exp_alerts:
+          - exp_labels: { severity: page, requirement: LC-04 }
+            exp_annotations: { summary: "1 active agent(s) are past expiry or recertification; the lifecycle sweep is not running.", runbook: docs/runbooks/agent-lifecycle.md }
+      - eval_time: 1h
+        alertname: AuditSourceSilent
+        exp_alerts:
+          - exp_labels: { severity: page, requirement: AU-I01, job: mcp-gateway }
+            exp_annotations: { summary: "mcp-gateway is serving requests but has delivered no audit events for 15 minutes.", runbook: docs/runbooks/audit-pipeline-outage.md }
+          - exp_labels: { severity: page, requirement: AU-I01, job: llm-gateway }
+            exp_annotations: { summary: "llm-gateway is serving requests but has delivered no audit events for 15 minutes.", runbook: docs/runbooks/audit-pipeline-outage.md }
+      - eval_time: 27h
+        alertname: DirectoryEventsSilent
+        exp_alerts:
+          - exp_labels: { severity: warn, requirement: AU-I01 }
+            exp_annotations: { summary: "No directory audit events reached the registry in 24 hours; out-of-band principal changes are found only at the next scheduled reconciliation.", runbook: docs/runbooks/gitops-drift.md }
+      - eval_time: 2h
+        alertname: RegistryAuditExportStalled
+        exp_alerts:
+          - exp_labels: { severity: warn, requirement: AU-I01 }
+            exp_annotations: { summary: "The registry audit export has not reduced its lag (500) in 30 minutes.", runbook: docs/runbooks/audit-pipeline-outage.md }
+      - eval_time: 2h
+        alertname: ReconciliationStale
+        exp_alerts:
+          - exp_labels: { severity: warn, requirement: AU-I01 }
+            exp_annotations: { summary: "No reconciliation run in the last 2 hours; directory and gateway drift is not being detected.", runbook: docs/runbooks/gitops-drift.md }

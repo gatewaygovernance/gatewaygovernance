@@ -1,0 +1,17 @@
+<Project>
+  <!-- Connector build settings (ADR-0020). Inside the GatewayGovernance repository the SDK is built from source;
+       anywhere else it comes from the McpServer.Sdk package. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn Condition="$(MSBuildProjectName.EndsWith('Tests'))">$(NoWarn);CS1591</NoWarn>
+    <PlatformSdkSource>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'src', 'McpServer'))</PlatformSdkSource>
+    <SdkFromSource Condition="Exists('$(PlatformSdkSource)McpServer.Sdk/McpServer.Sdk.csproj')">true</SdkFromSource>
+  </PropertyGroup>
+</Project>
