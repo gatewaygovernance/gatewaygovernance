@@ -58,7 +58,7 @@ public sealed record ToolDescriptor(
 /// <summary>
 /// The connector's governed tools, built once at startup from the tool types registered with
 /// <c>WithGovernedTools</c>. Building fails, and the connector does not start, when any tool lacks governance, an output
-/// schema or a valid projection or identifier rule (MS-03, MS-10 "build fails on any tool missing scope or limit
+/// schema or a valid projection or identifier rule (tool-metadata, MS-10 "build fails on any tool missing scope or limit
 /// metadata", GR-07).
 /// </summary>
 public sealed class ToolCatalog

@@ -20,7 +20,7 @@ namespace Gateway.Routing.Handlers;
 /// </summary>
 /// <param name="manifests">Manifest verifier.</param>
 /// <param name="options">Gateway options (list caching).</param>
-/// <param name="controls">The gateway's controls (MG-02 mode and shadow periods).</param>
+/// <param name="controls">The gateway's controls (contract-authorization mode and shadow periods).</param>
 /// <param name="clock">Time source.</param>
 public sealed class ToolsListHandler(ManifestVerifier manifests, IOptions<GatewayOptions> options, IControls controls, TimeProvider clock) : IMcpMethodHandler
 {

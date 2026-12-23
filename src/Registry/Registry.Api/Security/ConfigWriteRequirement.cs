@@ -11,11 +11,11 @@ namespace Registry.Api.Security;
 public sealed class ConfigWriteRequirement : IAuthorizationRequirement;
 
 /// <summary>
-/// Allows only the GitOps pipeline principal to write configuration while MG-08 is enforced (the default: "no console
+/// Allows only the GitOps pipeline principal to write configuration while pipeline-only-config is enforced (the default: "no console
 /// edits"). In audit mode editors and administrators may write too, with a warning and an <c>X-Control-Audit</c>
 /// response header; when off, they may write silently.
 /// </summary>
-/// <param name="controls">The registry's controls (MG-08 mode).</param>
+/// <param name="controls">The registry's controls (pipeline-only-config mode).</param>
 /// <param name="logger">Logger.</param>
 public sealed class ConfigWriteHandler(IControls controls, ILogger<ConfigWriteHandler> logger) : AuthorizationHandler<ConfigWriteRequirement>
 {
@@ -36,7 +36,7 @@ public sealed class ConfigWriteHandler(IControls controls, ILogger<ConfigWriteHa
         }
         else if (person && mode == ControlMode.Audit)
         {
-            logger.LogWarning("Audit: {Actor} changed configuration outside the pipeline (MG-08 in audit mode).", user.ActorId());
+            logger.LogWarning("Audit: {Actor} changed configuration outside the pipeline (pipeline-only-config in audit mode).", user.ActorId());
             RegistryControlAudit.Record(context.Resource as HttpContext, RegistryControls.PipelineOnlyConfig, "pipeline_required");
             context.Succeed(requirement);
         }

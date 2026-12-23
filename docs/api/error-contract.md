@@ -24,12 +24,12 @@ Keep this file in step with `GatewayReasonClasses.cs`. A unit test fails if any 
 | `issuer_not_trusted` | The token issuer is not trusted for the presented role. |
 | `token_replayed` | A token was replayed: a single-use assertion presented twice, or a token bound to a different agent. |
 | `persona_unknown` | The subject's persona claim is not a recognized persona. |
-| `scope_insufficient` | The token does not carry every scope its issuer is required to grant for the gateway (EB-02). |
-| `token_claims_sensitive` | A token claim carries sensitive data, which tokens must never convey (HI-05). |
-| `assurance_insufficient` | The subject authenticated below the AAL or IAL its persona requires (AS-01). |
-| `persona_provider_mismatch` | The subject token comes from an identity provider other than its persona's (AS-01). |
-| `session_limit_exceeded` | The MCP session, or the person's authentication, is older than the agent's tier allows (PL-10). Re-initialize or re-authenticate. |
-| `human_approval_required` | A call to a writing tool lacks a valid, unused approval token from the person (PL-09). `data.authorizationDetails` lists the RFC 9396 entry to obtain from the person's identity provider and send in `X-Approval-Token`. |
+| `scope_insufficient` | The token does not carry every scope its issuer is required to grant for the gateway (token-scopes). |
+| `token_claims_sensitive` | A token claim carries sensitive data, which tokens must never convey (token-claim-screening). |
+| `assurance_insufficient` | The subject authenticated below the AAL or IAL its persona requires (persona-assurance). |
+| `persona_provider_mismatch` | The subject token comes from an identity provider other than its persona's (persona-assurance). |
+| `session_limit_exceeded` | The MCP session, or the person's authentication, is older than the agent's tier allows (session-limit). Re-initialize or re-authenticate. |
+| `human_approval_required` | A call to a writing tool lacks a valid, unused approval token from the person (write-approval). `data.authorizationDetails` lists the RFC 9396 entry to obtain from the person's identity provider and send in `X-Approval-Token`. |
 | `session_unknown` | Session id unknown or expired. |
 | `session_mismatch` | Session presented with a different agent identity or environment. |
 | `session_required` | Request without a session id after initialization. |

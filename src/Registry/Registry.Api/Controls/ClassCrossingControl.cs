@@ -5,7 +5,7 @@ using Registry.Domain.Common;
 namespace Registry.Api.Controls;
 
 /// <summary>
-/// Applies ID-06, the class-crossing guard, per agent: <c>enforce</c> refuses, <c>audit</c> accepts and records the
+/// Applies class-limits, the class-crossing guard, per agent: <c>enforce</c> refuses, <c>audit</c> accepts and records the
 /// would-be refusal, <c>off</c> accepts silently.
 /// </summary>
 /// <param name="controls">The registry's controls.</param>
@@ -26,7 +26,7 @@ public sealed class ClassCrossingControl(IControls controls, ILogger<ClassCrossi
         if (mode == ControlMode.Enforce) DomainRuleException.ThrowIfAny(violations);
         if (mode != ControlMode.Audit) return;
 
-        logger.LogWarning("Audit: enterprise agent {ExternalKey} crosses its class (ID-06 in audit mode): {Violations}.", externalKey, string.Join("; ", violations.Select(v => v.Code)));
+        logger.LogWarning("Audit: enterprise agent {ExternalKey} crosses its class (class-limits in audit mode): {Violations}.", externalKey, string.Join("; ", violations.Select(v => v.Code)));
         RegistryControlAudit.Record(http.HttpContext, RegistryControls.ClassCrossing, "class_crossing");
     }
 }

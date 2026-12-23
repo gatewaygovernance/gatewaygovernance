@@ -41,7 +41,7 @@ public sealed class ProviderHarness
     /// Builds a registry from a configuration root under the given gateway controls.
     /// </summary>
     /// <param name="configuration">Configuration containing <c>IdentityProviders</c>.</param>
-    /// <param name="controls">Gateway controls (EB-02 modes), or <c>null</c> for the deprecated per-provider flag.</param>
+    /// <param name="controls">Gateway controls (token-scopes modes), or <c>null</c> for the deprecated per-provider flag.</param>
     /// <param name="extraTypes">Additional provider types (plugins).</param>
     /// <returns>The registry.</returns>
     public IdentityProviderRegistry Build(IConfiguration configuration, IControls? controls, params IIdentityProviderType[] extraTypes) =>

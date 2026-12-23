@@ -17,7 +17,7 @@ ports:
 probePort: mcp
 
 # The MCP endpoint is reached through the ingress / Kong; the admin plane is a separate ClusterIP service on its own
-# port, reachable only from the operations network (SP-07).
+# port, reachable only from the operations network (admin-mfa).
 services:
   - { suffix: "", port: 8080, targetPort: mcp }
   - { suffix: "-admin", port: 8081, targetPort: admin }
@@ -30,7 +30,7 @@ env:
   Backend__ClientCertificatePath: /mnt/secrets/backend-client.pfx
   Messaging__Provider: ServiceBus
   Audit__Transport: EventHubs
-  ASPNETCORE_HTTP_PORTS: "8080;8081"   # both listeners; admin endpoints answer only on 8081 (SP-07)
+  ASPNETCORE_HTTP_PORTS: "8080;8081"   # both listeners; admin endpoints answer only on 8081 (admin-mfa)
   Admin__Port: "8081"
   Telemetry__SampleRatio: "0.2"   # ADR-0014: data-access, denied and failed calls are always kept
   ConfigDirectory: /config/idp

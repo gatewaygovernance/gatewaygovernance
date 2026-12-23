@@ -6,7 +6,7 @@ using Gateway.TestSupport;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// Session binding (MG-10) and agent-level policy checks (registration, environment, lifecycle, registry outage).
+/// Session binding (session-binding) and agent-level policy checks (registration, environment, lifecycle, registry outage).
 /// </summary>
 public sealed class SessionAndPolicyTests : GatewayTestBase
 {

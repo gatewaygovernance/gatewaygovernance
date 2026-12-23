@@ -134,7 +134,7 @@ public sealed class ChatCompletionTests
         Assert.Empty(gateway.Models.Received);
     }
 
-    /// <summary>PL-02: a high-tier agent must use workload identity; its workload token works.</summary>
+    /// <summary>workload-identity: a high-tier agent must use workload identity; its workload token works.</summary>
     [Fact]
     public async Task HighTierAgents_MustUseWorkloadIdentity()
     {
@@ -156,7 +156,7 @@ public sealed class ChatCompletionTests
         Assert.Null(audit.CredentialId);
     }
 
-    /// <summary>AS-01: the subject must authenticate at the persona's AAL; MFA meets AAL2.</summary>
+    /// <summary>persona-assurance: the subject must authenticate at the persona's AAL; MFA meets AAL2.</summary>
     [Fact]
     public async Task Subject_MustMeetPersonaAssurance()
     {
@@ -178,7 +178,7 @@ public sealed class ChatCompletionTests
     [Fact]
     public async Task PersonaCeiling_LimitsThatPersonaOnly()
     {
-        using var gateway = new LlmGatewayFactory(controls: "controls:\n  PL-03:\n    settings:\n      personas:\n        clinician: { requestsPerMinute: 1 }\n");
+        using var gateway = new LlmGatewayFactory(controls: "controls:\n  rate-limits:\n    settings:\n      personas:\n        clinician: { requestsPerMinute: 1 }\n");
         var agent = LlmTestAgents.Agent("spn-persona-ceiling");
         gateway.Registry.Register(agent, [LlmTestAgents.ChatModel], Key);
         var client = gateway.CreateClient();
@@ -192,7 +192,7 @@ public sealed class ChatCompletionTests
         Assert.Equal(HttpStatusCode.OK, (await client.SendAsync("/v1/chat/completions", workload, LlmTestAgents.Chat())).StatusCode);
     }
 
-    /// <summary>PL-10: a person who authenticated longer ago than the agent's tier allows is refused.</summary>
+    /// <summary>session-limit: a person who authenticated longer ago than the agent's tier allows is refused.</summary>
     [Fact]
     public async Task StaleAuthentication_IsRefused()
     {

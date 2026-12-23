@@ -30,7 +30,7 @@ internal sealed class ServerDocument
     /// <summary>SDK, scaffold and protocol (ADR-0013).</summary>
     public StackDocument? Stack { get; set; }
 
-    /// <summary>Compact JWS over the manifest digest (MG-F08), from the build pipeline.</summary>
+    /// <summary>Compact JWS over the manifest digest (manifest-signature), from the build pipeline.</summary>
     public string? ManifestSignature { get; set; }
 
     /// <summary>Runbook link (MS-O02).</summary>
@@ -155,7 +155,7 @@ internal sealed class ToolDocument
     /// <summary>Output schema as JSON text.</summary>
     public string? OutputSchema { get; set; }
 
-    /// <summary>Data classes; <c>null</c> when the file omits them, which MS-03 refuses.</summary>
+    /// <summary>Data classes; <c>null</c> when the file omits them, which tool-metadata refuses.</summary>
     public List<string>? DataClasses { get; set; }
 
     /// <summary>Minimum exchange scope.</summary>

@@ -34,7 +34,7 @@ namespace Gateway.Routing.Manifests;
 /// <param name="verdicts">Shared verdict store.</param>
 /// <param name="transport">Integration event transport.</param>
 /// <param name="options">Backend options.</param>
-/// <param name="controls">The gateway's controls (PL-01 mode per server).</param>
+/// <param name="controls">The gateway's controls (manifest-pinning mode per server).</param>
 /// <param name="clock">Time source.</param>
 /// <param name="logger">Logger.</param>
 public sealed class ManifestVerifier(
@@ -114,7 +114,7 @@ public sealed class ManifestVerifier(
     /// Lists the server's capabilities of a kind, compares each catalog entry's manifest, stores and reports the verdicts.
     /// </summary>
     /// <summary>
-    /// Returns the PL-01 mode for a server.
+    /// Returns the manifest-pinning mode for a server.
     /// </summary>
     private ControlMode Mode(CatalogServerDto server) => controls.ModeFor(GatewayControls.ManifestPinning, ControlTarget.Server(server.Key));
 

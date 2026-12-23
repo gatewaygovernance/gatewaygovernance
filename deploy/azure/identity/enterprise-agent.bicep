@@ -1,4 +1,4 @@
-// The enterprise agent identity template (ADR-0024, ID-03, ID-04): created by the low-code path (ID-F03), it
+// The enterprise agent identity template (ADR-0024, ID-03, agent-class): created by the low-code path (ID-F03), it
 // federates with the approved low-code platform (AR-F10) for the one agent it runs. Deploy it once per environment
 // with the provisioning service connection, from the registry's enterprise onboarding.
 //

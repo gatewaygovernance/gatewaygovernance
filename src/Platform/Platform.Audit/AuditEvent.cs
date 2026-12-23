@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 namespace Platform.Audit;
 
 /// <summary>
-/// One audit record (MG-07, plan item 4.7), shared by gateways and the registry and written to write-once storage.
+/// One audit record (call-audit, plan item 4.7), shared by gateways and the registry and written to write-once storage.
 /// It describes <i>who</i> did <i>what</i> to <i>which</i> tool or entity and <i>what was decided</i>. It never carries
 /// tool arguments, tool results or tokens: inspection outcomes are counts by finding kind, not content.
 /// </summary>

@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+using Platform.Controls.Catalog;
 
 namespace Registry.Domain.Compliance;
 
@@ -19,10 +19,10 @@ public sealed record TierRequirements(bool RequireHumanApprovalForWrites, int? M
 /// where they raise the gateway's modes and outrank shadow periods.
 /// </summary>
 /// <param name="Tier">Risk tier (1-4).</param>
-/// <param name="Floors">Control id to lowest mode (<c>audit</c> or <c>enforce</c>).</param>
+/// <param name="Floors">Control key to lowest mode (<c>audit</c> or <c>enforce</c>).</param>
 /// <param name="RequireHumanApprovalForWrites">Whether every call to a writing tool needs the person's approval (GV-G07-G10).</param>
 /// <param name="MaxSessionMinutes">Longest an MCP session, or the person's authentication, may last for the agent; <c>null</c> for no limit.</param>
-public sealed partial record TierControls(int Tier, IReadOnlyDictionary<string, string> Floors, bool RequireHumanApprovalForWrites = false, int? MaxSessionMinutes = null)
+public sealed record TierControls(int Tier, IReadOnlyDictionary<string, string> Floors, bool RequireHumanApprovalForWrites = false, int? MaxSessionMinutes = null)
 {
     /// <summary>Shortest session limit a profile may set.</summary>
     public const int MinSessionMinutes = 5;
@@ -49,7 +49,7 @@ public sealed partial record TierControls(int Tier, IReadOnlyDictionary<string, 
     public static string Stricter(string a, string b) => Rank(a) >= Rank(b) ? a : b;
 
     /// <summary>
-    /// Validates one profile's tier controls: tiers 1-4, each once, floors on well-formed control ids at audit or
+    /// Validates one profile's tier controls: tiers 1-4, each once, floors on known controls at audit or
     /// enforce, and no tier looser than a lower tier for any control that tier names.
     /// </summary>
     /// <param name="tiers">The profile's tier controls.</param>
@@ -67,7 +67,7 @@ public sealed partial record TierControls(int Tier, IReadOnlyDictionary<string, 
 
             foreach (var (control, mode) in tier.Floors)
             {
-                if (!ControlIdPattern().IsMatch(control)) errors.Add($"Tier {tier.Tier} floor names '{control}', which is not a control id.");
+                if (!ControlCatalog.IsControl(control)) errors.Add($"Tier {tier.Tier} floor names '{control}', which is not a known control.");
                 if (Rank(mode) < 1) errors.Add($"Tier {tier.Tier} floor for {control} is '{mode}'; a floor is audit or enforce.");
             }
         }
@@ -140,7 +140,4 @@ public sealed partial record TierControls(int Tier, IReadOnlyDictionary<string, 
 
         return result;
     }
-
-    [GeneratedRegex("^[A-Z]{2,3}-[A-Z0-9]{1,4}$")]
-    private static partial Regex ControlIdPattern();
 }

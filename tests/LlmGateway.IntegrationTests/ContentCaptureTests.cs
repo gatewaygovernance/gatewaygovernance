@@ -14,7 +14,7 @@ namespace LlmGateway.IntegrationTests;
 public sealed class ContentCaptureTests
 {
     private const string Key = "mcpk_capture_0123456789";
-    private const string FlagOnly = "controls:\n  PL-04:\n    settings: { mode: flag }\n  PL-05:\n    settings: { mode: flag }\n";
+    private const string FlagOnly = "controls:\n  prompt-inspection:\n    settings: { mode: flag }\n  completion-inspection:\n    settings: { mode: flag }\n";
 
     /// <summary>With every condition met, redacted content is on the span even though inspection only flagged it.</summary>
     [Fact]

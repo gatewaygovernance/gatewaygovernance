@@ -43,7 +43,7 @@ public enum ReplayProtection
 /// <param name="Replay">Replay protection the gateway must apply to this token.</param>
 /// <param name="Scopes">Scopes the token carries, as read by the provider's scope claims (<c>null</c> when not read).</param>
 /// <param name="AuditFindings">Would-be denials of controls in audit mode (<c>{control}:{reason}</c>), recorded on the request.</param>
-/// <param name="Assurance">Assurance levels the token proves (AS-01); <c>null</c> from a provider that does not read them, treated as the minimum.</param>
+/// <param name="Assurance">Assurance levels the token proves (persona-assurance); <c>null</c> from a provider that does not read them, treated as the minimum.</param>
 public sealed record ValidatedIdentity(
     string ProviderId,
     TokenRole Role,

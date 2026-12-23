@@ -9,7 +9,7 @@ using Platform.Policy;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// Emergency access end to end (HIPAA §164.312(a)(2)(ii)) and the registry mirror of gateway enforcement (MG-04).
+/// Emergency access end to end (HIPAA §164.312(a)(2)(ii)) and the registry mirror of gateway enforcement (agent-enforcement-levels).
 /// </summary>
 [Collection(PostgresCollection.Name)]
 public sealed class BreakGlassTests(PostgresFixture postgres) : RegistryTestBase(postgres)

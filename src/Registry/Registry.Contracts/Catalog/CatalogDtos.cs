@@ -76,7 +76,7 @@ public enum ToolInspectionMode
 /// <param name="AttestationStatus">Attestation state.</param>
 /// <param name="InspectionMode">Per-tool inspection mode (stricter than the profile default only).</param>
 /// <param name="DataClassesWritten">Data classes the tool creates or changes (a subset of the data classes).</param>
-/// <param name="Writes">Whether the tool changes state; required while MS-03 is enforced.</param>
+/// <param name="Writes">Whether the tool changes state; required while tool-metadata is enforced.</param>
 /// <param name="Idempotent">Whether repeating a call has no further effect.</param>
 /// <param name="DefaultCallsPerMinute">Rate ceiling when a grant sets none.</param>
 public sealed record ToolDto(
@@ -107,7 +107,7 @@ public sealed record ToolDto(
 /// <param name="Resources">Resources and resource templates.</param>
 /// <param name="InjectedCredential">Credential the gateway injects (gateway-injected forwarding only).</param>
 /// <param name="Stack">SDK, scaffold and protocol the server is built on (ADR-0013).</param>
-/// <param name="ManifestSignature">Compact JWS over the manifest digest from the build pipeline (MG-F08).</param>
+/// <param name="ManifestSignature">Compact JWS over the manifest digest from the build pipeline (manifest-signature).</param>
 /// <param name="RunbookUrl">Runbook link (MS-O02).</param>
 /// <param name="OnCall">On-call rota or contact (MS-O02).</param>
 /// <param name="Egress">Destinations the server may reach (MS-11).</param>
@@ -275,7 +275,7 @@ public sealed record ResourceResponse(
 /// <param name="ManifestHash">Pinned manifest hash.</param>
 /// <param name="InspectionMode">Per-tool inspection mode, if set.</param>
 /// <param name="DataClassesWritten">Data classes the tool creates or changes (a subset of the data classes).</param>
-/// <param name="Writes">Whether the tool changes state; required while MS-03 is enforced.</param>
+/// <param name="Writes">Whether the tool changes state; required while tool-metadata is enforced.</param>
 /// <param name="Idempotent">Whether repeating a call has no further effect.</param>
 /// <param name="DefaultCallsPerMinute">Rate ceiling when a grant sets none.</param>
 public sealed record ToolResponse(
@@ -328,8 +328,8 @@ public sealed record ForwardingExceptionRequest(string Reason, DateTimeOffset Ex
 /// <param name="CreatedAt">Creation time.</param>
 /// <param name="UpdatedAt">Last change time.</param>
 /// <param name="Stack">Declared stack (ADR-0013).</param>
-/// <param name="SignatureKeyId">Trusted key that verified the manifest signature, if any (MG-F08).</param>
-/// <param name="ManifestDigest">Digest of the registered manifest a build pipeline signs (MG-F08).</param>
+/// <param name="SignatureKeyId">Trusted key that verified the manifest signature, if any (manifest-signature).</param>
+/// <param name="ManifestDigest">Digest of the registered manifest a build pipeline signs (manifest-signature).</param>
 /// <param name="RunbookUrl">Runbook link.</param>
 /// <param name="OnCall">On-call rota or contact.</param>
 /// <param name="Egress">Declared egress.</param>

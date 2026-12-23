@@ -10,7 +10,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// Read access to the immutable registry audit trail and its hash-chain verification (<c>/v1/audit</c>, RG-03).
+/// Read access to the immutable registry audit trail and its hash-chain verification (<c>/v1/audit</c>, registry-audit-trail).
 /// Admin only.
 /// </summary>
 public static class AuditEndpoints
@@ -83,7 +83,7 @@ public static class AuditEndpoints
     private static ReconciliationReport Report(ReconciliationRun run) => new(run.Id, run.RunAt, run.Sources.Split(',', StringSplitOptions.RemoveEmptyEntries), run.ReadDrifts());
 
     /// <summary>
-    /// Queries gateway invocation audit events (MG-07: by agent, tool, subject, time range and decision), newest first.
+    /// Queries gateway invocation audit events (call-audit: by agent, tool, subject, time range and decision), newest first.
     /// The query itself is recorded in the registry's chained audit trail before it runs.
     /// </summary>
     /// <param name="db">Registry database context.</param>

@@ -7,7 +7,7 @@ registry's policy API.
 
 | Enforcement (both modes) | Governance (registry only) |
 |---|---|
-| Dual-token identity, scopes (EB-02), token claim screening (HI-05) | Agent registration, approvals and separation of duties |
+| Dual-token identity, scopes (token-scopes), token claim screening (token-claim-screening) | Agent registration, approvals and separation of duties |
 | Deny-by-default grants per persona, rate limits | Lifecycle (draft, approved, active, suspended, retired) |
 | Pinned tool, prompt and resource definitions (rug-pull defence) | Attestation, risk assessment, reconciliation |
 | Inspection, audit, SIEM forwarding, admin plane | Contract history and the hash-chained registry audit trail |

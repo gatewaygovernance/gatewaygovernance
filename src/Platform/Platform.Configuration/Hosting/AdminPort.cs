@@ -8,7 +8,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 namespace Platform.Configuration.Hosting;
 
 /// <summary>
-/// Keeps an admin plane on its own listener (SP-07). Admin endpoints match only requests that arrived on the admin
+/// Keeps an admin plane on its own listener (admin-mfa). Admin endpoints match only requests that arrived on the admin
 /// port's socket (<see cref="ConnectionInfo.LocalPort"/>), never by the client-controlled <c>Host</c> header, so on the
 /// data-plane port they do not exist (404) whatever the request claims. The host must also listen on the admin port
 /// (<c>ASPNETCORE_HTTP_PORTS</c> lists both ports).

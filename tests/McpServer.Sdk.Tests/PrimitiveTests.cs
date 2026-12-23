@@ -25,7 +25,7 @@ public sealed class PrimitiveTests
     /// <summary>A connector without tools.</summary>
     private static readonly ToolCatalog NoTools = new([], []);
 
-    /// <summary>A tool without governance, an explicit name or structured output stops the connector (MS-03, MS-10).</summary>
+    /// <summary>A tool without governance, an explicit name or structured output stops the connector (tool-metadata, MS-10).</summary>
     [Theory]
     [InlineData(nameof(UngovernedTools.NoGovernance), "[ToolGovernance] is required")]
     [InlineData(nameof(UngovernedTools.NoScope), "a required scope is mandatory")]

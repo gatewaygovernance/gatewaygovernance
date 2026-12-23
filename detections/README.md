@@ -32,7 +32,7 @@ holding events that follow [audit-event.v1](../docs/schemas/audit-event.v1.schem
 | `model_not_allowed` | API Activity (6003), denied | Low (High on a spike) | DET-008 |
 | `prompt_blocked` with prompt injection | Detection Finding (2004) | High | DET-009 |
 | `completion_blocked`, or a redacted completion finding | Detection Finding (2004) | High | DET-010 |
-| `data_class_mismatch` (PL-07), `regulated_data_outside_production` (ID-01) | Detection Finding (2004) | High | DET-010 |
+| `data_class_mismatch` (data-model-fit), `regulated_data_outside_production` (nonprod-data) | Detection Finding (2004) | High | DET-010 |
 | Budget at 100 %, or `budget_exhausted` | API Activity (6003), denied | Medium | DET-011 |
 | New `upstreamModel` for a binding, or a high `failedOver` rate | API Activity (6003), other | Medium | DET-012 |
 | Any `audit:` control reason | API Activity (6003) | Informational | Existing control-audit reporting |

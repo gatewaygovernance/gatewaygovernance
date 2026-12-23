@@ -15,7 +15,7 @@ namespace Gateway.RateLimiting;
 public static class GatewayRateLimitingServiceCollectionExtensions
 {
     /// <summary>
-    /// MG-05 rate ceilings, per agent. Audit (or a contract's shadow period, with <c>allowPolicyOverrides</c>) records
+    /// rate-limits, per agent. Audit (or a contract's shadow period, with <c>allowPolicyOverrides</c>) records
     /// a breach without refusing; off skips the ceilings. An EP-01 throttle always applies.
     /// </summary>
     public static ControlDefinition RateLimitControl { get; } = new(GatewayControls.RateLimits, "Agent and capability rate ceilings", SupportsAudit: true, [ControlTargetKinds.Agents])

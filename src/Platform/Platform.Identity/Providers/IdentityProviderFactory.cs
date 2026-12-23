@@ -8,7 +8,7 @@ namespace Platform.Identity.Providers;
 /// <summary>
 /// Builds providers from the <c>IdentityProviders</c> configuration list. Incomplete, insecure, duplicate or
 /// unknown-type entries fail startup rather than being ignored. Every provider is wrapped so its required scopes are
-/// enforced on every token (EB-02), in the mode the controls file sets for that provider.
+/// enforced on every token (token-scopes), in the mode the controls file sets for that provider.
 /// </summary>
 public static class IdentityProviderFactory
 {
@@ -19,7 +19,7 @@ public static class IdentityProviderFactory
     /// <param name="types">Available provider types.</param>
     /// <param name="metadataClient">Creates metadata HTTP clients.</param>
     /// <param name="clock">Time source.</param>
-    /// <param name="controls">The gateway's controls; without them EB-02 is enforced unless <c>AllowUnscopedTokens</c> is set.</param>
+    /// <param name="controls">The gateway's controls; without them token-scopes is enforced unless <c>AllowUnscopedTokens</c> is set.</param>
     /// <returns>The providers.</returns>
     /// <exception cref="InvalidOperationException">On invalid configuration.</exception>
     public static IReadOnlyList<IIdentityProvider> Create(
@@ -40,7 +40,7 @@ public static class IdentityProviderFactory
             if (options.RequiredScopes.Count == 0 && mode() != ControlMode.Off)
             {
                 throw new InvalidOperationException(
-                    $"Identity provider '{options.Id}' must declare RequiredScopes (EB-02), or set EB-02 off for it in the controls file (overrides.providers.{options.Id}).");
+                    $"Identity provider '{options.Id}' must declare RequiredScopes (token-scopes), or set token-scopes off for it in the controls file (overrides.providers.{options.Id}).");
             }
 
             var provider = types.Resolve(options.Type).Create(options, new IdentityProviderBuildContext(entry, metadataClient, clock));

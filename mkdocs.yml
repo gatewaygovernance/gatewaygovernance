@@ -105,6 +105,7 @@ nav:
       - "Registry Unreachable or Change Propagation Lagging": runbooks/registry-failover.md
       - "MCP Server Registration, Manifest Mismatch, Circuit Open, Attestation Expiry": runbooks/server-registration.md
   - Security:
+      - Control mapping: security/control-mapping.md
       - November 2026 audit: security/audit-2026-11.md
       - Penetration test scope: security/pentest-scope.md
       - Specification watch: spec-watch.md
@@ -139,6 +140,7 @@ nav:
       - "ADR-0026: Azure Reference Deployment, Private and Passwordless": adr/0026-azure-reference-deployment.md
       - "ADR-0027: Stack Health, Continuous Vulnerability Scanning": adr/0027-stack-health-scanning.md
       - "ADR-0028: OCSF for the SIEM Stream": adr/0028-ocsf-siem-format.md
+      - "ADR-0029: Descriptive Control Keys with NIST References": adr/0029-control-keys.md
   - Contributing:
       - Contributing: contributing/README.md
       - Documentation: contributing/documentation.md

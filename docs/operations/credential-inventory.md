@@ -1,4 +1,4 @@
-# Credential Inventory and Self-Protection (MG-09, EB-06, SP-07)
+# Credential Inventory and Self-Protection (credential-protection, EB-06, admin-mfa)
 
 Plan item 6.11. Every credential the platform uses is listed here with its type, store, rotation and owner. Token lifetimes, revocation and residual windows per credential type are in [credential-lifetimes.md](credential-lifetimes.md) (ID-05). The default is managed identity, with no secret at all. A secret is used only where the counterpart cannot accept Entra tokens.
 

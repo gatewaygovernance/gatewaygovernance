@@ -24,8 +24,8 @@ env:
   AuditPipeline__Export__Transport: EventHubs
   Registry__Provisioning__Adapter: external     # ADR-0012: identities live in your IdP; revocations wait for owner confirmation
   Lifecycle__Interval: "00:15:00"               # expiry, recertification, sponsor-departure and retirement sweep
-  Catalog__ApprovedStackPath: /config/catalog/approved-stack.yaml   # ADR-0013 MS-16; unset reports servers as unevaluated
-  # Catalog__Attestation__TrustedKeys__<keyId>: /config/catalog/<keyId>.pem   # MG-F08 build signing keys (public)
+  Catalog__ApprovedStackPath: /config/catalog/approved-stack.yaml   # ADR-0013 approved-server-stack; unset reports servers as unevaluated
+  # Catalog__Attestation__TrustedKeys__<keyId>: /config/catalog/<keyId>.pem   # manifest-signature build signing keys (public)
   AuditPipeline__QueryStore: Adx
   Reconciliation__CheckResources: "true"         # ADR-0024: read agent identities from Azure Resource Graph (Reader on their subscriptions)
   SecretsDirectory: /mnt/secrets

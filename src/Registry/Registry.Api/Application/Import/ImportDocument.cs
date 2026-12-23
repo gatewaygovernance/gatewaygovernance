@@ -98,7 +98,7 @@ internal sealed class AgentImport
     /// <summary>Reviewer email.</summary>
     public string? ReviewerEmail { get; set; }
 
-    /// <summary>Agent class (application or enterprise); optional, assigned by <see cref="CreatedVia"/> (ID-04).</summary>
+    /// <summary>Agent class (application or enterprise); optional, assigned by <see cref="CreatedVia"/> (agent-class).</summary>
     public string? Class { get; set; }
 
     /// <summary>Risk tier 1-4.</summary>

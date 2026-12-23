@@ -1,6 +1,6 @@
-# Approved-stack policy (ADR-0013, MS-16). Loaded by the registry from Catalog:ApprovedStackPath; reviewed in git like
+# Approved-stack policy (ADR-0013, approved-server-stack). Loaded by the registry from Catalog:ApprovedStackPath; reviewed in git like
 # every other control. A server that does not conform is refused at activation and dropped from gateway policies while
-# MS-16 is enforced. A deviation is an ADR-0011 exception for MS-16 targeting the server (servers: { <key>: ... }).
+# approved-server-stack is enforced. A deviation is an ADR-0011 exception for approved-server-stack targeting the server (servers: { <key>: ... }).
 #
 # Servers first registered before effectiveFrom are "legacy": admitted and flagged until legacySunset.
 # A protocol revision not listed here is always refused, because no gateway can negotiate it.
@@ -9,7 +9,7 @@ legacySunset: 2027-06-30
 protocolVersions: [2026-07-28, 2025-11-25, 2025-06-18]
 # One approved stack for connectors (MS-I01, ADR-0020): the C# MCP SDK under McpServer.Sdk, built from the scaffold
 # (templates/mcp-server), whose version is the declared scaffold version. Another SDK or language, or a server built
-# outside the scaffold, needs a deviation ADR reviewed by EA and InfoSec (MS-G01), recorded as an MS-16 exception.
+# outside the scaffold, needs a deviation ADR reviewed by EA and InfoSec (MS-G01), recorded as an approved-server-stack exception.
 sdks:
   - { name: modelcontextprotocol-csharp, minVersion: 2.2.0 }
 scaffolds: { minVersion: 1.0.0, required: true }

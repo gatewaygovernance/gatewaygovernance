@@ -68,7 +68,7 @@ public sealed class StackConformanceTests(PostgresFixture postgres) : RegistryTe
         Assert.Equal(["approved"], (await As(TestUsers.Reader).SendOkAsync<List<McpServerResponse>>(HttpMethod.Get, "/v1/catalog/servers?scaffoldVersion=1.4.0&sdkVersion=2.2.0")).Where(s => s.Key == "approved").Select(s => s.Key));
     }
 
-    /// <summary>Agent runtimes are reported against the agent SDKs; AR-01 audits by default, so activation still succeeds.</summary>
+    /// <summary>Agent runtimes are reported against the agent SDKs; approved-agent-stack audits by default, so activation still succeeds.</summary>
     [Fact]
     public async Task AgentRuntimes_AreReported()
     {

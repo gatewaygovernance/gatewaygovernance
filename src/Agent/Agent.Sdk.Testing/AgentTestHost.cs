@@ -36,7 +36,7 @@ public class AgentTestHost<TEntry> : WebApplicationFactory<TEntry>
     /// <summary>The agent's audience under test (tokens are always bound to it).</summary>
     public const string Audience = "api://agent-under-test";
 
-    /// <summary>The scope every person token carries for the agent's API (EB-02).</summary>
+    /// <summary>The scope every person token carries for the agent's API (token-scopes).</summary>
     public const string ApiScope = "agent.chat";
 
     private readonly Lazy<FakeMcpGateway> _mcp = new(() => new FakeMcpGateway());

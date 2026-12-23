@@ -12,7 +12,7 @@ using TrailEntry = Registry.Infrastructure.Auditing.AuditEvent;
 namespace Registry.Infrastructure.AuditPipeline;
 
 /// <summary>
-/// Exports the registry's chained audit trail into the shared audit pipeline (plan item 4.9, RG-04), so registry changes
+/// Exports the registry's chained audit trail into the shared audit pipeline (plan item 4.9, registry-audit-retention), so registry changes
 /// get the same write-once retention as gateway decisions. It resumes from a watermark, exports in sequence order, and
 /// holds an advisory lock so only one replica exports. Event ids derive from chain hashes, so a batch re-sent after a
 /// crash carries the same ids and the store can deduplicate.

@@ -27,7 +27,7 @@ public static class ChatRoles
 }
 
 /// <summary>
-/// Content part types. Only <see cref="Text"/> can be inspected by the guardrail (PL-06).
+/// Content part types. Only <see cref="Text"/> can be inspected by the guardrail (uninspectable-content).
 /// </summary>
 public static class ContentTypes
 {

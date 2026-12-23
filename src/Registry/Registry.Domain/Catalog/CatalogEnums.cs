@@ -35,7 +35,7 @@ public enum ServerStatus
 }
 
 /// <summary>
-/// Attestation state of an individual tool (RG-01). Only attested tools are discoverable.
+/// Attestation state of an individual tool (identity-attestation). Only attested tools are discoverable.
 /// </summary>
 public enum ToolAttestationStatus
 {

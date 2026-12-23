@@ -98,8 +98,8 @@ public sealed class IdentityProviderOptions
     public ReplayProtection? ReplayProtection { get; set; }
 
     /// <summary>
-    /// Scopes every token from this provider must carry, checked on every call (EB-02). A token missing one is refused
-    /// with <c>scope_insufficient</c>. Required unless EB-02 is off for the provider in the controls file.
+    /// Scopes every token from this provider must carry, checked on every call (token-scopes). A token missing one is refused
+    /// with <c>scope_insufficient</c>. Required unless token-scopes is off for the provider in the controls file.
     /// </summary>
     public List<string> RequiredScopes { get; set; } = [];
 
@@ -110,12 +110,12 @@ public sealed class IdentityProviderOptions
     public List<string> ScopeClaims { get; set; } = [];
 
     /// <summary>
-    /// Deprecated (ADR-0011): accepts tokens without a scope check. Set EB-02 <c>off</c> for the provider in the
+    /// Deprecated (ADR-0011): accepts tokens without a scope check. Set token-scopes <c>off</c> for the provider in the
     /// controls file instead, with <c>notApplicable</c> for issuers that cannot express scopes.
     /// </summary>
     public bool AllowUnscopedTokens { get; set; }
 
-    /// <summary>How subject tokens prove assurance levels (AS-01); unmapped evidence counts as AAL1 and IAL1.</summary>
+    /// <summary>How subject tokens prove assurance levels (persona-assurance); unmapped evidence counts as AAL1 and IAL1.</summary>
     public AssuranceOptions Assurance { get; set; } = new();
 
     /// <summary>Scope claims read when <see cref="ScopeClaims"/> is empty.</summary>

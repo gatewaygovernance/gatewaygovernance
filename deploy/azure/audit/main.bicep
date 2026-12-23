@@ -1,4 +1,4 @@
-// Audit pipeline infrastructure (plan item 4.9, MG-07, RG-04):
+// Audit pipeline infrastructure (plan item 4.9, call-audit, registry-audit-retention):
 //   gateways/registry --(managed identity)--> Event Hubs --(data connection)--> ADX AuditEvents (90 days hot)
 //   --(continuous export)--> Blob container with a time-based immutability (WORM) policy = effective retention.
 // Retention comes from the active compliance profiles (strictest wins); a unit test keeps main.parameters.json in sync.

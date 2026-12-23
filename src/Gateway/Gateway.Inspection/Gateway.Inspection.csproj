@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Response-path inspection (MG-06, MG-I04): sensitive-data detector packs selected by the compliance profiles, prompt-injection scanning, external guardrail adapter, redaction. -->
+  <!-- Response-path inspection (result-inspection, MG-I04): sensitive-data detector packs selected by the compliance profiles, prompt-injection scanning, external guardrail adapter, redaction. -->
   <PropertyGroup>
     <RootNamespace>Gateway.Inspection</RootNamespace>
   </PropertyGroup>

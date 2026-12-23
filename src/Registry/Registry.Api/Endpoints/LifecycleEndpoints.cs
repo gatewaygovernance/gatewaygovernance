@@ -54,7 +54,7 @@ public static class LifecycleEndpoints
     }
 
     /// <summary>
-    /// Promotes an enterprise agent across class (ID-06): its application-class successor must already be registered,
+    /// Promotes an enterprise agent across class (class-limits): its application-class successor must already be registered,
     /// re-assessed and active (GV-G12). Both agents record the promotion, and the enterprise agent is retired, so its
     /// identities and credentials stop working.
     /// </summary>

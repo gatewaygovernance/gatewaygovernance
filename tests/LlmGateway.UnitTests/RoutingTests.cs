@@ -12,7 +12,7 @@ using Platform.Policy;
 namespace LlmGateway.UnitTests;
 
 /// <summary>
-/// Model routing (LG-06), binding validation, virtual key caching, integration settings and the error contract.
+/// Model routing (contract-authorization), binding validation, virtual key caching, integration settings and the error contract.
 /// </summary>
 public sealed class RoutingTests
 {

@@ -15,7 +15,7 @@ namespace Registry.Api.Application;
 /// <param name="references">Reference validator.</param>
 /// <param name="compliance">Active compliance settings.</param>
 /// <param name="classControl">Agent class control.</param>
-/// <param name="classCrossing">Class crossing control (ID-06).</param>
+/// <param name="classCrossing">Class crossing control (class-limits).</param>
 /// <param name="clock">Clock.</param>
 public sealed class AgentRegistrar(
     RegistryDbContext db,

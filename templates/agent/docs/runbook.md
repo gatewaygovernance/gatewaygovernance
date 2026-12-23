@@ -43,7 +43,7 @@ to both gateways.
 `content_unsafe` or `inspection_blocked` refusals.
 
 1. Every block hands the conversation to a person. Check the receiving queue's capacity.
-2. Look at the triggers by persona. External personas are held to stricter thresholds (PL-11).
+2. Look at the triggers by persona. External personas are held to stricter thresholds (content-safety).
 3. A prompt change is the usual cause: compare `agent.prompt.version` before and after the spike, and roll the label
    back if needed.
 4. Thresholds and detector packs are platform controls. Raise a change with the guardrail owners. Do not ask for the

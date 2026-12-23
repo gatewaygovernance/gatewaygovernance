@@ -4,9 +4,9 @@
 component: mcp-gateway
 
 controls:
-  MG-01: { mode: off }   # local MCP servers run without the gateway's client certificate; passthrough-mtls servers are refused (ADR-0002)
+  backend-mtls: { mode: off }   # local MCP servers run without the gateway's client certificate; passthrough-mtls servers are refused (ADR-0002)
 
 overrides:
   providers:
     keycloak-agents:
-      EB-02: { mode: off }
+      token-scopes: { mode: off }

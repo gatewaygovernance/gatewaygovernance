@@ -44,6 +44,24 @@ public sealed class ProfileLoadingTests
         Assert.Equal(3, context.Retention.MinimumYears);
     }
 
+    /// <summary>A profile written with former control ids loads with the current keys; the strictest floor wins.</summary>
+    [Fact]
+    public void FormerControlIds_AreReplaced()
+    {
+        var path = Path.GetTempFileName();
+        var shipped = File.ReadAllText(Path.Combine(Profiles.Directory, "nist-800-53.yaml"));
+        File.WriteAllText(path, shipped.Replace("floors: { contract-authorization: enforce, rate-limits: enforce", "floors: { MG-02: enforce, rate-limits: audit, PL-03: enforce", StringComparison.Ordinal)
+            .Replace("  call-audit: [", "  MG-07: [", StringComparison.Ordinal));
+
+        var profile = ComplianceProfileLoader.LoadFile(path);
+        File.Delete(path);
+
+        Assert.Empty(ProfileValidator.Validate(profile));
+        Assert.Equal(Profiles.Load("nist-800-53").TierControls!.Select(t => t.Floors), profile.TierControls!.Select(t => t.Floors));
+        Assert.Contains("call-audit", profile.ControlCitations.Keys);
+        Assert.DoesNotContain("MG-07", profile.ControlCitations.Keys);
+    }
+
     /// <summary>A profile that is configured but has no file fails startup.</summary>
     [Fact]
     public void MissingProfile_FailsToLoad()

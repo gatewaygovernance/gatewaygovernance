@@ -27,14 +27,14 @@ namespace Gateway.Policy;
 public static class GatewayPolicyServiceCollectionExtensions
 {
     /// <summary>
-    /// ID-01 at the gateway (defence in depth behind the registry's policy builder), overridable per agent external
+    /// nonprod-data at the gateway (defence in depth behind the registry's policy builder), overridable per agent external
     /// key. It filters what an agent can see rather than deciding one request, so it has no audit mode.
     /// </summary>
     public static ControlDefinition NonProductionRegulatedDataControl { get; } = new(
         GatewayControls.NonProductionRegulatedData, "No regulated capabilities for identities outside production", SupportsAudit: false, [ControlTargetKinds.Agents]);
 
     /// <summary>
-    /// MG-02 default deny, per agent. It can never be off; audit (or a contract's shadow period, with
+    /// contract-authorization (default deny), per agent. It can never be off; audit (or a contract's shadow period, with
     /// <c>allowPolicyOverrides</c>) lets an ungranted attested catalog tool through and records the would-be denial.
     /// </summary>
     public static ControlDefinition ContractAuthorizationControl { get; } = new(
@@ -46,7 +46,7 @@ public static class GatewayPolicyServiceCollectionExtensions
     };
 
     /// <summary>
-    /// PL-09, per agent: calls to writing tools carry the person's approval when the agent's tier requires it.
+    /// write-approval, per agent: calls to writing tools carry the person's approval when the agent's tier requires it.
     /// </summary>
     public static ControlDefinition WriteApprovalControl { get; } = new(
         GatewayControls.WriteApproval, "Writing tools need the person's approval at tiers that require it", SupportsAudit: true, [ControlTargetKinds.Agents]);

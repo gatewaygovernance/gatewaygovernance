@@ -42,7 +42,7 @@ public sealed class ToolViewTests
         Assert.Empty(new ToolView(policy, "p", Now).Tools);
     }
 
-    /// <summary>A non-production identity never sees a tool touching a regulated category, even when granted (ID-01).</summary>
+    /// <summary>A non-production identity never sees a tool touching a regulated category, even when granted (nonprod-data).</summary>
     /// <param name="environment">Policy environment.</param>
     /// <param name="visible">Whether the regulated tool is visible.</param>
     [Theory]

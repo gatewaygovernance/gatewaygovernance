@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- GitOps applier: validates config/servers and config/contracts and applies them to the Registry API as the pipeline principal (MG-F06, MG-08). -->
+  <!-- GitOps applier: validates config/servers and config/contracts and applies them to the Registry API as the pipeline principal (MG-F06, pipeline-only-config). -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <RootNamespace>Registry.ConfigApplier</RootNamespace>

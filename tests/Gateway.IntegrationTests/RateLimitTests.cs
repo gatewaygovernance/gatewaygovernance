@@ -7,7 +7,7 @@ using Platform.Messaging;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// Per-tool and per-agent rate ceilings (MG-05): 429 with Retry-After, sponsor alert, and auto-suspension after
+/// Per-tool and per-agent rate ceilings (rate-limits): 429 with Retry-After, sponsor alert, and auto-suspension after
 /// repeated breaches.
 /// </summary>
 public sealed class RateLimitTests : GatewayTestBase

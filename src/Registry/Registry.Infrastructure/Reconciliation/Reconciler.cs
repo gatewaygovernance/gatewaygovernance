@@ -42,7 +42,7 @@ public sealed record EnforcementEntry(string Source, Guid? AgentId, string Level
 public sealed record Drift(string Kind, string Subject, string Detail, Guid? AgentId = null, string? Environment = null, string? Action = null);
 
 /// <summary>
-/// Compares the registry with the directory and the gateways (RG-I03, LC-04) and reports drift. Pure logic: the sources
+/// Compares the registry with the directory and the gateways (RG-I03, directory-reconciliation) and reports drift. Pure logic: the sources
 /// are read through APIs by <see cref="ReconciliationService"/>.
 /// <list type="bullet">
 /// <item><c>unregistered-principal</c>: tagged as an agent in Entra, unknown to the registry (shadow agent).</item>

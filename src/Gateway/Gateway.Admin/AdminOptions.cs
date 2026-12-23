@@ -24,7 +24,7 @@ public sealed class AdminOptions
     /// <summary>Role an administrator must hold.</summary>
     public string RequiredRole { get; set; } = "Gateway.Admin";
 
-    /// <summary>Deprecated (ADR-0011): <c>false</c> turns SP-07 off. Set SP-07 in the controls file instead.</summary>
+    /// <summary>Deprecated (ADR-0011): <c>false</c> turns admin-mfa off. Set admin-mfa in the controls file instead.</summary>
     public bool RequireMfa { get; set; } = true;
 
     /// <summary>App role of the reconciliation job, which may read (never change) enforcement state.</summary>

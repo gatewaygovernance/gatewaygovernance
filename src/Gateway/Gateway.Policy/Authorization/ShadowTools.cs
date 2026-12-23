@@ -7,8 +7,8 @@ namespace Gateway.Policy.Authorization;
 /// <summary>
 /// Shadow mode's extra tools (plan item 7.2): attested catalog tools on the agent's servers that the contract does not
 /// grant yet, listed and routed so the would-be denial can be observed. Only the grant itself is relaxed: the caller's
-/// persona must be one the policy lists and must meet its identity provider and assurance (AS-01), a non-production
-/// identity never reaches a regulated category (ID-01), and results are inspected against the data classes the
+/// persona must be one the policy lists and must meet its identity provider and assurance (persona-assurance), a non-production
+/// identity never reaches a regulated category (nonprod-data), and results are inspected against the data classes the
 /// contract grants the persona, never the ones the tool declares. A name offered by more than one server, or containing
 /// the namespace separator, is not offered.
 /// </summary>

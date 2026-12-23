@@ -9,12 +9,12 @@ using Platform.Identity.Providers.Scopes;
 namespace Gateway.UnitTests.Identity;
 
 /// <summary>
-/// EB-02 under the controls file (ADR-0011): a provider must declare scopes unless EB-02 is off for it; audit mode lets
+/// token-scopes under the controls file (ADR-0011): a provider must declare scopes unless token-scopes is off for it; audit mode lets
 /// a token through with a finding; a provider without scopes fails every enforced check.
 /// </summary>
 public sealed class ScopeControlTests
 {
-    /// <summary>A provider without required scopes is refused at startup unless EB-02 is off for it.</summary>
+    /// <summary>A provider without required scopes is refused at startup unless token-scopes is off for it.</summary>
     [Fact]
     public void Factory_RequiresScopes_UnlessOffForProvider()
     {
@@ -28,7 +28,7 @@ public sealed class ScopeControlTests
         }).Build().GetSection(IdentityProviderOptions.SectionName);
         var types = new IdentityProviderTypeRegistry(IdentityProviderTypeRegistry.BuiltIn);
         var notApplicable = TestControls.From(
-            "overrides:\n  providers:\n    saml-idp:\n      EB-02: { mode: off, notApplicable: no scope attribute }",
+            "overrides:\n  providers:\n    saml-idp:\n      token-scopes: { mode: off, notApplicable: no scope attribute }",
             PlatformIdentityServiceCollectionExtensions.TokenScopesControl);
 
         var refused = Assert.Throws<InvalidOperationException>(() => IdentityProviderFactory.Create(section, types, () => new HttpClient(), TimeProvider.System, TestControls.From(string.Empty, PlatformIdentityServiceCollectionExtensions.TokenScopesControl)));
@@ -37,7 +37,7 @@ public sealed class ScopeControlTests
     }
 
     /// <summary>Enforce refuses a token missing a scope; audit passes it with a finding; off passes it silently.</summary>
-    /// <param name="mode">EB-02 mode.</param>
+    /// <param name="mode">token-scopes mode.</param>
     [Theory]
     [InlineData(ControlMode.Enforce)]
     [InlineData(ControlMode.Audit)]
@@ -54,7 +54,7 @@ public sealed class ScopeControlTests
         }
 
         var identity = await provider.ValidateTokenAsync("t", Context, CancellationToken.None);
-        var expected = mode == ControlMode.Audit ? ["EB-02:scope_insufficient"] : (string[]?)null;
+        var expected = mode == ControlMode.Audit ? ["token-scopes:scope_insufficient"] : (string[]?)null;
         Assert.Equal(expected, identity.AuditFindings);
     }
 

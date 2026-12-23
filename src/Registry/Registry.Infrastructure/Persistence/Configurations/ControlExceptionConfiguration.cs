@@ -18,7 +18,7 @@ internal sealed class ControlExceptionConfiguration : IEntityTypeConfiguration<C
         builder.Property(e => e.Reference).HasMaxLength(64);
         builder.HasIndex(e => e.Reference).IsUnique();
         builder.Property(e => e.Component).HasMaxLength(64);
-        builder.Property(e => e.ControlId).HasMaxLength(16);
+        builder.Property(e => e.ControlId).HasMaxLength(64);
         builder.Property(e => e.TargetKind).HasMaxLength(16);
         builder.Property(e => e.TargetName).HasMaxLength(200);
         builder.Property(e => e.Reason).HasMaxLength(2000);

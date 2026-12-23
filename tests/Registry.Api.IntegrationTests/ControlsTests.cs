@@ -27,7 +27,7 @@ public sealed class ControlsTests(PostgresFixture postgres) : RegistryTestBase(p
         Assert.Equal("registry", report["component"]!.GetValue<string>());
         Assert.Equal(["hipaa"], report["profiles"]!.AsArray().Select(p => p!.GetValue<string>()));
         var controls = report["controls"]!.AsArray().ToDictionary(c => c!["id"]!.GetValue<string>(), c => c!["mode"]!.GetValue<string>());
-        Assert.Equal(new Dictionary<string, string> { ["AR-01"] = "audit", ["ID-01"] = "enforce", ["ID-04"] = "enforce", ["ID-06"] = "enforce", ["LC-04"] = "enforce", ["MG-08"] = "enforce", ["MG-F08"] = "audit", ["MS-03"] = "enforce", ["MS-16"] = "enforce", ["SP-07"] = "enforce" }, controls);
+        Assert.Equal(new Dictionary<string, string> { ["approved-agent-stack"] = "audit", ["nonprod-data"] = "enforce", ["agent-class"] = "enforce", ["class-limits"] = "enforce", ["directory-reconciliation"] = "enforce", ["pipeline-only-config"] = "enforce", ["manifest-signature"] = "audit", ["tool-metadata"] = "enforce", ["approved-server-stack"] = "enforce", ["admin-mfa"] = "enforce" }, controls);
         Assert.True(await ScalarAsync<long>("""SELECT count(*) FROM audit_events WHERE "EntityType" = 'ControlsReport' AND "Action" = 'startup'""") >= 1);
     }
 
@@ -38,9 +38,9 @@ public sealed class ControlsTests(PostgresFixture postgres) : RegistryTestBase(p
 }
 
 /// <summary>
-/// The registry's control exceptions end to end: a controls file puts SP-07 in audit mode under an exception that
+/// The registry's control exceptions end to end: a controls file puts admin-mfa in audit mode under an exception that
 /// applies only once approved in the registry, and stops applying when revoked. The HIPAA profile allows exceptions
-/// for SP-07, so the file is accepted.
+/// for admin-mfa, so the file is accepted.
 /// </summary>
 /// <param name="postgres">Database fixture.</param>
 [Collection(PostgresCollection.Name)]
@@ -64,12 +64,12 @@ public sealed class ControlsAuditModeTests(PostgresFixture postgres) : RegistryT
         Assert.Equal(HttpStatusCode.Forbidden, (await CreatePersonWithoutMfaAsync("before")).StatusCode);
 
         var exception = await As(TestUsers.Editor).SendOkAsync<ControlExceptionResponse>(
-            HttpMethod.Post, "/v1/control-exceptions", new ControlExceptionRequest(Reference, "registry", "SP-07", null, null, "Partner IdP has no MFA claim until Q1.", Expires));
+            HttpMethod.Post, "/v1/control-exceptions", new ControlExceptionRequest(Reference, "registry", "admin-mfa", null, null, "Partner IdP has no MFA claim until Q1.", Expires));
         Assert.Equal(HttpStatusCode.Forbidden, (await As(TestUsers.Editor).SendAsync(HttpMethod.Post, $"/v1/control-exceptions/{exception.Id}/approval")).StatusCode);   // approvers only
         await As(TestUsers.Approver).SendOkAsync<ControlExceptionResponse>(HttpMethod.Post, $"/v1/control-exceptions/{exception.Id}/approval");
 
         var allowed = await EventuallyAsync(HttpStatusCode.Created, "during");
-        Assert.Equal(["SP-07:mfa_required"], allowed.Headers.GetValues("X-Control-Audit"));
+        Assert.Equal(["admin-mfa:mfa_required"], allowed.Headers.GetValues("X-Control-Audit"));
 
         await As(TestUsers.Approver).SendOkAsync<ControlExceptionResponse>(HttpMethod.Post, $"/v1/control-exceptions/{exception.Id}/revoke", new ControlExceptionDecision("Partner fixed its IdP."));
         await EventuallyAsync(HttpStatusCode.Forbidden, "after");
@@ -81,10 +81,10 @@ public sealed class ControlsAuditModeTests(PostgresFixture postgres) : RegistryT
     {
         var before = new StringWriter();
         Assert.Equal(1, ControlsCommand.Run(Factory.Services, [ControlsCommand.Switch, _file, ControlsCommand.ConfirmSwitch], before));
-        Assert.Contains($"exception {Reference} for SP-07", before.ToString(), StringComparison.Ordinal);
+        Assert.Contains($"exception {Reference} for admin-mfa", before.ToString(), StringComparison.Ordinal);
 
         var exception = await As(TestUsers.Editor).SendOkAsync<ControlExceptionResponse>(
-            HttpMethod.Post, "/v1/control-exceptions", new ControlExceptionRequest(Reference, "registry", "SP-07", null, null, "Partner IdP has no MFA claim until Q1.", Expires));
+            HttpMethod.Post, "/v1/control-exceptions", new ControlExceptionRequest(Reference, "registry", "admin-mfa", null, null, "Partner IdP has no MFA claim until Q1.", Expires));
         await As(TestUsers.Approver).SendOkAsync<ControlExceptionResponse>(HttpMethod.Post, $"/v1/control-exceptions/{exception.Id}/approval");
 
         Assert.Equal(0, ControlsCommand.Run(Factory.Services, [ControlsCommand.Switch, _file, ControlsCommand.ConfirmSwitch], new StringWriter()));
@@ -96,7 +96,7 @@ public sealed class ControlsAuditModeTests(PostgresFixture postgres) : RegistryT
     public async Task Requests_AreValidated()
     {
         var tooLong = await As(TestUsers.Editor).SendAsync(
-            HttpMethod.Post, "/v1/control-exceptions", new ControlExceptionRequest("EXC-LONG", "registry", "SP-07", null, null, "x", DateOnly.FromDateTime(DateTime.UtcNow.AddDays(400))));
+            HttpMethod.Post, "/v1/control-exceptions", new ControlExceptionRequest("EXC-LONG", "registry", "admin-mfa", null, null, "x", DateOnly.FromDateTime(DateTime.UtcNow.AddDays(400))));
 
         Assert.Equal(HttpStatusCode.UnprocessableEntity, tooLong.StatusCode);
     }
@@ -128,13 +128,13 @@ public sealed class ControlsAuditModeTests(PostgresFixture postgres) : RegistryT
         As(TestUsers.EditorWithoutMfa).SendAsync(HttpMethod.Post, "/v1/persons", new PersonRequest("Sam", $"sam-{suffix}@example.test", null, null));
 
     /// <summary>
-    /// Writes a controls file putting SP-07 in audit mode under <see cref="Reference"/>.
+    /// Writes a controls file putting admin-mfa in audit mode under <see cref="Reference"/>.
     /// </summary>
     private static string WriteControlsFile()
     {
         var path = Path.Combine(Path.GetTempPath(), $"registry-controls-{Guid.NewGuid():N}.yaml");
         var expires = Expires.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-        File.WriteAllText(path, $"component: registry\ncontrols:\n  SP-07: {{ mode: audit, exception: {{ id: {Reference}, expires: {expires} }} }}\n");
+        File.WriteAllText(path, $"component: registry\ncontrols:\n  admin-mfa: {{ mode: audit, exception: {{ id: {Reference}, expires: {expires} }} }}\n");
         return path;
     }
 }

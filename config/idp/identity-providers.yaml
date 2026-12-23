@@ -6,12 +6,12 @@
 # Types: entra | keycloak | oidc (generic-oidc) | active-directory (adfs) | saml2 | <plugin type>
 # Secrets never appear here: exchange client secrets and assertions come from Key Vault / workload identity.
 #
-# Scopes (EB-02): every provider declares requiredScopes, the scopes each of its tokens must carry for the gateway,
+# Scopes (token-scopes): every provider declares requiredScopes, the scopes each of its tokens must carry for the gateway,
 # checked on every call (scp/scope/roles claims by default; override with scopeClaims). An issuer that cannot express
-# scopes has EB-02 turned off for it in config/controls/mcp-gateway.yaml (ADR-0011, notApplicable with the reason);
+# scopes has token-scopes turned off for it in config/controls/mcp-gateway.yaml (ADR-0011, notApplicable with the reason);
 # access is then decided by the contract alone.
 #
-# Assurance (AS-01): a subject must reach its persona's minimum NIST SP 800-63 levels, which the registry puts in each
+# Assurance (persona-assurance): a subject must reach its persona's minimum NIST SP 800-63 levels, which the registry puts in each
 # agent's policy (the persona's own levels, raised to AAL2 or the profile's requirement for regulated data). A token
 # proves AAL1 and IAL1 unless the provider maps its evidence: the MFA amr values (mfa, otp, hwk, fido) prove AAL2 by
 # default; AAL3 and any IAL above 1 must be mapped from acr values (or a numeric ialClaim). A persona bound to an
@@ -78,7 +78,7 @@ identityProviders:
     metadataUrl: "https://saas.example.com/saml/metadata.xml"
     audiences: ["urn:mcp:gateway"]
     roles: [subject]
-    replayProtection: BindToActor       # no requiredScopes: EB-02 is notApplicable for it in the controls file
+    replayProtection: BindToActor       # no requiredScopes: token-scopes is notApplicable for it in the controls file
 
 # Token exchange (ADR-0002): one client per subject IdP. Servers registered with credentialForwarding=token-exchange
 # receive an audience-bound token from the subject's IdP; subjects from IdPs without a client are refused there.

@@ -14,9 +14,9 @@ namespace Registry.Api.Application.Import;
 /// <param name="lookup">Natural-key indexes.</param>
 /// <param name="compliance">Composed compliance rules.</param>
 /// <param name="now">Import time.</param>
-/// <param name="classControl">The ID-04 control.</param>
+/// <param name="classControl">The agent-class control.</param>
 /// <param name="actorId">Importing principal, recorded as each new agent's registrant.</param>
-/// <param name="classCrossing">The ID-06 control.</param>
+/// <param name="classCrossing">The class-limits control.</param>
 /// <param name="catalogKeys">Server keys registered in the catalog.</param>
 internal sealed class AgentImporter(
     RegistryDbContext db, ImportLookup lookup, ComplianceContext compliance, DateTimeOffset now, AgentClassControl classControl, string actorId,

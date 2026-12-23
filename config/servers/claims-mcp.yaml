@@ -6,7 +6,7 @@ version: 1.4.0
 ownerEmail: dana.sponsor@example.test
 tokenAudience: api://claims-mcp
 forwarding: token-exchange
-stack:                                  # ADR-0013: judged against config/approved-stack.yaml (MS-16)
+stack:                                  # ADR-0013: judged against config/approved-stack.yaml (approved-server-stack)
   sdk: { name: modelcontextprotocol-csharp, version: 2.2.0 }
   scaffold: 1.4.0
   protocolVersion: 2026-07-28
@@ -17,7 +17,7 @@ tools:
     outputSchema: '{"type":"object","properties":{"status":{"type":"string"},"amount":{"type":"number"}}}'
     dataClasses: [claims]
     requiredScope: claims.read
-    writes: false                       # MS-03 (ADR-0013): every tool declares whether it changes state
+    writes: false                       # tool-metadata (ADR-0013): every tool declares whether it changes state
     defaultCallsPerMinute: 60
     attestationStatus: attested
 prompts:

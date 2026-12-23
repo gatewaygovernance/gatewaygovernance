@@ -3,7 +3,7 @@ using Platform.Policy;
 namespace Platform.Alerts;
 
 /// <summary>
-/// An alert for an agent's sponsor (MG-05: ceiling breaches; break-glass use), carrying the agent's escalation route
+/// An alert for an agent's sponsor (rate-limits: ceiling breaches; break-glass use), carrying the agent's escalation route
 /// for its severity (ADR-0016 decision 3). Without a route the sponsor receives it.
 /// </summary>
 /// <param name="AgentId">Agent id.</param>

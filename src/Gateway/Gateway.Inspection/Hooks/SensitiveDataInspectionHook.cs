@@ -5,7 +5,7 @@ using Platform.Guardrail.Detectors;
 namespace Gateway.Inspection.Hooks;
 
 /// <summary>
-/// Runs the detector packs the active compliance profiles require (MG-06, plan items 4.2–4.3). A finding is a
+/// Runs the detector packs the active compliance profiles require (result-inspection, plan items 4.2–4.3). A finding is a
 /// <b>leak</b> when it is unclassified or reveals any data class the caller's persona is not granted for this tool;
 /// granted data passes (the same result passes for one persona and is blocked for another). The mode is the stricter of
 /// the profile default and the tool's override.

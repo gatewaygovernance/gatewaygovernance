@@ -54,7 +54,7 @@ groups:
       - alert: AuditBacklogHigh
         expr: max(platform_audit_backlog{sink="Audit"}) > 5000
         for: 2m
-        labels: { severity: page, requirement: MG-07 }
+        labels: { severity: page, requirement: call-audit }
         annotations:
           summary: Audit backlog is {{ $value }} events; gateways fail closed at the threshold.
           runbook: docs/runbooks/audit-pipeline-outage.md
@@ -62,7 +62,7 @@ groups:
       - alert: AuditFailingClosed
         expr: sum(rate(mcp_gateway_decisions_total{reason="audit_unavailable"}[5m])) > 0
         for: 1m
-        labels: { severity: page, requirement: MG-07 }
+        labels: { severity: page, requirement: call-audit }
         annotations:
           summary: Gateways are refusing traffic because the audit pipeline is down.
           runbook: docs/runbooks/audit-pipeline-outage.md
@@ -86,7 +86,7 @@ groups:
       - alert: InspectionBlockSpike
         expr: sum(rate(mcp_gateway_inspection_outcomes_total{outcome="blocked"}[10m])) / sum(rate(mcp_gateway_inspection_outcomes_total[10m])) > 0.05
         for: 10m
-        labels: { severity: page, requirement: MG-06 }
+        labels: { severity: page, requirement: result-inspection }
         annotations:
           summary: "{{ $value | humanizePercentage }} of tool results are being blocked by inspection."
           runbook: docs/runbooks/inspection-blocks.md
@@ -110,7 +110,7 @@ groups:
       - alert: VendorAgreementsExpiring
         expr: max(registry_agreements_expiring) > 0
         for: 1h
-        labels: { severity: warn, requirement: RG-01 }
+        labels: { severity: warn, requirement: identity-attestation }
         annotations:
           summary: "{{ $value }} vendor agreement(s) expire within 30 days; agents depending on them will lose approval."
           runbook: docs/runbooks/profile-change.md
@@ -118,7 +118,7 @@ groups:
       - alert: AttestationsExpiring
         expr: max(registry_attestations_expiring) > 0
         for: 1h
-        labels: { severity: warn, requirement: RG-01 }
+        labels: { severity: warn, requirement: identity-attestation }
         annotations:
           summary: "{{ $value }} agent attestation(s) expire within 30 days."
           runbook: docs/runbooks/server-registration.md
@@ -134,7 +134,7 @@ groups:
       - alert: AuditExportLag
         expr: max(registry_audit_export_lag) > 1000
         for: 15m
-        labels: { severity: warn, requirement: RG-04 }
+        labels: { severity: warn, requirement: registry-audit-retention }
         annotations:
           summary: "{{ $value }} registry audit entries are not yet in the write-once archive."
           runbook: docs/runbooks/audit-pipeline-outage.md

@@ -1,7 +1,7 @@
 namespace Platform.State.Enforcement;
 
 /// <summary>
-/// Graduated enforcement levels exercisable per agent (MG-04). Ordered by severity.
+/// Graduated enforcement levels exercisable per agent (agent-enforcement-levels). Ordered by severity.
 /// </summary>
 public enum EnforcementLevel
 {

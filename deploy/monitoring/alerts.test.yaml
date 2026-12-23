@@ -51,12 +51,12 @@ tests:
       - eval_time: 5m
         alertname: AuditBacklogHigh
         exp_alerts:
-          - exp_labels: { severity: page, requirement: MG-07 }
+          - exp_labels: { severity: page, requirement: call-audit }
             exp_annotations: { summary: "Audit backlog is 6000 events; gateways fail closed at the threshold.", runbook: docs/runbooks/audit-pipeline-outage.md }
       - eval_time: 5m
         alertname: AuditFailingClosed
         exp_alerts:
-          - exp_labels: { severity: page, requirement: MG-07 }
+          - exp_labels: { severity: page, requirement: call-audit }
             exp_annotations: { summary: "Gateways are refusing traffic because the audit pipeline is down.", runbook: docs/runbooks/audit-pipeline-outage.md }
       - eval_time: 5m
         alertname: BackendCircuitOpened
@@ -80,7 +80,7 @@ tests:
       - eval_time: 25m
         alertname: InspectionBlockSpike
         exp_alerts:
-          - exp_labels: { severity: page, requirement: MG-06 }
+          - exp_labels: { severity: page, requirement: result-inspection }
             exp_annotations: { summary: "10% of tool results are being blocked by inspection.", runbook: docs/runbooks/inspection-blocks.md }
       - eval_time: 4m
         alertname: ToolManifestMismatch
@@ -103,12 +103,12 @@ tests:
       - eval_time: 70m
         alertname: VendorAgreementsExpiring
         exp_alerts:
-          - exp_labels: { severity: warn, requirement: RG-01 }
+          - exp_labels: { severity: warn, requirement: identity-attestation }
             exp_annotations: { summary: "2 vendor agreement(s) expire within 30 days; agents depending on them will lose approval.", runbook: docs/runbooks/profile-change.md }
       - eval_time: 70m
         alertname: AttestationsExpiring
         exp_alerts:
-          - exp_labels: { severity: warn, requirement: RG-01 }
+          - exp_labels: { severity: warn, requirement: identity-attestation }
             exp_annotations: { summary: "3 agent attestation(s) expire within 30 days.", runbook: docs/runbooks/server-registration.md }
       - eval_time: 15m
         alertname: ChangePropagationLag
@@ -118,7 +118,7 @@ tests:
       - eval_time: 20m
         alertname: AuditExportLag
         exp_alerts:
-          - exp_labels: { severity: warn, requirement: RG-04 }
+          - exp_labels: { severity: warn, requirement: registry-audit-retention }
             exp_annotations: { summary: "2000 registry audit entries are not yet in the write-once archive.", runbook: docs/runbooks/audit-pipeline-outage.md }
 
   # ADR-0012 lifecycle backlog and AU-I01 source inactivity.

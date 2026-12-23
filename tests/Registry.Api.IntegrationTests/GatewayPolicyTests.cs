@@ -37,7 +37,7 @@ public sealed class GatewayPolicyTests(PostgresFixture postgres) : RegistryTestB
     }
 
     /// <summary>
-    /// The same agent's staging identity receives no grant over regulated data (ID-01): its policy names the staging
+    /// The same agent's staging identity receives no grant over regulated data (nonprod-data): its policy names the staging
     /// environment and carries neither the PHI grant nor the server, while the production identity keeps both.
     /// </summary>
     [Fact]

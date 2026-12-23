@@ -227,7 +227,7 @@ public sealed partial class Agent
         Record(AgentLifecycleKinds.CredentialIssueFailed, $"{environment}: gateway key not issued ({reason})", now);
 
     /// <summary>
-    /// Records a class promotion (ID-06) on this enterprise agent and its active application-class successor. The
+    /// Records a class promotion (class-limits) on this enterprise agent and its active application-class successor. The
     /// caller then retires this agent.
     /// </summary>
     /// <param name="successor">The re-registered application-class agent.</param>
@@ -240,7 +240,7 @@ public sealed partial class Agent
         if (Class != AgentClass.Enterprise) throw new DomainRuleException("promotion.not_enterprise", "Only an enterprise agent is promoted; this agent is already application class.");
         if (successor.Class != AgentClass.Application || successor.LifecycleState != LifecycleState.Active)
         {
-            throw new DomainRuleException("promotion.successor_not_ready", "The successor must be an active application-class agent, re-registered and re-assessed (ID-06, GV-G12).");
+            throw new DomainRuleException("promotion.successor_not_ready", "The successor must be an active application-class agent, re-registered and re-assessed (class-limits, GV-G12).");
         }
 
         Record(AgentLifecycleKinds.Promoted, $"promoted to application agent {successor.ExternalKey} ({successor.Id})", now);

@@ -71,11 +71,11 @@ public sealed class BudgetTests
         Assert.Equal(("budget_80", "warn", "finops", agent.AgentId), (alert.Kind, alert.Severity, alert.Route!.Role, alert.AgentId));
     }
 
-    /// <summary>PL-03 refuses calls over the agent's request ceiling with a Retry-After.</summary>
+    /// <summary>rate-limits refuses calls over the agent's request ceiling with a Retry-After.</summary>
     [Fact]
     public async Task RateCeilings_Throttle()
     {
-        using var gateway = Gateway(out var client, out _, controls: "controls:\n  PL-03:\n    settings: { requestsPerMinute: 2 }\n");
+        using var gateway = Gateway(out var client, out _, controls: "controls:\n  rate-limits:\n    settings: { requestsPerMinute: 2 }\n");
 
         for (var i = 0; i < 2; i++) Assert.Equal(HttpStatusCode.OK, (await client.SendAsync("/v1/chat/completions", Key, Chat())).StatusCode);
         var limited = await client.SendAsync("/v1/chat/completions", Key, Chat());

@@ -19,12 +19,12 @@ namespace Platform.Policy;
 /// <param name="Servers">Routable servers referenced by the grants.</param>
 /// <param name="Compliance">Composed compliance settings the gateway enforces for this agent (inspection, audit).</param>
 /// <param name="ShadowUntil">End of the contract's migration shadow period, if any (plan item 7.2).</param>
-/// <param name="ControlFloors">Lowest mode per control id the gateway may use for this agent (ADR-0011 decision 5; e.g. a high-risk agent kept at <c>enforce</c>). Floors only ever raise a control.</param>
+/// <param name="ControlFloors">Lowest mode per control key the gateway may use for this agent (ADR-0011 decision 5; e.g. a high-risk agent kept at <c>enforce</c>). Floors only ever raise a control.</param>
 /// <param name="IdentityState">State of the matched identity in its environment (<c>active</c>, <c>suspended</c>, <c>disabled</c>; ADR-0012). <c>null</c> from a source that does not track it.</param>
 /// <param name="RiskTier">The agent's risk tier (1-4, ADR-0012); its floors are in <paramref name="ControlFloors"/>. <c>null</c> from a source without tiers.</param>
 /// <param name="Budgets">Spend and usage ceilings from the contract (ADR-0016); the LLM gateway enforces them.</param>
 /// <param name="Escalation">The agent's alert routes by severity (ADR-0016 decision 3); the sponsor is the fallback.</param>
-/// <param name="Personas">What each granted persona requires of the subject token (AS-01). <c>null</c> from a source without persona records.</param>
+/// <param name="Personas">What each granted persona requires of the subject token (persona-assurance). <c>null</c> from a source without persona records.</param>
 /// <param name="TierRequirements">Write approval and session limit the agent's tier requires (ADR-0012 decision 6); <c>null</c> when none.</param>
 /// <param name="Handoff">Handoff routes per persona from the contract (ADR-0021); <c>null</c> when the contract declares none.</param>
 /// <param name="IdentityProvider">
@@ -82,7 +82,7 @@ public sealed record PolicyHandoffRouteDto(string Persona, string Role, string C
 /// <param name="MaxSessionMinutes">Longest an MCP session, or the person's authentication, may last; <c>null</c> for no limit.</param>
 public sealed record PolicyTierRequirementsDto(bool RequireHumanApprovalForWrites, int? MaxSessionMinutes);
 
-/// <summary>What a granted persona requires of the subject token (AS-01, ADR-0012 decision 1).</summary>
+/// <summary>What a granted persona requires of the subject token (persona-assurance, ADR-0012 decision 1).</summary>
 /// <param name="Id">Persona id.</param>
 /// <param name="IdentityProvider">Gateway identity provider the persona's tokens must come from, or <c>null</c> for any trusted one.</param>
 /// <param name="MinimumAal">Lowest authenticator assurance level (NIST SP 800-63B) accepted.</param>
@@ -161,7 +161,7 @@ public sealed record GatewayInjectedCredentialDto(string SecretRef, string Heade
 /// </summary>
 public static class PolicyEnvironments
 {
-    /// <summary>Production: the only environment whose identities may reach regulated data (ID-01).</summary>
+    /// <summary>Production: the only environment whose identities may reach regulated data (nonprod-data).</summary>
     public const string Production = "prod";
 }
 
@@ -368,7 +368,7 @@ public sealed record CatalogResourceDto(
 /// <param name="AuditRequiredFields">Audit fields the profiles require on every event.</param>
 /// <param name="RetentionYears">Effective audit retention in years.</param>
 /// <param name="ImmutableRetention">Whether audit storage must be write-once.</param>
-/// <param name="RegulatedCategories">Sensitive categories regulated under the active profiles; only production identities may reach them (ID-01).</param>
+/// <param name="RegulatedCategories">Sensitive categories regulated under the active profiles; only production identities may reach them (nonprod-data).</param>
 /// <param name="ContentCaptureForbidden">Whether an active profile forbids capturing model prompts and completions (ADR-0017 decision 8).</param>
 public sealed record ComplianceSettingsDto(
     IReadOnlyList<string> ProfileIds,

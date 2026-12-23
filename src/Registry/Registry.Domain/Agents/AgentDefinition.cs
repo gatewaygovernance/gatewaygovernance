@@ -7,7 +7,7 @@ namespace Registry.Domain.Agents;
 /// <param name="SponsorId">Accountable sponsor.</param>
 /// <param name="OperatorId">Day-to-day operator, if assigned.</param>
 /// <param name="ReviewerId">Periodic access reviewer, if assigned.</param>
-/// <param name="Class">Agent classification; optional, because the creation path assigns it (ID-04). A value that contradicts <paramref name="CreatedVia"/> is refused.</param>
+/// <param name="Class">Agent classification; optional, because the creation path assigns it (agent-class). A value that contradicts <paramref name="CreatedVia"/> is refused.</param>
 /// <param name="RiskTier">Risk tier 1 (lowest) to 4 (highest).</param>
 /// <param name="SensitiveDataCategories">Sensitive data category ids the agent touches.</param>
 /// <param name="BusinessThemeId">Business theme for reporting.</param>

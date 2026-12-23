@@ -328,7 +328,9 @@
           "exception",
           "notApplicable",
           "overrides",
-          "allowPolicyOverrides"
+          "allowPolicyOverrides",
+          "references",
+          "referenceFit"
         ],
         "type": "object",
         "properties": {
@@ -368,6 +370,18 @@
           },
           "allowPolicyOverrides": {
             "type": "boolean"
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "referenceFit": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

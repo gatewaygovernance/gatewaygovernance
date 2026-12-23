@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Platform.Controls;
+using Platform.Controls.Catalog;
 using Platform.Controls.Model;
 using Registry.Api.Controls;
 using Registry.Api.Application.Catalog;
@@ -21,7 +22,7 @@ namespace Registry.Api.Application.Gateway;
 /// Resolves the effective policy for an identity principal: the owning agent, its enforceable contract and the routable
 /// servers the grants reference. Default deny is built in: a non-active agent, a missing contract, a non-routable server
 /// or a server failing its forwarding rule all produce no grant for the affected tools. A non-production identity never
-/// receives a grant over regulated data (ID-01, in the mode the controls file sets for the agent), whatever the
+/// receives a grant over regulated data (nonprod-data, in the mode the controls file sets for the agent), whatever the
 /// contract or a break-glass grant says.
 /// </summary>
 /// <param name="db">Registry database context.</param>
@@ -84,7 +85,7 @@ public sealed class EffectivePolicyBuilder(
             servers.OrderBy(s => s.Key).Select(s => s.ToGatewayDto(compliance)).ToList(),
             compliance.ToGatewaySettings(),
             contract?.ShadowUntil,
-            floors.Count == 0 ? null : floors,
+            floors.Count == 0 ? null : WithFormerIds(floors),
             identity.State.ToString().ToLowerInvariant(),
             tier,
             contract is null || contract.Budgets.Count == 0 ? null : contract.Budgets.Select(b => new PolicyBudgetDto(b.Persona, b.TokensPerDay, b.SpendPerMonth, b.Currency)).ToList(),
@@ -101,7 +102,7 @@ public sealed class EffectivePolicyBuilder(
     }
 
     /// <summary>
-    /// Returns what each granted persona requires of the subject token (AS-01). A grant whose persona has no record
+    /// Returns what each granted persona requires of the subject token (persona-assurance). A grant whose persona has no record
     /// (validation refuses those, so only legacy data) gets the strictest AAL, so it cannot be used below it.
     /// </summary>
     private async Task<List<PolicyPersonaDto>> PersonaRequirementsAsync(List<PolicyGrantDto> grants, CancellationToken cancellationToken)
@@ -161,7 +162,14 @@ public sealed class EffectivePolicyBuilder(
     }
 
     /// <summary>
-    /// Removes grants over regulated data for a non-production identity when ID-01 is enforced; in audit mode keeps them
+    /// Adds each floor under its control's former ids, so a gateway older than ADR-0029 still applies it.
+    /// </summary>
+    private static Dictionary<string, string> WithFormerIds(IReadOnlyDictionary<string, string> floors) =>
+        floors.SelectMany(f => (ControlCatalog.Find(f.Key)?.FormerIds ?? []).Prepend(f.Key), (f, id) => (id, f.Value))
+            .ToDictionary(p => p.id, p => p.Value, StringComparer.Ordinal);
+
+    /// <summary>
+    /// Removes grants over regulated data for a non-production identity when nonprod-data is enforced; in audit mode keeps them
     /// and logs what would have been removed.
     /// </summary>
     private List<PolicyGrantDto> ApplyNonProductionRule(string externalKey, EnvironmentType environment, List<PolicyGrantDto> grants, IReadOnlyDictionary<string, string> floors)
@@ -175,7 +183,7 @@ public sealed class EffectivePolicyBuilder(
         if (mode == ControlMode.Enforce || allowed.Count == grants.Count) return allowed;
 
         logger.LogWarning(
-            "Audit: agent {ExternalKey} in {Environment} keeps {Count} regulated grant(s) (ID-01 in audit mode).",
+            "Audit: agent {ExternalKey} in {Environment} keeps {Count} regulated grant(s) (nonprod-data in audit mode).",
             externalKey, environment, grants.Count - allowed.Count);
         RegistryControlAudit.Record(http.HttpContext, RegistryControls.NonProductionRegulatedData, "regulated_outside_production");
         return grants;

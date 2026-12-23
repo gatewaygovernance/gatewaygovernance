@@ -14,7 +14,7 @@ public static class TestDefaults
     /// <summary>Issuer trusted for human (subject) tokens.</summary>
     public const string HumanIssuer = "https://humans.test";
 
-    /// <summary>Scope the gateway requires on agent tokens from <see cref="AgentIssuer"/> (EB-02).</summary>
+    /// <summary>Scope the gateway requires on agent tokens from <see cref="AgentIssuer"/> (token-scopes).</summary>
     public const string AgentScope = "Mcp.Invoke";
 
     /// <summary>Claims every agent token carries by default: the required scope as an application role.</summary>

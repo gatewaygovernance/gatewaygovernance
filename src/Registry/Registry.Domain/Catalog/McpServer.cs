@@ -51,7 +51,7 @@ public sealed partial class McpServer : AggregateRoot, IAuditable
     /// <summary>What the server is built on (ADR-0013 decision 2).</summary>
     public ServerStack? Stack { get; private set; }
 
-    /// <summary>Compact JWS over the manifest digest (MG-F08), as registered.</summary>
+    /// <summary>Compact JWS over the manifest digest (manifest-signature), as registered.</summary>
     public string? ManifestSignature { get; private set; }
 
     /// <summary>Trusted key that verified <see cref="ManifestSignature"/> over the current manifest, or <c>null</c> when unsigned or unverified.</summary>

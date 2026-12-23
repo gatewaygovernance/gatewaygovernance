@@ -5,7 +5,7 @@ using Registry.Contracts.Agents;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// ID-06 through the API: a low-code (enterprise) agent at tier 3 with regulated data is refused at registration; the
+/// class-limits through the API: a low-code (enterprise) agent at tier 3 with regulated data is refused at registration; the
 /// same agent from the engineering pipeline is accepted.
 /// </summary>
 /// <param name="postgres">Database fixture.</param>

@@ -3,7 +3,7 @@ using Platform.Identity.Providers.Scopes;
 namespace Gateway.UnitTests.Identity;
 
 /// <summary>
-/// Reading token scopes from space-delimited and multi-valued claims (EB-02).
+/// Reading token scopes from space-delimited and multi-valued claims (token-scopes).
 /// </summary>
 public sealed class TokenScopesTests
 {

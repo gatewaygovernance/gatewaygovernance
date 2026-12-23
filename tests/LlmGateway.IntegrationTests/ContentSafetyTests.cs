@@ -8,9 +8,9 @@ using Platform.Policy;
 namespace LlmGateway.IntegrationTests;
 
 /// <summary>
-/// PL-11 end to end (GR-03, GR-F03): answers whose content-safety score reaches the threshold for the agent's tier and
+/// content-safety end to end (GR-03, GR-F03): answers whose content-safety score reaches the threshold for the agent's tier and
 /// the caller's persona are withheld, on both the whole and the streamed path, with content-free audit; external
-/// personas are held to a stricter threshold; audit mode records and releases; PL-11 runs even with PL-05 off.
+/// personas are held to a stricter threshold; audit mode records and releases; content-safety runs even with completion-inspection off.
 /// </summary>
 public sealed class ContentSafetyTests
 {
@@ -75,7 +75,7 @@ public sealed class ContentSafetyTests
     [Fact]
     public async Task ConfiguredThresholds_Apply()
     {
-        const string controls = "controls:\n  PL-11:\n    settings:\n      thresholds:\n        - { tier: 1, threshold: 0.9 }\n        - { tier: 1, persona: pharmacy_user, category: out-of-scope, threshold: 0.5 }\n";
+        const string controls = "controls:\n  content-safety:\n    settings:\n      thresholds:\n        - { tier: 1, threshold: 0.9 }\n        - { tier: 1, persona: pharmacy_user, category: out-of-scope, threshold: 0.5 }\n";
         using var gateway = Gateway(out var client, out var agent, tier: 2, controls: controls);
         gateway.Models.Reply = Mild;
 
@@ -103,11 +103,11 @@ public sealed class ContentSafetyTests
         Assert.Equal("content_unsafe", (await gateway.AuditEventAsync(e => e.AgentId == agent.AgentId)).Reason);
     }
 
-    /// <summary>PL-11 is its own control: it withholds the answer with completion inspection off.</summary>
+    /// <summary>content-safety is its own control: it withholds the answer with completion inspection off.</summary>
     [Fact]
     public async Task RunsWithCompletionInspectionOff()
     {
-        const string controls = "overrides:\n  models:\n    chat-large:\n      PL-05: { mode: off, notApplicable: test model carries no sensitive data }\n";
+        const string controls = "overrides:\n  models:\n    chat-large:\n      completion-inspection: { mode: off, notApplicable: test model carries no sensitive data }\n";
         using var gateway = Gateway(out var client, out var agent, tier: 2, controls: controls);
         gateway.Models.Reply = Mild;
 
@@ -121,7 +121,7 @@ public sealed class ContentSafetyTests
     [Fact]
     public void InvalidThresholds_StopStartup()
     {
-        const string controls = "controls:\n  PL-11:\n    settings:\n      thresholds:\n        - { tier: 1, threshold: 2 }\n";
+        const string controls = "controls:\n  content-safety:\n    settings:\n      thresholds:\n        - { tier: 1, threshold: 2 }\n";
         using var gateway = new LlmGatewayFactory(controls: controls);
 
         var error = Assert.ThrowsAny<Exception>(() => gateway.CreateClient());

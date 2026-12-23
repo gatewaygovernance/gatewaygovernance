@@ -13,7 +13,7 @@ namespace Gateway.Transport.Endpoints;
 /// <summary>
 /// OAuth 2.0 Protected Resource Metadata (RFC 9728) as required by the MCP authorization specification, so standard MCP
 /// clients can discover which authorization servers issue agent tokens for the gateway and which scopes those tokens
-/// must carry (EB-02).
+/// must carry (token-scopes).
 /// </summary>
 public static class ProtectedResourceMetadata
 {

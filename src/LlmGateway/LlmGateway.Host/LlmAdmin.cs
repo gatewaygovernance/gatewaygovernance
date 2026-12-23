@@ -1,3 +1,4 @@
+using Platform.Controls.Catalog;
 using LlmGateway.Pipeline.Routing;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -39,7 +40,7 @@ public sealed class LlmAdminOptions
 }
 
 /// <summary>
-/// The admin plane (SP-07): read-only views of the effective controls and the provider bindings (never their
+/// The admin plane (admin-mfa): read-only views of the effective controls and the provider bindings (never their
 /// credentials), for administrators who hold the admin role and prove MFA.
 /// </summary>
 public static class LlmAdmin
@@ -50,10 +51,10 @@ public static class LlmAdmin
     /// <summary>Authorization policy.</summary>
     public const string Policy = "llm-gateway.admin";
 
-    /// <summary>SP-07: administrators prove MFA. No audit mode, like the MCP gateway's change endpoints.</summary>
-    public const string AdminMfa = "SP-07";
+    /// <summary>admin-mfa: administrators prove MFA. No audit mode, like the MCP gateway's change endpoints.</summary>
+    public const string AdminMfa = ControlKeys.AdminMfa;
 
-    /// <summary>SP-07 definition.</summary>
+    /// <summary>admin-mfa definition.</summary>
     public static ControlDefinition AdminMfaControl { get; } = new(AdminMfa, "Administrators prove MFA", SupportsAudit: false, []);
 
     /// <summary>
@@ -110,7 +111,7 @@ public static class LlmAdmin
     }
 
     /// <summary>
-    /// The admin role and, under SP-07, an MFA authentication method.
+    /// The admin role and, under admin-mfa, an MFA authentication method.
     /// </summary>
     public sealed class AdminRequirement : IAuthorizationRequirement;
 

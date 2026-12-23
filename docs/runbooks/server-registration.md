@@ -8,7 +8,7 @@
    - the forwarding strategy (`token-exchange` by default)
    - the tools, with schemas, data classes, minimum scope and optional `inspectionMode`
 2. CI validates the schema. The tool descriptions are screened for prompt injection, and the registry rejects suspicious ones.
-3. After approval and merge, the pipeline applies the change through the registry API (pipeline identity only, MG-08). The registry pins each tool's manifest hash.
+3. After approval and merge, the pipeline applies the change through the registry API (pipeline identity only, pipeline-only-config). The registry pins each tool's manifest hash.
 4. An approver activates the server: `POST /v1/catalog/servers/{key}/activate`.
 5. Gateways pick it up on `catalog-changed`.
 6. MG-O03 is measured from PR merge to registry-active.

@@ -20,7 +20,7 @@ namespace Gateway.UnitTests;
 /// </summary>
 public sealed class ConfigurationAndReaderTests
 {
-    /// <summary>With MG-01 enforced (the default) the backend cannot start without a certificate.</summary>
+    /// <summary>With backend-mtls enforced (the default) the backend cannot start without a certificate.</summary>
     [Fact]
     public void Backend_RequiresCertificateWhenMutualTlsIsEnforced()
     {

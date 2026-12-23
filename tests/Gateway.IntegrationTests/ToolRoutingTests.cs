@@ -7,7 +7,7 @@ using Gateway.TestSupport;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// Tool discovery and invocation through the gateway: filtered views (MG-F02), default deny (MG-02), passthrough
+/// Tool discovery and invocation through the gateway: filtered views (MG-F02), default deny (contract-authorization), passthrough
 /// forwarding of the dual token (MG-03), and fail-closed behaviour for unavailable forwarding or backends.
 /// </summary>
 public sealed class ToolRoutingTests : GatewayTestBase

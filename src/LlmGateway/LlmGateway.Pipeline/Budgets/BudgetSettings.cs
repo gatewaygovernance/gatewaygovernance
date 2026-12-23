@@ -4,7 +4,7 @@ using LlmGateway.Pipeline.Routing;
 namespace LlmGateway.Pipeline.Budgets;
 
 /// <summary>
-/// LG-04 settings.
+/// budgets settings.
 /// </summary>
 public sealed class BudgetSettings
 {
@@ -16,7 +16,7 @@ public sealed class BudgetSettings
 }
 
 /// <summary>
-/// PL-03 settings: per-agent ceilings per minute. A contract's agent-wide ceiling replaces the request default.
+/// rate-limits settings: per-agent ceilings per minute. A contract's agent-wide ceiling replaces the request default.
 /// </summary>
 public sealed class RateCeilingSettings
 {
@@ -31,7 +31,7 @@ public sealed class RateCeilingSettings
 
     /// <summary>
     /// Ceilings per persona (the subject's persona, or <c>system</c> without one), applied per agent on top of the
-    /// agent's own (LG-F02, LG-04).
+    /// agent's own (LG-F02, budgets).
     /// </summary>
     public Dictionary<string, PersonaCeiling> Personas { get; set; } = new(StringComparer.Ordinal);
 }

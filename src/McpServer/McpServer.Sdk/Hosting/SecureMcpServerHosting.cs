@@ -224,7 +224,7 @@ public static class SecureMcpServerHosting
     }
 
     /// <summary>
-    /// Every call needs its tool's scope (MS-10), which is stricter than a provider-wide scope list (EB-02), so a
+    /// Every call needs its tool's scope (MS-10), which is stricter than a provider-wide scope list (token-scopes), so a
     /// provider entry without <c>RequiredScopes</c> is accepted here instead of failing startup.
     /// </summary>
     private static IConfigurationSection ToolScopesReplaceProviderScopes(IConfiguration configuration)

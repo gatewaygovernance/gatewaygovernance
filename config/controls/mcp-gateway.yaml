@@ -5,14 +5,18 @@
 # image being deployed:  docker run <gateway-image> --validate-controls /config/controls --confirm-exceptions
 #
 # Controls (targets in brackets):
-#   EB-02 token scopes [providers]            HI-05 token claim screening [providers] (settings: packs, ignoredFindings)
-#   ID-01 no regulated tools outside prod [agents]
-#   MG-01 backend mTLS (component-wide)       MG-02 default deny [agents] (never off; allowPolicyOverrides for shadow)
-#   MG-05 rate ceilings [agents] (allowPolicyOverrides for shadow)     MG-06 result inspection [servers]
-#   PL-01 manifest pinning [servers]          SP-07 admin MFA
-#   AS-01 subject meets its persona's identity provider and assurance levels [agents]
-#   PL-09 writing tools need the person's approval token at tiers that require it [agents] (settings: maxAgeSeconds, 300)
-#   PL-10 tier session limit on MCP sessions and the person's authentication [agents]
+#   token-scopes: tokens carry the required scopes [providers]
+#   token-claim-screening: no sensitive data in claims [providers] (settings: packs, ignoredFindings)
+#   nonprod-data: no regulated tools outside prod [agents]
+#   backend-mtls: client certificate to every MCP server (component-wide)
+#   contract-authorization: default deny [agents] (never off; allowPolicyOverrides for shadow)
+#   rate-limits: rate ceilings [agents] (allowPolicyOverrides for shadow)
+#   result-inspection: results are inspected [servers]
+#   manifest-pinning: manifests match their pin [servers]
+#   admin-mfa: MFA for administrators
+#   persona-assurance: subject meets its persona's identity provider and assurance levels [agents]
+#   write-approval: writing tools need the person's approval token at tiers that require it [agents] (settings: maxAgeSeconds, 300)
+#   session-limit: tier session limit on MCP sessions and the person's authentication [agents]
 # With Integrations:Policy: registry, every exception must also be approved in the registry (/v1/control-exceptions);
 # an unconfirmed exception does not apply.
 component: mcp-gateway
@@ -25,4 +29,4 @@ controls: {}
 overrides:
   providers:
     legacy-saas:
-      EB-02: { mode: off, notApplicable: "SAML assertions from this IdP carry no scope attribute; IAM owns the issuer." }
+      token-scopes: { mode: off, notApplicable: "SAML assertions from this IdP carry no scope attribute; IAM owns the issuer." }

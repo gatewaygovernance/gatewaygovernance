@@ -9,7 +9,7 @@ namespace LlmGateway.Pipeline.Routing;
 /// <param name="ModelKey">Catalog key.</param>
 /// <param name="Version">Catalog version.</param>
 /// <param name="Bindings">Bindings of that version, in failover order.</param>
-/// <param name="Allowed">The allowlist entry, or <c>null</c> when LG-06 in audit let an unlisted model through.</param>
+/// <param name="Allowed">The allowlist entry, or <c>null</c> when contract-authorization in audit let an unlisted model through.</param>
 public sealed record ModelRoute(string ModelKey, string Version, IReadOnlyList<ProviderBinding> Bindings, AllowedModel? Allowed)
 {
     /// <summary>The primary binding (limits and prices are read from it).</summary>
@@ -28,7 +28,7 @@ public sealed class ModelRouter(BindingCatalogSource bindings)
     /// </summary>
     /// <param name="requested">Requested model.</param>
     /// <param name="allowlist">The principal's allowlist.</param>
-    /// <param name="enforce">Whether LG-06 enforces; in audit an unlisted but bound model is routed and the caller records the finding.</param>
+    /// <param name="enforce">Whether contract-authorization enforces; in audit an unlisted but bound model is routed and the caller records the finding.</param>
     /// <returns>The route, and whether the model was outside the allowlist.</returns>
     /// <exception cref="LlmRejection">When the model is not allowed (in enforce) or not bound.</exception>
     public (ModelRoute Route, bool Unlisted) Resolve(string requested, ModelAllowlist allowlist, bool enforce)
@@ -83,7 +83,7 @@ public sealed class ModelRouter(BindingCatalogSource bindings)
     }
 
     /// <summary>
-    /// The LG-06 refusal.
+    /// The contract-authorization refusal.
     /// </summary>
     private static LlmRejection NotAllowed(string requested) =>
         LlmRejection.Forbidden(LlmReasons.ModelNotAllowed, $"Model '{requested}' is not in this agent's allowlist.");

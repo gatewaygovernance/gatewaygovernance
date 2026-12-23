@@ -35,7 +35,7 @@ Audit events stay 90 days in the hot table and for the composed retention (six y
 archive, as daily Parquet partitions behind the `AuditArchive` external table.
 
 1. **One agent or trace:** `GET /v1/audit/invocations?agentId=<id>&from=<UTC>&to=<UTC>` searches the hot and cold
-   tiers in one query, and the query itself is recorded in the registry trail (MG-07).
+   tiers in one query, and the query itself is recorded in the registry trail (call-audit).
 2. **Ad hoc, as an auditor:** query the archive directly; the day partition keeps the scan small:
    ```kusto
    AuditArchive

@@ -13,7 +13,7 @@ namespace Gateway.Routing.Handlers;
 /// <c>tools/call</c>: forwards an authorized call (resolved by <see cref="ToolAuthorizationStage"/>) through the shared
 /// proxy path (<see cref="ProxiedRequestRunner"/>: manifest pinning, multi round-trip requests, error relay), rebuilds
 /// the result from its defined fields (<see cref="ResultAllowlist"/>), validates a structured result against the
-/// registered output schema (MG-F05), then inspects the result before it reaches the agent (MG-06).
+/// registered output schema (MG-F05), then inspects the result before it reaches the agent (result-inspection).
 /// </summary>
 /// <param name="runner">Shared proxy path.</param>
 /// <param name="schemas">Schema validator.</param>

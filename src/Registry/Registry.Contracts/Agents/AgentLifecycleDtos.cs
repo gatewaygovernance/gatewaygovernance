@@ -106,7 +106,7 @@ public sealed record RetirementResponse(AgentResponse Agent, bool Retired, IRead
 /// <param name="DeadEscalationPaths">Active agents with no critical route and no sponsor in place (CP-O05).</param>
 public sealed record LifecycleSweepReport(DateTimeOffset RanAt, int Scheduled, int Suspended, int SponsorSuspensions, int RetirementsCompleted, int DeadEscalationPaths = 0);
 
-/// <summary>Request to promote an enterprise agent to its application-class successor (ID-06).</summary>
+/// <summary>Request to promote an enterprise agent to its application-class successor (class-limits).</summary>
 /// <param name="SuccessorId">The re-registered, active application-class agent.</param>
 /// <param name="Reason">Why (e.g. the change ticket).</param>
 public sealed record PromotionRequest(Guid SuccessorId, string Reason);

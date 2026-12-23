@@ -7,7 +7,7 @@ targetScope = 'resourceGroup'
 
 var contract = loadJsonContent('../identity-contract.json')
 
-@description('Agent class, set by the template, never by the caller (ID-04).')
+@description('Agent class, set by the template, never by the caller (agent-class).')
 @allowed([ 'application', 'enterprise' ])
 param agentClass string
 

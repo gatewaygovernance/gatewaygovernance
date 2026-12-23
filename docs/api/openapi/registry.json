@@ -4341,7 +4341,8 @@
           "retentionImmutable",
           "detectorPacks",
           "categoryAccess",
-          "auditChainIntact"
+          "auditChainIntact",
+          "controlReferences"
         ],
         "type": "object",
         "properties": {
@@ -4380,6 +4381,12 @@
           },
           "auditChainIntact": {
             "type": "boolean"
+          },
+          "controlReferences": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ControlReference"
+            }
           }
         }
       },
@@ -4722,6 +4729,24 @@
           }
         }
       },
+      "ControlReference": {
+        "required": [
+          "references",
+          "fit"
+        ],
+        "type": "object",
+        "properties": {
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fit": {
+            "type": "string"
+          }
+        }
+      },
       "ControlReport": {
         "required": [
           "id",
@@ -4731,7 +4756,9 @@
           "exception",
           "notApplicable",
           "overrides",
-          "allowPolicyOverrides"
+          "allowPolicyOverrides",
+          "references",
+          "referenceFit"
         ],
         "type": "object",
         "properties": {
@@ -4771,6 +4798,18 @@
           },
           "allowPolicyOverrides": {
             "type": "boolean"
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "referenceFit": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

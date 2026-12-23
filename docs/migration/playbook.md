@@ -34,7 +34,7 @@ that declare the capability (ADR-0009).
   from the agent's own sign-in flow, sent unchanged in `X-Subject-Token`. Agents must not mint, cache across users, or
   alter it. The gateway validates it (issuer, audience, expiry, signature) and maps the user's persona from it.
 - **Several users.** Open one MCP session per user. The gateway binds each session to the agent and environment
-  (MG-10), and every call carries the subject token of the user it is for.
+  (session-binding), and every call carries the subject token of the user it is for.
 
 The reference agent in `templates/agent`, built on the Agent SDK ([ADR-0021](../adr/0021-agent-sdk.md)), is the
 reference implementation: its `McpGatewayClient` does all of the above. New agents start from it; existing agents

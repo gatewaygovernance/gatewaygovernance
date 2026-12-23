@@ -20,19 +20,19 @@ public static class LlmReasons
     /// <summary>A token failed validation.</summary>
     public const string TokenInvalid = IdentityReasons.TokenInvalid;
 
-    /// <summary>A token's claims carry sensitive data (HI-05).</summary>
+    /// <summary>A token's claims carry sensitive data (token-claim-screening).</summary>
     public const string TokenClaimsSensitive = "token_claims_sensitive";
 
-    /// <summary>The agent's tier requires workload identity, not a virtual key (PL-02).</summary>
+    /// <summary>The agent's tier requires workload identity, not a virtual key (workload-identity).</summary>
     public const string WorkloadIdentityRequired = "workload_identity_required";
 
-    /// <summary>The subject authenticated below the assurance level its persona requires (AS-01).</summary>
+    /// <summary>The subject authenticated below the assurance level its persona requires (persona-assurance).</summary>
     public const string AssuranceInsufficient = IdentityReasons.AssuranceInsufficient;
 
-    /// <summary>The subject token comes from an identity provider other than its persona's (AS-01).</summary>
+    /// <summary>The subject token comes from an identity provider other than its persona's (persona-assurance).</summary>
     public const string PersonaProviderMismatch = IdentityReasons.PersonaProviderMismatch;
 
-    /// <summary>The person's authentication is older than the agent's tier allows (PL-10).</summary>
+    /// <summary>The person's authentication is older than the agent's tier allows (session-limit).</summary>
     public const string SessionLimitExceeded = IdentityReasons.SessionLimitExceeded;
 
     /// <summary>The audit pipeline is not accepting events (fail closed).</summary>
@@ -68,13 +68,13 @@ public static class LlmReasons
     /// <summary>The request body or input exceeds a limit.</summary>
     public const string RequestTooLarge = "request_too_large";
 
-    /// <summary>The request asks for a provider-hosted tool or provider-side state (PL-08).</summary>
+    /// <summary>The request asks for a provider-hosted tool or provider-side state (provider-hosted-features).</summary>
     public const string FeatureRefused = "feature_refused";
 
-    /// <summary>The request carries content the guardrail cannot inspect (PL-06).</summary>
+    /// <summary>The request carries content the guardrail cannot inspect (uninspectable-content).</summary>
     public const string ModalityRefused = "modality_refused";
 
-    /// <summary>The model is not in the agent's allowlist (LG-06).</summary>
+    /// <summary>The model is not in the agent's allowlist (contract-authorization).</summary>
     public const string ModelNotAllowed = "model_not_allowed";
 
     /// <summary>No provider binding serves the model and version.</summary>
@@ -83,10 +83,10 @@ public static class LlmReasons
     /// <summary>The requested output limit is above the binding's maximum.</summary>
     public const string OutputLimitExceeded = "output_limit_exceeded";
 
-    /// <summary>A rate ceiling was reached (PL-03).</summary>
+    /// <summary>A rate ceiling was reached (rate-limits).</summary>
     public const string RateLimited = "rate_limited";
 
-    /// <summary>A budget has no room for the call (LG-04).</summary>
+    /// <summary>A budget has no room for the call (budgets).</summary>
     public const string BudgetExhausted = "budget_exhausted";
 
     /// <summary>The budget store is unreachable (fail closed).</summary>
@@ -95,19 +95,19 @@ public static class LlmReasons
     /// <summary>A spend budget's currency is not priced by the binding.</summary>
     public const string BudgetCurrencyUnpriced = "budget_currency_unpriced";
 
-    /// <summary>Prompt inspection blocked the call (PL-04).</summary>
+    /// <summary>Prompt inspection blocked the call (prompt-inspection).</summary>
     public const string PromptBlocked = "prompt_blocked";
 
-    /// <summary>Completion inspection blocked the answer (PL-05).</summary>
+    /// <summary>Completion inspection blocked the answer (completion-inspection).</summary>
     public const string CompletionBlocked = "completion_blocked";
 
-    /// <summary>Content-safety filtering withheld the answer (PL-11).</summary>
+    /// <summary>Content-safety filtering withheld the answer (content-safety).</summary>
     public const string ContentUnsafe = "content_unsafe";
 
-    /// <summary>Detected data does not fit the model's data classes (PL-07).</summary>
+    /// <summary>Detected data does not fit the model's data classes (data-model-fit).</summary>
     public const string DataClassMismatch = "data_class_mismatch";
 
-    /// <summary>A regulated finding in a non-production environment (ID-01).</summary>
+    /// <summary>A regulated finding in a non-production environment (nonprod-data).</summary>
     public const string RegulatedDataOutsideProduction = "regulated_data_outside_production";
 
     /// <summary>A regulated finding on a call without a subject token, the <c>system</c> persona (resolved question 3).</summary>

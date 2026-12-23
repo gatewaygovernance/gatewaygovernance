@@ -16,13 +16,13 @@ public sealed class TierControlsTests
         var errors = new List<string>();
 
         TierControls.Validate(
-            [Tier(3, ("MG-02", "enforce"), ("MG-06", "audit")), Tier(4, ("MG-02", "audit")), Tier(4, ("bad", "off"))],
+            [Tier(3, ("contract-authorization", "enforce"), ("result-inspection", "audit")), Tier(4, ("contract-authorization", "audit")), Tier(4, ("bad", "off"))],
             errors);
 
         Assert.Contains(errors, e => e.Contains("Tier 4 has tier controls more than once", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.Contains("Tier 4 is looser than tier 3 for MG-02", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.Contains("Tier 4 is looser than tier 3 for MG-06", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.Contains("'bad', which is not a control id", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.Contains("Tier 4 is looser than tier 3 for contract-authorization", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.Contains("Tier 4 is looser than tier 3 for result-inspection", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.Contains("'bad', which is not a known control", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.Contains("a floor is audit or enforce", StringComparison.Ordinal));
     }
 
@@ -60,14 +60,14 @@ public sealed class TierControlsTests
     [Fact]
     public void Floors_ComposeAcrossProfilesAndTiers()
     {
-        var a = Profiles.Load("hipaa") with { TierControls = [Tier(2, ("MG-06", "audit"))] };
-        var b = Profiles.Load("sox") with { TierControls = [Tier(3, ("MG-06", "enforce"), ("MG-02", "enforce"))] };
+        var a = Profiles.Load("hipaa") with { TierControls = [Tier(2, ("result-inspection", "audit"))] };
+        var b = Profiles.Load("sox") with { TierControls = [Tier(3, ("result-inspection", "enforce"), ("contract-authorization", "enforce"))] };
 
         var compliance = ComplianceComposer.Compose([a, b]);
 
         Assert.Empty(compliance.FloorsForTier(1));
-        Assert.Equal(new Dictionary<string, string> { ["MG-06"] = "audit" }, compliance.FloorsForTier(2));
-        Assert.Equal(new Dictionary<string, string> { ["MG-06"] = "enforce", ["MG-02"] = "enforce" }, compliance.FloorsForTier(4));
+        Assert.Equal(new Dictionary<string, string> { ["result-inspection"] = "audit" }, compliance.FloorsForTier(2));
+        Assert.Equal(new Dictionary<string, string> { ["result-inspection"] = "enforce", ["contract-authorization"] = "enforce" }, compliance.FloorsForTier(4));
     }
 
     /// <summary>The shipped profiles' tier controls are valid.</summary>
@@ -82,7 +82,7 @@ public sealed class TierControlsTests
         var loaded = Profiles.Load(profile);
 
         Assert.Empty(ProfileValidator.Validate(loaded));
-        Assert.Equal("enforce", ComplianceComposer.Compose([loaded]).FloorsForTier(4)["ID-01"]);
+        Assert.Equal("enforce", ComplianceComposer.Compose([loaded]).FloorsForTier(4)["nonprod-data"]);
     }
 
     /// <summary>

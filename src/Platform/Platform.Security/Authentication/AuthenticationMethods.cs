@@ -4,7 +4,7 @@ namespace Platform.Security.Authentication;
 
 /// <summary>
 /// Authentication method references (<c>amr</c>, RFC 8176) that prove multi-factor authentication, shared by every
-/// admin plane (gateway, registry) so SP-07 is checked one way everywhere.
+/// admin plane (gateway, registry) so admin-mfa is checked one way everywhere.
 /// </summary>
 public static class AuthenticationMethods
 {

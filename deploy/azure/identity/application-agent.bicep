@@ -1,4 +1,4 @@
-// The application agent identity template (ADR-0024, ID-03, ID-04): built by the engineering pipeline, it runs on the
+// The application agent identity template (ADR-0024, ID-03, agent-class): built by the engineering pipeline, it runs on the
 // environment's cluster under its own service account. Deploy it once per environment, as that environment is deployed,
 // with the provisioning service connection; nothing else may write to the agent identity resource groups.
 //

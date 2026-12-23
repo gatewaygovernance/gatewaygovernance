@@ -3,7 +3,7 @@ using System.Globalization;
 namespace Platform.Identity.Assurance;
 
 /// <summary>
-/// The NIST SP 800-63 levels a validated token proves (AS-01): read once at validation from the provider's
+/// The NIST SP 800-63 levels a validated token proves (persona-assurance): read once at validation from the provider's
 /// <see cref="AssuranceOptions"/>.
 /// </summary>
 /// <param name="Aal">Authenticator assurance level, 1-3.</param>

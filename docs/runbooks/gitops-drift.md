@@ -4,7 +4,7 @@
 
 **Impact.**
 
-- **Drift:** someone changed the cluster directly (MG-08 forbids this), or an apply failed partway. Self-heal restores git's state automatically.
+- **Drift:** someone changed the cluster directly (pipeline-only-config forbids this), or an apply failed partway. Self-heal restores git's state automatically.
 - **Sync failure:** a change in git is not deployed.
 
 ## Diagnose

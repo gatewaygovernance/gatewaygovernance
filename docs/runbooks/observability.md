@@ -60,7 +60,7 @@ provider change is a model change.
 
 A provider answered with a response model or model version not seen in the last seven days. This is **critical**.
 
-- Treat it as an unannounced provider change (LG-06).
+- Treat it as an unannounced provider change (contract-authorization).
 - Confirm on the LLM gateway that the binding and pinned version are unchanged ([llm-gateway.md](llm-gateway.md), DET-012).
 - If the change is unexpected, pin or fail over the binding, and run the agent's golden and red-team sets before
   restoring traffic.

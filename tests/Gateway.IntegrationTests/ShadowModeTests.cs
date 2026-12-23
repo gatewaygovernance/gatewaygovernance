@@ -42,7 +42,7 @@ public sealed class ShadowModeTests : GatewayTestBase
     }
 
     /// <summary>
-    /// A persona the policy does not list (so AS-01 has nothing to check) gets no shadow tools, and a shadow call is
+    /// A persona the policy does not list (so persona-assurance has nothing to check) gets no shadow tools, and a shadow call is
     /// inspected against the persona's contract-granted data classes.
     /// </summary>
     [Fact]

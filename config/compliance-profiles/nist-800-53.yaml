@@ -69,30 +69,30 @@ breakGlass:
 auditRequiredFields: [agentId, subjectId, persona, tool, dataClasses, decision, traceId, sourceAddress]
 
 controlCitations:
-  MG-01: ["NIST SP 800-53 Rev. 5 AC-4", "NIST SP 800-53 Rev. 5 SC-7"]
-  MG-02: ["NIST SP 800-53 Rev. 5 AC-3", "NIST SP 800-53 Rev. 5 AC-6"]
-  MG-04: ["NIST SP 800-53 Rev. 5 AC-2"]
-  MG-05: ["NIST SP 800-53 Rev. 5 SC-5"]
-  MG-06: ["NIST SP 800-53 Rev. 5 SI-4", "NIST SP 800-53 Rev. 5 SI-10"]
-  MG-07: ["NIST SP 800-53 Rev. 5 AU-2", "NIST SP 800-53 Rev. 5 AU-3", "NIST SP 800-53 Rev. 5 AU-9", "NIST SP 800-53 Rev. 5 AU-11"]
-  MG-08: ["NIST SP 800-53 Rev. 5 CM-3", "NIST SP 800-53 Rev. 5 CM-5"]
-  MG-09: ["NIST SP 800-53 Rev. 5 AC-2", "NIST SP 800-53 Rev. 5 IA-5", "NIST SP 800-53 Rev. 5 SC-28"]
-  MG-10: ["NIST SP 800-53 Rev. 5 SC-23"]
-  RG-01: ["NIST SP 800-53 Rev. 5 IA-3", "NIST SP 800-53 Rev. 5 SA-9"]
-  RG-03: ["NIST SP 800-53 Rev. 5 AU-9", "NIST SP 800-53 Rev. 5 AC-5"]
-  RG-04: ["NIST SP 800-53 Rev. 5 AU-11"]
+  backend-mtls: ["NIST SP 800-53 Rev. 5 IA-9", "NIST SP 800-53 Rev. 5 SC-8(1)"]
+  contract-authorization: ["NIST SP 800-53 Rev. 5 AC-3", "NIST SP 800-53 Rev. 5 AC-6"]
+  agent-enforcement-levels: ["NIST SP 800-53 Rev. 5 AC-2"]
+  rate-limits: ["NIST SP 800-53 Rev. 5 SC-5"]
+  result-inspection: ["NIST SP 800-53 Rev. 5 SI-15", "NIST SP 800-53 Rev. 5 SI-10", "NIST SP 800-53 Rev. 5 AC-4(8)"]
+  call-audit: ["NIST SP 800-53 Rev. 5 AU-2", "NIST SP 800-53 Rev. 5 AU-3", "NIST SP 800-53 Rev. 5 AU-9", "NIST SP 800-53 Rev. 5 AU-11"]
+  pipeline-only-config: ["NIST SP 800-53 Rev. 5 CM-3", "NIST SP 800-53 Rev. 5 CM-5"]
+  credential-protection: ["NIST SP 800-53 Rev. 5 AC-2", "NIST SP 800-53 Rev. 5 IA-5", "NIST SP 800-53 Rev. 5 SC-28"]
+  session-binding: ["NIST SP 800-53 Rev. 5 SC-23"]
+  identity-attestation: ["NIST SP 800-53 Rev. 5 IA-4"]
+  registry-audit-trail: ["NIST SP 800-53 Rev. 5 AU-9", "NIST SP 800-53 Rev. 5 AC-5"]
+  registry-audit-retention: ["NIST SP 800-53 Rev. 5 AU-11"]
 
 # Controls this regime requires of every component that implements them (ADR-0011). Starter mapping: confirm with the
 # agency ISSO. Controls a component does not implement are ignored by that component.
 requiredControls:
-  - { control: HI-05, minimumMode: enforce, exceptionsAllowed: false }   # no CUI or PII in token claims
-  - { control: ID-01, minimumMode: enforce, exceptionsAllowed: false }   # no CUI outside production (CM-7, SA-3)
-  - { control: EB-02, minimumMode: enforce, exceptionsAllowed: true }    # least privilege for tokens (AC-6)
-  - { control: SP-07, minimumMode: enforce, exceptionsAllowed: false }   # MFA for privileged accounts (IA-2(1))
+  - { control: token-claim-screening, minimumMode: enforce, exceptionsAllowed: false }   # no CUI or PII in token claims
+  - { control: nonprod-data, minimumMode: enforce, exceptionsAllowed: false }   # no CUI outside production (SA-3(2), SI-12(2), PM-25)
+  - { control: token-scopes, minimumMode: enforce, exceptionsAllowed: true }    # scopes limit what a token may do (AC-3, AC-6, IA-13(3))
+  - { control: admin-mfa, minimumMode: enforce, exceptionsAllowed: false }   # MFA for privileged accounts (IA-2(1))
 
 # Control floors per risk tier (ADR-0012): from tier 3 no shadow or audit relaxation of default deny, rate ceilings or
 # result inspection, and every call to a writing tool needs the person's approval token; tier 4 also pins manifests
 # and the non-production rule, and limits sessions to 30 minutes. Starter mapping: review with compliance.
 tierControls:
-  - { tier: 3, floors: { MG-02: enforce, MG-05: enforce, MG-06: enforce }, requireHumanApprovalForWrites: true }
-  - { tier: 4, floors: { MG-02: enforce, MG-05: enforce, MG-06: enforce, ID-01: enforce, PL-01: enforce }, requireHumanApprovalForWrites: true, maxSessionMinutes: 30 }
+  - { tier: 3, floors: { contract-authorization: enforce, rate-limits: enforce, result-inspection: enforce }, requireHumanApprovalForWrites: true }
+  - { tier: 4, floors: { contract-authorization: enforce, rate-limits: enforce, result-inspection: enforce, nonprod-data: enforce, manifest-pinning: enforce }, requireHumanApprovalForWrites: true, maxSessionMinutes: 30 }

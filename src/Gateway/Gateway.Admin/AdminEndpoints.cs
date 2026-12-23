@@ -46,7 +46,7 @@ public static class AdminEndpoints
     /// <returns>The route builder for chaining.</returns>
     public static IEndpointRouteBuilder MapGatewayAdmin(this IEndpointRouteBuilder app, int port)
     {
-        // Every admin endpoint needs at least read access; changes additionally need an MFA administrator (SP-07).
+        // Every admin endpoint needs at least read access; changes additionally need an MFA administrator (admin-mfa).
         var group = app.MapGroup("/admin/v1").RequireAdminPort(port).RequireAuthorization(ReadPolicy).WithTags("Admin");
         var changes = group.MapGroup(string.Empty).RequireAuthorization(Policy);
 

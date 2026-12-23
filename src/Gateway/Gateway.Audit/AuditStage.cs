@@ -11,7 +11,7 @@ using Platform.Policy.Client;
 namespace Gateway.Audit;
 
 /// <summary>
-/// The outermost stage (MG-07, plan item 4.8): every request produces exactly one audit event with its final decision,
+/// The outermost stage (call-audit, plan item 4.8): every request produces exactly one audit event with its final decision,
 /// including refusals by any later stage and requests the agent abandons (<c>client_aborted</c>, recorded with the
 /// capability already resolved, so closing the connection mid-call never avoids the record). Audit is a control: when
 /// the audit sink's backlog is over its threshold (the audit pipeline is down), requests are refused with

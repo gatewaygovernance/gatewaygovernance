@@ -4,7 +4,7 @@ using Platform.Identity.Assurance;
 namespace Gateway.UnitTests.Identity;
 
 /// <summary>
-/// AS-01: a token proves only the assurance its provider maps, and a subject is compared with its persona's needs.
+/// persona-assurance: a token proves only the assurance its provider maps, and a subject is compared with its persona's needs.
 /// </summary>
 public sealed class TokenAssuranceTests
 {

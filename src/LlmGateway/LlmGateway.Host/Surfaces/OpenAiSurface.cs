@@ -8,7 +8,7 @@ namespace LlmGateway.Host.Surfaces;
 /// <summary>
 /// The OpenAI-compatible inbound surface (ADR-0017 decision 3): parses Chat Completions and Embeddings requests into
 /// the internal shape. Only known fields are accepted, so a field the guardrail and the stages do not understand
-/// cannot slip through to the provider. Provider-hosted tools and provider-side state are collected for PL-08.
+/// cannot slip through to the provider. Provider-hosted tools and provider-side state are collected for provider-hosted-features.
 /// </summary>
 public sealed class OpenAiSurface : IInboundSurface
 {
@@ -20,7 +20,7 @@ public sealed class OpenAiSurface : IInboundSurface
         "parallel_tool_calls", "response_format", "user", "store", "metadata", "web_search_options", "modalities", "audio",
     };
 
-    /// <summary>Fields that ask the provider to keep state or run tools outside the gateway's view (PL-08), when set.</summary>
+    /// <summary>Fields that ask the provider to keep state or run tools outside the gateway's view (provider-hosted-features), when set.</summary>
     private static readonly HashSet<string> ProviderSideFields = new(StringComparer.Ordinal) { "store", "metadata", "web_search_options" };
 
     /// <summary>Embeddings fields.</summary>
@@ -144,7 +144,7 @@ public sealed class OpenAiSurface : IInboundSurface
     };
 
     /// <summary>
-    /// Parses one content part, keeping non-text parts as received for PL-06.
+    /// Parses one content part, keeping non-text parts as received for uninspectable-content.
     /// </summary>
     private static ContentPart Part(JsonElement part)
     {

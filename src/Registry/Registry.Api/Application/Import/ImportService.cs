@@ -16,9 +16,9 @@ namespace Registry.Api.Application.Import;
 /// <param name="db">Registry database context.</param>
 /// <param name="compliance">Composed compliance rules.</param>
 /// <param name="clock">Time source.</param>
-/// <param name="classControl">The ID-04 control.</param>
+/// <param name="classControl">The agent-class control.</param>
 /// <param name="actor">Importing principal.</param>
-/// <param name="classCrossing">The ID-06 control.</param>
+/// <param name="classCrossing">The class-limits control.</param>
 public sealed class ImportService(
     RegistryDbContext db, ComplianceContext compliance, TimeProvider clock, AgentClassControl classControl, IAuditActor actor, ClassCrossingControl classCrossing)
 {

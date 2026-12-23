@@ -88,11 +88,11 @@
   <div class="controls-head">
     <div>
       <h2>Security controls, by category</h2>
-      <p class="sub">IDs match the controls file and the code. Entries without an ID are built in and have no entry in that file.</p>
+      <p class="sub">Labels name the closest NIST SP 800-53 control. That is a reference, not a claim of compliance. Entries without a label are built in and have no switch. The <a href="https://github.com/gatewaygovernance/gatewaygovernance/blob/main/docs/security/control-mapping.md">control mapping</a> gives the key each control has in the controls file.</p>
     </div>
     <div class="filter">
       <label for="q">Find a control</label>
-      <input id="q" type="search" placeholder="injection, MFA, PL-04" autocomplete="off">
+      <input id="q" type="search" placeholder="injection, MFA, AC-3" autocomplete="off">
       <p id="count" role="status"></p>
     </div>
   </div>
@@ -101,12 +101,12 @@
     <h3>Identity and access</h3>
     <ul>
       <li><b>Two identities per call</b><p>The agent and the person it acts for are both validated, checked and audited.</p></li>
-      <li><b>Token scopes</b><code>EB-02</code><p>A token without the tool's scope is refused, even when the agent holds a grant.</p></li>
-      <li><b>Persona assurance</b><code>AS-01</code><p>People must sign in through the right provider, at the assurance level their persona needs.</p></li>
-      <li><b>Session limits by risk</b><code>PL-10</code><p>Higher-risk agents need a more recent sign-in and get shorter sessions.</p></li>
-      <li><b>Workload identity</b><code>PL-02</code><p>High-tier agents must call models with a workload identity, not a key.</p></li>
-      <li><b>Admin MFA</b><code>SP-07</code><p>People prove multi-factor authentication before changing the registry or a gateway.</p></li>
-      <li><b>Clean token claims</b><code>HI-05</code><p>Tokens that carry sensitive data in their claims are refused.</p></li>
+      <li><b>Token scopes</b><code>AC-3</code><p>A token without the tool's scope is refused, even when the agent holds a grant.</p></li>
+      <li><b>Persona assurance</b><code>IA-2</code><p>People must sign in through the right provider, at the assurance level their persona needs.</p></li>
+      <li><b>Session limits by risk</b><code>IA-11</code><p>Higher-risk agents need a more recent sign-in and get shorter sessions.</p></li>
+      <li><b>Workload identity</b><code>IA-9</code><p>High-tier agents must call models with a workload identity, not a key.</p></li>
+      <li><b>Admin MFA</b><code>IA-2(1)</code><p>People prove multi-factor authentication before changing the registry or a gateway.</p></li>
+      <li><b>Clean token claims</b><code>AC-4(15)</code><p>Tokens that carry sensitive data in their claims are refused.</p></li>
       <li><b>Replay protection</b><p>A one-time token used twice is refused across the whole fleet.</p></li>
     </ul>
   </section>
@@ -114,13 +114,13 @@
   <section class="cat">
     <h3>Tool governance</h3>
     <ul>
-      <li><b>Default deny</b><code>MG-02</code><p>No grant means no access. Agents only see the tools in their contract.</p></li>
-      <li><b>Manifest pinning</b><code>PL-01</code><p>A tool whose description or schema changed since approval is refused and withdrawn.</p></li>
-      <li><b>Approval for writes</b><code>PL-09</code><p>At risk tiers that require it, a writing tool needs the person's own approval token.</p></li>
-      <li><b>Mutual TLS to servers</b><code>MG-01</code><p>The gateway and each MCP server authenticate each other.</p></li>
-      <li><b>Declared tool behavior</b><code>MS-03</code><p>Tools must state whether they write, the scope they need and the data they touch.</p></li>
-      <li><b>Signed manifests</b><code>MG-F08</code><p>Servers are checked for a signature from a trusted build key. Audit mode by default.</p></li>
-      <li><b>Approved server stack</b><code>MS-16</code><p>Servers must run an approved SDK, scaffold and protocol version.</p></li>
+      <li><b>Default deny</b><code>AC-3</code><p>No grant means no access. Agents only see the tools in their contract.</p></li>
+      <li><b>Manifest pinning</b><code>SI-7</code><p>A tool whose description or schema changed since approval is refused and withdrawn.</p></li>
+      <li><b>Approval for writes</b><code>AC-3(2)</code><p>At risk tiers that require it, a writing tool needs the person's own approval token.</p></li>
+      <li><b>Mutual TLS to servers</b><code>IA-9</code><p>The gateway and each MCP server authenticate each other.</p></li>
+      <li><b>Declared tool behavior</b><code>AC-16</code><p>Tools must state whether they write, the scope they need and the data they touch.</p></li>
+      <li><b>Signed manifests</b><code>CM-14</code><p>Servers are checked for a signature from a trusted build key. Audit mode by default.</p></li>
+      <li><b>Approved server stack</b><code>CM-7(5)</code><p>Servers must run an approved SDK, scaffold and protocol version.</p></li>
       <li><b>Schema validation</b><p>Arguments and structured results are checked against the registered schemas.</p></li>
     </ul>
   </section>
@@ -128,23 +128,23 @@
   <section class="cat">
     <h3>Model governance</h3>
     <ul>
-      <li><b>Model allowlist</b><code>LG-06</code><p>Agents reach only the models they are approved for, including on failover.</p></li>
-      <li><b>Data must fit the model</b><code>PL-07</code><p>A prompt with a detected data class goes only to a model cleared for that class.</p></li>
-      <li><b>No provider-side tools</b><code>PL-08</code><p>Tools and state hosted by the provider are refused, because they bypass inspection.</p></li>
-      <li><b>Inspectable content only</b><code>PL-06</code><p>Content types the guardrail cannot read are refused.</p></li>
-      <li><b>Budgets</b><code>LG-04</code><p>Daily token and monthly spend limits per agent, with alerts before the limit.</p></li>
-      <li><b>Rate ceilings</b><code>PL-03</code><code>MG-05</code><p>Request and token limits on models, and call limits on tools.</p></li>
+      <li><b>Model allowlist</b><code>AC-3</code><p>Agents reach only the models they are approved for, including on failover.</p></li>
+      <li><b>Data must fit the model</b><code>AC-4</code><p>A prompt with a detected data class goes only to a model cleared for that class.</p></li>
+      <li><b>No provider-side tools</b><code>CM-7</code><p>Tools and state hosted by the provider are refused, because they bypass inspection.</p></li>
+      <li><b>Inspectable content only</b><code>SI-10(5)</code><p>Content types the guardrail cannot read are refused.</p></li>
+      <li><b>Budgets</b><code>SC-6</code><p>Daily token and monthly spend limits per agent, with alerts before the limit.</p></li>
+      <li><b>Rate ceilings</b><code>SC-5</code><p>Request and token limits on models, and call limits on tools.</p></li>
     </ul>
   </section>
 
   <section class="cat">
     <h3>Data protection and safety</h3>
     <ul>
-      <li><b>Prompt inspection</b><code>PL-04</code><p>Regulated data and secrets are redacted. Prompt injection is blocked.</p></li>
-      <li><b>Completion inspection</b><code>PL-05</code><p>Model answers are inspected before release, including while they stream.</p></li>
-      <li><b>Tool result inspection</b><code>MG-06</code><p>Results are rebuilt from known fields, then checked for leaks and prompt injection.</p></li>
-      <li><b>Content safety</b><code>PL-11</code><p>Answers are scored against thresholds you set by risk tier and persona.</p></li>
-      <li><b>No regulated data in test</b><code>ID-01</code><p>Identities outside production cannot reach regulated data.</p></li>
+      <li><b>Prompt inspection</b><code>SI-10</code><p>Regulated data and secrets are redacted. Prompt injection is blocked.</p></li>
+      <li><b>Completion inspection</b><code>SI-15</code><p>Model answers are inspected before release, including while they stream.</p></li>
+      <li><b>Tool result inspection</b><code>SI-15</code><p>Results are rebuilt from known fields, then checked for leaks and prompt injection.</p></li>
+      <li><b>Content safety</b><code>SI-15</code><p>Answers are scored against thresholds you set by risk tier and persona.</p></li>
+      <li><b>No regulated data in test</b><code>SA-3(2)</code><p>Identities outside production cannot reach regulated data.</p></li>
       <li><b>Masked logs</b><p>Detectors mask application log lines before they leave the process.</p></li>
     </ul>
   </section>
@@ -153,11 +153,11 @@
     <h3>Agent governance</h3>
     <ul>
       <li><b>Risk tiers</b><p>Agents are scored on five axes and the highest score wins. The tier sets minimum controls.</p></li>
-      <li><b>Class by creation path</b><code>ID-04</code><p>How an agent was created decides its class. It cannot declare its own.</p></li>
-      <li><b>Class boundaries</b><code>ID-06</code><p>Low-code agents cannot drift into regulated data, external users or writing tools.</p></li>
-      <li><b>Directory reconciliation</b><code>LC-04</code><p>An identity that contradicts the registry is suspended.</p></li>
-      <li><b>Pipeline-only changes</b><code>MG-08</code><p>Configuration changes go through a reviewed pipeline, not a console.</p></li>
-      <li><b>Approved agent runtime</b><code>AR-01</code><p>Agents are checked for an approved SDK. Audit mode by default.</p></li>
+      <li><b>Class by creation path</b><code>AC-2</code><p>How an agent was created decides its class. It cannot declare its own.</p></li>
+      <li><b>Class boundaries</b><code>AC-6</code><p>Low-code agents cannot drift into regulated data, external users or writing tools.</p></li>
+      <li><b>Directory reconciliation</b><code>AC-2(3)</code><p>An identity that contradicts the registry is suspended.</p></li>
+      <li><b>Pipeline-only changes</b><code>CM-5</code><p>Configuration changes go through a reviewed pipeline, not a console.</p></li>
+      <li><b>Approved agent runtime</b><code>CM-7(5)</code><p>Agents are checked for an approved SDK. Audit mode by default.</p></li>
       <li><b>Separation of duties</b><p>The person who drafts a contract cannot approve it.</p></li>
       <li><b>Break-glass access</b><p>Emergency grants are approved, time-limited, flagged in audit and reviewed afterwards.</p></li>
     </ul>
@@ -201,13 +201,13 @@
 profiles: [glba]
 
 controls:
-  HI-05:
+  token-claim-screening:
     mode: enforce
 
 overrides:
   servers:
     vendor-docs:
-      MG-06:
+      result-inspection:
         mode: audit
         exception:
           id: EXC-2026-022

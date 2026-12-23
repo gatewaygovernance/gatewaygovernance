@@ -11,7 +11,7 @@ using Platform.Policy.Client.Caching;
 namespace LlmGateway.Pipeline.Routing;
 
 /// <summary>
-/// Supplies the models an agent identity may route to (LG-09, LG-06).
+/// Supplies the models an agent identity may route to (LG-09, contract-authorization).
 /// </summary>
 public interface IModelAllowlistSource
 {

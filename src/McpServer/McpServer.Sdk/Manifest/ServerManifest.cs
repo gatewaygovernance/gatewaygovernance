@@ -10,7 +10,7 @@ namespace McpServer.Sdk.Manifest;
 /// The connector's registration (<c>config/servers/{key}.yaml</c>, MG-F06), generated from the code: tools with their
 /// schemas, data classes, scope, write and idempotency flags and rate limits (MS-F03), prompts and resources with
 /// their data classes and scope (MS-F05), and the stack the approved-stack
-/// policy judges (MS-16). The pipeline regenerates it and fails when the committed copy differs, so a change to a
+/// policy judges (approved-server-stack). The pipeline regenerates it and fails when the committed copy differs, so a change to a
 /// tool's definition always goes through re-registration and review (MS-08).
 /// </summary>
 public static class ServerManifest

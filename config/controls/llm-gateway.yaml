@@ -6,23 +6,24 @@
 #   docker run <llm-gateway-image> --validate-controls /config/controls --confirm-exceptions
 #
 # Controls (targets in brackets):
-#   LG-06 model routing allowlist [agents, models] (never off; allowPolicyOverrides for a shadow period)
-#   PL-02 workload identity at high tiers [agents] (settings: minimumTier, default 3)
-#   PL-06 refuse content the guardrail cannot inspect [models] (settings: allowedModalities)
-#   PL-08 refuse provider-hosted tools and provider-side state [models] (no audit mode)
-#   PL-04 prompt inspection [agents, models] (settings: mode (redact), packs, scanInjection, injectionMode (block))
-#   PL-05 completion inspection [agents, models] (settings: mode (redact), packs, streaming.windowChars (512))
-#   PL-07 detected data class must fit the model [agents, models]
-#   PL-11 content safety on answers [agents, models] (settings: categories (all built-in), thresholds: rows of
+#   contract-authorization: model routing allowlist [agents, models] (never off; allowPolicyOverrides for a shadow period)
+#   workload-identity: required at high tiers [agents] (settings: minimumTier, default 3)
+#   uninspectable-content: refuse content the guardrail cannot inspect [models] (settings: allowedModalities)
+#   provider-hosted-features: refuse provider-hosted tools and provider-side state [models] (no audit mode)
+#   prompt-inspection: prompts are inspected [agents, models] (settings: mode (redact), packs, scanInjection, injectionMode (block))
+#   completion-inspection: answers are inspected [agents, models] (settings: mode (redact), packs, streaming.windowChars (512))
+#   data-model-fit: detected data class must fit the model [agents, models]
+#   content-safety: harmful answers are withheld [agents, models] (settings: categories (all built-in), thresholds: rows of
 #         { tier, audience?, persona?, category?, threshold }; lowest match applies; default table in ADR-0019)
-#   ID-01 regulated findings block outside production [agents]
-#   LG-04 budgets [agents] (settings: timeZone (UTC), alertThresholds ([0.8, 1.0]); allowPolicyOverrides for shadow)
-#   PL-03 rate ceilings [agents, models] (settings: requestsPerMinute (600), tokensPerMinute (200000), throttleFactor,
+#   nonprod-data: regulated findings block outside production [agents]
+#   budgets: token and spend limits [agents] (settings: timeZone (UTC), alertThresholds ([0.8, 1.0]); allowPolicyOverrides for shadow)
+#   rate-limits: rate ceilings [agents, models] (settings: requestsPerMinute (600), tokensPerMinute (200000), throttleFactor,
 #         personas: { <persona>: { requestsPerMinute, tokensPerMinute } } per agent)
-#   EB-02 token scopes [providers]            HI-05 token claim screening [providers] (settings: packs, ignoredFindings)
-#   AS-01 subject meets its persona's identity provider and assurance levels [agents]
-#   PL-10 tier session limit on the person's authentication [agents]
-#   SP-07 admin MFA (no audit mode)
+#   token-scopes: tokens carry the required scopes [providers]
+#   token-claim-screening: no sensitive data in claims [providers] (settings: packs, ignoredFindings)
+#   persona-assurance: subject meets its persona's identity provider and assurance levels [agents]
+#   session-limit: tier session limit on the person's authentication [agents]
+#   admin-mfa: MFA for administrators (no audit mode)
 # Core invariants are not controls: credential authentication, deny-by-default routing, fail-closed audit,
 # content-free audit, provider credentials never exposed and agent credentials never forwarded, TLS to providers.
 # With Integrations:Policy: registry, every exception must also be approved in the registry (/v1/control-exceptions);

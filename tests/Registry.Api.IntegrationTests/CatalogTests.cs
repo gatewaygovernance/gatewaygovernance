@@ -5,7 +5,7 @@ using Registry.Contracts.Catalog;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// MCP server catalog over HTTP: pipeline-only writes (MG-08), tool-metadata screening, HTTPS-only endpoints and the
+/// MCP server catalog over HTTP: pipeline-only writes (pipeline-only-config), tool-metadata screening, HTTPS-only endpoints and the
 /// ADR-0002 passthrough exception rule.
 /// </summary>
 [Collection(PostgresCollection.Name)]

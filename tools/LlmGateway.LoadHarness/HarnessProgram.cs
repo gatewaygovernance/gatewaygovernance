@@ -57,9 +57,9 @@ public static class HarnessProgram
                     dataClasses: [claims]
             """);
 
-        // PL-03 stays on, with ceilings above the load so the run measures overhead rather than refusals.
+        // rate-limits stays on, with ceilings above the load so the run measures overhead rather than refusals.
         var controlsFile = Path.Combine(directory, "llm-gateway.yaml");
-        await File.WriteAllTextAsync(controlsFile, "component: llm-gateway\ncontrols:\n  PL-03:\n    settings: { requestsPerMinute: 100000000, tokensPerMinute: 100000000000 }\n"
+        await File.WriteAllTextAsync(controlsFile, "component: llm-gateway\ncontrols:\n  rate-limits:\n    settings: { requestsPerMinute: 100000000, tokensPerMinute: 100000000000 }\n"
             + (Environment.GetEnvironmentVariable("HARNESS_CONTROLS") ?? string.Empty));
 
         // A test host: the audit sinks are in memory, which a production host refuses (ADR-0006).

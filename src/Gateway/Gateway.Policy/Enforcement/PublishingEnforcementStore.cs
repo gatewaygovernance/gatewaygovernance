@@ -8,7 +8,7 @@ namespace Gateway.Policy.Enforcement;
 
 /// <summary>
 /// Decorates the enforcement store so every change (admin action or automatic suspension) is published on
-/// <c>enforcement-changed</c>, where the registry mirrors it into its audited record (MG-04) and the SIEM picks it up.
+/// <c>enforcement-changed</c>, where the registry mirrors it into its audited record (agent-enforcement-levels) and the SIEM picks it up.
 /// The change applies locally even if publishing fails; the failure is logged loudly.
 /// </summary>
 /// <param name="inner">Underlying store.</param>

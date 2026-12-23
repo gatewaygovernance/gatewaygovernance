@@ -15,7 +15,7 @@ ports:
 probePort: http
 
 # The agent API is reached from agent namespaces; the admin plane is a separate ClusterIP service on its own port,
-# reachable only from the operations network (SP-07).
+# reachable only from the operations network (admin-mfa).
 services:
   - { suffix: "", port: 8080, targetPort: http }
   - { suffix: "-admin", port: 8081, targetPort: admin }
@@ -32,7 +32,7 @@ env:
   State__Store: Redis
   Messaging__Provider: ServiceBus
   Audit__Transport: EventHubs
-  ASPNETCORE_HTTP_PORTS: "8080;8081"   # both listeners; admin endpoints answer only on 8081 (SP-07)
+  ASPNETCORE_HTTP_PORTS: "8080;8081"   # both listeners; admin endpoints answer only on 8081 (admin-mfa)
   Admin__Port: "8081"
   ProviderSecrets__Directory: /mnt/secrets
   # ConnectionStrings__Budgets and Telemetry__SubjectHmacKey (the MCP gateway's key, so pseudonyms correlate) come

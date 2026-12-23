@@ -14,7 +14,7 @@ using Platform.Policy.Client;
 namespace LlmGateway.Pipeline.Stages;
 
 /// <summary>
-/// LG-04 (ADR-0017 decision 6): every budget that applies (the agent-wide one and the caller persona's) must fit the
+/// budgets (ADR-0017 decision 6): every budget that applies (the agent-wide one and the caller persona's) must fit the
 /// call. A call without a subject token runs as the <c>system</c> persona, so when the contract grants or budgets by
 /// persona, that persona must be granted or budgeted too (resolved question 3); otherwise leaving the subject token out
 /// would escape the persona's budgets. Before the provider call the worst case (estimated input plus the output limit,

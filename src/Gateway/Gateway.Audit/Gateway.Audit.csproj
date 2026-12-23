@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Gateway audit (MG-07, MG-I02): one payload-free audit event per MCP request, fail-closed audit sink, SIEM forwarding of security-relevant events. -->
+  <!-- Gateway audit (call-audit, MG-I02): one payload-free audit event per MCP request, fail-closed audit sink, SIEM forwarding of security-relevant events. -->
   <PropertyGroup>
     <RootNamespace>Gateway.Audit</RootNamespace>
   </PropertyGroup>

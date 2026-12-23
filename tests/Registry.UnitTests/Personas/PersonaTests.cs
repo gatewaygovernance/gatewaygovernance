@@ -79,7 +79,7 @@ public sealed class PersonaTests
     }
 
     /// <summary>
-    /// AS-01: the gateway requirement is the persona's AAL raised to the profile's (AAL2 by default) for the regulated
+    /// persona-assurance: the gateway requirement is the persona's AAL raised to the profile's (AAL2 by default) for the regulated
     /// data reached, and an IAL only for an external persona that reaches regulated data.
     /// </summary>
     [Fact]

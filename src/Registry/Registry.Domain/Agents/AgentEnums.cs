@@ -28,7 +28,7 @@ public enum LifecycleState
 }
 
 /// <summary>
-/// Agent classification (per ID-04): who builds and operates the agent. Assigned by <see cref="CreatedVia"/> through
+/// Agent classification (per agent-class): who builds and operates the agent. Assigned by <see cref="CreatedVia"/> through
 /// <see cref="AgentClassRules"/>.
 /// </summary>
 public enum AgentClass

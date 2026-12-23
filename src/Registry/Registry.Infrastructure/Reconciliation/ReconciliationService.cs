@@ -1,3 +1,4 @@
+using Platform.Controls.Catalog;
 using System.Diagnostics.Metrics;
 using System.Text.Json;
 using System.Threading.Channels;
@@ -77,18 +78,18 @@ public sealed class ReconciliationRun : IAuditable
 /// </summary>
 public static class ReconciliationControls
 {
-    /// <summary>LC-04: an identity whose directory principal contradicts the registry is suspended (HI-03).</summary>
-    public const string BoundaryEnforcement = "LC-04";
+    /// <summary>directory-reconciliation: an identity whose directory principal contradicts the registry is suspended (HI-03).</summary>
+    public const string BoundaryEnforcement = ControlKeys.DirectoryReconciliation;
 
     /// <summary>Drift action when the identity was suspended.</summary>
     public const string Suspended = "identity-suspended";
 }
 
 /// <summary>
-/// Scheduled reconciliation (plan item 6.10, RG-I03, LC-04, HI-03): reads the registry, Entra ID (Microsoft Graph) and
+/// Scheduled reconciliation (plan item 6.10, RG-I03, directory-reconciliation, HI-03): reads the registry, Entra ID (Microsoft Graph) and
 /// every gateway's enforcement state through APIs, records the result in the chained trail and publishes
 /// <c>reconciliation-drift</c> (alerting and ticketing subscribe) whenever drift is found. An identity whose directory
-/// principal contradicts the registry (<c>boundary-mismatch</c>) is suspended, in the mode LC-04 sets for the agent. A
+/// principal contradicts the registry (<c>boundary-mismatch</c>) is suspended, in the mode directory-reconciliation sets for the agent. A
 /// directory event (<see cref="Trigger"/>) runs reconciliation early, so out-of-band changes are found within
 /// <see cref="ReconciliationOptions.DirectoryEventDelay"/> rather than at the next interval.
 /// </summary>
@@ -207,7 +208,7 @@ public sealed class ReconciliationService(
     }
 
     /// <summary>
-    /// Suspends each identity whose principal contradicts the registry, in the mode LC-04 sets for its agent, and
+    /// Suspends each identity whose principal contradicts the registry, in the mode directory-reconciliation sets for its agent, and
     /// records what was done on the drift.
     /// </summary>
     private async Task<IReadOnlyList<Drift>> SuspendConflictingAsync(RegistryDbContext db, IControls? controls, IReadOnlyList<Drift> drifts, DateTimeOffset now, CancellationToken cancellationToken)

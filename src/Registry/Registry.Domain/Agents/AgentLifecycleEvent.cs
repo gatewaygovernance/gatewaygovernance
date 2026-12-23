@@ -54,6 +54,6 @@ public static class AgentLifecycleKinds
     /// <summary>A gateway credential could not be issued (AU-01: issuance failures are identity events too).</summary>
     public const string CredentialIssueFailed = "credential.issue_failed";
 
-    /// <summary>The agent was promoted across class (ID-06): recorded on the enterprise agent and its application successor.</summary>
+    /// <summary>The agent was promoted across class (class-limits): recorded on the enterprise agent and its application successor.</summary>
     public const string Promoted = "promoted";
 }

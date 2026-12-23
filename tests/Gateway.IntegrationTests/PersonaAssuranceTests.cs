@@ -6,7 +6,7 @@ using Platform.Policy;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// AS-01: the person an agent acts for must authenticate through the persona's identity provider, at or above the
+/// persona-assurance: the person an agent acts for must authenticate through the persona's identity provider, at or above the
 /// persona's assurance levels from the policy.
 /// </summary>
 public sealed class PersonaAssuranceTests : GatewayTestBase

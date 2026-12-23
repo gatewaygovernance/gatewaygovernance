@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Configuration;
+using Platform.Controls.Catalog;
 
 namespace Platform.Controls.Model;
 
@@ -6,12 +7,15 @@ namespace Platform.Controls.Model;
 /// A control a component implements, registered with <c>AddControl</c> (ADR-0011 decision 9). The registered
 /// definitions decide which ids, targets and settings a controls file may use.
 /// </summary>
-/// <param name="Id">Requirement id (e.g. <c>EB-02</c>).</param>
+/// <param name="Id">Control key (e.g. <c>token-scopes</c>), from <see cref="ControlKeys"/>.</param>
 /// <param name="Title">Short description for reports.</param>
 /// <param name="SupportsAudit">Whether <c>audit</c> is meaningful (allow and record a would-be denial).</param>
 /// <param name="Targets">Target kinds the control can be overridden for; empty means component-wide only.</param>
 public sealed record ControlDefinition(string Id, string Title, bool SupportsAudit, IReadOnlyList<string> Targets)
 {
+    /// <summary>The control's catalog entry (NIST SP 800-53 references and former ids), or <c>null</c> when it has none.</summary>
+    public CatalogEntry? Catalog => ControlCatalog.Find(Id);
+
     /// <summary>Mode when the controls file does not list the control.</summary>
     public ControlMode DefaultMode { get; init; } = ControlMode.Enforce;
 

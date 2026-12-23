@@ -27,7 +27,7 @@ public sealed class PersonasAndIdentitiesTests(PostgresFixture postgres) : Regis
         Assert.Equal(["phi"], pharmacy.RegulatedCategories);
     }
 
-    /// <summary>The pipeline defines personas; an editor may not while MG-08 is enforced.</summary>
+    /// <summary>The pipeline defines personas; an editor may not while pipeline-only-config is enforced.</summary>
     [Fact]
     public async Task Personas_AreConfiguration()
     {

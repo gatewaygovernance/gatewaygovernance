@@ -96,7 +96,7 @@ public sealed partial class Agent : AggregateRoot, IAuditable
     /// <param name="definition">Agent details.</param>
     /// <param name="compliance">Active compliance rules used to validate categories.</param>
     /// <param name="now">Current time.</param>
-    /// <param name="enforceClassRule">Whether a declared class contradicting the creation path is refused (ID-04).</param>
+    /// <param name="enforceClassRule">Whether a declared class contradicting the creation path is refused (agent-class).</param>
     /// <param name="createdBy">Registering principal, kept for separation of duties.</param>
     /// <returns>The new agent.</returns>
     public static Agent Register(string externalKey, AgentDefinition definition, ComplianceContext compliance, DateTimeOffset now, bool enforceClassRule = true, string? createdBy = null)
@@ -124,12 +124,12 @@ public sealed partial class Agent : AggregateRoot, IAuditable
     /// Updates the agent. Material changes (risk tier, data categories, models, connectors) and identity changes are
     /// only allowed in Draft, because they invalidate the approval; outside Draft identities change through
     /// <see cref="ReplaceIdentities"/>. The sponsor and the creation path (and so the class) never change here: a
-    /// sponsor assigner reassigns the sponsor, and a class change is a promotion (ID-04, ID-06).
+    /// sponsor assigner reassigns the sponsor, and a class change is a promotion (agent-class, class-limits).
     /// </summary>
     /// <param name="definition">New agent details.</param>
     /// <param name="compliance">Active compliance rules.</param>
     /// <param name="now">Current time.</param>
-    /// <param name="enforceClassRule">Whether a declared class contradicting the creation path is refused (ID-04).</param>
+    /// <param name="enforceClassRule">Whether a declared class contradicting the creation path is refused (agent-class).</param>
     /// <returns><c>true</c> when anything changed.</returns>
     /// <exception cref="DomainRuleException">When the agent is retired or retiring, a field fixed at registration changes, or a material or identity change is attempted outside Draft.</exception>
     public bool Update(AgentDefinition definition, ComplianceContext compliance, DateTimeOffset now, bool enforceClassRule = true)
@@ -239,7 +239,7 @@ public sealed partial class Agent : AggregateRoot, IAuditable
 
         if (definition.CreatedVia != CreatedVia || definition.Class != Class)
         {
-            violations.Add(new GuardViolation("agent.class_immutable", "The creation path and class are fixed at registration; a class change is a promotion (ID-06)."));
+            violations.Add(new GuardViolation("agent.class_immutable", "The creation path and class are fixed at registration; a class change is a promotion (class-limits)."));
         }
 
         return violations;

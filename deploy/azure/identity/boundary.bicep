@@ -85,5 +85,5 @@ module perEnvironment 'modules/boundary-group.bicep' = [for (e, i) in environmen
   }
 }]
 
-@description('The agent identity resource groups, for the LC-04 reconciliation to enumerate.')
+@description('The agent identity resource groups, for the directory reconciliation to enumerate.')
 output resourceGroups array = boundaryGroups

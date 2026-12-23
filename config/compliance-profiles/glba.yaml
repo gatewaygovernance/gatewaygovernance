@@ -62,23 +62,23 @@ auditRequiredFields: [agentId, subjectId, tool, dataClasses, decision, traceId]
 contentCapture: forbidden
 
 controlCitations:
-  MG-02: ["16 CFR 314.4(c)(1)"]
-  MG-06: ["16 CFR 314.4(c)(3)"]
-  MG-07: ["16 CFR 314.4(c)(8)"]
-  MG-09: ["16 CFR 314.4(c)(5)"]
-  RG-01: ["16 CFR 314.4(c)(2)", "16 CFR 314.4(f)"]
+  contract-authorization: ["16 CFR 314.4(c)(1)"]
+  result-inspection: ["16 CFR 314.4(c)(3)"]
+  call-audit: ["16 CFR 314.4(c)(8)"]
+  credential-protection: ["16 CFR 314.4(c)(5)"]
+  identity-attestation: ["16 CFR 314.4(c)(2)", "16 CFR 314.4(f)"]
 
 # Controls this regime requires of every component that implements them (ADR-0011). Starter mapping: review with
 # compliance before relying on it. Controls a component does not implement are ignored by that component.
 requiredControls:
-  - { control: HI-05, minimumMode: enforce, exceptionsAllowed: false }   # no sensitive data in token claims
-  - { control: ID-01, minimumMode: enforce, exceptionsAllowed: false }   # no regulated data outside production
-  - { control: EB-02, minimumMode: enforce, exceptionsAllowed: true }    # token scopes
-  - { control: SP-07, minimumMode: enforce, exceptionsAllowed: true }    # MFA for privileged changes
+  - { control: token-claim-screening, minimumMode: enforce, exceptionsAllowed: false }   # no sensitive data in token claims
+  - { control: nonprod-data, minimumMode: enforce, exceptionsAllowed: false }   # no regulated data outside production
+  - { control: token-scopes, minimumMode: enforce, exceptionsAllowed: true }    # token scopes
+  - { control: admin-mfa, minimumMode: enforce, exceptionsAllowed: true }    # MFA for privileged changes
 
 # Control floors per risk tier (ADR-0012): from tier 3 no shadow or audit relaxation of default deny, rate ceilings or
 # result inspection, and every call to a writing tool needs the person's approval token; tier 4 also pins manifests
 # and the non-production rule, and limits sessions to 30 minutes. Starter mapping: review with compliance.
 tierControls:
-  - { tier: 3, floors: { MG-02: enforce, MG-05: enforce, MG-06: enforce }, requireHumanApprovalForWrites: true }
-  - { tier: 4, floors: { MG-02: enforce, MG-05: enforce, MG-06: enforce, ID-01: enforce, PL-01: enforce }, requireHumanApprovalForWrites: true, maxSessionMinutes: 30 }
+  - { tier: 3, floors: { contract-authorization: enforce, rate-limits: enforce, result-inspection: enforce }, requireHumanApprovalForWrites: true }
+  - { tier: 4, floors: { contract-authorization: enforce, rate-limits: enforce, result-inspection: enforce, nonprod-data: enforce, manifest-pinning: enforce }, requireHumanApprovalForWrites: true, maxSessionMinutes: 30 }

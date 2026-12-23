@@ -6,14 +6,14 @@ using Microsoft.Extensions.Options;
 namespace LlmGateway.Pipeline.Stages;
 
 /// <summary>
-/// Parses the body with the inbound surface (known fields only) and applies the request limits. The PL-08 features a
+/// Parses the body with the inbound surface (known fields only) and applies the request limits. The provider-hosted features a
 /// request asks for are collected here and refused per model by the routing stage. The optional prompt version header
 /// is validated here too.
 /// </summary>
 /// <param name="options">Gateway options.</param>
 public sealed partial class ValidationStage(IOptions<LlmGatewayOptions> options) : ILlmStage
 {
-    /// <summary>Context item holding the PL-08 features the request asked for.</summary>
+    /// <summary>Context item holding the provider-hosted features the request asked for.</summary>
     public const string RefusedFeaturesItem = "request.refused_features";
 
     /// <summary>Context item holding the refusal for a body that could not be read or parsed.</summary>

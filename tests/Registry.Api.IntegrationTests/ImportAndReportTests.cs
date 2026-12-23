@@ -110,7 +110,7 @@ public sealed class ImportAndReportTests(PostgresFixture postgres) : RegistryTes
 
     /// <summary>
     /// Registers the catalog server the sample's low-code agent connects to: enterprise agents may use catalog
-    /// connectors only (ID-06), so the catalog is applied before agents, as the pipeline does.
+    /// connectors only (class-limits), so the catalog is applied before agents, as the pipeline does.
     /// </summary>
     private async Task CatalogSampleConnectorsAsync()
     {
