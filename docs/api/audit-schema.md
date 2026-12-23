@@ -1,4 +1,4 @@
-# Audit Event Schema (AU-F01)
+# Audit Event Schema
 
 Every platform component emits the same audit event (`Platform.Audit.AuditEvent`). Its JSON Schema is
 [docs/schemas/audit-event.v1.schema.json](../schemas/audit-event.v1.schema.json). A unit test fails when the schema and
@@ -10,10 +10,10 @@ the code disagree: a property in one but not the other, or an event type the sch
 |---|---|---|
 | `mcp.request` | Gateways | One per request, with the final decision, identity, target, data classes and inspection outcome |
 | `llm.request` | LLM gateway | One per model call (ADR-0017): identity, credential kind and fingerprint, model, binding, decision, inspection counts, token usage and cost, timings, whether the call fell back to another binding (`failedOver`), and the prompt version the agent declared (`promptVersion`) |
-| `mcp-server.call` | MCP servers built on the SDK | One per tool call inside the server (ADR-0020, MS-07): agent, person, persona, tool, data classes, decision and reason, properties removed by persona projection (`redactedSpans`), and time in the server and upstream. Never arguments or results |
-| `agent.context` | Agents built on the SDK | One per read, write or deletion of conversation state (ADR-0021, AR-05): the operation in `reason`, the person, persona, conversation id (`entityId`) and trace id. Never conversation content |
-| `agent.handoff` | Agents built on the SDK | One per handoff step (AR-F11 to AR-F15): raised with its trigger, acknowledged, fallback, resumed. The staff member who acted is in `actorId` |
-| `observability.access` | Control plane | One per trace read, content view, export or pack change (CP-05, OB-S02). The viewer is in `actorId`, the action in `operation`, the trace in `traceId` and the agent in `agentId`; a refused content view has decision `deny` |
+| `mcp-server.call` | MCP servers built on the SDK | One per tool call inside the server (ADR-0020): agent, person, persona, tool, data classes, decision and reason, properties removed by persona projection (`redactedSpans`), and time in the server and upstream. Never arguments or results |
+| `agent.context` | Agents built on the SDK | One per read, write or deletion of conversation state (ADR-0021): the operation in `reason`, the person, persona, conversation id (`entityId`) and trace id. Never conversation content |
+| `agent.handoff` | Agents built on the SDK | One per handoff step: raised with its trigger, acknowledged, fallback, resumed. The staff member who acted is in `actorId` |
+| `observability.access` | Control plane | One per trace read, content view, export or pack change. The viewer is in `actorId`, the action in `operation`, the trace in `traceId` and the agent in `agentId`; a refused content view has decision `deny` |
 | `guardrail.decision` | Gateways | One per request whose inspection found something: outcome and finding keys (ADR-0015) |
 | `registry.change` | Registry | One per chained trail entry: entity, action, before/after snapshots, chain hash |
 | `identity.lifecycle` | Registry | Agent lifecycle events (ADR-0012): identity created or changed, sponsor changed or departed, scope changed, state changed, recertified, credential revoked or pending; credential issued or issue failed; promoted across class |

@@ -1,4 +1,4 @@
-# Trusted identity providers for the MCP gateway (MG-F06, MG-I03).
+# Trusted identity providers for the MCP gateway.
 # Loaded by setting ConfigDirectory=config/idp. Changes go through the GitOps PR + approval workflow like any other
 # security configuration. Every file in this directory is merged; lists are concatenated across files, so a partner
 # IdP can live in its own file.
@@ -25,8 +25,8 @@ identityProviders:
     audiences: ["api://mcp-gateway"]
     roles: [actor]
     requiredScopes: [Mcp.Invoke]        # app role granted to agent managed identities (roles claim)
-    maxTokenLifetime: "1.00:00:00"      # ID-05: managed identity tokens live up to 24 h; the residual window is bounded by
-                                        # next-call deny (EP-01), see docs/operations/credential-lifetimes.md
+    maxTokenLifetime: "1.00:00:00"      # managed identity tokens live up to 24 h; the residual window is bounded by
+                                        # next-call deny, see docs/operations/credential-lifetimes.md
 
   # Human (subject) tokens from the member/provider portal realm.
   - id: keycloak-external

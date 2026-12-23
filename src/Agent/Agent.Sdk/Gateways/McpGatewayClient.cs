@@ -16,7 +16,7 @@ namespace Agent.Sdk.Gateways;
 public sealed record ToolOutcome(string Text, bool IsError);
 
 /// <summary>
-/// The agent's only tool client (AR-F03): an MCP session through the MCP gateway with the agent's workload token and the
+/// The agent's only tool client: an MCP session through the MCP gateway with the agent's workload token and the
 /// person's token unchanged, so every tool is governed by the access contract. There is no way to point it elsewhere.
 /// </summary>
 /// <param name="httpClients">HTTP client factory.</param>

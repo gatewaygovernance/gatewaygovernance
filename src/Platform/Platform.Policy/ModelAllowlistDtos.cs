@@ -1,6 +1,6 @@
 namespace Platform.Policy;
 
-/// <summary>The models an agent identity may route to (LG-09).</summary>
+/// <summary>The models an agent identity may route to.</summary>
 /// <param name="PrincipalId">Agent identity principal.</param>
 /// <param name="Models">Allowed models.</param>
 public sealed record ModelAllowlist(string PrincipalId, IReadOnlyList<AllowedModel> Models);

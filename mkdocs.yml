@@ -89,18 +89,18 @@ nav:
       - "Audit Pipeline Outage": runbooks/audit-pipeline-outage.md
       - "Break-Glass (Emergency Access)": runbooks/break-glass.md
       - "Policy Cache Flush": runbooks/cache-flush.md
-      - "Denying or Suspending an Agent (EP-01) and Global Deny-All": runbooks/ep01-deny.md
+      - "Denying or Suspending an Agent and Global Deny-All": runbooks/deny-agent.md
       - "Gateway Restart and Error Rate": runbooks/gateway-restart.md
       - "GitOps Drift or Sync Failure": runbooks/gitops-drift.md
       - "Identity Provider Outage": runbooks/idp-outage.md
-      - "Incident: Compromised Agent Identity (TD-03)": runbooks/incident-compromised-identity.md
-      - "Incident: Regulated-Data Event (TD-03)": runbooks/incident-regulated-data.md
-      - "Incident: Upstream or Model Outage (TD-03)": runbooks/incident-upstream-outage.md
-      - "Incident: Wrong Answer to an External User (TD-03)": runbooks/incident-wrong-answer.md
+      - "Incident: Compromised Agent Identity": runbooks/incident-compromised-identity.md
+      - "Incident: Regulated-Data Event": runbooks/incident-regulated-data.md
+      - "Incident: Upstream or Model Outage": runbooks/incident-upstream-outage.md
+      - "Incident: Wrong Answer to an External User": runbooks/incident-wrong-answer.md
       - "Inspection Block Spike": runbooks/inspection-blocks.md
       - "Latency Above Budget": runbooks/latency.md
-      - "LLM Gateway: Provider Outage, Budget Exhaustion and Model-Traffic Detections (TD-03, ADR-0017)": runbooks/llm-gateway.md
-      - "Control Plane: Ingestion, Drift and Budget Alerts, Access, Replay and Retention (CP-O03, ADR-0023)": runbooks/observability.md
+      - "LLM Gateway: Provider Outage, Budget Exhaustion and Model-Traffic Detections (ADR-0017)": runbooks/llm-gateway.md
+      - "Control Plane: Ingestion, Drift and Budget Alerts, Access, Replay and Retention (ADR-0023)": runbooks/observability.md
       - "Compliance Profile Change and Vendor Agreement Expiry": runbooks/profile-change.md
       - "Registry Unreachable or Change Propagation Lagging": runbooks/registry-failover.md
       - "MCP Server Registration, Manifest Mismatch, Circuit Open, Attestation Expiry": runbooks/server-registration.md
@@ -109,8 +109,8 @@ nav:
       - November 2026 audit: security/audit-2026-11.md
       - Penetration test scope: security/pentest-scope.md
       - Specification watch: spec-watch.md
-      - "Evidence: MCP gateway latency": evidence/MG-N01-latency.md
-      - "Evidence: LLM gateway latency": evidence/LG-N01-latency.md
+      - "Evidence: MCP gateway latency": evidence/mcp-gateway-latency.md
+      - "Evidence: LLM gateway latency": evidence/llm-gateway-latency.md
   - Decisions:
       - "ADR-0001: Target .NET 10 LTS": adr/0001-dotnet-10-lts.md
       - "ADR-0002: Credential Forwarding: Token Exchange Target, Passthrough + mTLS Fallback": adr/0002-token-forwarding-and-mtls.md

@@ -40,10 +40,10 @@ public sealed class TestBackend : IAsyncDisposable
     /// <summary>When set, every request fails with 503 (simulated outage).</summary>
     public bool Down { get; set; }
 
-    /// <summary>When set, a tool call with a progress token reports one progress notification per message first (MS-N07).</summary>
+    /// <summary>When set, a tool call with a progress token reports one progress notification per message first.</summary>
     public IReadOnlyList<string>? ProgressMessages { get; set; }
 
-    /// <summary>W3C <c>traceparent</c> headers received, in order (EP-I01).</summary>
+    /// <summary>W3C <c>traceparent</c> headers received, in order.</summary>
     public ConcurrentQueue<string> TraceParents { get; } = new();
 
     /// <summary>Optional structured result returned by every tool call (for output schema tests).</summary>

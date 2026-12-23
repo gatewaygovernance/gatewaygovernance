@@ -1,5 +1,5 @@
 {
-  "displayName": "Agent identities come from an approved template (ID-03)",
+  "displayName": "Agent identities come from an approved template",
   "description": "Inside an agent identity resource group, denies a user-assigned managed identity whose name, class, template, sponsor, registry id or environment tag is missing or does not match the approved templates and this environment.",
   "mode": "Indexed",
   "parameters": {

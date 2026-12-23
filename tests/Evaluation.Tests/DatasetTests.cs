@@ -3,7 +3,7 @@ using Evaluation.Harness.Datasets;
 namespace Evaluation.Tests;
 
 /// <summary>
-/// EV-F01, EV-F06, EV-S01, EV-F15: a dataset version is usable only with its fields, reviewed items, no regulated data,
+/// A dataset version is usable only with its fields, reviewed items, no regulated data,
 /// and, for clinical sets, SME sign-off with sufficient agreement.
 /// </summary>
 public sealed class DatasetTests

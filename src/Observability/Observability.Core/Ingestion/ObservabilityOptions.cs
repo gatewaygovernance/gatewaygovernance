@@ -8,7 +8,7 @@ public sealed class ObservabilityOptions
     /// <summary>Configuration section name.</summary>
     public const string SectionName = "Observability";
 
-    /// <summary>Six years in days: the floor for audit-relevant spans (CP-O02, AU-01).</summary>
+    /// <summary>Six years in days: the floor for audit-relevant spans.</summary>
     public const int AuditRetentionFloorDays = 2192;
 
     /// <summary>Days audit-relevant spans are kept.</summary>
@@ -26,7 +26,7 @@ public sealed class ObservabilityOptions
     /// <summary>Largest export body accepted, in bytes.</summary>
     public long MaxRequestBytes { get; set; } = 8 * 1024 * 1024;
 
-    /// <summary>Exports written at once; beyond this the service answers 503 with <c>Retry-After</c> (OB-N02).</summary>
+    /// <summary>Exports written at once; beyond this the service answers 503 with <c>Retry-After</c>.</summary>
     public int MaxConcurrentWrites { get; set; } = 8;
 
     /// <summary>Seconds an exporter is told to wait when the service is saturated.</summary>
@@ -45,7 +45,7 @@ public sealed class ObservabilityOptions
     public void Validate()
     {
         if (AuditRetentionDays < AuditRetentionFloorDays)
-            throw new InvalidOperationException($"Observability:AuditRetentionDays must be at least {AuditRetentionFloorDays} (six years, CP-O02).");
+            throw new InvalidOperationException($"Observability:AuditRetentionDays must be at least {AuditRetentionFloorDays} (six years).");
         if (DebugRetentionDays < 1 || ContentRetentionDays < 0) throw new InvalidOperationException("Observability retention days must be positive.");
         if (ContentRetentionDays > DebugRetentionDays) throw new InvalidOperationException("Observability:ContentRetentionDays cannot exceed DebugRetentionDays.");
         if (MaxConcurrentWrites < 1) throw new InvalidOperationException("Observability:MaxConcurrentWrites must be at least 1.");

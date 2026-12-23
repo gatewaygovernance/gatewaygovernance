@@ -6,7 +6,7 @@ using ModelContextProtocol.Server;
 namespace ClaimsStatusConnector.Context;
 
 /// <summary>
-/// A reviewed prompt (MS-F05). Its arguments are checked against a closed list before they reach the text, so a prompt
+/// A reviewed prompt. Its arguments are checked against a closed list before they reach the text, so a prompt
 /// can never carry injected instructions; the gateway inspects the rendered prompt as well.
 /// </summary>
 [McpServerPromptType]

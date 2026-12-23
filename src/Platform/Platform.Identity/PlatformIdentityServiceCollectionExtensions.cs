@@ -45,7 +45,7 @@ public static class PlatformIdentityServiceCollectionExtensions
         IdentityControls.SessionLimit, "Sessions and authentication last no longer than the agent's tier allows", SupportsAudit: true, [ControlTargetKinds.Agents]);
 
     /// <summary>
-    /// Adds only the trusted issuer set (HI-04) for an SDK-built component (connector or agent): built-in provider
+    /// Adds only the trusted issuer set for an SDK-built component (connector or agent): built-in provider
     /// types, no plugins and no controls, so a component cannot weaken token validation. token-scopes applies as configured.
     /// </summary>
     /// <param name="services">Service collection.</param>

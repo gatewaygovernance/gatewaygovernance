@@ -31,7 +31,7 @@ public sealed class ReconciliationOptions
     /// <summary>Gateways whose enforcement state is read through their admin API (read-only reconciler role).</summary>
     public List<GatewayEndpoint> Gateways { get; set; } = [];
 
-    /// <summary>Whether directory tags are checked against each identity's governance and boundary tags (HI-03).</summary>
+    /// <summary>Whether directory tags are checked against each identity's governance and boundary tags.</summary>
     public bool CheckTags { get; set; } = true;
 
     /// <summary>Prefix of the governance tags (<c>{prefix}registry-id:{agent id}</c>, environment, class, sponsor).</summary>
@@ -39,7 +39,7 @@ public sealed class ReconciliationOptions
 
     /// <summary>
     /// Whether agent identities are also read as cloud resources (Azure Resource Graph, ADR-0024): their resource
-    /// group must be inside the boundary, their tags must match the registry and name a template (HI-03, ID-03).
+    /// group must be inside the boundary, their tags must match the registry and name a template.
     /// </summary>
     public bool CheckResources { get; set; }
 

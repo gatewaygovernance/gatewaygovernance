@@ -7,7 +7,7 @@ using Registry.Domain.Personas;
 namespace Registry.Domain.Risk;
 
 /// <summary>
-/// Scores on the five risk axes, each 1–4 (GV-G11, ADR-0012 decision 4). The tier is the highest axis.
+/// Scores on the five risk axes, each 1–4 (ADR-0012 decision 4). The tier is the highest axis.
 /// </summary>
 /// <param name="Persona">Riskiest granted persona.</param>
 /// <param name="Data">Most sensitive data the agent may reach.</param>

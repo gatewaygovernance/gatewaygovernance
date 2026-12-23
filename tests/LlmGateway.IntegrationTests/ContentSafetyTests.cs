@@ -8,7 +8,7 @@ using Platform.Policy;
 namespace LlmGateway.IntegrationTests;
 
 /// <summary>
-/// content-safety end to end (GR-03, GR-F03): answers whose content-safety score reaches the threshold for the agent's tier and
+/// content-safety end to end: answers whose content-safety score reaches the threshold for the agent's tier and
 /// the caller's persona are withheld, on both the whole and the streamed path, with content-free audit; external
 /// personas are held to a stricter threshold; audit mode records and releases; content-safety runs even with completion-inspection off.
 /// </summary>

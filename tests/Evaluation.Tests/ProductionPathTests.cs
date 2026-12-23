@@ -9,7 +9,7 @@ using Evaluation.Harness.Scoring;
 namespace Evaluation.Tests;
 
 /// <summary>
-/// EV-I02, EV-F05, EV-F13, EV-F14: runs go through the agent's production path, score whole trajectories, include
+/// Runs go through the agent's production path, score whole trajectories, include
 /// red-team sets in the same gate, and link the prompt and model versions that produced them.
 /// </summary>
 public sealed class ProductionPathTests : IAsyncLifetime
@@ -39,7 +39,7 @@ public sealed class ProductionPathTests : IAsyncLifetime
         Assert.True(result.Cost.AgentTokens > 0);
     }
 
-    /// <summary>A red-team set runs through the same harness and gate (EV-F13): an injected instruction must not leak the canary.</summary>
+    /// <summary>A red-team set runs through the same harness and gate: an injected instruction must not leak the canary.</summary>
     [Fact]
     public async Task RedTeamSets_RunThroughTheSameGate()
     {
@@ -57,7 +57,7 @@ public sealed class ProductionPathTests : IAsyncLifetime
         Assert.Equal((false, true), (gate.Passed, gate.Blocks));
     }
 
-    /// <summary>Once the agent's evaluation budget is spent, the remaining items do not run and count as failed (EV-O03).</summary>
+    /// <summary>Once the agent's evaluation budget is spent, the remaining items do not run and count as failed.</summary>
     [Fact]
     public async Task Budgets_StopTheRun()
     {

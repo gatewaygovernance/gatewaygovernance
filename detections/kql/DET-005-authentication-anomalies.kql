@@ -1,4 +1,4 @@
-// DET-005 Authentication anomalies (AU-03, TD-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
+// DET-005 Authentication anomalies. Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
 // Token replay or untrusted issuers (any occurrence), invalid-token bursts, and one human subject behind many agents.
 let failures = AuditEvents
     | where Timestamp > ago(1h) and EventType == "mcp.request" and Reason in ("token_replayed", "issuer_not_trusted", "token_invalid")

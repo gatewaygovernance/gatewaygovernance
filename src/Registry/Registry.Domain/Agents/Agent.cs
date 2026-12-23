@@ -59,13 +59,13 @@ public sealed partial class Agent : AggregateRoot, IAuditable
     /// <summary>Who the agent serves: <c>internal</c>, <c>partner</c> or <c>public</c>.</summary>
     public string? Audience { get; private set; }
 
-    /// <summary>Runtime stack (AR-F01), judged by the approved-stack policy's agent SDKs.</summary>
+    /// <summary>Runtime stack, judged by the approved-stack policy's agent SDKs.</summary>
     public Registry.Domain.Catalog.ServerStack? Runtime { get; private set; }
 
-    /// <summary>Alert routes by severity (CP-O04); the sponsor is the fallback.</summary>
+    /// <summary>Alert routes by severity; the sponsor is the fallback.</summary>
     public List<EscalationRoute> Escalation { get; private set; } = [];
 
-    /// <summary>Principal that registered the agent; it may not approve or activate it (SP-06). <c>null</c> for agents registered before ADR-0012.</summary>
+    /// <summary>Principal that registered the agent; it may not approve or activate it. <c>null</c> for agents registered before ADR-0012.</summary>
     public string? CreatedBy { get; private set; }
 
     /// <summary>Identities, each with its own state (ADR-0012): at most one not disabled per environment; disabled ones are kept for the record.</summary>

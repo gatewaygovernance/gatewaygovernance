@@ -9,7 +9,7 @@ using Registry.Infrastructure.Reconciliation;
 namespace Registry.UnitTests.Reconciliation;
 
 /// <summary>
-/// HI-03 and ID-03 on the cloud side (ADR-0024): agent identities read from Azure Resource Graph must sit in the
+/// The identity boundary on the cloud side (ADR-0024): agent identities read from Azure Resource Graph must sit in the
 /// boundary group of their registered environment, name a template, and carry the registry's governance tags.
 /// </summary>
 public sealed class ResourceIdentityTests

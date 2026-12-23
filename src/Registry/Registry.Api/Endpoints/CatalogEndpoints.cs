@@ -16,7 +16,7 @@ using DomainCatalog = Registry.Domain.Catalog;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// MCP server catalog (<c>/v1/catalog/servers</c>, MG-F01, MG-01). Registrations are configuration-owned: in production
+/// MCP server catalog (<c>/v1/catalog/servers</c>). Registrations are configuration-owned: in production
 /// only the GitOps pipeline may write them. Activation, forwarding exceptions and retirement are approver/admin actions.
 /// </summary>
 public static class CatalogEndpoints
@@ -38,7 +38,7 @@ public static class CatalogEndpoints
 
     /// <summary>
     /// Lists servers, optionally filtered by status, data class, sensitive category, SDK, SDK version or scaffold version
-    /// (searchable catalog, MS-O04).
+    /// (searchable catalog).
     /// </summary>
     private static async Task<IResult> ListAsync(
         RegistryDbContext db,

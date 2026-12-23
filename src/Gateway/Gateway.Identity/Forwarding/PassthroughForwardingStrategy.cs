@@ -13,7 +13,7 @@ using Platform.Policy;
 namespace Gateway.Identity.Forwarding;
 
 /// <summary>
-/// <c>passthrough-mtls</c> (ADR-0002 fallback): forwards the validated actor and subject tokens byte-for-byte (MG-03).
+/// <c>passthrough-mtls</c> (ADR-0002 fallback): forwards the validated actor and subject tokens byte-for-byte.
 /// The tokens carry the gateway's audience, so a server that could replay them to the gateway must be one that accepts
 /// them only from the gateway: the strategy refuses every call unless backend-mtls (backend mutual TLS) is enforced and the
 /// server is reached over HTTPS, and reports the refusal in the startup controls report.

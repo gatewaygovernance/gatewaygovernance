@@ -5,7 +5,7 @@ using Evaluation.Harness.Running;
 namespace Evaluation.Harness.Reporting;
 
 /// <summary>
-/// Side-by-side comparison of runs on the same dataset (EV-F02, EV-F10): prompt versions, models or connectors, with
+/// Side-by-side comparison of runs on the same dataset: prompt versions, models or connectors, with
 /// quality per dimension, latency and cost, so a choice is a measurement.
 /// </summary>
 public static class Comparison

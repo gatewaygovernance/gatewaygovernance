@@ -9,7 +9,7 @@ using Registry.Infrastructure.Reconciliation;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// SP-03 without a deactivation event: the departure poll finds sponsors whose directory account is gone or disabled,
+/// A sponsor leaves without a deactivation event: the departure poll finds sponsors whose directory account is gone or disabled,
 /// and halts instead of acting when it finds more than the limit at once.
 /// </summary>
 /// <param name="postgres">Database fixture.</param>

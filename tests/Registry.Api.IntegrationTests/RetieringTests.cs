@@ -8,7 +8,7 @@ namespace Registry.Api.IntegrationTests;
 
 /// <summary>
 /// ADR-0012 slice 2 through the API: a contract version that adds a persona cannot be approved until a five-axis
-/// assessment covering it is proposed, confirmed by a security reviewer and approved for its tier (GV-G11, GV-G12).
+/// assessment covering it is proposed, confirmed by a security reviewer and approved for its tier.
 /// </summary>
 /// <param name="postgres">Database fixture.</param>
 [Collection(PostgresCollection.Name)]

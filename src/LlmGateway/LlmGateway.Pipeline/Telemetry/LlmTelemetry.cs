@@ -35,7 +35,7 @@ public static class LlmTelemetry
     /// <summary>Policy and allowlist lookups by the tier that answered.</summary>
     public static readonly Counter<long> PolicyLookups = Meter.CreateCounter<long>("llm_gateway.policy.lookups");
 
-    /// <summary>Calls that fell back to another binding of the same model (provider fallback rate, OB-F06).</summary>
+    /// <summary>Calls that fell back to another binding of the same model (provider fallback rate).</summary>
     public static readonly Counter<long> Fallbacks = Meter.CreateCounter<long>("llm_gateway.fallbacks");
 
     /// <summary>Call duration, provider time included.</summary>

@@ -8,7 +8,7 @@ using StackExchange.Redis;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// Registry side of the 60-second propagation guarantee (RG-N02): an approved contract change is published through the
+/// Registry side of the 60-second propagation guarantee: an approved contract change is published through the
 /// transactional outbox to the messaging transport (Redis Streams here, Service Bus in Azure) within seconds.
 /// </summary>
 [Collection(PostgresCollection.Name)]

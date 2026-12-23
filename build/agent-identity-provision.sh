@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Provisions one application agent identity (ADR-0024, ID-03); run by build/agent-identity-task.yml under the
+# Provisions one application agent identity (ADR-0024); run by build/agent-identity-task.yml under the
 # environment's provisioning service connection. Every input arrives as an environment variable, never inlined into the
 # script, and is validated before any call to Azure.
 #

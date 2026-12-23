@@ -40,7 +40,7 @@ public static class LifecycleEndpoints
     }
 
     /// <summary>
-    /// Records that a person left (SP-03): they can no longer hold roles, per-environment sponsorships they held are
+    /// Records that a person left: they can no longer hold roles, per-environment sponsorships they held are
     /// removed, and each agent they sponsor starts the profile's reassignment timer.
     /// </summary>
     private static async Task<IResult> DeactivateAsync(
@@ -55,7 +55,7 @@ public static class LifecycleEndpoints
 
     /// <summary>
     /// Promotes an enterprise agent across class (class-limits): its application-class successor must already be registered,
-    /// re-assessed and active (GV-G12). Both agents record the promotion, and the enterprise agent is retired, so its
+    /// re-assessed and active. Both agents record the promotion, and the enterprise agent is retired, so its
     /// identities and credentials stop working.
     /// </summary>
     private static async Task<IResult> PromoteAsync(
@@ -98,7 +98,7 @@ public static class LifecycleEndpoints
     }
 
     /// <summary>
-    /// Records a recertification (SP-05). Renew and reduce restart the clock; retire starts retirement. The reviewer
+    /// Records a recertification. Renew and reduce restart the clock; retire starts retirement. The reviewer
     /// may be neither the agent's registrant nor its sponsor.
     /// </summary>
     private static async Task<IResult> RecertifyAsync(

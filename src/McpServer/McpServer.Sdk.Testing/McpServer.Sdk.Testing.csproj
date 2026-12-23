@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Test kit for connectors built on the SDK (ADR-0020, MS-06 "tests as SDK primitives"): an in-process issuer, an
-       in-memory registry, the gateway's client certificate, captured audit, and contract verification (MS-I06). -->
+  <!-- Test kit for connectors built on the SDK (ADR-0020, tests as SDK primitives): an in-process issuer, an
+       in-memory registry, the gateway's client certificate, captured audit, and contract verification. -->
   <PropertyGroup>
     <RootNamespace>McpServer.Sdk.Testing</RootNamespace>
     <Version>1.0.0</Version>

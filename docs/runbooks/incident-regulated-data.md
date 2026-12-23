@@ -1,4 +1,4 @@
-# Incident: Regulated-Data Event (TD-03)
+# Incident: Regulated-Data Event
 
 **Signal.** One of:
 
@@ -27,7 +27,7 @@ compliance profiles.
 1. **Contain.** For a `flagged` leak, raise inspection for the server or tool.
    - Set the tool `inspectionMode` to `redact` or `block` in its registration.
    - Or add an `Inspection:Policy` row for the agent's tier.
-   - If the agent itself is suspect, deny it ([ep01-deny.md](ep01-deny.md)).
+   - If the agent itself is suspect, deny it ([deny-agent.md](deny-agent.md)).
 2. **Preserve.** The audit events are on write-once storage, so record the event ids and trace ids in the incident.
 3. **Assess notification.** The privacy officer decides under the active profiles. The evidence report
    (`GET /v1/reports/compliance-evidence`) lists the regimes in force.

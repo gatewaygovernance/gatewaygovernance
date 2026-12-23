@@ -1,6 +1,6 @@
-# MCP Specification Watch (MG-F03)
+# MCP Specification Watch
 
-MG-F03 requires the gateway to track MCP specification revisions within one release cycle. This log records each revision, its impact assessment, and its adoption status.
+The gateway tracks MCP specification revisions within one release cycle. This log records each revision, its impact assessment, and its adoption status.
 
 **Process:**
 1. The spec owner (gateway tech lead) checks for new revisions at every sprint start.

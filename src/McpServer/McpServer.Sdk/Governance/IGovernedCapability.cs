@@ -24,6 +24,6 @@ public interface IGovernedCapability
     /// <summary>Its own limit per agent.</summary>
     int CallsPerMinute { get; }
 
-    /// <summary>The manifest hash the catalog must pin (MS-08).</summary>
+    /// <summary>The manifest hash the catalog must pin.</summary>
     string ManifestHash { get; }
 }

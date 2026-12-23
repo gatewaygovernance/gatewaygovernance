@@ -1,4 +1,4 @@
-// DET-006 Guardrail blocks (AU-03, GR-I02). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-regulated-data.md
+// DET-006 Guardrail blocks. Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-regulated-data.md
 // Blocked results per agent and finding in the last hour; any prompt-injection block is reported.
 AuditEvents
 | where Timestamp > ago(1h) and EventType == "guardrail.decision" and Decision == "blocked"

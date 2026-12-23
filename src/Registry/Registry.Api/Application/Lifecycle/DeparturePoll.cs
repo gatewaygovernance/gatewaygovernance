@@ -32,7 +32,7 @@ public sealed class DeparturePollOptions
 }
 
 /// <summary>
-/// Finds sponsors who left without a deactivation reaching the registry (SP-03): each active person who sponsors a
+/// Finds sponsors who left without a deactivation reaching the registry: each active person who sponsors a
 /// live agent and has a directory subject is looked up, and a disabled or deleted account is recorded as a departure,
 /// which starts the reassignment timer. A poll that would record more than <see cref="DeparturePollOptions.MaxDeparturesPerRun"/>
 /// departures records none (fail safe against a misconfigured directory) and reports that it halted.

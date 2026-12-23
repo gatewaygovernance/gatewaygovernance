@@ -46,7 +46,7 @@ invalid file stops the gateway, listing every problem:
 - a principal listed twice
 - a missing required field
 
-Emergency blocking does not need a rollout: use the admin plane's enforcement endpoints (EP-01).
+Emergency blocking does not need a rollout: use the admin plane's enforcement endpoints.
 
 ## Move to the registry later
 

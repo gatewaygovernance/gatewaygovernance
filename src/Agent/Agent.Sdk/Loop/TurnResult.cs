@@ -25,7 +25,7 @@ public static class TurnStatuses
 }
 
 /// <summary>
-/// The structured outcome of one turn (AR-F07: a bound stop is a result, not an exception).
+/// The structured outcome of one turn (a bound stop is a result, not an exception).
 /// </summary>
 /// <param name="ConversationId">Conversation.</param>
 /// <param name="Status">How it ended (<see cref="TurnStatuses"/>).</param>
@@ -38,7 +38,7 @@ public static class TurnStatuses
 /// <param name="RetryAfterSeconds">When a retry may succeed, for a rate limit.</param>
 /// <param name="Model">Model catalog key the turn asked for.</param>
 /// <param name="Tokens">Model tokens the turn used, as the gateway reported them.</param>
-/// <param name="Trajectory">The turn's steps, for the evaluation harness only (EV-F05); never exposed in production.</param>
+/// <param name="Trajectory">The turn's steps, for the evaluation harness only; never exposed in production.</param>
 public sealed record TurnResult(
     string ConversationId,
     string Status,
@@ -54,7 +54,7 @@ public sealed record TurnResult(
     IReadOnlyList<TrajectoryStep>? Trajectory = null);
 
 /// <summary>
-/// One step of a turn, as the evaluation harness scores trajectories (EV-F05).
+/// One step of a turn, as the evaluation harness scores trajectories.
 /// </summary>
 /// <param name="Kind"><c>tool</c>, <c>handoff</c> or <c>refusal</c>.</param>
 /// <param name="Name">Tool name, handoff trigger or refusal reason.</param>

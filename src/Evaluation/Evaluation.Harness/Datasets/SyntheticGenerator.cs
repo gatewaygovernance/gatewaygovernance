@@ -8,7 +8,7 @@ using Platform.Guardrail.Detectors;
 namespace Evaluation.Harness.Datasets;
 
 /// <summary>
-/// The generator model and settings, reached only through the LLM gateway on the harness's own key (EV-I03).
+/// The generator model and settings, reached only through the LLM gateway on the harness's own key.
 /// </summary>
 public sealed record GeneratorOptions
 {
@@ -41,10 +41,10 @@ public sealed record GeneratorOptions
 public sealed record GenerationReport(int Requested, int Generated, int Dropped, long Tokens);
 
 /// <summary>
-/// Synthetic item generation with mandatory human review (EV-F16). Each item rewrites the message of an approved item
+/// Synthetic item generation with mandatory human review. Each item rewrites the message of an approved item
 /// from a usable seed dataset in new words, keeping its persona, data classes and expectation, with invented details
 /// only. Every generated item is <c>pending</c>, so it cannot run until a named reviewer approves it, and a reply the
-/// detectors flag is dropped, so no generated text that looks like live regulated data is ever written (EV-S01).
+/// detectors flag is dropped, so no generated text that looks like live regulated data is ever written.
 /// </summary>
 /// <param name="http">HTTP client.</param>
 /// <param name="options">Generator settings.</param>

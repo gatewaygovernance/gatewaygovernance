@@ -1,6 +1,6 @@
 # MCP Server Registration, Manifest Mismatch, Circuit Open, Attestation Expiry
 
-## Registering or changing a server (MG-O03: under 1 hour)
+## Registering or changing a server (under 1 hour)
 
 1. Open a PR in the configuration repository: `config/servers/<key>.yaml`. It holds:
    - the endpoint (HTTPS)
@@ -11,7 +11,7 @@
 3. After approval and merge, the pipeline applies the change through the registry API (pipeline identity only, pipeline-only-config). The registry pins each tool's manifest hash.
 4. An approver activates the server: `POST /v1/catalog/servers/{key}/activate`.
 5. Gateways pick it up on `catalog-changed`.
-6. MG-O03 is measured from PR merge to registry-active.
+6. Onboarding time is measured from PR merge to registry-active.
 
 A server that handles regulated data and uses `passthrough-mtls` needs an unexpired forwarding exception (`POST /v1/catalog/servers/{key}/forwarding-exception`, approver).
 

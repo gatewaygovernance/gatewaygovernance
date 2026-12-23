@@ -6,7 +6,7 @@ using OpenTelemetry.Proto.Collector.Trace.V1;
 namespace Observability.Core.Otlp;
 
 /// <summary>
-/// Decodes OTLP/HTTP trace exports in either encoding the specification defines (OB-I01): binary protobuf, the default
+/// Decodes OTLP/HTTP trace exports in either encoding the specification defines: binary protobuf, the default
 /// of every SDK and collector, and JSON, whose trace and span ids are hex rather than protobuf JSON's base64.
 /// </summary>
 internal static class OtlpDecoder

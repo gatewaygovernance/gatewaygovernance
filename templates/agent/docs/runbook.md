@@ -1,6 +1,6 @@
 # Runbook: claims assistant
 
-Inherited from the agent scaffold (AR-O02, ADR-0021). Extend it for this agent's domain; do not remove a section.
+Inherited from the agent scaffold (ADR-0021). Extend it for this agent's domain; do not remove a section.
 
 Find a turn by its trace id. Every result, handoff payload and audit event carries one, and the trace joins the agent
 to both gateways.

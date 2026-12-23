@@ -9,7 +9,7 @@ namespace Registry.UnitTests.Risk;
 /// <summary>
 /// ADR-0012 slice 2: the persona and data axes are computed from what the agent can reach, the tier is the highest
 /// axis, the proposer cannot lower a computed axis or confirm their own security axes, and a contract that widens
-/// reach needs a covering assessment (GV-G11, GV-G12).
+/// reach needs a covering assessment.
 /// </summary>
 public sealed class FiveAxisRiskTests
 {

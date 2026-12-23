@@ -13,7 +13,7 @@ namespace McpServer.Sdk.Testing;
 public sealed record ContractCheck(string Tool, bool Passed, string? Problem);
 
 /// <summary>
-/// The contract-verification entry point (MS-I06): exercises every declared tool through the production code path,
+/// The contract-verification entry point: exercises every declared tool through the production code path,
 /// with its declared example, under the identity the client was connected with (the harness identity in
 /// non-production). The evaluation harness and the gateway conformance suite call it against a deployed connector;
 /// the scaffold's tests call it in-process.

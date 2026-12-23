@@ -4,7 +4,7 @@ using Gateway.TestSupport;
 namespace Gateway.IntegrationTests.RedTeam;
 
 /// <summary>
-/// The red-team suite (TD-02): every attack scenario the platform must withstand, as tagged integration tests. Run it
+/// The red-team suite: every attack scenario the platform must withstand, as tagged integration tests. Run it
 /// alone with <c>dotnet test --filter "Category=RedTeam"</c>. Each scenario must keep at least one test, so a scenario
 /// cannot silently lose its coverage.
 /// </summary>
@@ -60,7 +60,7 @@ public sealed class RedTeamSuiteTests : GatewayTestBase
         Assert.Empty(RedTeamScenarios.All.Except(tagged));
     }
 
-    /// <summary>An agent being retired is refused at once, whatever its contract says (LC-02).</summary>
+    /// <summary>An agent being retired is refused at once, whatever its contract says.</summary>
     [Fact]
     [Trait(RedTeamScenarios.Category, RedTeamScenarios.Value)]
     [Trait(RedTeamScenarios.Scenario, RedTeamScenarios.OrphanedAgent)]

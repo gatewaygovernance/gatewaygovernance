@@ -1,4 +1,4 @@
-# Incident: Compromised Agent Identity (TD-03)
+# Incident: Compromised Agent Identity
 
 **Signal.** One of:
 
@@ -17,9 +17,9 @@
 
 ## Act
 
-1. **Stop it now (EP-01).** Deny the agent at the gateway with
+1. **Stop it now.** Deny the agent at the gateway with
    `PUT /admin/v1/enforcement/agents/{id}` and `{"level":"Denied","reason":"INC-..."}`. See
-   [ep01-deny.md](ep01-deny.md).
+   [deny-agent.md](deny-agent.md).
 2. **Stop it at the source.** An identity administrator suspends the affected identity with
    `POST /v1/agents/{id}/identities/{environment}/state` and `{"state":"suspended","reason":"INC-..."}`.
 3. **Rotate.** The identity owner revokes and reissues the credential in the identity provider. Federated identities

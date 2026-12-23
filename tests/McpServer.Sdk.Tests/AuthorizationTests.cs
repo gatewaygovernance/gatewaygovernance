@@ -10,7 +10,7 @@ using Platform.State.Enforcement;
 namespace McpServer.Sdk.Tests;
 
 /// <summary>
-/// MS-02, MS-08, MS-10, EP-01: each call is authorized against the access contract the connector reads itself, the
+/// Each call is authorized against the access contract the connector reads itself, the
 /// token's scopes, the pinned definition and the tool's own limit; a suspension or a contract change applies on the
 /// next call.
 /// </summary>
@@ -31,7 +31,7 @@ public sealed class AuthorizationTests : IDisposable
         Assert.Empty(await client.ListToolsAsync());
     }
 
-    /// <summary>A token without the tool's scope sees no tools and every call is refused (MS-10).</summary>
+    /// <summary>A token without the tool's scope sees no tools and every call is refused.</summary>
     [Fact]
     public async Task TokensWithoutTheToolScope_SeeNothingAndAreRefused()
     {
@@ -45,7 +45,7 @@ public sealed class AuthorizationTests : IDisposable
         Assert.Equal((HttpStatusCode.Forbidden, "scope_insufficient"), (status, AuthenticationTests.Reason(body).Reason));
     }
 
-    /// <summary>Exhausting a tool's limit returns 429 with a retry delay (MS-10).</summary>
+    /// <summary>Exhausting a tool's limit returns 429 with a retry delay.</summary>
     [Fact]
     public async Task ToolLimits_ReturnRateLimited()
     {
@@ -60,7 +60,7 @@ public sealed class AuthorizationTests : IDisposable
         Assert.NotNull(headers.RetryAfter);
     }
 
-    /// <summary>A suspension set by the platform applies to the agent's next call (EP-01, MS-F10 next-call deny).</summary>
+    /// <summary>A suspension set by the platform applies to the agent's next call (next-call deny).</summary>
     [Fact]
     public async Task SuspendedAgents_AreDeniedOnTheNextCall()
     {
@@ -103,7 +103,7 @@ public sealed class AuthorizationTests : IDisposable
         }
     }
 
-    /// <summary>A tool whose running definition differs from the pinned one is refused until re-registered (MS-08).</summary>
+    /// <summary>A tool whose running definition differs from the pinned one is refused until re-registered.</summary>
     [Fact]
     public async Task ToolsThatDifferFromTheirRegistration_AreRefused()
     {

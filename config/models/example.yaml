@@ -1,4 +1,4 @@
-# Model catalog (ADR-0016 decision 5, LG-02/06/09). Applied by the pipeline principal; the LLM gateway routes an agent
+# Model catalog (ADR-0016 decision 5). Applied by the pipeline principal; the LLM gateway routes an agent
 # only to approved models it declares that cover every data class its grants reach, from a vendor whose agreements for
 # those classes are in force.
 models:

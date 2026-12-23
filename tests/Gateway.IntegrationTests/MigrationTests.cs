@@ -6,7 +6,7 @@ using ModelContextProtocol.Client;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// Client-side-only migration (MG-A02, plan item 7.1, <c>docs/migration/playbook.md</c>): the same agent code works
+/// Client-side-only migration (plan item 7.1, <c>docs/migration/playbook.md</c>): the same agent code works
 /// against the MCP server directly and through the gateway, with only the endpoint changed and the
 /// <c>X-Subject-Token</c> header added. Covered for the official SDK client and for a hand-rolled JSON-RPC client.
 /// </summary>

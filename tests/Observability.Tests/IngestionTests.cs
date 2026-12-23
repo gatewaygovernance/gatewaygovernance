@@ -18,11 +18,11 @@ using OpenTelemetry.Trace;
 namespace Observability.Tests;
 
 /// <summary>
-/// OTLP ingestion end to end (OB-I01, CP-I01, OB-N01, OB-N02).
+/// OTLP ingestion end to end.
 /// </summary>
 public sealed class IngestionTests(ObservabilityHost host) : IClassFixture<ObservabilityHost>
 {
-    /// <summary>The OpenTelemetry SDK's own OTLP exporter delivers spans with no platform SDK (OB-I01).</summary>
+    /// <summary>The OpenTelemetry SDK's own OTLP exporter delivers spans with no platform SDK.</summary>
     [Fact]
     public async Task OtlpExporter_TracesAppear()
     {
@@ -59,7 +59,7 @@ public sealed class IngestionTests(ObservabilityHost host) : IClassFixture<Obser
         }
     }
 
-    /// <summary>Gateway, MCP server, guardrail and agent spans share one trace with every kind typed and nested (CP-I01, OB-F01, OB-F12, OB-F14).</summary>
+    /// <summary>Gateway, MCP server, guardrail and agent spans share one trace with every kind typed and nested.</summary>
     [Fact]
     public async Task OneTrace_SpansAllSources()
     {
@@ -129,7 +129,7 @@ public sealed class IngestionTests(ObservabilityHost host) : IClassFixture<Obser
         Assert.Equal(2, (await host.Store.TraceAsync(trace, CancellationToken.None))!.Spans.Count);
     }
 
-    /// <summary>A span is queryable as soon as its export is acknowledged (OB-N01), and partial rejects are reported.</summary>
+    /// <summary>A span is queryable as soon as its export is acknowledged, and partial rejects are reported.</summary>
     [Fact]
     public async Task Spans_AreQueryableOnAcknowledgement()
     {
@@ -153,7 +153,7 @@ public sealed class IngestionTests(ObservabilityHost host) : IClassFixture<Obser
         Assert.Equal(HttpStatusCode.Unauthorized, (await host.CreateClient().PostAsync("/v1/traces", request)).StatusCode);
     }
 
-    /// <summary>Beyond the concurrent-write limit the service answers 503 with Retry-After, and the held export completes (OB-N02).</summary>
+    /// <summary>Beyond the concurrent-write limit the service answers 503 with Retry-After, and the held export completes.</summary>
     [Fact]
     public async Task Saturation_ReturnsRetryableBackPressure()
     {

@@ -1,6 +1,6 @@
 # Gateway Error Contract
 
-MS-F06, [ADR-0014](../adr/0014-gateway-telemetry.md) decision 4. When the gateway refuses or cannot complete a call,
+See [ADR-0014](../adr/0014-gateway-telemetry.md), decision 4. When the gateway refuses or cannot complete a call,
 the JSON-RPC error carries a stable machine-readable reason in `error.data.reason`. Every reason belongs to exactly one
 class, so a client can decide what to do from the class alone. The class is also the `mcp_gateway.outcome.class` span
 attribute and the `outcome` dimension of `mcp_gateway.tool.calls`. A reason not listed here is classed `internal`.
@@ -40,7 +40,7 @@ Keep this file in step with `GatewayReasonClasses.cs`. A unit test fails if any 
 | `not_granted` | No enforceable grant covers the call. |
 | `resource_scope_violation` | A server returned resource contents outside the resource that was read. |
 | `policy_unavailable` | Policy could not be obtained and the cache has expired. |
-| `agent_denied` | The agent is denied by an enforcement action (EP-01). |
+| `agent_denied` | The agent is denied by an enforcement action. |
 | `deny_all` | All agents are denied (global kill switch). |
 | `agent_suspended` | The agent is suspended. |
 | `origin_not_allowed` |  |
@@ -70,9 +70,9 @@ Keep this file in step with `GatewayReasonClasses.cs`. A unit test fails if any 
 |---|---|
 | `issuer_metadata_unavailable` | The issuer's metadata or signing keys are unreachable or older than the allowed age (fail closed). |
 | `credential_exchange_failed` | Credential exchange for the backend failed. |
-| `credential_injection_failed` | The third-party credential the gateway injects for the backend is unavailable (ID-07, fail closed). |
+| `credential_injection_failed` | The third-party credential the gateway injects for the backend is unavailable (fail closed). |
 | `backend_unavailable` | The backend failed or timed out. |
-| `upstream_bound_exceeded` | The backend's reply exceeded a bound (size or item count, MS-F09); nothing partial is returned. |
+| `upstream_bound_exceeded` | The backend's reply exceeded a bound (size or item count); nothing partial is returned. |
 | `manifest_mismatch` | The backend advertised a tool definition that differs from the pinned manifest. |
 | `audit_unavailable` | Audit could not be recorded, so the call is refused. |
 | `backend_error` | The backend returned a JSON-RPC error without a gateway reason. |

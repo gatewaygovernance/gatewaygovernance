@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-  <!-- The connector: tools and upstream clients only. Security primitives come from McpServer.Sdk (MS-F10). -->
+  <!-- The connector: tools and upstream clients only. Security primitives come from McpServer.Sdk. -->
   <PropertyGroup>
     <RootNamespace>ClaimsStatusConnector</RootNamespace>
     <Version>1.0.0</Version>

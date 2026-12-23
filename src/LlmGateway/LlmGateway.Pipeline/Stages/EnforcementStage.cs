@@ -4,7 +4,7 @@ using Platform.State.Enforcement;
 namespace LlmGateway.Pipeline.Stages;
 
 /// <summary>
-/// Honours EP-01 from the enforcement store both gateways share: deny-all, deny-agent and suspension refuse the call;
+/// Honours operator enforcement from the enforcement store both gateways share: deny-all, deny-agent and suspension refuse the call;
 /// a throttle is passed to the rate ceilings.
 /// </summary>
 /// <param name="store">Shared enforcement store.</param>

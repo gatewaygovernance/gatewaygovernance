@@ -3,7 +3,7 @@ using OpenTelemetry.Trace;
 namespace Platform.Observability;
 
 /// <summary>
-/// Trace sampling for gateways (OB-O02, ADR-0014 decision 3). A trace is sampled by trace id at
+/// Trace sampling for gateways (ADR-0014 decision 3). A trace is sampled by trace id at
 /// <c>Telemetry:SampleRatio</c>, so every span of a trace shares the decision. An unsampled trace is still recorded
 /// (<see cref="SamplingDecision.RecordOnly"/>), so the audit stage can mark a data-access, denied or failed call as
 /// sampled before it ends. Lowering the ratio therefore never loses an audit-relevant call.

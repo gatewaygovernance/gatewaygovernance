@@ -4,7 +4,7 @@ using Evaluation.Harness.Datasets;
 namespace Evaluation.Tests;
 
 /// <summary>
-/// EV-F16: synthetic items are generated through the LLM gateway, pending review, without text the detectors flag, and
+/// Synthetic items are generated through the LLM gateway, pending review, without text the detectors flag, and
 /// run only once a named reviewer approved them.
 /// </summary>
 public sealed class SyntheticTests

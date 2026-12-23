@@ -9,7 +9,7 @@ using Platform.Policy;
 namespace Gateway.Routing.Schemas;
 
 /// <summary>
-/// Validates arguments against the registered declaration before anything is forwarded (MG-F05): <c>tools/call</c>
+/// Validates arguments against the registered declaration before anything is forwarded: <c>tools/call</c>
 /// against the tool's input schema, <c>prompts/get</c> against the prompt's declared arguments. An invalid call returns
 /// a structured <c>invalid params</c> error listing locations, never values. On modern revisions a tool's
 /// <c>Mcp-Param-*</c> headers must first match the arguments (<c>HeaderMismatch</c>).

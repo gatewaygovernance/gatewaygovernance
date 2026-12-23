@@ -12,7 +12,7 @@ namespace Gateway.Policy.Authorization;
 public sealed record ExposedTool(string ExposedName, CatalogServerDto Server, CatalogToolDto Tool, PolicyGrantDto Grant);
 
 /// <summary>
-/// The agent's view of tools (MG-F02), under the rules of <see cref="GrantedCapabilities"/>.
+/// The agent's view of tools, under the rules of <see cref="GrantedCapabilities"/>.
 /// </summary>
 public sealed class ToolView
 {

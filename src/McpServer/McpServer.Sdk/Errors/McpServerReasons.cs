@@ -3,12 +3,12 @@ using Platform.Identity;
 namespace McpServer.Sdk.Errors;
 
 /// <summary>
-/// Machine-readable reasons a connector refuses a call (MS-F06). They reuse the gateway's names where the meaning is
+/// Machine-readable reasons a connector refuses a call. They reuse the gateway's names where the meaning is
 /// the same, so an agent handles a refusal identically whichever hop made it (docs/api/error-contract.md).
 /// </summary>
 public static class McpServerReasons
 {
-    /// <summary>The request did not come over the gateway's mutual-TLS channel (MS-05).</summary>
+    /// <summary>The request did not come over the gateway's mutual-TLS channel.</summary>
     public const string GatewayChannelRequired = "gateway_channel_required";
 
     /// <summary>No bearer token.</summary>
@@ -20,10 +20,10 @@ public static class McpServerReasons
     /// <summary>A token failed validation.</summary>
     public const string TokenInvalid = IdentityReasons.TokenInvalid;
 
-    /// <summary>The token was issued for another audience (MS-01).</summary>
+    /// <summary>The token was issued for another audience.</summary>
     public const string AudienceMismatch = "audience_mismatch";
 
-    /// <summary>The token lacks the tool's scope (MS-10).</summary>
+    /// <summary>The token lacks the tool's scope.</summary>
     public const string ScopeInsufficient = IdentityReasons.ScopeInsufficient;
 
     /// <summary>The call carries no persona.</summary>
@@ -41,22 +41,22 @@ public static class McpServerReasons
     /// <summary>The agent's identity is not active.</summary>
     public const string IdentityNotActive = "identity_not_active";
 
-    /// <summary>The agent is suspended or denied by an enforcement action (EP-01, next-call deny).</summary>
+    /// <summary>The agent is suspended or denied by an enforcement action (next-call deny).</summary>
     public const string AgentDenied = "agent_denied";
 
-    /// <summary>The person's persona holds no grant for the tool in the agent's access contract (MS-02).</summary>
+    /// <summary>The person's persona holds no grant for the tool in the agent's access contract.</summary>
     public const string NotGranted = "not_granted";
 
     /// <summary>The tool is not in this connector's catalog entry, or is not attested.</summary>
     public const string ToolUnknown = "tool_unknown";
 
-    /// <summary>The tool's definition differs from the one pinned in the catalog (MS-08).</summary>
+    /// <summary>The tool's definition differs from the one pinned in the catalog.</summary>
     public const string ManifestMismatch = "manifest_mismatch";
 
     /// <summary>The request is not a well-formed MCP request.</summary>
     public const string RequestInvalid = "request_invalid";
 
-    /// <summary>The tool's own rate limit is exhausted (MS-10).</summary>
+    /// <summary>The tool's own rate limit is exhausted.</summary>
     public const string RateLimited = "rate_limited";
 
     /// <summary>The access contract could not be read and no valid cached copy exists (fail closed).</summary>

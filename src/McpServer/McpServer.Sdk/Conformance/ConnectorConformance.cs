@@ -4,31 +4,31 @@ using McpServer.Sdk.Governance;
 namespace McpServer.Sdk.Conformance;
 
 /// <summary>
-/// The release gate's scan of a connector assembly (MS-F10, MS-06, MS-G01, MS-I02, MS-I06, MS-14). A connector that
+/// The release gate's scan of a connector assembly. A connector that
 /// writes its own authentication or authorization, validates tokens itself, reaches a database, caches results, brings
 /// a second MCP SDK, or leaves a tool without a verification example fails the gate. The scaffold's tests run it, so
 /// the pipeline blocks the release.
 /// </summary>
 public static class ConnectorConformance
 {
-    /// <summary>Assemblies that mean the connector authenticates callers or validates tokens itself (MS-F10).</summary>
+    /// <summary>Assemblies that mean the connector authenticates callers or validates tokens itself.</summary>
     private static readonly string[] OwnAuthentication =
     [
         "Microsoft.AspNetCore.Authentication.JwtBearer", "Microsoft.AspNetCore.Authentication.OpenIdConnect", "Microsoft.Identity.Web",
         "Microsoft.IdentityModel.JsonWebTokens", "Microsoft.IdentityModel.Tokens", "System.IdentityModel.Tokens.Jwt",
     ];
 
-    /// <summary>Assembly name prefixes that mean direct database access to a system of record (MS-I02).</summary>
+    /// <summary>Assembly name prefixes that mean direct database access to a system of record.</summary>
     private static readonly string[] DatabaseClients =
     [
         "Npgsql", "Microsoft.Data.SqlClient", "System.Data.SqlClient", "Microsoft.EntityFrameworkCore", "MongoDB.Driver",
         "Oracle.ManagedDataAccess", "MySql.Data", "MySqlConnector", "Dapper", "Microsoft.Azure.Cosmos",
     ];
 
-    /// <summary>Assembly name prefixes that mean the connector caches or persists results (MS-14).</summary>
+    /// <summary>Assembly name prefixes that mean the connector caches or persists results.</summary>
     private static readonly string[] Caches = ["StackExchange.Redis", "Microsoft.Extensions.Caching.StackExchangeRedis", "Microsoft.Extensions.Caching.SqlServer"];
 
-    /// <summary>Base types and interfaces that mean the connector authenticates or authorizes on its own (MS-F10).</summary>
+    /// <summary>Base types and interfaces that mean the connector authenticates or authorizes on its own.</summary>
     private static readonly string[] OwnAuthorizationTypes =
     [
         "Microsoft.AspNetCore.Authentication.AuthenticationHandler`1", "Microsoft.AspNetCore.Authentication.IAuthenticationHandler",
@@ -46,24 +46,24 @@ public static class ConnectorConformance
         var references = connector.GetReferencedAssemblies().Select(a => a.Name ?? string.Empty).ToList();
         var violations = new List<string>();
         violations.AddRange(references.Where(r => OwnAuthentication.Contains(r, StringComparer.Ordinal))
-            .Select(r => $"MS-F10: references {r}; token validation and authorization are SDK primitives."));
+            .Select(r => $"references {r}; token validation and authorization are SDK primitives."));
         violations.AddRange(references.Where(r => DatabaseClients.Any(d => r.StartsWith(d, StringComparison.Ordinal)))
-            .Select(r => $"MS-I02: references {r}; reach domain systems through their service APIs, not their databases."));
+            .Select(r => $"references {r}; reach domain systems through their service APIs, not their databases."));
         violations.AddRange(references.Where(r => Caches.Any(c => r.StartsWith(c, StringComparison.Ordinal)))
-            .Select(r => $"MS-14: references {r}; connectors do not cache tool results."));
+            .Select(r => $"references {r}; connectors do not cache tool results."));
         violations.AddRange(references.Where(IsOtherMcpSdk)
-            .Select(r => $"MS-G01: references {r}; a second MCP SDK needs a deviation ADR."));
+            .Select(r => $"references {r}; a second MCP SDK needs a deviation ADR."));
 
         foreach (var type in Types(connector))
         {
             foreach (var marker in OwnAuthorizationTypes.Where(m => Implements(type, m)))
             {
-                violations.Add($"MS-F10: {type.FullName} implements {marker}; authentication, authorization and request handling are SDK primitives.");
+                violations.Add($"{type.FullName} implements {marker}; authentication, authorization and request handling are SDK primitives.");
             }
         }
 
         violations.AddRange(catalog.Tools.Where(t => string.IsNullOrWhiteSpace(t.Governance.Example))
-            .Select(t => $"MS-I06: tool '{t.Name}' has no Example, so contract verification cannot exercise it."));
+            .Select(t => $"tool '{t.Name}' has no Example, so contract verification cannot exercise it."));
         return violations;
     }
 

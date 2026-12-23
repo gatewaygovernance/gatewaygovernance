@@ -96,7 +96,7 @@ public sealed class SessionAndPolicyTests : GatewayTestBase
         Assert.Equal("agent_not_active", reply.Reason);
     }
 
-    /// <summary>A registry outage does not stop enforcement while the cached policy is within its hard TTL (RG-N01).</summary>
+    /// <summary>A registry outage does not stop enforcement while the cached policy is within its hard TTL.</summary>
     [Fact]
     public async Task RegistryDown_ServesCachedPolicy()
     {

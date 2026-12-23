@@ -60,7 +60,7 @@ public sealed class McpBackendClient(
     /// <param name="paramHeaders">Tool parameters mirrored into <c>Mcp-Param-*</c> headers (tools only).</param>
     /// <param name="clientCapabilities">Client capabilities declared to a modern backend for this request.</param>
     /// <param name="context">Gateway request context.</param>
-    /// <param name="onProgress">Receives progress notifications while the call runs, if given (MS-N07).</param>
+    /// <param name="onProgress">Receives progress notifications while the call runs, if given.</param>
     /// <returns>The backend response object.</returns>
     public async Task<JsonObject> CallAsync(
         CatalogServerDto server,

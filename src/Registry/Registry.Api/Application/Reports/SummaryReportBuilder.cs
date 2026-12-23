@@ -7,7 +7,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Application.Reports;
 
 /// <summary>
-/// Builds the inventory summary (RG-F04, RG-F05): agents by lifecycle state, sponsor, business theme (with hierarchy
+/// Builds the inventory summary: agents by lifecycle state, sponsor, business theme (with hierarchy
 /// roll-ups) and sensitive data category. Category names come from the active compliance profiles, so a HIPAA deployment
 /// reports PHI-touching agents and a PCI deployment reports cardholder-data agents with no code change.
 /// </summary>

@@ -14,7 +14,7 @@ namespace Registry.Infrastructure.Operations;
 /// <summary>
 /// Operational gauges for dashboards and alerts (plan items 6.6–6.7), refreshed every few minutes from the database:
 /// vendor agreements and attestations expiring soon, active break-glass grants, undispatched outbox messages
-/// (change-propagation lag), the registry trail export lag, and the lifecycle backlog (LC-04): pending credential
+/// (change-propagation lag), the registry trail export lag, and the lifecycle backlog: pending credential
 /// revocations, and active agents past expiry or recertification, which only grow when the lifecycle sweep is failing.
 /// </summary>
 /// <param name="scopes">Scope factory.</param>
@@ -77,7 +77,7 @@ public sealed class RegistryGauges(IServiceScopeFactory scopes, TimeProvider clo
         _meter.CreateObservableGauge("registry.audit_export.lag", () => Current.AuditExportLag, description: "Trail entries not yet exported to the audit pipeline.");
         _meter.CreateObservableGauge("registry.lifecycle.revocations_pending", () => Current.RevocationsPending, description: "Credential revocations waiting for their owner's confirmation.");
         _meter.CreateObservableGauge("registry.lifecycle.lapsed_active", () => Current.LapsedActive, description: "Active agents past expiry or recertification; above zero means the lifecycle sweep is not running.");
-        _meter.CreateObservableGauge("registry.reconciliation.age", () => Current.ReconciliationAgeSeconds, "s", "Seconds since the last reconciliation run (-1 when none has run), for the source-inactivity alert (AU-I01).");
+        _meter.CreateObservableGauge("registry.reconciliation.age", () => Current.ReconciliationAgeSeconds, "s", "Seconds since the last reconciliation run (-1 when none has run), for the source-inactivity alert.");
         return base.StartAsync(cancellationToken);
     }
 

@@ -5,7 +5,7 @@ using Registry.Contracts.Audit;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// Backup and restore drill (plan item 6.9, RG-O02): a logical backup of a populated registry restored into a new
+/// Backup and restore drill (plan item 6.9): a logical backup of a populated registry restored into a new
 /// database serves the same data, its audit hash chain verifies end to end, append-only protection is restored with it,
 /// and the restored registry keeps extending the chain. The production procedure (PITR on Flexible Server) is in
 /// docs/runbooks/disaster-recovery.md and ends with the same verification.

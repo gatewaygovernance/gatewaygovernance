@@ -1,6 +1,6 @@
 <Project>
   <!-- Central package versions for the connector. McpServer.Sdk carries the approved MCP SDK; adding another MCP SDK
-       needs a deviation ADR (MS-G01). -->
+       needs a deviation ADR. -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>

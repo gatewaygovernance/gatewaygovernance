@@ -14,7 +14,7 @@ namespace Platform.Alerts;
 /// <param name="OccurredAt">Time of the event.</param>
 /// <param name="Severity"><c>info</c>, <c>warn</c> or <c>critical</c>.</param>
 /// <param name="Route">The agent's route for the severity, or <c>null</c> when the sponsor is the recipient.</param>
-/// <param name="Runbook">Link to the runbook section for this kind of alert (OB-F10), if any.</param>
+/// <param name="Runbook">Link to the runbook section for this kind of alert, if any.</param>
 public sealed record SponsorAlert(
     Guid AgentId,
     Guid SponsorId,

@@ -16,7 +16,7 @@ namespace Observability.Core.Analytics;
 public sealed record DriftFinding(string Signal, string Severity, double Baseline, double Current, double Threshold, string Detail);
 
 /// <summary>
-/// Drift signal names (OB-F07).
+/// Drift signal names.
 /// </summary>
 public static class DriftSignals
 {
@@ -40,7 +40,7 @@ public static class DriftSignals
 }
 
 /// <summary>
-/// Compares a current window with a baseline window per agent (OB-F07, CP-F05).
+/// Compares a current window with a baseline window per agent.
 /// </summary>
 public static class DriftDetector
 {

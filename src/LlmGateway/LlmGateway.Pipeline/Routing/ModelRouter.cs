@@ -58,7 +58,7 @@ public sealed class ModelRouter(BindingCatalogSource bindings)
 
     /// <summary>
     /// Builds the route for a version, refusing an unbound one. For an allowlisted model only bindings that call the
-    /// approved provider model are used (LG-02), so a binding cannot send approved traffic to another model or vendor.
+    /// approved provider model are used, so a binding cannot send approved traffic to another model or vendor.
     /// </summary>
     private static (ModelRoute, bool) Route(string key, string version, IReadOnlyList<ProviderBinding> candidates, AllowedModel? allowed)
     {

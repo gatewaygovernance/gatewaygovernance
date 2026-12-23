@@ -5,7 +5,7 @@ namespace Platform.Configuration;
 
 /// <summary>
 /// The configuration sources every platform service supports beyond appsettings and environment variables:
-/// version-controlled YAML (<c>ConfigDirectory</c>, MG-F06) and Key Vault secrets mounted by the CSI driver
+/// version-controlled YAML (<c>ConfigDirectory</c>) and Key Vault secrets mounted by the CSI driver
 /// (<c>SecretsDirectory</c>, key-per-file: a file named <c>State__RedisConnectionString</c> becomes that key).
 /// </summary>
 public static class PlatformConfigurationSources
@@ -15,7 +15,7 @@ public static class PlatformConfigurationSources
 
     /// <summary>
     /// Setting giving how often the YAML directory is re-read (e.g. <c>00:00:30</c>); unset reads it once. Only services
-    /// that apply configuration changes live, such as LLM routing (LG-F03), set it.
+    /// that apply configuration changes live, such as LLM routing, set it.
     /// </summary>
     public const string ConfigReloadIntervalSetting = "ConfigReloadInterval";
 

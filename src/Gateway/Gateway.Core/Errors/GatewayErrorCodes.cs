@@ -130,7 +130,7 @@ public static class GatewayReasons
     /// <summary>Policy could not be obtained and the cache has expired.</summary>
     public const string PolicyUnavailable = "policy_unavailable";
 
-    /// <summary>The agent is denied by an enforcement action (EP-01).</summary>
+    /// <summary>The agent is denied by an enforcement action.</summary>
     public const string AgentDenied = "agent_denied";
 
     /// <summary>All agents are denied (global kill switch).</summary>
@@ -145,13 +145,13 @@ public static class GatewayReasons
     /// <summary>Credential exchange for the backend failed.</summary>
     public const string CredentialExchangeFailed = "credential_exchange_failed";
 
-    /// <summary>The third-party credential the gateway injects for the backend is unavailable (ID-07, fail closed).</summary>
+    /// <summary>The third-party credential the gateway injects for the backend is unavailable (fail closed).</summary>
     public const string CredentialInjectionFailed = "credential_injection_failed";
 
     /// <summary>The backend failed or timed out.</summary>
     public const string BackendUnavailable = "backend_unavailable";
 
-    /// <summary>The backend's reply exceeded a bound (size or item count, MS-F09); nothing partial is returned.</summary>
+    /// <summary>The backend's reply exceeded a bound (size or item count); nothing partial is returned.</summary>
     public const string UpstreamBoundExceeded = "upstream_bound_exceeded";
 
     /// <summary>The agent closed the connection before the request completed (audit only).</summary>

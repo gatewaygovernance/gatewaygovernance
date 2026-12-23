@@ -10,7 +10,7 @@ using Platform.Audit;
 namespace McpServer.Sdk.Audit;
 
 /// <summary>
-/// Audits every tool call, prompt and resource read (MS-07): agent identity, the person where present, persona, the
+/// Audits every tool call, prompt and resource read: agent identity, the person where present, persona, the
 /// capability, data classes touched and delivered, and
 /// outcome, joined to the gateway's record by trace id. The event schema has no field for arguments, results or tokens.
 /// The sink is fail-closed: when it cannot accept events, calls are refused rather than run unaudited.

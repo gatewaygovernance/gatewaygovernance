@@ -15,9 +15,9 @@ using Platform.Policy;
 namespace Gateway.UnitTests.Identity;
 
 /// <summary>
-/// Gateway-injected third-party credentials (ID-07): read from the mounted secret store, refreshed on rotation, injected
+/// Gateway-injected third-party credentials: read from the mounted secret store, refreshed on rotation, injected
 /// in the registered header, never alongside the caller's tokens, and fail closed when unavailable. The audit event
-/// names the secret reference used, so secret access joins to the agent and trace (SC-03).
+/// names the secret reference used, so secret access joins to the agent and trace.
 /// </summary>
 public sealed class GatewayInjectedForwardingTests : IDisposable
 {
@@ -53,7 +53,7 @@ public sealed class GatewayInjectedForwardingTests : IDisposable
         Assert.Equal(["k-123"], request.Headers.GetValues("X-Api-Key"));
     }
 
-    /// <summary>A rotated secret is picked up once the refresh interval passes, without restart (SC-02).</summary>
+    /// <summary>A rotated secret is picked up once the refresh interval passes, without restart.</summary>
     [Fact]
     public async Task Store_PicksUpRotation_AfterRefreshInterval()
     {

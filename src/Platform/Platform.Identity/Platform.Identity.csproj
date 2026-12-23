@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Token validation shared by gateways (MG-I03, token-scopes): pluggable identity providers (OIDC, SAML, signed plugin assemblies), metadata freshness, scope enforcement and replay protection. Plugins implement IIdentityProviderType from this assembly. -->
+  <!-- Token validation shared by gateways (token-scopes): pluggable identity providers (OIDC, SAML, signed plugin assemblies), metadata freshness, scope enforcement and replay protection. Plugins implement IIdentityProviderType from this assembly. -->
   <PropertyGroup>
     <RootNamespace>Platform.Identity</RootNamespace>
   </PropertyGroup>

@@ -1,9 +1,9 @@
 namespace Platform.Identity.Providers.Validation;
 
 /// <summary>
-/// Refuses a token issued for longer than its issuer may grant (ID-05): federated and interactive credentials live at
+/// Refuses a token issued for longer than its issuer may grant: federated and interactive credentials live at
 /// most an hour by default, and an issuer whose mechanism grants longer (managed identity tokens) is configured with a
-/// longer maximum and a documented residual window, bounded by next-call deny (EP-01). Expiry itself is always required.
+/// longer maximum and a documented residual window, bounded by next-call deny. Expiry itself is always required.
 /// </summary>
 public static class TokenLifetime
 {

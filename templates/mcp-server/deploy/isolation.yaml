@@ -1,4 +1,4 @@
-# The connector's namespace on the mcp-server-isolation chart (MS-05, MS-11): only the gateway can reach it, and its
+# The connector's namespace on the mcp-server-isolation chart: only the gateway can reach it, and its
 # egress is limited to its registered destinations (Registry.ConfigApplier --emit-egress-values claims-status-mcp).
 gateway:
   namespace: mcp-gateway

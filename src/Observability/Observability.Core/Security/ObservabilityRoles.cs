@@ -3,7 +3,7 @@ using System.Security.Claims;
 namespace Observability.Core.Security;
 
 /// <summary>
-/// Control-plane roles (ADR-0023 decision 7, OB-O03), shared by the API and the UI so both check the same names.
+/// Control-plane roles (ADR-0023 decision 7), shared by the API and the UI so both check the same names.
 /// </summary>
 public static class ObservabilityRoles
 {
@@ -28,7 +28,7 @@ public static class ObservabilityRoles
     /// <summary>Exports traces as evaluation dataset items.</summary>
     public const string Exporter = "Observability.Exporter";
 
-    /// <summary>Replays a trace against another prompt version or model (OB-F15), within the scope of Reader or Operator and with ContentReader.</summary>
+    /// <summary>Replays a trace against another prompt version or model, within the scope of Reader or Operator and with ContentReader.</summary>
     public const string Replayer = "Observability.Replayer";
 
     /// <summary>A vulnerability scanner reporting stack health (an application role; it reads nothing).</summary>

@@ -11,9 +11,9 @@ using Platform.Audit;
 namespace ClaimsStatusConnector.Tests;
 
 /// <summary>
-/// The connector's release gate. These pass on a fresh clone with no code changes (MS-F01) and keep passing only while
+/// The connector's release gate. These pass on a fresh clone with no code changes and keep passing only while
 /// the connector stays on the scaffold: no own authentication, no database or cache, a manifest that matches the code,
-/// and every tool verifiable through the production path (MS-F10, MS-08, MS-I06).
+/// and every tool verifiable through the production path.
 /// </summary>
 public sealed class ClaimsStatusConnectorTests : IDisposable
 {
@@ -32,7 +32,7 @@ public sealed class ClaimsStatusConnectorTests : IDisposable
     public void Manifest_MatchesTheCode() =>
         Assert.Null(_host.ManifestDrift(Path.Combine(AppContext.BaseDirectory, "server.yaml")));
 
-    /// <summary>Every declared tool runs through the production path with its example (MS-I06).</summary>
+    /// <summary>Every declared tool runs through the production path with its example.</summary>
     [Fact]
     public async Task EveryTool_PassesContractVerification()
     {
@@ -44,7 +44,7 @@ public sealed class ClaimsStatusConnectorTests : IDisposable
         Assert.All(results, r => Assert.True(r.Passed, $"{r.Tool}: {r.Problem}"));
     }
 
-    /// <summary>Each persona receives only the fields its contract allows (MS-04).</summary>
+    /// <summary>Each persona receives only the fields its contract allows.</summary>
     [Fact]
     public async Task Results_AreProjectedPerPersona()
     {
@@ -60,7 +60,7 @@ public sealed class ClaimsStatusConnectorTests : IDisposable
         Assert.Equal("paid", member.GetProperty("status").GetString());
     }
 
-    /// <summary>A call that does not come through the gateway is refused (MS-05).</summary>
+    /// <summary>A call that does not come through the gateway is refused.</summary>
     [Fact]
     public async Task DirectCalls_AreRefused()
     {
@@ -73,7 +73,7 @@ public sealed class ClaimsStatusConnectorTests : IDisposable
         Assert.Contains("gateway_channel_required", await response.Content.ReadAsStringAsync(), StringComparison.Ordinal);
     }
 
-    /// <summary>Audit records who called which tool on which data, never the claim itself (MS-07).</summary>
+    /// <summary>Audit records who called which tool on which data, never the claim itself.</summary>
     [Fact]
     public async Task Calls_AreAuditedWithoutContent()
     {

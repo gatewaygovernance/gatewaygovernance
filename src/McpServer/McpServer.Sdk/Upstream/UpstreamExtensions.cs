@@ -8,9 +8,9 @@ using Platform.Observability;
 namespace McpServer.Sdk.Upstream;
 
 /// <summary>
-/// Domain systems are reached through their service APIs only (MS-I02), with the standard resilience policies
-/// (MS-N06): timeouts, retries with jitter and a circuit breaker. Each call's time is measured and reported separately
-/// from the connector's own (MS-N01), and the trace continues into the domain system.
+/// Domain systems are reached through their service APIs only, with the standard resilience policies:
+/// timeouts, retries with jitter and a circuit breaker. Each call's time is measured and reported separately
+/// from the connector's own, and the trace continues into the domain system.
 /// </summary>
 public static class UpstreamExtensions
 {

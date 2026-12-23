@@ -13,16 +13,16 @@ using Platform.State.RateLimiting;
 namespace McpServer.Sdk.Authorization;
 
 /// <summary>
-/// Authorizes each tool call, prompt and resource read on both halves of the dual token (MS-02): the agent
+/// Authorizes each tool call, prompt and resource read on both halves of the dual token: the agent
 /// (registered, from the provider that vouches for it, active, in this environment, not suspended or denied) and the person's persona, which must hold a live
 /// grant of that kind for the capability in the agent's access contract. The token must carry the capability's scope,
-/// the running definition must match the one pinned in the catalog, and the capability's own rate limit applies (MS-08,
-/// MS-10, ADR-0010). The contract is read from the registry by the connector itself, so no decision depends on the
-/// gateway having made it first. It also decides re-identification (GR-07).
+/// the running definition must match the one pinned in the catalog, and the capability's own rate limit applies (ADR-0010).
+/// The contract is read from the registry by the connector itself, so no decision depends on the
+/// gateway having made it first. It also decides re-identification.
 /// </summary>
 /// <param name="options">Connector options.</param>
 /// <param name="policies">Access contracts (cached registry policy).</param>
-/// <param name="enforcement">Enforcement actions (EP-01 next-call deny).</param>
+/// <param name="enforcement">Enforcement actions (next-call deny).</param>
 /// <param name="limiter">Rate limiter.</param>
 /// <param name="clock">Time source.</param>
 /// <param name="providers">Trusted identity providers (for the provider binding).</param>
@@ -80,7 +80,7 @@ public sealed class CapabilityAuthorizer(
     }
 
     /// <summary>
-    /// Whether the caller may receive identifiers (GR-07): only with the connector's PHI-class re-identification scope.
+    /// Whether the caller may receive identifiers: only with the connector's PHI-class re-identification scope.
     /// The persona's grant, which acknowledges every data class the tool declares, identifiers' classes included, is
     /// the contract half; without the scope, results are de-identified.
     /// </summary>

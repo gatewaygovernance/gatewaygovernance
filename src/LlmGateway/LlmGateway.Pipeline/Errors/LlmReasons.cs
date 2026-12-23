@@ -53,13 +53,13 @@ public static class LlmReasons
     /// <summary>The agent's identity in this environment is not Active.</summary>
     public const string IdentityNotActive = "identity_not_active";
 
-    /// <summary>EP-01 deny-agent.</summary>
+    /// <summary>An operator denied the agent.</summary>
     public const string AgentDenied = "agent_denied";
 
     /// <summary>The agent is suspended.</summary>
     public const string AgentSuspended = "agent_suspended";
 
-    /// <summary>EP-01 deny-all.</summary>
+    /// <summary>An operator denied every call.</summary>
     public const string DenyAll = "deny_all";
 
     /// <summary>The request is malformed or uses an unknown field.</summary>

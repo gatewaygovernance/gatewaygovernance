@@ -8,7 +8,7 @@ namespace Gateway.Identity.Forwarding.Secrets;
 
 /// <summary>
 /// Reads injected credentials from files the cluster's secret sync mounts from the platform secret store, so the gateway
-/// image carries no secret-store SDK (SC-N01). Values are cached in memory for <see cref="SecretStoreOptions.RefreshInterval"/>
+/// image carries no secret-store SDK. Values are cached in memory for <see cref="SecretStoreOptions.RefreshInterval"/>
 /// and never written anywhere. A missing, empty or unreadable secret fails closed.
 /// </summary>
 /// <param name="options">Store settings.</param>

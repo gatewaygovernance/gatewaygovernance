@@ -9,7 +9,7 @@ using Registry.Infrastructure.Reconciliation;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// Reconciliation end to end (plan item 6.10, RG-I03): the run reads the registry plus (faked) Entra, Azure Resource Graph and gateway APIs,
+/// Reconciliation end to end (plan item 6.10): the run reads the registry plus (faked) Entra, Azure Resource Graph and gateway APIs,
 /// reports seeded drift, records the run in the chained trail and is readable by reviewers only.
 /// </summary>
 /// <param name="postgres">PostgreSQL fixture.</param>
@@ -61,7 +61,7 @@ public sealed class ReconciliationTests(PostgresFixture postgres) : RegistryTest
     }
 
     /// <summary>
-    /// HI-03: a principal retagged to another environment outside governance has its identity suspended, which the
+    /// A principal retagged to another environment outside governance has its identity suspended, which the
     /// gateway policy then reflects.
     /// </summary>
     [Fact]

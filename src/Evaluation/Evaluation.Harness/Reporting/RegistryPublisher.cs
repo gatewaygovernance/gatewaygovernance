@@ -5,7 +5,7 @@ using Evaluation.Harness.Datasets;
 namespace Evaluation.Harness.Reporting;
 
 /// <summary>
-/// Records a sealed run in the registry (EV-I04, EV-F14): the agent's evaluation entry carries the dataset version, its
+/// Records a sealed run in the registry: the agent's evaluation entry carries the dataset version, its
 /// owner, the score, and the artifact's location with its SHA-256, so dashboards and the governance view show the latest
 /// score and anyone can verify the artifact it came from. Registry entries are append-only.
 /// </summary>

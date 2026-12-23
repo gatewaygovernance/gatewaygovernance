@@ -1,7 +1,7 @@
 # Evaluation runbook
 
-How an agent team adds a dataset, a scorer check, a threshold or a gate without platform-team coding (EV-O04,
-[ADR-0022](../adr/0022-evaluation-harness.md)). Everything here is a file reviewed like code.
+How an agent team adds a dataset, a scorer check, a threshold or a gate without platform-team coding
+([ADR-0022](../adr/0022-evaluation-harness.md)). Everything here is a file reviewed like code.
 
 ## Add a dataset
 
@@ -10,7 +10,7 @@ How an agent team adds a dataset, a scorer check, a threshold or a gate without 
 2. Fill in the header:
    - `id`, `agent`, `capability` and `version`;
    - `kind`: `golden`, `regression`, `red-team` or `calibration`;
-   - `owner`, a named person (EV-O01). For a clinical or prior-authorization set, the owner is the named SME and you
+   - `owner`, a named person. For a clinical or prior-authorization set, the owner is the named SME and you
      also set `clinical: true`;
    - `source`: where the items came from.
 3. Add items. Each item needs:
@@ -22,10 +22,10 @@ How an agent team adds a dataset, a scorer check, a threshold or a gate without 
    - `cohort`, for fairness;
    - `highRisk: true`, which sends the item to human review.
 4. Use synthetic or de-identified data only. `evaluate validate` scans every item with the platform's detectors, and
-   any finding refuses the version (EV-S01).
+   any finding refuses the version.
 5. **For a clinical set:** add `validation.reviewers` (at least two named SMEs with sign-off times) and
    `validation.labels` (each reviewer's pass or fail per item). Validation reports Fleiss' kappa and refuses agreement
-   below 0.6, or any item a reviewer rejected (EV-F06).
+   below 0.6, or any item a reviewer rejected.
 6. Run `dotnet evaluate.dll validate --dataset <file>`. CI runs the same check on every dataset.
 7. List the dataset under the agent in `evaluation/agents.json`, so the regression run picks it up.
 
@@ -57,8 +57,7 @@ dotnet evaluate.dll calibrate --dataset evaluation/calibration/<set>.json --rubr
   --judge-gateway <llm-gateway> --judge-key-file <judge.key> --judge-model <model> --judge-version <version>
 ```
 
-The report gives the judge's agreement with the human labels, and whether repeated scores stayed within tolerance
-(EV-F03, EV-N02).
+The report gives the judge's agreement with the human labels, and whether repeated scores stayed within tolerance.
 
 ## Change a threshold
 
@@ -66,7 +65,7 @@ The report gives the judge's agreement with the human labels, and whether repeat
    - a minimum pass rate per dimension;
    - the dimensions a run must measure;
    - the largest allowed gap between cohorts.
-2. Bump `version` and set `approvedBy`. The change goes through governance review like any policy file (EV-O02).
+2. Bump `version` and set `approvedBy`. The change goes through governance review like any policy file.
 3. Keep `enforce` at `all`. Use `external` only with an approved exception: it stops an internal agent's failure from
    blocking.
 
@@ -78,10 +77,10 @@ Run the gate in the agent's release pipeline after it deploys to the regression 
 - **GitHub Actions:** the same `evaluate run` command.
 
 A blocking result fails the stage. The artifact is sealed (SHA-256), attaches to the run, and is recorded in the
-registry with its hash (EV-F09, EV-F14).
+registry with its hash.
 
 The regression workflow (`.github/workflows/evaluation-regression.yml`) also runs every agent's datasets without a
-manual trigger when any of these change (EV-F08):
+manual trigger when any of these change:
 
 - models, routing, connectors, contracts or guardrail controls;
 - a prompt, when the prompt store sends `prompt-published`.
@@ -92,7 +91,7 @@ manual trigger when any of these change (EV-F08):
 dotnet evaluate.dll compare prompt-v1=run-a.json#<sha256 from the registry> prompt-v2=run-b.json#<sha256>
 ```
 
-The report shows each dimension, latency and cost side by side (EV-F02, EV-F10). The runs must use the same dataset
+The report shows each dimension, latency and cost side by side. The runs must use the same dataset
 version. Each artifact is checked against the hash recorded in the registry (or the release), because the hash inside
 the file proves only that the file is self-consistent: anyone who edits it can recompute it. `--unanchored` compares
 local files without that check, for exploratory runs only.
@@ -110,7 +109,7 @@ Reviewers open the turn by its trace id under access control, then record a deci
 dotnet evaluate.dll review --queue run.review.json --item <id> --reviewer "<name>" --decision pass|fail --note "..."
 ```
 
-Each decision is recorded once, with the reviewer's identity and the time (EV-F11).
+Each decision is recorded once, with the reviewer's identity and the time.
 
 ## Grow a dataset from production
 
@@ -121,11 +120,11 @@ dotnet evaluate.dll promote --id <id> --persona <persona> --message "<text>" --d
 ```
 
 The text is redacted and the item is marked `pending`. A reviewer completes its expectation, then records the
-decision with `approve` (below) before adding the item to a new dataset version (EV-F15).
+decision with `approve` (below) before adding the item to a new dataset version.
 
 ## Generate synthetic items
 
-To widen a dataset with rewrites of its reviewed items (EV-F16):
+To widen a dataset with rewrites of its reviewed items:
 
 ```bash
 dotnet evaluate.dll generate --dataset evaluation/golden/my-agent.v1.json --count 10 \
@@ -149,7 +148,7 @@ validation.
 
 ## Budget a run
 
-`evaluate run --max-tokens <n>` caps a run's agent and judge tokens (EV-O03). The Azure DevOps step takes it as
+`evaluate run --max-tokens <n>` caps a run's agent and judge tokens. The Azure DevOps step takes it as
 `maxTokens`, which defaults to 500,000. Once the budget is spent, the remaining items do not run and count as failed,
 so raise the budget or trim the dataset rather than letting the gate fail. The artifact's `cost` shows the budget, the
 tokens used and the items skipped.

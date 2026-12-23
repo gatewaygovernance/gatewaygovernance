@@ -3,7 +3,7 @@ using Registry.Domain.Common;
 namespace Registry.Domain.Contracts;
 
 /// <summary>
-/// Raised on every contract workflow change. Gateways invalidate the agent's cached policy on receipt (RG-N02).
+/// Raised on every contract workflow change. Gateways invalidate the agent's cached policy on receipt.
 /// </summary>
 /// <param name="ContractId">Contract id.</param>
 /// <param name="AgentId">Agent the contract governs.</param>

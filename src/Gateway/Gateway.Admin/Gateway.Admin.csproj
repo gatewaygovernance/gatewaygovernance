@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Admin plane (admin-mfa, credential-protection): enforcement (EP-01) and cache operations on a separate port, MFA-authenticated. -->
+  <!-- Admin plane (admin-mfa, credential-protection): enforcement and cache operations on a separate port, MFA-authenticated. -->
   <PropertyGroup>
     <RootNamespace>Gateway.Admin</RootNamespace>
   </PropertyGroup>

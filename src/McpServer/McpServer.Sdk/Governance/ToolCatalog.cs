@@ -21,7 +21,7 @@ namespace McpServer.Sdk.Governance;
 /// <param name="InputSchema">Input schema.</param>
 /// <param name="OutputSchema">Output schema.</param>
 /// <param name="Governance">Governance.</param>
-/// <param name="ManifestHash">Hash of name, description and schemas (MS-08).</param>
+/// <param name="ManifestHash">Hash of name, description and schemas.</param>
 /// <param name="Shape">Projection rules of the result type.</param>
 public sealed record ToolDescriptor(
     string Name,
@@ -58,8 +58,7 @@ public sealed record ToolDescriptor(
 /// <summary>
 /// The connector's governed tools, built once at startup from the tool types registered with
 /// <c>WithGovernedTools</c>. Building fails, and the connector does not start, when any tool lacks governance, an output
-/// schema or a valid projection or identifier rule (tool-metadata, MS-10 "build fails on any tool missing scope or limit
-/// metadata", GR-07).
+/// schema or a valid projection or identifier rule (tool-metadata).
 /// </summary>
 public sealed class ToolCatalog
 {
@@ -129,18 +128,18 @@ public sealed class ToolCatalog
         if (governance.CallsPerMinute <= 0) errors.Add($"{name}: the rate limit must be positive.");
         if (!governance.Writes && governance.DataClassesWritten is { Length: > 0 }) errors.Add($"{name}: a tool that does not write cannot declare data classes written.");
         if (string.IsNullOrWhiteSpace(tool.ProtocolTool.Description)) errors.Add($"{name}: a description is required.");
-        if (tool.ProtocolTool.OutputSchema is not { } output) errors.Add($"{name}: set UseStructuredContent = true so the tool declares an output schema (MS-F03).");
+        if (tool.ProtocolTool.OutputSchema is not { } output) errors.Add($"{name}: set UseStructuredContent = true so the tool declares an output schema.");
         if (governance.Example is { } example && !IsObject(example)) errors.Add($"{name}: the example must be a JSON object.");
 
         var resultType = ResultType(method);
         ResultShape? shape = null;
         if (resultType is null || ResultShape.IsOpaque(resultType) || McpJsonUtilities.DefaultOptions.GetTypeInfo(resultType).Kind != JsonTypeInfoKind.Object)
         {
-            errors.Add($"{name}: return a structured type (a record), so the result can be projected per persona (MS-04).");
+            errors.Add($"{name}: return a structured type (a record), so the result can be projected per persona.");
         }
         else if (typeof(CallToolResult).IsAssignableFrom(resultType) || typeof(ContentBlock).IsAssignableFrom(resultType))
         {
-            errors.Add($"{name}: return a record, not a hand-built MCP result, so the result can be projected per persona (MS-04).");
+            errors.Add($"{name}: return a record, not a hand-built MCP result, so the result can be projected per persona.");
         }
         else
         {
@@ -163,7 +162,7 @@ public sealed class ToolCatalog
         foreach (var identifier in shape?.Identifiers() ?? [])
         {
             if (string.IsNullOrWhiteSpace(identifier.DataClass) || !governance.DataClasses.Contains(identifier.DataClass))
-                errors.Add($"{name}: [Identifier(\"{identifier.DataClass}\")] needs its data class among the tool's data classes, so grants acknowledge it (GR-07).");
+                errors.Add($"{name}: [Identifier(\"{identifier.DataClass}\")] needs its data class among the tool's data classes, so grants acknowledge it.");
         }
 
         if (errors.Count > before) return null;

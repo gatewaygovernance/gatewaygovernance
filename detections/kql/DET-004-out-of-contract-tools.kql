@@ -1,4 +1,4 @@
-// DET-004 Tool sequence outside the contract (AU-03, TD-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
+// DET-004 Tool sequence outside the contract. Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
 // An agent asking for tools it is not granted, across several servers within 15 minutes (enumeration or a confused deputy).
 AuditEvents
 | where Timestamp > ago(1h) and EventType == "mcp.request" and Decision == "deny" and Reason in ("not_granted", "tool_unknown", "prompt_unknown", "resource_unknown")

@@ -6,7 +6,7 @@ using Platform.Observability.Logging;
 namespace Evaluation.Harness.Reporting;
 
 /// <summary>
-/// One item waiting for, or given, a human review (EV-F11).
+/// One item waiting for, or given, a human review.
 /// </summary>
 /// <param name="RunId">Run.</param>
 /// <param name="Item">Item id.</param>
@@ -18,7 +18,7 @@ namespace Evaluation.Harness.Reporting;
 public sealed record ReviewEntry(string RunId, string Item, string? TraceId, string? Reviewer = null, string? Decision = null, DateTimeOffset? ReviewedAt = null, string? Note = null);
 
 /// <summary>
-/// The human review queue (EV-F11) and dataset growth from production (EV-F15).
+/// The human review queue and dataset growth from production.
 /// </summary>
 public static class HumanReview
 {
@@ -58,7 +58,7 @@ public static class HumanReview
     }
 
     /// <summary>
-    /// Turns a flagged production exchange into a candidate item (EV-F15): its text is redacted with the platform's
+    /// Turns a flagged production exchange into a candidate item: its text is redacted with the platform's
     /// detectors, and it is marked pending, so it runs only after a person reviews and approves it.
     /// </summary>
     /// <param name="id">New item id.</param>

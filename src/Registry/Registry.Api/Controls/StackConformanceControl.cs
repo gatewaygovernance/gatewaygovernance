@@ -60,7 +60,7 @@ public sealed class StackConformanceControl(ApprovedStackSource source, IControl
     }
 
     /// <summary>
-    /// Evaluates an agent's runtime against the agent SDKs (AR-F01, ADR-0016 decision 8).
+    /// Evaluates an agent's runtime against the agent SDKs (ADR-0016 decision 8).
     /// </summary>
     /// <param name="agent">Agent.</param>
     /// <param name="now">Evaluation time.</param>

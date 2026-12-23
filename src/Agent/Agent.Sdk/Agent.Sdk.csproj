@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Agent SDK (ADR-0021, AR-F04): the agent-side primitives, implemented once. An agent built on it writes its prompt
+  <!-- Agent SDK (ADR-0021): the agent-side primitives, implemented once. An agent built on it writes its prompt
        and its turn policy only; identity, both gateway clients, the bounded loop, state, handoff and telemetry are here. -->
   <PropertyGroup>
     <RootNamespace>Agent.Sdk</RootNamespace>

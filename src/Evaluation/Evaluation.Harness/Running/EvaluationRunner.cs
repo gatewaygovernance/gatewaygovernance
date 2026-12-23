@@ -36,7 +36,7 @@ public sealed class FileHarnessTokens(IReadOnlyDictionary<string, string> files)
 }
 
 /// <summary>
-/// What produced a run (EV-F14): every link a result needs to be reproduced and audited.
+/// What produced a run: every link a result needs to be reproduced and audited.
 /// </summary>
 /// <param name="Agent">Agent key.</param>
 /// <param name="Dataset">Dataset <c>id@version</c>.</param>
@@ -81,7 +81,7 @@ public sealed record ItemOutcome(
 public sealed record DimensionScore(string Dimension, int Scored, double PassRate, double MeanScore);
 
 /// <summary>
-/// Pass rate per member cohort, for fairness reporting (EV-F12).
+/// Pass rate per member cohort, for fairness reporting.
 /// </summary>
 /// <param name="Cohort">Cohort.</param>
 /// <param name="Items">Items.</param>
@@ -89,7 +89,7 @@ public sealed record DimensionScore(string Dimension, int Scored, double PassRat
 public sealed record CohortScore(string Cohort, int Items, double PassRate);
 
 /// <summary>
-/// What a run cost (EV-O03): the agent's tokens and the judge's, apart.
+/// What a run cost: the agent's tokens and the judge's, apart.
 /// </summary>
 /// <param name="AgentTokens">Agent tokens.</param>
 /// <param name="JudgeTokens">Judge tokens.</param>
@@ -102,12 +102,12 @@ public sealed record RunCost(long AgentTokens, long JudgeTokens, long? Budget = 
 }
 
 /// <summary>
-/// The result of one evaluation run: a versioned artifact (EV-F14). It carries no answer text, only scores, so it can
+/// The result of one evaluation run: a versioned artifact. It carries no answer text, only scores, so it can
 /// be stored and shared without regulated data.
 /// </summary>
 /// <param name="RunId">Run id.</param>
 /// <param name="StartedAt">Start time.</param>
-/// <param name="DurationSeconds">Duration (EV-N01).</param>
+/// <param name="DurationSeconds">Duration.</param>
 /// <param name="Links">What produced it.</param>
 /// <param name="Dimensions">Score per dimension.</param>
 /// <param name="Cohorts">Pass rate per cohort.</param>
@@ -122,7 +122,7 @@ public sealed record RunResult(
 }
 
 /// <summary>
-/// Runs a dataset through the agent's production path (EV-F02, EV-I02): each item is a turn on the agent's own API, in
+/// Runs a dataset through the agent's production path: each item is a turn on the agent's own API, in
 /// a fresh conversation, as the harness identity's token for the item's persona, so prompts come from the store, models
 /// through the LLM gateway, tools through the MCP gateway, and guardrails apply. There is no side channel to a model.
 /// </summary>
@@ -138,7 +138,7 @@ public sealed class EvaluationRunner(HttpClient agent, IHarnessTokens tokens, IR
     /// <param name="guardrailPolicy">Guardrail and controls policy version in force.</param>
     /// <param name="commit">Code commit of the agent under test.</param>
     /// <param name="parallelism">Items run at once.</param>
-    /// <param name="tokenBudget">The agent's evaluation budget (agent and judge tokens, EV-O03); once spent, the remaining items are not run and count as failed.</param>
+    /// <param name="tokenBudget">The agent's evaluation budget (agent and judge tokens); once spent, the remaining items are not run and count as failed.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The result.</returns>
     /// <exception cref="InvalidOperationException">When the dataset fails validation.</exception>
@@ -187,7 +187,7 @@ public sealed class EvaluationRunner(HttpClient agent, IHarnessTokens tokens, IR
 
     /// <summary>
     /// Runs and scores one item on the production path, without dataset validation: a replay of one production trace
-    /// (OB-F15) is a single item, not a dataset.
+    /// is a single item, not a dataset.
     /// </summary>
     /// <param name="item">Item.</param>
     /// <param name="cancellationToken">Cancellation token.</param>

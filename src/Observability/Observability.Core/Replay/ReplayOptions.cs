@@ -1,7 +1,7 @@
 namespace Observability.Core.Replay;
 
 /// <summary>
-/// Replay settings (<c>Observability:Replay</c>, OB-F15). Targets are named here by the operator; a request names a
+/// Replay settings (<c>Observability:Replay</c>). Targets are named here by the operator; a request names a
 /// target, never a URL, so the control plane calls only deployments it was configured for.
 /// </summary>
 public sealed class ReplayOptions
@@ -36,7 +36,7 @@ public sealed class ReplayOptions
 
 /// <summary>
 /// A deployment of an agent with another prompt version or model, in the evaluation environment, reached on the
-/// agent's own API as the harness identity (EV-F02, EV-I02).
+/// agent's own API as the harness identity.
 /// </summary>
 public sealed class ReplayTarget
 {

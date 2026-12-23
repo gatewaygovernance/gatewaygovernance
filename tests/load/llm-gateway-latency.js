@@ -1,4 +1,4 @@
-// k6 latency gate for LG-N01: the LLM gateway adds at most 50 ms at p99 per call, excluding model and guardrail time.
+// k6 latency gate: the LLM gateway adds at most 50 ms at p99 per call, excluding model and guardrail time.
 // Runs against tools/LlmGateway.LoadHarness (instant model provider), so measured latency is gateway overhead, with
 // prompt and completion inspection in library mode included, plus loopback.
 //

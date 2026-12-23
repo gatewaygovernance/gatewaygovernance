@@ -7,7 +7,7 @@ using Registry.Contracts.Reports;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// Registration campaign tooling (RG-A01, RG-I01) and inventory reports (RG-F04, RG-F05) under the HIPAA profile.
+/// Registration campaign tooling and inventory reports under the HIPAA profile.
 /// </summary>
 [Collection(PostgresCollection.Name)]
 public sealed class ImportAndReportTests(PostgresFixture postgres) : RegistryTestBase(postgres)

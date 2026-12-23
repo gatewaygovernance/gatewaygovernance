@@ -55,7 +55,7 @@ public sealed record PolicyFileAgent(
 /// <param name="Key">Catalog key, as named in the provider bindings.</param>
 /// <param name="Versions">Approved versions.</param>
 /// <param name="DataClasses">Data classes the model is approved for (data-model-fit).</param>
-/// <param name="ModelId">The approved provider model id; only bindings that call it are used (LG-02).</param>
+/// <param name="ModelId">The approved provider model id; only bindings that call it are used.</param>
 public sealed record PolicyFileModel(string? Key, IReadOnlyList<string>? Versions, IReadOnlyList<string>? DataClasses, string? ModelId = null);
 
 /// <summary>

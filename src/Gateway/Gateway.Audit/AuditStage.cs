@@ -15,7 +15,7 @@ namespace Gateway.Audit;
 /// including refusals by any later stage and requests the agent abandons (<c>client_aborted</c>, recorded with the
 /// capability already resolved, so closing the connection mid-call never avoids the record). Audit is a control: when
 /// the audit sink's backlog is over its threshold (the audit pipeline is down), requests are refused with
-/// <c>audit_unavailable</c> before any work is done. Security-relevant events also go to the SIEM sink (MG-I02).
+/// <c>audit_unavailable</c> before any work is done. Security-relevant events also go to the SIEM sink.
 /// </summary>
 /// <param name="audit">Fail-closed audit sink.</param>
 /// <param name="siem">Best-effort SIEM sink.</param>

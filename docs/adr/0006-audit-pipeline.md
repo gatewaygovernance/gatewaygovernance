@@ -46,6 +46,6 @@ settled by [ADR-0028](0028-ocsf-siem-format.md) (native or OCSF 1.9.0).
 ## Consequences
 
 - An Event Hubs outage longer than the buffer stops agent traffic. This is the intended trade-off: no unaudited access. Capacity and threshold are sized for several minutes of peak load, and the outage alerts on the `audit.backlog` metric.
-- Inspection and audit add about 0.2 ms at p99 ([MG-N01 evidence](../evidence/MG-N01-latency.md)).
+- Inspection and audit add about 0.2 ms at p99 ([MG-N01 evidence](../evidence/mcp-gateway-latency.md)).
 - Changing active profiles to a longer retention requires redeploying the archive policy first. CI enforces this.
 - The D1 guardrail adapter's wire contract is provisional until D1 publishes its API (see `GuardrailInspectionHook`).

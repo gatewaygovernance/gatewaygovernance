@@ -7,7 +7,7 @@ using DomainAgents = Registry.Domain.Agents;
 namespace Registry.Api.Application.Lifecycle;
 
 /// <summary>
-/// One pass of the lifecycle rules (LC-03, SP-03, SP-05, LC-02): schedules agents that have no dates yet, suspends
+/// One pass of the lifecycle rules: schedules agents that have no dates yet, suspends
 /// agents past expiry or recertification, suspends agents whose departed sponsor was not reassigned in time and revokes
 /// their credentials, and resumes retirements. Each agent saves on its own, so one conflict or failure skips only that
 /// agent until the next pass. The pass is recorded in the audit trail.

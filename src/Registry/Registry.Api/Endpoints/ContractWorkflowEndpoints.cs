@@ -17,7 +17,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// The contract change workflow (EB-03, RG-F03, registry-audit-trail): submit (pipeline), compliance review (compliance reviewer),
+/// The contract change workflow (registry-audit-trail): submit (pipeline), compliance review (compliance reviewer),
 /// approval (approver), revocation (approver). Separation of duties is enforced by the domain and by a database check.
 /// </summary>
 public static class ContractWorkflowEndpoints
@@ -47,7 +47,7 @@ public static class ContractWorkflowEndpoints
     /// <summary>
     /// Approves or rejects a reviewed version. The approver may not be the agent's registrant or sponsor. Approval
     /// first refuses grants over regulated categories the agent does
-    /// not declare, then applies the re-tier rule (GV-G12): a version that adds a persona or regulated data over the
+    /// not declare, then applies the re-tier rule: a version that adds a persona or regulated data over the
     /// agent's latest approved version (or else its latest revoked one) needs a covering five-axis assessment, and a
     /// first version must stay within the declared scope. It then applies the class-crossing guard (class-limits) for
     /// enterprise agents.

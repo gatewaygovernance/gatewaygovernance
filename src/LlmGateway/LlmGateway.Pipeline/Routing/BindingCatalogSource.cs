@@ -5,11 +5,11 @@ using Microsoft.Extensions.Primitives;
 namespace LlmGateway.Pipeline.Routing;
 
 /// <summary>
-/// The provider bindings in force (LG-F03: routing changes need no restart). Invalid bindings refuse startup; after
+/// The provider bindings in force (routing changes need no restart). Invalid bindings refuse startup; after
 /// that, each configuration reload (<c>ConfigReloadInterval</c>) validates the new bindings and swaps them in whole. A
 /// reload that does not validate keeps the bindings in force and is logged as an error, so a bad commit cannot take
 /// routing down. A reload that finds no bindings at all while some are in force is treated the same way: it is far more
-/// likely a file caught mid-write than an intent to stop all model traffic, which is the deny-all switch's job (EP-01).
+/// likely a file caught mid-write than an intent to stop all model traffic, which is the deny-all switch's job.
 /// </summary>
 public sealed class BindingCatalogSource : IDisposable
 {

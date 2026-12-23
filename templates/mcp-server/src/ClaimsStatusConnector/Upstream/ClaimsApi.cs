@@ -4,7 +4,7 @@ using Platform.Security.Data;
 namespace ClaimsStatusConnector.Upstream;
 
 /// <summary>
-/// The claims system's service API (MS-I02: domain systems are reached through their APIs, never their databases).
+/// The claims system's service API (domain systems are reached through their APIs, never their databases).
 /// Registered with <c>AddUpstream</c>, so it has the standard resilience policies and its time is reported separately.
 /// </summary>
 /// <param name="http">HTTP client.</param>
@@ -24,7 +24,7 @@ public sealed class ClaimsApi(HttpClient http)
 
 /// <summary>
 /// A claim as the claims system returns it. The member's name is never returned by a tool; as a
-/// <see cref="Sensitive{T}"/> it cannot reach a log line or an exception message either (MS-12).
+/// <see cref="Sensitive{T}"/> it cannot reach a log line or an exception message either.
 /// </summary>
 /// <param name="ClaimId">Claim number.</param>
 /// <param name="Status">Adjudication status.</param>

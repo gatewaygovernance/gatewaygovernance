@@ -8,7 +8,7 @@ using Platform.Messaging;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// Graduated enforcement through the admin plane (agent-enforcement-levels, EP-01, admin-mfa): deny, suspend, throttle and global deny-all,
+/// Graduated enforcement through the admin plane (agent-enforcement-levels, admin-mfa): deny, suspend, throttle and global deny-all,
 /// effective on the next call; admin access requires the admin port, role and MFA.
 /// </summary>
 public sealed class EnforcementTests : GatewayTestBase

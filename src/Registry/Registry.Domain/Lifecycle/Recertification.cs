@@ -3,7 +3,7 @@ using Registry.Domain.Common;
 namespace Registry.Domain.Lifecycle;
 
 /// <summary>
-/// Outcome of a recertification (SP-05, ADR-0012 decision 7).
+/// Outcome of a recertification (ADR-0012 decision 7).
 /// </summary>
 public enum RecertificationDecision
 {

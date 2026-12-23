@@ -9,9 +9,9 @@ using Microsoft.Extensions.Options;
 namespace Agent.Sdk.Gateways;
 
 /// <summary>
-/// The agent's only model client (AR-F03): OpenAI-compatible chat completions at the LLM gateway, with the agent's
-/// workload token, the person's token unchanged, and the prompt version (AR-I01). Streaming passes text through as the
-/// gateway releases it (AR-N03); a refusal, before or during a stream, becomes a <see cref="GatewayRefusal"/>.
+/// The agent's only model client: OpenAI-compatible chat completions at the LLM gateway, with the agent's
+/// workload token, the person's token unchanged, and the prompt version. Streaming passes text through as the
+/// gateway releases it; a refusal, before or during a stream, becomes a <see cref="GatewayRefusal"/>.
 /// </summary>
 /// <param name="http">HTTP client (base address: the LLM gateway, with the standard resilience policies).</param>
 /// <param name="options">Agent options.</param>

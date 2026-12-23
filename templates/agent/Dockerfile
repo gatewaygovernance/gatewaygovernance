@@ -1,4 +1,4 @@
-# Agent image (ADR-0021, AR-F02, AR-04, AR-01): published on the SDK image, run on the chiseled (distroless, non-root)
+# Agent image (ADR-0021): published on the SDK image, run on the chiseled (distroless, non-root)
 # ASP.NET runtime. Nothing secret is baked in: identities come from workload identity and secrets from the mounted
 # secret store at runtime. Build from the repository root:  docker build -t <agent> .
 ARG DOTNET_VERSION=10.0

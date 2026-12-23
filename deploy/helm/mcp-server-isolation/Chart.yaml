@@ -1,7 +1,7 @@
 apiVersion: v2
 name: mcp-server-isolation
 description: >-
-  MG-01 enforcement (plan item 7.4): installed into an MCP server's namespace once every agent that uses the server has
+  Gateway-only access (plan item 7.4): installed into an MCP server's namespace once every agent that uses the server has
   migrated, it admits ingress to the namespace's pods only from the MCP gateway (plus explicitly listed operational
   peers such as metrics scrapers). Agents can no longer reach the server directly.
 type: application

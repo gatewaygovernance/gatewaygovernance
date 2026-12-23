@@ -4,7 +4,7 @@ using Registry.Domain.Common;
 namespace Registry.Domain.Catalog;
 
 /// <summary>
-/// Who runs a server and how (MS-O02, ADR-0013 decision 4).
+/// Who runs a server and how (ADR-0013 decision 4).
 /// </summary>
 /// <param name="RunbookUrl">HTTPS link to the server's runbook.</param>
 /// <param name="OnCall">On-call rota or contact.</param>
@@ -30,7 +30,7 @@ public sealed record ServerOperations(string? RunbookUrl, string? OnCall)
 }
 
 /// <summary>
-/// A destination the server may reach (MS-11, MS-F11, ADR-0013 decision 5).
+/// A destination the server may reach (ADR-0013 decision 5).
 /// </summary>
 /// <param name="Host">Host name.</param>
 /// <param name="Port">TCP port.</param>
@@ -69,7 +69,7 @@ public sealed record EgressRule(string Host, int Port, string? Cidr)
 }
 
 /// <summary>
-/// Per-server limits the gateway applies (MS-F09, ADR-0013 decision 6). Each can only tighten the gateway's own ceiling.
+/// Per-server limits the gateway applies (ADR-0013 decision 6). Each can only tighten the gateway's own ceiling.
 /// </summary>
 /// <param name="TimeoutSeconds">Longest call (1-300 seconds).</param>
 /// <param name="MaxResponseBytes">Largest reply (1 KiB-100 MiB).</param>

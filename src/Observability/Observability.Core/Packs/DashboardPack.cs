@@ -1,7 +1,7 @@
 namespace Observability.Core.Packs;
 
 /// <summary>
-/// Drift thresholds for one agent (OB-F07). A signal is compared only when both windows have at least
+/// Drift thresholds for one agent. A signal is compared only when both windows have at least
 /// <see cref="MinimumSamples"/> observations, so a quiet agent does not alert on noise.
 /// </summary>
 public sealed record DriftThresholds
@@ -46,7 +46,7 @@ public sealed record DriftThresholds
 }
 
 /// <summary>
-/// The standard dashboard and alert pack for one agent (OB-F09, OB-O01): its panels and the thresholds its alerts use.
+/// The standard dashboard and alert pack for one agent: its panels and the thresholds its alerts use.
 /// Provisioned at onboarding, before the agent's first traffic.
 /// </summary>
 /// <param name="AgentId">Agent.</param>

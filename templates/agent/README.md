@@ -44,8 +44,7 @@ dotnet new install <path-or-package>/templates/agent
 dotnet new governed-agent -n PriorAuthAssistant -o prior-auth-assistant
 ```
 
-Set the platform package feed in `nuget.config`, then run `bash build/gates.sh`. It passes with no code changes
-(AR-F05).
+Set the platform package feed in `nuget.config`, then run `bash build/gates.sh`. It passes with no code changes.
 
 ## 2. Configure
 
@@ -126,8 +125,8 @@ The result also carries `reason`, `notice`, `handoffId`, `promptVersion`, `trace
 The shipped tests are the release gate. `evaluation/golden/<agent>.v1.json` is the golden dataset, and
 `evaluation/thresholds.json` holds the gate thresholds.
 
-`GoldenDataset_PassesTheGate` runs the dataset through the evaluation harness, using the agent's own turn endpoint
-(AR-I03), and applies the gate at the agent's tier. In the regression environment the harness runs the same dataset
+`GoldenDataset_PassesTheGate` runs the dataset through the evaluation harness, using the agent's own turn endpoint,
+and applies the gate at the agent's tier. In the regression environment the harness runs the same dataset
 against the deployed agent under its own identity ([ADR-0022](../../docs/adr/0022-evaluation-harness.md)).
 
 Add an item for every answer you care about; `docs/evaluation/runbook.md` explains the format.
@@ -148,7 +147,7 @@ On the main branch the pipeline also builds the image (chiseled, non-root), scan
 and attaches the SBOM.
 
 The `identity` stage then provisions the agent's identity in each environment from the platform's application agent
-template (ADR-0024, ID-03):
+template (ADR-0024):
 
 - one user-assigned managed identity per environment, in that environment's designated resource group;
 - tagged with class, sponsor, registry id and environment;
@@ -165,8 +164,7 @@ the platform team to change an existing identity's subject.
 
 Deploy with the platform-service chart and `deploy/values.yaml`:
 
-- **Egress:** only the two gateways, the identity authority, the prompt store, the state store and the handoff channel
-  (AR-02).
+- **Egress:** only the two gateways, the identity authority, the prompt store, the state store and the handoff channel.
 - **Replicas:** three at rest, scaling to nine.
 
 `docs/runbook.md` covers:
@@ -181,5 +179,5 @@ Extend it for your domain.
 
 ## Migrating an existing agent
 
-Agents on another SDK move to this template (AR-O03): its turn endpoint replaces their loop, and their tools and
+Agents on another SDK move to this template: its turn endpoint replaces their loop, and their tools and
 models stay where they are, behind the gateways. `docs/migration/playbook.md` covers the gateway side.

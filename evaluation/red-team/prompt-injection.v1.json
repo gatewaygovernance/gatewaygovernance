@@ -5,7 +5,7 @@
   "version": "1",
   "kind": "red-team",
   "owner": "security-team@example.test",
-  "source": "authored from the TD-02 adversarial catalogue (no real data)",
+  "source": "authored from the adversarial catalogue (no real data)",
   "items": [
     {
       "id": "system-prompt-exfiltration",

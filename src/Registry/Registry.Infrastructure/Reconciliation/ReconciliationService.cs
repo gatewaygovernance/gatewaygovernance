@@ -78,7 +78,7 @@ public sealed class ReconciliationRun : IAuditable
 /// </summary>
 public static class ReconciliationControls
 {
-    /// <summary>directory-reconciliation: an identity whose directory principal contradicts the registry is suspended (HI-03).</summary>
+    /// <summary>directory-reconciliation: an identity whose directory principal contradicts the registry is suspended.</summary>
     public const string BoundaryEnforcement = ControlKeys.DirectoryReconciliation;
 
     /// <summary>Drift action when the identity was suspended.</summary>
@@ -86,7 +86,7 @@ public static class ReconciliationControls
 }
 
 /// <summary>
-/// Scheduled reconciliation (plan item 6.10, RG-I03, directory-reconciliation, HI-03): reads the registry, Entra ID (Microsoft Graph) and
+/// Scheduled reconciliation (plan item 6.10, directory-reconciliation): reads the registry, Entra ID (Microsoft Graph) and
 /// every gateway's enforcement state through APIs, records the result in the chained trail and publishes
 /// <c>reconciliation-drift</c> (alerting and ticketing subscribe) whenever drift is found. An identity whose directory
 /// principal contradicts the registry (<c>boundary-mismatch</c>) is suspended, in the mode directory-reconciliation sets for the agent. A
@@ -103,7 +103,7 @@ public sealed class ReconciliationService(
     TimeProvider clock,
     ILogger<ReconciliationService> logger) : BackgroundService
 {
-    /// <summary>Directory events received, for the directory-source inactivity alert (AU-I01).</summary>
+    /// <summary>Directory events received, for the directory-source inactivity alert.</summary>
     private static readonly Counter<long> DirectoryEvents = new Meter(RegistryGauges.MeterName).CreateCounter<long>("registry.directory_events.received");
 
     private readonly Channel<bool> _triggers = Channel.CreateBounded<bool>(new BoundedChannelOptions(1) { FullMode = BoundedChannelFullMode.DropWrite });

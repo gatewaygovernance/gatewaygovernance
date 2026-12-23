@@ -8,7 +8,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Application.Lifecycle;
 
 /// <summary>
-/// A person's departure (SP-03, ADR-0012 decision 8): they can no longer hold roles, per-environment sponsorships they
+/// A person's departure (ADR-0012 decision 8): they can no longer hold roles, per-environment sponsorships they
 /// held are removed, and each agent they sponsor starts the profile's reassignment timer. Shared by the deactivation
 /// endpoint and the directory poll.
 /// </summary>

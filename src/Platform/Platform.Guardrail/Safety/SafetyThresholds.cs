@@ -1,8 +1,8 @@
 namespace Platform.Guardrail.Safety;
 
 /// <summary>
-/// A content-safety threshold for agents at or above a tier, optionally limited to one audience, persona or category
-/// (GR-F03). A category's score at or above the threshold blocks.
+/// A content-safety threshold for agents at or above a tier, optionally limited to one audience, persona or category.
+/// A category's score at or above the threshold blocks.
 /// </summary>
 public sealed class SafetyThresholdRow
 {
@@ -37,7 +37,7 @@ public sealed class SafetyThresholds(IReadOnlyList<SafetyThresholdRow> rows)
 
     /// <summary>
     /// The shipped table: near-certain signals block everywhere, strong ones from tier 3, and external personas are held
-    /// to a lower threshold at every tier (GR-03).
+    /// to a lower threshold at every tier.
     /// </summary>
     public static IReadOnlyList<SafetyThresholdRow> Defaults { get; } =
     [

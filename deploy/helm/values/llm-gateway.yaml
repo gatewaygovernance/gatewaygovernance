@@ -43,7 +43,7 @@ env:
 configFiles:
   mountPath: /config/llm-gateway
   files: {}   # providers.yaml and identity-providers.yaml (config/llm-gateway: its own audience), set by the GitOps repository
-  liveReload: [providers.yaml]   # routing changes apply within ConfigReloadInterval, with no restart (LG-F03)
+  liveReload: [providers.yaml]   # routing changes apply within ConfigReloadInterval, with no restart
 
 controls:
   component: llm-gateway

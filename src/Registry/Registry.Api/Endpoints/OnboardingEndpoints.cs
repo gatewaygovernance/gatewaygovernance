@@ -12,7 +12,7 @@ using DomainAgents = Registry.Domain.Agents;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// One-call onboarding (ID-F01, RG-I01, ADR-0012 decision 3): registers an agent with its sponsor and identities and
+/// One-call onboarding (ADR-0012 decision 3): registers an agent with its sponsor and identities and
 /// issues a gateway key for one identity, in one transaction. Identity administrators only, because it issues keys.
 /// Idempotent by external key: a repeat returns the registered agent and issues a key only if the identity holds no
 /// usable one, so a retry never leaves two live keys.

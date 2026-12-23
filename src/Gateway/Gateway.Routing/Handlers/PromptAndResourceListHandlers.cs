@@ -11,7 +11,7 @@ using Platform.Policy;
 namespace Gateway.Routing.Handlers;
 
 /// <summary>
-/// <c>prompts/list</c>: the caller's granted prompts (MG-F02), described from the registry's pinned catalog rather than
+/// <c>prompts/list</c>: the caller's granted prompts, described from the registry's pinned catalog rather than
 /// live backends, without any the backend no longer advertises as pinned.
 /// </summary>
 /// <param name="manifests">Manifest verifier.</param>

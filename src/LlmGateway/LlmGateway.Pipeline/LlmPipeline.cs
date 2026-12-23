@@ -42,7 +42,7 @@ public static class StageOrder
     /// <summary>Effective policy.</summary>
     public const int Policy = 200;
 
-    /// <summary>EP-01 enforcement.</summary>
+    /// <summary>Operator enforcement.</summary>
     public const int Enforcement = 300;
 
     /// <summary>Parsing, limits and refused features.</summary>

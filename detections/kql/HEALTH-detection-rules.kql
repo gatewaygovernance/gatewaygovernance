@@ -1,4 +1,4 @@
-// HEALTH Detection-rule health (AU-I01). Owner: Registry.DetectionOwner. Schedule hourly in Sentinel; alert on any row.
+// HEALTH Detection-rule health. Owner: Registry.DetectionOwner. Schedule hourly in Sentinel; alert on any row.
 // Reports DET-* analytics rules whose last run failed or that have not run within twice their schedule.
 SentinelHealth
 | where TimeGenerated > ago(1d) and SentinelResourceType == "Analytics Rule" and SentinelResourceName startswith "DET-"

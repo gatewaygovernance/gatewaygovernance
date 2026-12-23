@@ -14,7 +14,7 @@ namespace McpServer.Sdk.Pipeline;
 
 /// <summary>
 /// The tool request filters: <c>tools/call</c> runs only for a call the guard authorized, with its result projected per
-/// persona and de-identified before it leaves the connector (MS-04, GR-07); <c>tools/list</c> shows only the tools the
+/// persona and de-identified before it leaves the connector; <c>tools/list</c> shows only the tools the
 /// caller may call.
 /// </summary>
 public static class ToolFilters

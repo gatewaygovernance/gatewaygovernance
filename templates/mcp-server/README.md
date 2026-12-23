@@ -17,7 +17,7 @@ cannot turn any of it off:
 - **Probes:** health and readiness endpoints.
 - **No session state:** pods are stateless, so any pod can serve any call.
 
-This guide is enough to build and ship a connector without help from the platform team (MS-O01).
+This guide is enough to build and ship a connector without help from the platform team.
 
 ## 1. Create the repository
 
@@ -39,7 +39,7 @@ Then:
 |---|---|
 | `Key` | Catalog key, e.g. `claims-status-mcp` |
 | `Name`, `Version` | Display name and semantic version |
-| `OwnerEmail`, `RunbookUrl`, `OnCall` | Owner, runbook and on-call rota, recorded in the registry (MS-O02) |
+| `OwnerEmail`, `RunbookUrl`, `OnCall` | Owner, runbook and on-call rota, recorded in the registry |
 | `Endpoint` | URL the gateway calls |
 | `Audience` | This server's token audience, e.g. `api://claims-status-mcp` |
 | `Environment` | `prod`, or the environment name |
@@ -53,7 +53,7 @@ Everything else is set per environment in the deployment values:
 - `Audit`
 - `McpServer:Gateway:Thumbprints`: the gateway's client certificate.
 
-Nothing secret goes in the repository (MS-15). Secrets are mounted from the secret store and read at run time.
+Nothing secret goes in the repository. Secrets are mounted from the secret store and read at run time.
 
 ## 3. Write a tool
 
@@ -89,14 +89,14 @@ Everyone else receives the result without it.
 Mark a field that identifies a person (a member id, name, date of birth or address) with
 `[Identifier("<data class>")]`, and list that data class in the tool's `[ToolGovernance]`. The SDK removes the field
 unless the caller's token carries the connector's `McpServer:ReidentificationScope`, a PHI-class scope the identity
-provider issues only to PHI-tier agents and personas (GR-07). The audit's `observedDataClasses` records whether
+provider issues only to PHI-tier agents and personas. The audit's `observedDataClasses` records whether
 identifiers left.
 
 ### Prompts and resources
 
 Read-only context goes in `[McpServerPrompt]` and `[McpServerResource]` methods on a type registered with
 `.WithGovernedPrompts<T>()` or `.WithGovernedResources<T>()`. Each method needs an explicit name, a `[Description]` and
-`[ContextGovernance(dataClasses, requiredScope, callsPerMinute)]` (MS-F05).
+`[ContextGovernance(dataClasses, requiredScope, callsPerMinute)]`.
 
 - **Resource URIs:** a static URI, or a template with simple `{name}` variables, one path segment each.
 - **Prompt arguments:** check them against a closed list before they reach the text.
@@ -108,9 +108,9 @@ The manifest lists prompts and resources, and the registry reviews them like too
 
 - **Reach them through their service API.** Use `services.AddUpstream<TClient>(baseAddress)`, which applies the
   standard timeouts, retries and circuit breaker, and reports upstream time separately.
-- **No direct database access, and no caching of results.** The release gate fails either one (MS-I02, MS-14).
+- **No direct database access, and no caching of results.** The release gate fails either one.
 - **Wrap regulated values in `Sensitive<T>`.** Its text form is always `[REDACTED]`, so the value cannot reach a log
-  line, an exception message or a span (MS-12).
+  line, an exception message or a span.
 - **Do not log arguments or results.**
 
 ## 4. Test
@@ -126,12 +126,12 @@ The shipped tests are the release gate. Keep them, and add your own for each too
 
 | Test | What it proves |
 |---|---|
-| `Connector_ConformsToTheScaffold` | The connector has none of the following (MS-F10, MS-G01, MS-I02, MS-14): its own authentication or token validation, database or cache clients, or a second MCP SDK |
-| `Manifest_MatchesTheCode` | The committed registration matches the code (MS-08) |
-| `EveryTool_PassesContractVerification` | Every tool runs through the production path with its example (MS-I06) |
-| `Results_AreProjectedPerPersona` | Each persona receives only its fields (MS-04) |
-| `DirectCalls_AreRefused` | A call that does not come from the gateway is refused (MS-05) |
-| `Calls_AreAuditedWithoutContent` | Audit records the identities and data classes, never the content (MS-07) |
+| `Connector_ConformsToTheScaffold` | The connector has none of the following: its own authentication or token validation, database or cache clients, or a second MCP SDK |
+| `Manifest_MatchesTheCode` | The committed registration matches the code |
+| `EveryTool_PassesContractVerification` | Every tool runs through the production path with its example |
+| `Results_AreProjectedPerPersona` | Each persona receives only its fields |
+| `DirectCalls_AreRefused` | A call that does not come from the gateway is refused |
+| `Calls_AreAuditedWithoutContent` | Audit records the identities and data classes, never the content |
 
 ## 5. Register
 
@@ -148,7 +148,7 @@ Then:
 3. An access contract grants them to personas.
 
 A changed tool definition stops working until it is registered again: the connector refuses to run a tool whose
-definition differs from the pinned one, and so does the gateway (MS-08).
+definition differs from the pinned one, and so does the gateway.
 
 ## 6. Ship
 
@@ -172,11 +172,11 @@ On the main branch the pipeline also:
 Deploy with the platform-service chart (`deploy/values.yaml`) and the mcp-server-isolation chart
 (`deploy/isolation.yaml`):
 
-- **Gateway only:** the gateway is the only source of traffic (MS-05).
-- **Egress:** limited to the registered destinations (MS-11).
-- **Replicas:** three at rest, scaling to nine (MS-N03).
+- **Gateway only:** the gateway is the only source of traffic.
+- **Egress:** limited to the registered destinations.
+- **Replicas:** three at rest, scaling to nine.
 
 ## Non-production data
 
-Non-production environments use masked or synthetic data only (MS-N04). A non-production connector points its
+Non-production environments use masked or synthetic data only. A non-production connector points its
 `Upstream` settings at the domain system's test instance, never at production.

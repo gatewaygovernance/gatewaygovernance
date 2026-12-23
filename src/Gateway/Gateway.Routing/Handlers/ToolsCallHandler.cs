@@ -13,7 +13,7 @@ namespace Gateway.Routing.Handlers;
 /// <c>tools/call</c>: forwards an authorized call (resolved by <see cref="ToolAuthorizationStage"/>) through the shared
 /// proxy path (<see cref="ProxiedRequestRunner"/>: manifest pinning, multi round-trip requests, error relay), rebuilds
 /// the result from its defined fields (<see cref="ResultAllowlist"/>), validates a structured result against the
-/// registered output schema (MG-F05), then inspects the result before it reaches the agent (result-inspection).
+/// registered output schema, then inspects the result before it reaches the agent (result-inspection).
 /// </summary>
 /// <param name="runner">Shared proxy path.</param>
 /// <param name="schemas">Schema validator.</param>
@@ -57,7 +57,7 @@ public sealed class ToolsCallHandler(ProxiedRequestRunner runner, ToolSchemaVali
     }
 
     /// <summary>
-    /// Relays one backend progress notification for this call to the agent (MS-N07). The server's message is server
+    /// Relays one backend progress notification for this call to the agent. The server's message is server
     /// output, so it is inspected like a result: a redacted message is relayed redacted, and a message that inspection
     /// withholds (or cannot inspect) is dropped while the progress numbers still go through. Messages are truncated to
     /// <see cref="MaxProgressMessage"/> characters. Once the relay's limit is reached, notifications are dropped

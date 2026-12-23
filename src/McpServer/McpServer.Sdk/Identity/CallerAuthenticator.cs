@@ -10,7 +10,7 @@ using Platform.Policy;
 namespace McpServer.Sdk.Identity;
 
 /// <summary>
-/// The caller of one request: the agent and the person it acts for (dual token, HI-02).
+/// The caller of one request: the agent and the person it acts for (dual token).
 /// </summary>
 /// <param name="AgentPrincipal">Validated agent principal.</param>
 /// <param name="AgentProvider">Identity provider that vouched for the agent (the gateway under token exchange).</param>
@@ -23,8 +23,8 @@ public sealed record McpCaller(string AgentPrincipal, string AgentProvider, Vali
 }
 
 /// <summary>
-/// Authenticates a request (MS-01, MS-02): the gateway channel first, then the tokens the forwarding strategy delivers,
-/// validated against the trusted issuer set (HI-04) and bound to this server's audience. Any doubt is a refusal.
+/// Authenticates a request: the gateway channel first, then the tokens the forwarding strategy delivers,
+/// validated against the trusted issuer set and bound to this server's audience. Any doubt is a refusal.
 /// </summary>
 /// <param name="options">Connector options.</param>
 /// <param name="channel">Gateway channel check.</param>
@@ -97,7 +97,7 @@ public sealed class CallerAuthenticator(IOptions<ConnectorOptions> options, Gate
     }
 
     /// <summary>
-    /// Requires the token to name this server's audience (MS-01). Providers also check audiences; this holds even when a
+    /// Requires the token to name this server's audience. Providers also check audiences; this holds even when a
     /// provider's configuration lists more than one.
     /// </summary>
     private void RequireAudience(ValidatedIdentity identity)

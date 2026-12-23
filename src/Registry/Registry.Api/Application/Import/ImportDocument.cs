@@ -1,7 +1,7 @@
 namespace Registry.Api.Application.Import;
 
 /// <summary>
-/// YAML/JSON shape of a bulk-import document (registration campaign, RG-A01). Entities are matched by natural key:
+/// YAML/JSON shape of a bulk-import document (registration campaign). Entities are matched by natural key:
 /// people by email, themes and vendors by name, agents by external key. Cross-references use those keys too.
 /// </summary>
 internal sealed class ImportDocument

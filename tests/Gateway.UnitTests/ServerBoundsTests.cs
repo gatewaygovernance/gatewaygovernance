@@ -6,7 +6,7 @@ using Platform.Policy;
 namespace Gateway.UnitTests;
 
 /// <summary>
-/// MS-F09 (ADR-0013 decision 6): a server's bounds tighten the gateway's limits and never loosen them, and item counts
+/// A server's bounds tighten the gateway's limits and never loosen them, and item counts
 /// come from the reply's result lists.
 /// </summary>
 public sealed class ServerBoundsTests

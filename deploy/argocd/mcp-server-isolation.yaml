@@ -1,4 +1,4 @@
-# MG-01 enforcement rollout (plan item 7.4). The migration wave tracker in the GitOps configuration repository lists,
+# MCP server isolation rollout (plan item 7.4). The migration wave tracker in the GitOps configuration repository lists,
 # per MCP server, the namespace and whether direct access is closed (`isolate: true` once every agent using the server
 # has migrated; see docs/migration/playbook.md). One Application per isolated server installs the
 # mcp-server-isolation chart into that namespace. The project may only create NetworkPolicies, only in MCP server
@@ -9,7 +9,7 @@ metadata:
   name: mcp-server-isolation
   namespace: argocd
 spec:
-  description: Gateway-only ingress for migrated MCP servers (MG-01)
+  description: Gateway-only ingress for migrated MCP servers
   sourceRepos:
     - https://git.example.com/platform/mcp-gateway.git
     - https://git.example.com/platform/mcp-config.git

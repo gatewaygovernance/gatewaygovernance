@@ -6,7 +6,7 @@ using Gateway.TestSupport;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// MCP streamable HTTP transport behaviour (MG-F03): negotiation, sessions, methods and message validation.
+/// MCP streamable HTTP transport behaviour: negotiation, sessions, methods and message validation.
 /// </summary>
 public sealed class ProtocolTests : GatewayTestBase
 {

@@ -18,7 +18,7 @@ public enum LifecycleState
     Suspended,
 
     /// <summary>
-    /// Being retired (LC-02): denied at once, contracts revoked and identities disabled; waits here until every
+    /// Being retired: denied at once, contracts revoked and identities disabled; waits here until every
     /// credential revocation is confirmed.
     /// </summary>
     Retiring,

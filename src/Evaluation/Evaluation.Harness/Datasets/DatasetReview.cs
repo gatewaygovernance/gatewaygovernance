@@ -1,7 +1,7 @@
 namespace Evaluation.Harness.Datasets;
 
 /// <summary>
-/// The review of pending items (EV-F15, EV-F16): a named reviewer approves or rejects each one, and the decision, the
+/// The review of pending items: a named reviewer approves or rejects each one, and the decision, the
 /// reviewer and the time stay on the item, so the dataset itself records who let it run.
 /// </summary>
 public static class DatasetReview

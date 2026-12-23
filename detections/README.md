@@ -1,4 +1,4 @@
-# Detection Pack (AU-03, TD-01)
+# Detection Pack
 
 These detections run over the platform audit stream: the `AuditEvents` table in Azure Data Explorer, or any SIEM
 holding events that follow [audit-event.v1](../docs/schemas/audit-event.v1.schema.json).
@@ -40,7 +40,7 @@ holding events that follow [audit-event.v1](../docs/schemas/audit-event.v1.schem
 **Ownership:** the `Registry.DetectionOwner` role owns this content. Every change is reviewed in git.
 Each rule names its owner and runbook in its header.
 
-**Health (AU-I01):**
+**Health:**
 
 - [kql/HEALTH-detection-rules.kql](kql/HEALTH-detection-rules.kql) reports DET-* rules that failed or stopped running.
 - `AuditSourceSilent`, `RegistryAuditExportStalled` and `ReconciliationStale` in

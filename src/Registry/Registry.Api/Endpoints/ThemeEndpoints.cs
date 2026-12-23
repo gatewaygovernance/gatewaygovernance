@@ -10,7 +10,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// CRUD endpoints for the business theme taxonomy (<c>/v1/themes</c>, RG-F05).
+/// CRUD endpoints for the business theme taxonomy (<c>/v1/themes</c>).
 /// </summary>
 public static class ThemeEndpoints
 {

@@ -48,7 +48,7 @@ public sealed record PersonaDefinition(
     PersonaStatus Status);
 
 /// <summary>
-/// A persona: a class of people an agent acts for (ID-F02, persona-assurance, ADR-0012 decision 1). Personas belong to the
+/// A persona: a class of people an agent acts for (persona-assurance, ADR-0012 decision 1). Personas belong to the
 /// organisation, not to a regulation: compliance profiles only constrain them (assurance required for regulated
 /// categories). Grants may target only usable personas, and only within the regulated categories a persona lists.
 /// </summary>

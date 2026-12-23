@@ -6,7 +6,7 @@ using ModelContextProtocol.Server;
 namespace McpServer.Sdk.Pipeline;
 
 /// <summary>
-/// The prompt and resource request filters (MS-F05, ADR-0010): <c>prompts/get</c> and <c>resources/read</c> run only
+/// The prompt and resource request filters (ADR-0010): <c>prompts/get</c> and <c>resources/read</c> run only
 /// for a request the guard authorized, traced and audited like a tool call; the list methods show only what the caller
 /// may use. The gateway inspects rendered prompts and read contents on the way back.
 /// </summary>

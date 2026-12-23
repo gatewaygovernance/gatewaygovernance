@@ -20,7 +20,7 @@ public sealed record TierRequirements(bool RequireHumanApprovalForWrites, int? M
 /// </summary>
 /// <param name="Tier">Risk tier (1-4).</param>
 /// <param name="Floors">Control key to lowest mode (<c>audit</c> or <c>enforce</c>).</param>
-/// <param name="RequireHumanApprovalForWrites">Whether every call to a writing tool needs the person's approval (GV-G07-G10).</param>
+/// <param name="RequireHumanApprovalForWrites">Whether every call to a writing tool needs the person's approval.</param>
 /// <param name="MaxSessionMinutes">Longest an MCP session, or the person's authentication, may last for the agent; <c>null</c> for no limit.</param>
 public sealed record TierControls(int Tier, IReadOnlyDictionary<string, string> Floors, bool RequireHumanApprovalForWrites = false, int? MaxSessionMinutes = null)
 {

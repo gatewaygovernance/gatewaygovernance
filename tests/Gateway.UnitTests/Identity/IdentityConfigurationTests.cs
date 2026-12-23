@@ -7,7 +7,7 @@ using Platform.Identity;
 namespace Gateway.UnitTests.Identity;
 
 /// <summary>
-/// Configuration-driven loading (3.5, MG-F06): the version-controlled YAML in <c>config/idp</c> builds every provider
+/// Configuration-driven loading (3.5): the version-controlled YAML in <c>config/idp</c> builds every provider
 /// with no code, and YAML lists concatenate across files.
 /// </summary>
 public sealed class IdentityConfigurationTests
