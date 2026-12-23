@@ -263,7 +263,7 @@ spec:
           command: [ sh, -c ]
           args:
             - >-
-              tar -xzf /archive/config.tgz -C /work &&
+              python3 -m tarfile -e /archive/config.tgz /work &&
               az login --service-principal -u "\$AZURE_CLIENT_ID" -t "\$AZURE_TENANT_ID"
               --federated-token "\$(cat \$AZURE_FEDERATED_TOKEN_FILE)" --allow-no-subscriptions --output none &&
               az account get-access-token --scope api://mcp-registry/.default --query accessToken -o tsv > /work/token

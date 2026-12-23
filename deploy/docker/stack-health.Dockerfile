@@ -3,7 +3,7 @@
 # on the images it is given and sends the report to the control plane as its workload identity.
 # Build from the repository root:  docker build -f deploy/docker/stack-health.Dockerfile -t mcp-stack-health .
 ARG DOTNET_VERSION=10.0
-ARG TRIVY_VERSION=0.76.2
+ARG TRIVY_VERSION=0.77.0
 
 FROM ghcr.io/aquasecurity/trivy:${TRIVY_VERSION} AS trivy
 
