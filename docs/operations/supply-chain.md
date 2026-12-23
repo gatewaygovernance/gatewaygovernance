@@ -10,9 +10,11 @@ Plan item 6.13. Gates run in CI ([.github/workflows/ci.yml](../../.github/workfl
 | Image vulnerabilities | Trivy | Fixable critical or high findings |
 | Provenance | cosign keyless signing plus SBOM attestation | Unsigned images are refused by cluster admission policy |
 
-The admission policy is `deploy/admission/verify-platform-images.yaml` (Kyverno, applied by the cluster bootstrap). In
-the platform namespaces it admits only digest-pinned images from the platform registry, signed keyless by this
-repository's `ci.yml` workflow on `main` and carrying its CycloneDX SBOM attestation.
+The admission policies are in `deploy/admission/verify-platform-images.yaml` (Kyverno, applied by the cluster
+bootstrap). In the platform namespaces, `gatewaygovernance-platform-images-only` admits only digest-pinned images from
+the platform registry, and `gatewaygovernance-verify-platform-images` admits those only when this repository's `ci.yml`
+workflow on `main` signed them keyless and attached its CycloneDX SBOM attestation. Both cover init and ephemeral
+containers. A tag is refused, never resolved to a digest, and an image that cannot be checked is refused too.
 
 ## Decisions
 

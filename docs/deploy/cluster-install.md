@@ -51,9 +51,12 @@ within two minutes.
    public registry, and the stack health scanner checks these images too.
 3. **cert-manager** and the **internal CA** (`deploy/cluster/internal-ca.yaml`): the `platform-internal-ca`
    ClusterIssuer that every chart's certificates come from.
-4. **Kyverno** and the image admission policy. Platform namespaces admit only digest-pinned images from the
-   registry, signed by this repository's CI on `main`, with an SBOM attestation. `--admission audit` only logs
-   violations. Use it for a first test, before CI has signed into the new registry.
+4. **Kyverno** and the two image admission policies. Platform namespaces admit only digest-pinned images from the
+   registry, signed by this repository's CI on `main`, with an SBOM attestation. `--admission audit` only records
+   violations, as `PolicyViolation` events. Use it for a first test, before CI has signed into the new registry.
+   On a cluster that still has the policy as a `ClusterPolicy` (Kyverno 1.19), the script applies the new policies,
+   deletes the old one, then upgrades Kyverno, so enforcement never lapses. The upgrade stops if other legacy
+   `kyverno.io` policies exist: Kyverno 1.20 does not enforce them, so migrate them first.
 5. **Namespaces** with the restricted Pod Security Standard.
 6. **Database roles:** `bootstrap-databases.sh`. A Job, running as the server's Entra administrator identity, creates
    one role per service for its workload identity and makes it the owner of its database.
@@ -74,7 +77,7 @@ within two minutes.
 kubectl get pods -A | grep -vE "Running|Completed"                       # anything not running
 kubectl -n mcp-registry logs deploy/registry | tail
 kubectl get certificate -A                                              # every certificate Ready
-kubectl get clusterpolicy gatewaygovernance-verify-platform-images
+kubectl get validatingpolicy,imagevalidatingpolicy                     # both policies Ready
 ```
 
 - **Readiness:** every service exposes `/readyz`. It reports the dependencies the service needs: database, Redis, the
@@ -88,7 +91,8 @@ kubectl get clusterpolicy gatewaygovernance-verify-platform-images
 | Symptom | Likely cause |
 |---|---|
 | Pods stuck in `ContainerCreating` with a secrets mount error | The secret does not exist or the identity lacks access: re-run `bootstrap-secrets.sh` |
-| Pods refused at admission (`gatewaygovernance-verify-platform-images`) | The image is not signed by CI for this registry: let CI build `--tag`, or install with `--admission audit` |
+| Pods refused at admission (`gatewaygovernance-verify-platform-images`) | The image is not signed by CI for this registry: let CI build `--tag`, or install with `--admission audit`. "failed to get imagedata" means Kyverno cannot read the registry |
+| Pods refused at admission (`gatewaygovernance-platform-images-only`) | The image is from another registry, or named by tag: use the platform registry and `@sha256:` |
 | `Certificate` not ready | cert-manager or the internal CA is not ready: `kubectl -n cert-manager get certificate,pods` |
 | 401 from a service | The token's `aud` is not the API's application id, or the caller lacks the app role (see [API reference](../api/README.md)) |
 | Timeouts to Entra or a model vendor | The host is not in the firewall's allowlist: add it to `extraAllowedFqdns` and redeploy |

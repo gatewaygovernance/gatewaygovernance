@@ -89,13 +89,29 @@ kubectl apply -f "$repo/deploy/cluster/internal-ca.yaml"
 kubectl -n cert-manager wait --for=condition=Ready certificate/platform-internal-ca --timeout=5m
 
 step "Kyverno $KYVERNO_CHART and image admission ($admission)"
-# Every Kyverno image comes from the mirror (global registry); the hooks that would pull other images are off.
+# apply_admission: applies the admission policies for this registry and waits until Kyverno enforces them.
+apply_admission() {
+  local action=Deny; [ "$admission" = audit ] && action=Audit
+  sed -e "s|acr.example.azurecr.io|$acr|g" -e "s|validationActions: \[Deny\]|validationActions: [$action]|" \
+    "$repo/deploy/admission/verify-platform-images.yaml" | kubectl apply -f -
+  kubectl wait --for=jsonpath='{.status.conditionStatus.ready}'=true --timeout=2m \
+    validatingpolicies.policies.kyverno.io/gatewaygovernance-platform-images-only \
+    imagevalidatingpolicies.policies.kyverno.io/gatewaygovernance-verify-platform-images
+}
+# A cluster installed with Kyverno 1.19 has the policy as a ClusterPolicy, which 1.20 does not enforce and its chart
+# refuses to upgrade over. 1.19 enforces the new policies too, so they take over before the old one goes.
+oldPolicy=clusterpolicies.kyverno.io/gatewaygovernance-verify-platform-images
+if kubectl get "$oldPolicy" > /dev/null 2>&1; then
+  apply_admission
+  kubectl delete "$oldPolicy"
+fi
+# Every Kyverno image comes from the mirror (global registry); the hooks that would pull other images are off. The
+# chart still refuses to upgrade over legacy policies: helm checks for them itself when it renders the chart.
 helm upgrade --install kyverno kyverno --repo https://kyverno.github.io/kyverno --version "$KYVERNO_CHART" \
   --namespace kyverno --create-namespace --set global.image.registry="$acr/mirror" \
-  --set webhooksCleanup.enabled=false --set crds.migration.enabled=false --wait --timeout 10m
-action=Enforce; [ "$admission" = audit ] && action=Audit
-sed -e "s|acr.example.azurecr.io|$acr|g" -e "s|validationFailureAction: Enforce|validationFailureAction: $action|" \
-  "$repo/deploy/admission/verify-platform-images.yaml" | kubectl apply -f -
+  --set webhooksCleanup.enabled=false --set crds.migration.enabled=false \
+  --set upgrade.legacyPolicyCheck.enabled=false --wait --timeout 10m
+apply_admission
 
 step "Namespaces"
 for ns in mcp-gateway mcp-registry llm-gateway mcp-observability mcp-guardrail otel-collector stack-health platform-bootstrap operations ingress ingress-internal; do

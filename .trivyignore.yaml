@@ -2,21 +2,6 @@
 # why it is accepted and when the acceptance ends: Trivy reports it again after expired_at, and the scan fails again.
 # Add an entry only through a reviewed pull request, and only when the fix is not ours to ship (an upstream release).
 vulnerabilities:
-  # Kyverno v1.19.2 (the latest release on 2026-11-09) is built with these versions; the fix needs a Kyverno release.
-  # Kyverno runs in-cluster admission only; its webhook is reachable only from the API server.
-  - id: CVE-2026-111943
-    paths: ["ko-app/*"]
-    statement: Go stdlib crypto/x509 in Kyverno v1.19.2; upgrade Kyverno (deploy/versions.env) when a release ships Go 1.26.10 or later.
-    expired_at: 2026-11-30
-  - id: CVE-2026-116587
-    paths: ["ko-app/*"]
-    statement: go-jose in Kyverno v1.19.2 (DoS from crafted JWKs); upgrade Kyverno when a release ships go-jose 4.1.6.
-    expired_at: 2026-11-30
-  - id: CVE-2026-78661
-    paths: ["ko-app/*"]
-    statement: golang.org/x/net/html in Kyverno v1.19.2 (DoS from crafted HTML; Kyverno parses no HTML input); upgrade when fixed upstream.
-    expired_at: 2026-11-30
-
   # azure-cli 2.92.0 (the latest release on 2026-11-09). It runs only in one-shot install Jobs (database bootstrap,
   # config seeding) that sign in with a workload identity and exit; nothing connects to it. Matched by exact package,
   # so the same CVE in any other image still fails the scan. Upgrade azure-cli (deploy/versions.env) when it ships fixes.

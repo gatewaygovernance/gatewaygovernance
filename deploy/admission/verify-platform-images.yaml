@@ -3,70 +3,101 @@
 # CycloneDX SBOM attestation that workflow attaches (.github/workflows/ci.yml, job images). Anything else is refused
 # at admission, so a tag pushed by hand, a re-tagged image or an image from another registry never starts.
 #
-# Requires Kyverno 1.12 or later. It is cluster-scoped, so the platform's cluster bootstrap applies it (the ArgoCD
-# project for platform services may not create cluster resources). Set the registry host for the environment (replace
-# acr.example.azurecr.io). Agent and MCP server namespaces are signed by their own pipelines; give them a policy with
-# their pipeline's identity in the same form.
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+# Two policies, both needed: the first refuses every image that is not a digest in the platform registry, the second
+# verifies the images that are. Both cover containers, init containers and ephemeral (kubectl debug) containers.
+#
+# Requires Kyverno 1.20 or later (1.19 enforces them too, for pods only). They are cluster-scoped, so the platform's
+# cluster bootstrap applies them (the ArgoCD project for platform services may not create cluster resources). Set the
+# registry host for the environment (replace acr.example.azurecr.io) and, outside Azure, the credentials provider.
+# Agent and MCP server namespaces are signed by their own pipelines; give them policies with their pipeline's identity
+# in the same form.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: gatewaygovernance-platform-images-only
+  annotations:
+    policies.kyverno.io/title: Run only GatewayGovernance platform images
+    policies.kyverno.io/description: >-
+      Platform namespaces admit only images from the platform registry, pinned by digest.
+spec:
+  validationActions: [Deny]
+  failurePolicy: Fail
+  evaluation:
+    background: { enabled: false }
+  webhookConfiguration: { timeoutSeconds: 30 }
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [mcp-gateway, mcp-registry, mcp-observability, llm-gateway, mcp-guardrail, stack-health]
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods, pods/ephemeralcontainers]
+  validations:
+    - message: Platform namespaces run only images from the platform registry, pinned by digest.
+      expression: >-
+        (object.spec.containers
+        + object.spec.?initContainers.orValue([])
+        + object.spec.?ephemeralContainers.orValue([])).all(container,
+        container.image.startsWith('acr.example.azurecr.io/') && container.image.matches('@sha256:[a-f0-9]{64}$'))
+---
+apiVersion: policies.kyverno.io/v1
+kind: ImageValidatingPolicy
 metadata:
   name: gatewaygovernance-verify-platform-images
   annotations:
     policies.kyverno.io/title: Verify GatewayGovernance platform images
     policies.kyverno.io/description: >-
-      Platform namespaces admit only digest-pinned images from the platform registry that are signed by the
-      repository's CI workflow on main and carry its CycloneDX SBOM attestation.
+      Images from the platform registry are admitted to platform namespaces only when the repository's CI workflow on
+      main signed them and attached its CycloneDX SBOM attestation.
 spec:
-  validationFailureAction: Enforce
+  validationActions: [Deny]
   failurePolicy: Fail
-  background: false
-  webhookTimeoutSeconds: 30
-  rules:
-    - name: platform-images-are-signed-and-attested
-      match:
-        any:
-          - resources:
-              kinds: [Pod]
-              namespaces: [mcp-gateway, mcp-registry, mcp-observability, llm-gateway, mcp-guardrail, stack-health]
-      verifyImages:
-        - imageReferences: ["acr.example.azurecr.io/*"]
-          mutateDigest: true
-          verifyDigest: true
-          required: true
-          attestors:
-            - count: 1
-              entries:
-                - keyless:
-                    subject: https://github.com/gatewaygovernance/gatewaygovernance/.github/workflows/ci.yml@refs/heads/main
-                    issuer: https://token.actions.githubusercontent.com
-                    rekor: { url: https://rekor.sigstore.dev }
-          attestations:
-            - type: https://cyclonedx.org/bom
-              attestors:
-                - count: 1
-                  entries:
-                    - keyless:
-                        subject: https://github.com/gatewaygovernance/gatewaygovernance/.github/workflows/ci.yml@refs/heads/main
-                        issuer: https://token.actions.githubusercontent.com
-                        rekor: { url: https://rekor.sigstore.dev }
-              conditions:
-                - all:
-                    - key: "{{ bomFormat }}"
-                      operator: Equals
-                      value: CycloneDX
-    - name: platform-namespaces-run-only-platform-images
-      match:
-        any:
-          - resources:
-              kinds: [Pod]
-              namespaces: [mcp-gateway, mcp-registry, mcp-observability, llm-gateway, mcp-guardrail, stack-health]
-      validate:
-        message: Platform namespaces run only images from the platform registry, pinned by digest.
-        pattern:
-          spec:
-            =(initContainers):
-              - image: "acr.example.azurecr.io/*@sha256:*"
-            containers:
-              - image: "acr.example.azurecr.io/*@sha256:*"
-            =(ephemeralContainers):
-              - image: "acr.example.azurecr.io/*@sha256:*"
+  evaluation:
+    background: { enabled: false }
+  webhookConfiguration: { timeoutSeconds: 30 }
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [mcp-gateway, mcp-registry, mcp-observability, llm-gateway, mcp-guardrail, stack-health]
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods, pods/ephemeralcontainers]
+  matchImageReferences:
+    - glob: acr.example.azurecr.io/*
+  # The registry login comes only from here: Kyverno's global credential helpers do not apply to this policy type.
+  credentials:
+    providers: [azure]
+  validationConfigurations:
+    # Off, so a tag is refused instead of being resolved to whatever digest it points at now.
+    mutateDigest: false
+    verifyDigest: true
+    required: true
+  attestors:
+    - name: ci
+      cosign:
+        keyless:
+          identities:
+            - subject: https://github.com/gatewaygovernance/gatewaygovernance/.github/workflows/ci.yml@refs/heads/main
+              issuer: https://token.actions.githubusercontent.com
+        ctlog: { url: https://rekor.sigstore.dev }
+  attestations:
+    - name: sbom
+      intoto: { type: https://cyclonedx.org/bom }
+  validations:
+    - message: Platform images must be signed by this repository's CI workflow on main.
+      expression: >-
+        (images.containers + images.initContainers + images.ephemeralContainers).all(image,
+        verifyImageSignatures(image, [attestors.ci]) > 0)
+    - message: Platform images must carry the CycloneDX SBOM attestation signed by this repository's CI workflow on main.
+      expression: >-
+        (images.containers + images.initContainers + images.ephemeralContainers).all(image,
+        verifyAttestationSignatures(image, attestations.sbom, [attestors.ci]) > 0
+        && extractPayload(image, attestations.sbom).predicate.bomFormat == 'CycloneDX')
