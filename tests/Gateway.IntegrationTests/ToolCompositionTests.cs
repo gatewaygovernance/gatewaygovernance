@@ -101,7 +101,7 @@ public sealed class ToolCompositionTests : GatewayTestBase
     /// <param name="location">Expected error location.</param>
     [Theory]
     [InlineData("""{}""", "/")]
-    [InlineData("""{"claimId":123}""", "/claimId")]
+    [InlineData("""{"claimId":7319085264}""", "/claimId")]
     [InlineData("""{"claimId":"C1","exfiltrate":"all"}""", "/exfiltrate")]
     public async Task InvalidArguments_AreRefused(string arguments, string location)
     {
@@ -111,7 +111,8 @@ public sealed class ToolCompositionTests : GatewayTestBase
 
         Assert.Equal("schema_violation", reply.Reason);
         Assert.Contains(reply.Body!["error"]!["data"]!["errors"]!.AsArray(), e => e!.GetValue<string>().StartsWith(location, StringComparison.Ordinal));
-        Assert.DoesNotContain("123", reply.Body.ToJsonString(), StringComparison.Ordinal);
+        // Long enough not to turn up by chance in the random correlation id.
+        Assert.DoesNotContain("7319085264", reply.Body.ToJsonString(), StringComparison.Ordinal);
         Assert.Empty(Backend.Calls);
     }
 
