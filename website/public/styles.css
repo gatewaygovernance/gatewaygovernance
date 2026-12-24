@@ -142,19 +142,41 @@ code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
   width: 100%; min-height: 48px; margin-top: 4px; padding: 6px 14px 3px; border: 2px solid var(--ink); border-radius: 6px;
   background: #fff; color: var(--ink); font: 1rem Overpass, "Segoe UI", sans-serif;
 }
-#count { min-height: 1.5em; margin-top: 6px; font-size: .95rem; color: var(--soft); }
+.tally { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; font-size: .95rem; color: var(--soft); }
+.tally button {
+  min-height: 44px; padding: 4px 0 0; border: 0; background: none; color: var(--ink);
+  font: 700 .95rem Overpass, "Segoe UI", sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
 .cat {
   display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 20px 40px;
   margin-top: 40px; padding-top: 24px; border-top: 4px solid var(--ink);
 }
 .cat h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.01em; }
-.cat ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
-.cat b { margin-right: 8px; font-size: 1.1rem; }
-.cat code {
+.cat ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; align-items: start; }
+.cat summary b { margin-right: 8px; font-size: 1.1rem; }
+.cat code, .coverage code {
   display: inline-block; margin-right: 4px; padding: 2px 7px 1px; border-radius: 4px;
   background: var(--signal); font-size: .82rem; font-weight: 600; white-space: nowrap;
 }
-.cat p { margin-top: 3px; color: var(--soft); }
+.controls summary { position: relative; padding: 6px 34px 6px 0; list-style: none; cursor: pointer; }
+.controls summary::-webkit-details-marker { display: none; }
+.controls summary::after {
+  content: ""; position: absolute; right: 8px; top: 14px; width: 9px; height: 9px;
+  border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform .15s;
+}
+.controls [open] > summary::after { top: 18px; transform: rotate(-135deg); }
+.controls summary:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.controls summary span { display: block; margin-top: 3px; color: var(--soft); }
+.cat details > div { margin: 4px 0 12px; padding: 14px 18px 11px; border-radius: 6px; background: #fff; }
+.cat details p + p { margin-top: 8px; font-size: .95rem; color: var(--soft); }
+.cat details p b { margin-right: 4px; color: var(--ink); }
+.coverage { margin-top: 48px; padding: 18px 24px 14px; border-radius: 6px; background: #fff; }
+.coverage summary b { font-size: 1.35rem; }
+.coverage > div { padding: 12px 0 10px; }
+.coverage ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 10px 0 18px; }
+.coverage li { padding: 9px 0 6px 2.6em; text-indent: -2.6em; border-top: 1px solid var(--rule); }
+.coverage li b, .coverage li code { text-indent: 0; }
+.coverage li b { display: inline-block; width: 2.4em; font-variant-numeric: tabular-nums; }
 .none { margin-top: 40px; font-size: 1.12rem; }
 [hidden] { display: none !important; }
 
@@ -211,12 +233,12 @@ footer :focus-visible, .profiles :focus-visible, .modes pre:focus-visible { outl
 }
 
 @media (max-width: 560px) {
-  .cat ul, .parts { grid-template-columns: minmax(0, 1fr); }
+  .cat ul, .coverage ul, .parts { grid-template-columns: minmax(0, 1fr); }
   .parts .wide { grid-column: auto; }
   .top nav { gap: 0 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .boom, .call { transition: none; }
+  .boom, .call, .controls summary::after { transition: none; }
 }

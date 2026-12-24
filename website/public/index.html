@@ -88,103 +88,434 @@
   <div class="controls-head">
     <div>
       <h2>Security controls, by category</h2>
-      <p class="sub">Labels name the closest NIST SP 800-53 control. That is a reference, not a claim of compliance. Entries without a label are built in and have no switch. The <a href="https://github.com/gatewaygovernance/gatewaygovernance/blob/main/docs/security/control-mapping.md">control mapping</a> gives the key each control has in the controls file.</p>
+      <p class="sub">Open any control to see why it exists. Labels name the closest NIST SP 800-53 control. That is a reference, not a claim of compliance. Entries without a label are built in and have no switch. The <a href="https://github.com/gatewaygovernance/gatewaygovernance/blob/main/docs/security/control-mapping.md">control mapping</a> gives the key each control has in the controls file.</p>
     </div>
     <div class="filter">
       <label for="q">Find a control</label>
       <input id="q" type="search" placeholder="injection, MFA, AC-3" autocomplete="off">
-      <p id="count" role="status"></p>
+      <p class="tally"><span id="count" role="status"></span> <button type="button" id="all" aria-pressed="false">Open all</button></p>
     </div>
   </div>
 
   <section class="cat">
     <h3>Identity and access</h3>
     <ul>
-      <li><b>Two identities per call</b><p>The agent and the person it acts for are both validated, checked and audited.</p></li>
-      <li><b>Token scopes</b><code>AC-3</code><p>A token without the tool's scope is refused, even when the agent holds a grant.</p></li>
-      <li><b>Persona assurance</b><code>IA-2</code><p>People must sign in through the right provider, at the assurance level their persona needs.</p></li>
-      <li><b>Session limits by risk</b><code>IA-11</code><p>Higher-risk agents need a more recent sign-in and get shorter sessions.</p></li>
-      <li><b>Workload identity</b><code>IA-9</code><p>High-tier agents must call models with a workload identity, not a key.</p></li>
-      <li><b>Admin MFA</b><code>IA-2(1)</code><p>People prove multi-factor authentication before changing the registry or a gateway.</p></li>
-      <li><b>Clean token claims</b><code>AC-4(15)</code><p>Tokens that carry sensitive data in their claims are refused.</p></li>
-      <li><b>Replay protection</b><p>A one-time token used twice is refused across the whole fleet.</p></li>
+      <li><details>
+        <summary><b>Two identities per call</b><span>The agent and the person it acts for are both validated, checked and audited.</span></summary>
+        <div>
+          <p><b>Why</b> An agent can be tricked into using access its user never had. Checking both means the call gets only what both are allowed.</p>
+          <p><b>Related NIST</b> IA-9 Service Identification and Authentication, AC-3 Access Enforcement, AU-10 Non-repudiation</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Token scopes</b><code>AC-3</code><span>A token without the tool's scope is refused, even when the agent holds a grant.</span></summary>
+        <div>
+          <p><b>Why</b> A token can be valid and still be meant for something else. Scopes limit what a stolen or misdirected token can do.</p>
+          <p><b>Partial match</b> AC-3 Access Enforcement</p>
+          <p><b>Related NIST</b> AC-6 Least Privilege, IA-13(3) Token Management</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Persona assurance</b><code>IA-2</code><span>People must sign in through the right provider, at the assurance level their persona needs.</span></summary>
+        <div>
+          <p><b>Why</b> A login proves someone holds an account, not who they are. Access to sensitive data should rest on a verified identity.</p>
+          <p><b>Partial match</b> IA-2 Identification and Authentication (Organizational Users)</p>
+          <p><b>Related NIST</b> IA-8 Identification and Authentication (Non-organizational Users), IA-12 Identity Proofing, IA-13 Identity Providers and Authorization Servers</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Session limits by risk</b><code>IA-11</code><span>Higher-risk agents need a more recent sign-in and get shorter sessions.</span></summary>
+        <div>
+          <p><b>Why</b> People walk away and sessions get stolen. A recent sign-in shortens the time either one can be abused.</p>
+          <p><b>Exact match</b> IA-11 Re-authentication</p>
+          <p><b>Related NIST</b> AC-12 Session Termination</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Workload identity</b><code>IA-9</code><span>High-tier agents must call models with a workload identity, not a key.</span></summary>
+        <div>
+          <p><b>Why</b> Keys get copied into code, logs and chat. A workload identity has no key to leak.</p>
+          <p><b>Partial match</b> IA-9 Service Identification and Authentication</p>
+          <p><b>Related NIST</b> IA-5 Authenticator Management</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Admin MFA</b><code>IA-2(1)</code><span>People prove multi-factor authentication before changing the registry or a gateway.</span></summary>
+        <div>
+          <p><b>Why</b> An administrator can change every other rule here, so one stolen password must not be enough.</p>
+          <p><b>Exact match</b> IA-2(1) Multi-factor Authentication to Privileged Accounts</p>
+          <p><b>Related NIST</b> IA-2(2) Multi-factor Authentication to Non-privileged Accounts</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Clean token claims</b><code>AC-4(15)</code><span>Tokens that carry sensitive data in their claims are refused.</span></summary>
+        <div>
+          <p><b>Why</b> Tokens are cached and logged in many places. Sensitive data in a claim spreads to all of them.</p>
+          <p><b>Partial match</b> AC-4(15) Detection of Unsanctioned Information</p>
+          <p><b>Related NIST</b> SI-10 Information Input Validation</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Replay protection</b><span>A one-time token used twice is refused across the whole fleet.</span></summary>
+        <div>
+          <p><b>Why</b> An attacker who captures a valid request can send it again. Using each token once makes the copy worthless.</p>
+          <p><b>Related NIST</b> SC-23 Session Authenticity</p>
+        </div>
+      </details></li>
     </ul>
   </section>
 
   <section class="cat">
     <h3>Tool governance</h3>
     <ul>
-      <li><b>Default deny</b><code>AC-3</code><p>No grant means no access. Agents only see the tools in their contract.</p></li>
-      <li><b>Manifest pinning</b><code>SI-7</code><p>A tool whose description or schema changed since approval is refused and withdrawn.</p></li>
-      <li><b>Approval for writes</b><code>AC-3(2)</code><p>At risk tiers that require it, a writing tool needs the person's own approval token.</p></li>
-      <li><b>Mutual TLS to servers</b><code>IA-9</code><p>The gateway and each MCP server authenticate each other.</p></li>
-      <li><b>Declared tool behavior</b><code>AC-16</code><p>Tools must state whether they write, the scope they need and the data they touch.</p></li>
-      <li><b>Signed manifests</b><code>CM-14</code><p>Servers are checked for a signature from a trusted build key. Audit mode by default.</p></li>
-      <li><b>Approved server stack</b><code>CM-7(5)</code><p>Servers must run an approved SDK, scaffold and protocol version.</p></li>
-      <li><b>Schema validation</b><p>Arguments and structured results are checked against the registered schemas.</p></li>
+      <li><details>
+        <summary><b>Default deny</b><code>AC-3</code><span>No grant means no access. Agents only see the tools in their contract.</span></summary>
+        <div>
+          <p><b>Why</b> New tools appear faster than anyone can review them. Starting from no means a forgotten rule blocks a call instead of exposing data.</p>
+          <p><b>Exact match</b> AC-3 Access Enforcement</p>
+          <p><b>Related NIST</b> AC-6 Least Privilege</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Manifest pinning</b><code>SI-7</code><span>A tool whose description or schema changed since approval is refused and withdrawn.</span></summary>
+        <div>
+          <p><b>Why</b> An agent chooses tools by reading their descriptions. Changing a description after approval can redirect the agent without touching its code.</p>
+          <p><b>Exact match</b> SI-7 Software, Firmware, and Information Integrity</p>
+          <p><b>Related NIST</b> SI-7(1) Integrity Checks, CM-3 Configuration Change Control</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Approval for writes</b><code>AC-3(2)</code><span>At risk tiers that require it, a writing tool needs the person's own approval token.</span></summary>
+        <div>
+          <p><b>Why</b> A wrong answer can be corrected. A wrong refund or deleted record may not be, so a person decides first.</p>
+          <p><b>Broad match</b> AC-3(2) Dual Authorization</p>
+          <p><b>Related NIST</b> AC-3 Access Enforcement</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Mutual TLS to servers</b><code>IA-9</code><span>The gateway and each MCP server authenticate each other.</span></summary>
+        <div>
+          <p><b>Why</b> Without proof on both ends, a fake server can collect data and a fake gateway can reach your systems.</p>
+          <p><b>Exact match</b> IA-9 Service Identification and Authentication</p>
+          <p><b>Related NIST</b> SC-8(1) Cryptographic Protection</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Declared tool behavior</b><code>AC-16</code><span>Tools must state whether they write, the scope they need and the data they touch.</span></summary>
+        <div>
+          <p><b>Why</b> You cannot set rules for a tool you know nothing about. Declarations give policy something to check.</p>
+          <p><b>Partial match</b> AC-16 Security and Privacy Attributes</p>
+          <p><b>Related NIST</b> SA-4(9) Functions, Ports, Protocols, and Services in Use</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Signed manifests</b><code>CM-14</code><span>Servers are checked for a signature from a trusted build key. Audit mode by default.</span></summary>
+        <div>
+          <p><b>Why</b> A signature shows which build a manifest came from, so one swapped along the way stands out.</p>
+          <p><b>Partial match</b> CM-14 Signed Components</p>
+          <p><b>Related NIST</b> SI-7(15) Code Authentication, SR-4(3) Validate as Genuine and Not Altered</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Approved server stack</b><code>CM-7(5)</code><span>Servers must run an approved SDK, scaffold and protocol version.</span></summary>
+        <div>
+          <p><b>Why</b> Every extra SDK or old version is one more thing to patch. A short list keeps fixes possible.</p>
+          <p><b>Partial match</b> CM-7(5) Authorized Software — Allow-by-exception</p>
+          <p><b>Related NIST</b> CM-2 Baseline Configuration, SA-22 Unsupported System Components</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Schema validation</b><span>Arguments and structured results are checked against the registered schemas.</span></summary>
+        <div>
+          <p><b>Why</b> Models invent arguments, and attackers shape them. Checking the format stops malformed input before it reaches a real system.</p>
+          <p><b>Related NIST</b> SI-10 Information Input Validation</p>
+        </div>
+      </details></li>
     </ul>
   </section>
 
   <section class="cat">
     <h3>Model governance</h3>
     <ul>
-      <li><b>Model allowlist</b><code>AC-3</code><p>Agents reach only the models they are approved for, including on failover.</p></li>
-      <li><b>Data must fit the model</b><code>AC-4</code><p>A prompt with a detected data class goes only to a model cleared for that class.</p></li>
-      <li><b>No provider-side tools</b><code>CM-7</code><p>Tools and state hosted by the provider are refused, because they bypass inspection.</p></li>
-      <li><b>Inspectable content only</b><code>SI-10(5)</code><p>Content types the guardrail cannot read are refused.</p></li>
-      <li><b>Budgets</b><code>SC-6</code><p>Daily token and monthly spend limits per agent, with alerts before the limit.</p></li>
-      <li><b>Rate ceilings</b><code>SC-5</code><p>Request and token limits on models, and call limits on tools.</p></li>
+      <li><details>
+        <summary><b>Model allowlist</b><code>AC-3</code><span>Agents reach only the models they are approved for, including on failover.</span></summary>
+        <div>
+          <p><b>Why</b> Models differ in quality, cost, location and contract terms. Failover must not quietly pick one nobody approved.</p>
+          <p><b>Exact match</b> AC-3 Access Enforcement</p>
+          <p><b>Related NIST</b> AC-6 Least Privilege</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Data must fit the model</b><code>AC-4</code><span>A prompt with a detected data class goes only to a model cleared for that class.</span></summary>
+        <div>
+          <p><b>Why</b> Approval to use a model is not approval to send it everything. This keeps regulated data with providers cleared to hold it.</p>
+          <p><b>Exact match</b> AC-4 Information Flow Enforcement</p>
+          <p><b>Related NIST</b> AC-4(8) Security and Privacy Policy Filters, SA-9 External System Services</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>No provider-side tools</b><code>CM-7</code><span>Tools and state hosted by the provider are refused, because they bypass inspection.</span></summary>
+        <div>
+          <p><b>Why</b> A tool that runs at the provider never passes the gateway, so nothing here could check or record it.</p>
+          <p><b>Exact match</b> CM-7 Least Functionality</p>
+          <p><b>Related NIST</b> AC-20 Use of External Systems, SA-9 External System Services</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Inspectable content only</b><code>SI-10(5)</code><span>Content types the guardrail cannot read are refused.</span></summary>
+        <div>
+          <p><b>Why</b> Content that cannot be read cannot be checked. Letting it through would leave an easy way around every other inspection.</p>
+          <p><b>Exact match</b> SI-10(5) Restrict Inputs to Trusted Sources and Approved Formats</p>
+          <p><b>Related NIST</b> AC-4(8) Security and Privacy Policy Filters</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Budgets</b><code>SC-6</code><span>Daily token and monthly spend limits per agent, with alerts before the limit.</span></summary>
+        <div>
+          <p><b>Why</b> An agent stuck in a loop can spend a month's budget overnight. A hard limit turns that into an alert.</p>
+          <p><b>Partial match</b> SC-6 Resource Availability</p>
+          <p><b>Related NIST</b> SC-5 Denial-of-service Protection</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Rate ceilings</b><code>SC-5</code><span>Request and token limits on models, and call limits on tools.</span></summary>
+        <div>
+          <p><b>Why</b> One runaway agent can starve all the others, or overload the systems behind the tools.</p>
+          <p><b>Partial match</b> SC-5 Denial-of-service Protection</p>
+          <p><b>Related NIST</b> SC-5(2) Capacity, Bandwidth, and Redundancy, SC-6 Resource Availability</p>
+        </div>
+      </details></li>
     </ul>
   </section>
 
   <section class="cat">
     <h3>Data protection and safety</h3>
     <ul>
-      <li><b>Prompt inspection</b><code>SI-10</code><p>Regulated data and secrets are redacted. Prompt injection is blocked.</p></li>
-      <li><b>Completion inspection</b><code>SI-15</code><p>Model answers are inspected before release, including while they stream.</p></li>
-      <li><b>Tool result inspection</b><code>SI-15</code><p>Results are rebuilt from known fields, then checked for leaks and prompt injection.</p></li>
-      <li><b>Content safety</b><code>SI-15</code><p>Answers are scored against thresholds you set by risk tier and persona.</p></li>
-      <li><b>No regulated data in test</b><code>SA-3(2)</code><p>Identities outside production cannot reach regulated data.</p></li>
-      <li><b>Masked logs</b><p>Detectors mask application log lines before they leave the process.</p></li>
+      <li><details>
+        <summary><b>Prompt inspection</b><code>SI-10</code><span>Regulated data and secrets are redacted. Prompt injection is blocked.</span></summary>
+        <div>
+          <p><b>Why</b> People paste things they should not, and attackers write prompts to change what an agent does. This is the last check before the model sees either.</p>
+          <p><b>Partial match</b> SI-10 Information Input Validation</p>
+          <p><b>Related NIST</b> AC-4(8) Security and Privacy Policy Filters, SC-7(10) Prevent Exfiltration</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Completion inspection</b><code>SI-15</code><span>Model answers are inspected before release, including while they stream.</span></summary>
+        <div>
+          <p><b>Why</b> A model can repeat sensitive data it was given, or produce some you did not expect. Once an answer is shown, it cannot be taken back.</p>
+          <p><b>Partial match</b> SI-15 Information Output Filtering</p>
+          <p><b>Related NIST</b> AC-4(8) Security and Privacy Policy Filters, SC-7(10) Prevent Exfiltration</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Tool result inspection</b><code>SI-15</code><span>Results are rebuilt from known fields, then checked for leaks and prompt injection.</span></summary>
+        <div>
+          <p><b>Why</b> Agents tend to trust what tools return. A web page or ticket can carry hidden instructions, or more data than the person should see.</p>
+          <p><b>Partial match</b> SI-15 Information Output Filtering</p>
+          <p><b>Related NIST</b> SI-10 Information Input Validation, AC-4(8) Security and Privacy Policy Filters</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Content safety</b><code>SI-15</code><span>Answers are scored against thresholds you set by risk tier and persona.</span></summary>
+        <div>
+          <p><b>Why</b> An answer can break no data rule and still hurt someone. What is acceptable depends on who is reading.</p>
+          <p><b>Broad match</b> SI-15 Information Output Filtering</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>No regulated data in test</b><code>SA-3(2)</code><span>Identities outside production cannot reach regulated data.</span></summary>
+        <div>
+          <p><b>Why</b> Test systems have looser access and more copies. Real records there are exposed for no benefit.</p>
+          <p><b>Partial match</b> SA-3(2) Use of Live or Operational Data</p>
+          <p><b>Related NIST</b> SI-12(2) Minimize Personally Identifiable Information in Testing, Training, and Research, PM-25 Minimization of Personally Identifiable Information Used in Testing, Training, and Research</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Masked logs</b><span>Detectors mask application log lines before they leave the process.</span></summary>
+        <div>
+          <p><b>Why</b> Logs are copied, searched and kept by many teams. One careless line can undo every other data control.</p>
+          <p><b>Related NIST</b> AU-3(3) Limit Personally Identifiable Information Elements, SI-12(1) Limit Personally Identifiable Information Elements</p>
+        </div>
+      </details></li>
     </ul>
   </section>
 
   <section class="cat">
     <h3>Agent governance</h3>
     <ul>
-      <li><b>Risk tiers</b><p>Agents are scored on five axes and the highest score wins. The tier sets minimum controls.</p></li>
-      <li><b>Class by creation path</b><code>AC-2</code><p>How an agent was created decides its class. It cannot declare its own.</p></li>
-      <li><b>Class boundaries</b><code>AC-6</code><p>Low-code agents cannot drift into regulated data, external users or writing tools.</p></li>
-      <li><b>Directory reconciliation</b><code>AC-2(3)</code><p>An identity that contradicts the registry is suspended.</p></li>
-      <li><b>Pipeline-only changes</b><code>CM-5</code><p>Configuration changes go through a reviewed pipeline, not a console.</p></li>
-      <li><b>Approved agent runtime</b><code>CM-7(5)</code><p>Agents are checked for an approved SDK. Audit mode by default.</p></li>
-      <li><b>Separation of duties</b><p>The person who drafts a contract cannot approve it.</p></li>
-      <li><b>Break-glass access</b><p>Emergency grants are approved, time-limited, flagged in audit and reviewed afterwards.</p></li>
+      <li><details>
+        <summary><b>Risk tiers</b><span>Agents are scored on five axes and the highest score wins. The tier sets minimum controls.</span></summary>
+        <div>
+          <p><b>Why</b> A meeting-notes helper and an agent that pays claims need different rules. Tiers put the effort where the harm could be greatest.</p>
+          <p><b>Related NIST</b> RA-2 Security Categorization, RA-3 Risk Assessment, CA-6 Authorization</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Class by creation path</b><code>AC-2</code><span>How an agent was created decides its class. It cannot declare its own.</span></summary>
+        <div>
+          <p><b>Why</b> If agents could pick their own class, risky ones would pick the lenient one.</p>
+          <p><b>Broad match</b> AC-2 Account Management</p>
+          <p><b>Related NIST</b> AC-16 Security and Privacy Attributes</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Class boundaries</b><code>AC-6</code><span>Low-code agents cannot drift into regulated data, external users or writing tools.</span></summary>
+        <div>
+          <p><b>Why</b> Small helpers grow. Without a boundary, a quick experiment becomes a critical system that nobody reviewed.</p>
+          <p><b>Partial match</b> AC-6 Least Privilege</p>
+          <p><b>Related NIST</b> AC-2(11) Usage Conditions</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Directory reconciliation</b><code>AC-2(3)</code><span>An identity that contradicts the registry is suspended.</span></summary>
+        <div>
+          <p><b>Why</b> Agents outlive projects and owners. An active identity that nobody tracks is an open door.</p>
+          <p><b>Exact match</b> AC-2(3) Disable Accounts</p>
+          <p><b>Related NIST</b> CA-7 Continuous Monitoring</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Pipeline-only changes</b><code>CM-5</code><span>Configuration changes go through a reviewed pipeline, not a console.</span></summary>
+        <div>
+          <p><b>Why</b> A console edit leaves no review and no easy way back. A pipeline shows who changed what, and why.</p>
+          <p><b>Exact match</b> CM-5 Access Restrictions for Change</p>
+          <p><b>Related NIST</b> CM-3 Configuration Change Control, CM-5(1) Automated Access Enforcement and Audit Records</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Approved agent runtime</b><code>CM-7(5)</code><span>Agents are checked for an approved SDK. Audit mode by default.</span></summary>
+        <div>
+          <p><b>Why</b> The SDK carries identity, masking and audit. An agent built without it may be missing all three.</p>
+          <p><b>Partial match</b> CM-7(5) Authorized Software — Allow-by-exception</p>
+          <p><b>Related NIST</b> CM-2 Baseline Configuration, SA-22 Unsupported System Components</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Separation of duties</b><span>The person who drafts a contract cannot approve it.</span></summary>
+        <div>
+          <p><b>Why</b> A single person, or a single stolen account, should not be able to both ask for access and grant it.</p>
+          <p><b>Related NIST</b> AC-5 Separation of Duties, CM-3 Configuration Change Control</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Break-glass access</b><span>Emergency grants are approved, time-limited, flagged in audit and reviewed afterwards.</span></summary>
+        <div>
+          <p><b>Why</b> Emergencies happen, and people will find a way around the rules. A planned way in is safer than an improvised one.</p>
+          <p><b>Related NIST</b> AC-2(2) Automated Temporary and Emergency Account Management, AC-3(10) Audited Override of Access Control Mechanisms, IR-4 Incident Handling</p>
+        </div>
+      </details></li>
     </ul>
   </section>
 
   <section class="cat">
     <h3>Audit and detection</h3>
     <ul>
-      <li><b>Fail-closed audit</b><p>If decisions cannot be recorded, the gateway stops accepting calls.</p></li>
-      <li><b>Content-free records</b><p>Audit holds who, what, when and the decision. It never holds the payload.</p></li>
-      <li><b>Immutable archive</b><p>Records are exported to write-once storage for the retention your profiles need.</p></li>
-      <li><b>12 detections</b><p>Rules cover token anomalies, tool enumeration, injection spikes, spend and silent model changes.</p></li>
-      <li><b>SIEM output in OCSF</b><p>Security events can stream in OCSF 1.9.0, so you are not tied to one SIEM.</p></li>
-      <li><b>Secret access tracing</b><p>When the gateway injects a credential, audit links it to the agent and the call.</p></li>
+      <li><details>
+        <summary><b>Fail-closed audit</b><span>If decisions cannot be recorded, the gateway stops accepting calls.</span></summary>
+        <div>
+          <p><b>Why</b> If an attacker could switch off the record and keep working, the record would be worth little.</p>
+          <p><b>Related NIST</b> AU-5 Response to Audit Logging Process Failures, SC-24 Fail in Known State</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Content-free records</b><span>Audit holds who, what, when and the decision. It never holds the payload.</span></summary>
+        <div>
+          <p><b>Why</b> An audit log full of customer data becomes a target itself. The facts of a call are enough to investigate it.</p>
+          <p><b>Related NIST</b> AU-3(3) Limit Personally Identifiable Information Elements, AU-12 Audit Record Generation</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Immutable archive</b><span>Records are exported to write-once storage for the retention your profiles need.</span></summary>
+        <div>
+          <p><b>Why</b> An intruder's first job is often to erase the evidence. Write-once storage keeps it for investigators and auditors.</p>
+          <p><b>Related NIST</b> AU-9 Protection of Audit Information, AU-11 Audit Record Retention</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>12 detections</b><span>Rules cover token anomalies, tool enumeration, injection spikes, spend and silent model changes.</span></summary>
+        <div>
+          <p><b>Why</b> Blocking stops known problems. Detection finds the patterns that only show up across many allowed calls.</p>
+          <p><b>Related NIST</b> SI-4 System Monitoring, AU-6(1) Automated Process Integration, AC-2(12) Account Monitoring for Atypical Usage</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>SIEM output in OCSF</b><span>Security events can stream in OCSF 1.9.0, so you are not tied to one SIEM.</span></summary>
+        <div>
+          <p><b>Why</b> Your security team already has a place to watch. An open format brings agent events there without a custom connector.</p>
+          <p><b>Related NIST</b> AU-12(2) Standardized Formats, AU-6(3) Correlate Audit Record Repositories</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Secret access tracing</b><span>When the gateway injects a credential, audit links it to the agent and the call.</span></summary>
+        <div>
+          <p><b>Why</b> When a credential is misused, the first question is who used it. This answers it without guesswork.</p>
+          <p><b>Related NIST</b> AU-12 Audit Record Generation, IA-5 Authenticator Management</p>
+        </div>
+      </details></li>
     </ul>
   </section>
 
   <section class="cat">
     <h3>Platform and supply chain</h3>
     <ul>
-      <li><b>Signed images only</b><p>The cluster admits images that are signed, pinned by digest and carry an SBOM.</p></li>
-      <li><b>No workload secrets</b><p>Services, agents and pipelines authenticate with workload identity.</p></li>
-      <li><b>Daily scanning</b><p>Dependencies and images are scanned for known vulnerabilities every day.</p></li>
-      <li><b>Private by default</b><p>In the Azure templates, data services use private endpoints and egress passes a firewall.</p></li>
-      <li><b>License gate</b><p>A dependency with an unknown or disallowed license fails the build.</p></li>
+      <li><details>
+        <summary><b>Signed images only</b><span>The cluster admits images that are signed, pinned by digest and carry an SBOM.</span></summary>
+        <div>
+          <p><b>Why</b> A registry or tag can be tampered with. Checking the signature and digest means the cluster runs what your pipeline built.</p>
+          <p><b>Related NIST</b> CM-14 Signed Components, SI-7(15) Code Authentication, SR-4 Provenance</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>No workload secrets</b><span>Services, agents and pipelines authenticate with workload identity.</span></summary>
+        <div>
+          <p><b>Why</b> A secret that does not exist cannot be stolen, and never needs rotating.</p>
+          <p><b>Related NIST</b> IA-5(7) No Embedded Unencrypted Static Authenticators, IA-9 Service Identification and Authentication</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Daily scanning</b><span>Dependencies and images are scanned for known vulnerabilities every day.</span></summary>
+        <div>
+          <p><b>Why</b> Software that was safe at release can be vulnerable a week later. Scanning again every day finds that early.</p>
+          <p><b>Related NIST</b> RA-5 Vulnerability Monitoring and Scanning, SI-2 Flaw Remediation</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>Private by default</b><span>In the Azure templates, data services use private endpoints and egress passes a firewall.</span></summary>
+        <div>
+          <p><b>Why</b> A service that cannot be reached from the internet cannot be attacked from there, and data has fewer ways out.</p>
+          <p><b>Related NIST</b> SC-7 Boundary Protection, SC-7(5) Deny by Default — Allow by Exception, SC-7(8) Route Traffic to Authenticated Proxy Servers</p>
+        </div>
+      </details></li>
+      <li><details>
+        <summary><b>License gate</b><span>A dependency with an unknown or disallowed license fails the build.</span></summary>
+        <div>
+          <p><b>Why</b> A dependency can bring legal terms you never agreed to. It is cheaper to catch that before release.</p>
+          <p><b>Related NIST</b> CM-10 Software Usage Restrictions, SA-4 Acquisition Process</p>
+        </div>
+      </details></li>
     </ul>
   </section>
+  <details class="coverage">
+    <summary><b>How this maps to NIST SP 800-53</b><span>The stack is designed against 370 requirements. 325 of them relate to 150 NIST controls and enhancements.</span></summary>
+    <div>
+      <p>Requirements by the NIST family of their closest match:</p>
+      <ul>
+        <li><b>50</b> Access Control <code>AC</code></li>
+        <li><b>50</b> Audit and Accountability <code>AU</code></li>
+        <li><b>42</b> Configuration Management <code>CM</code></li>
+        <li><b>37</b> System and Services Acquisition <code>SA</code></li>
+        <li><b>33</b> System and Communications Protection <code>SC</code></li>
+        <li><b>31</b> Identification and Authentication <code>IA</code></li>
+        <li><b>30</b> System and Information Integrity <code>SI</code></li>
+        <li><b>12</b> Incident Response <code>IR</code></li>
+        <li><b>10</b> Assessment, Authorization, and Monitoring <code>CA</code></li>
+        <li><b>10</b> Program Management <code>PM</code></li>
+        <li><b>10</b> Risk Assessment <code>RA</code></li>
+        <li><b>10</b> Other families <code>CP</code> <code>PL</code> <code>PT</code> <code>PS</code></li>
+      </ul>
+      <p>The other 45 are product features, performance targets and delivery work. This is our own mapping, not an assessment, and some requirements depend on how you deploy and run the stack.</p>
+    </div>
+  </details>
   <p class="none" id="none" hidden>No control matches that search.</p>
 </section>
 

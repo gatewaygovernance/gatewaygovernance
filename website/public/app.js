@@ -65,13 +65,27 @@ send("ok");
 const query = document.getElementById("q");
 const controls = [...document.querySelectorAll(".cat li")];
 
-/** Hides controls, and then categories, that do not contain every word searched for. */
+const details = controls.map((item) => item.querySelector("details"));
+const all = document.getElementById("all");
+
+/** Opens or closes every control. */
+function openAll(open) {
+  details.forEach((d) => { d.open = open; });
+  all.setAttribute("aria-pressed", String(open));
+  text("all", open ? "Close all" : "Open all");
+}
+all.addEventListener("click", () => openAll(all.getAttribute("aria-pressed") !== "true"));
+
+/** Hides controls, and then categories, that do not contain every word searched for. Opens a match only its details explain. */
 function filter() {
+  openAll(false);
   const words = query.value.toLowerCase().split(/\s+/).filter(Boolean);
   let shown = 0;
   for (const item of controls) {
-    const haystack = `${item.textContent} ${item.closest(".cat").querySelector("h3").textContent}`.toLowerCase();
-    item.hidden = !words.every((w) => haystack.includes(w));
+    const category = item.closest(".cat").querySelector("h3").textContent;
+    const finds = (element) => words.every((w) => `${element.textContent} ${category}`.toLowerCase().includes(w));
+    item.hidden = !finds(item);
+    item.querySelector("details").open = !item.hidden && !finds(item.querySelector("summary"));
     if (!item.hidden) shown += 1;
   }
   document.querySelectorAll(".cat").forEach((cat) => { cat.hidden = !cat.querySelector("li:not([hidden])"); });
