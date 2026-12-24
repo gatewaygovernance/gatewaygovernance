@@ -3,7 +3,7 @@ using System.Text.Json.Nodes;
 namespace Gateway.Core.Pipeline;
 
 /// <summary>
-/// Relays a long-running call's progress to the agent while the call runs (MS-N07): set by the transport when the agent
+/// Relays a long-running call's progress to the agent while the call runs: set by the transport when the agent
 /// asked for progress (<c>_meta.progressToken</c>) and accepts a streamed response.
 /// </summary>
 public interface IProgressRelay

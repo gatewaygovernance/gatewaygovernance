@@ -44,7 +44,7 @@ minute).
   identity provider). Each operation in a description names the policy it needs, and each guide maps policies to
   roles.
 - **People and workloads:** human roles also need multi-factor authentication where noted. The token's `amr` claim
-  must show it (controls SP-07 and RG-S05).
+  must show it (controls admin-mfa).
 - **Two tokens on agent traffic:** an agent calls the gateways with its own workload token in `Authorization`. It
   also passes the signed-in person's token in `X-Subject-Token`. Both are validated, and both identities are audited
   ([ADR-0002](../adr/0002-token-forwarding-and-mtls.md)).

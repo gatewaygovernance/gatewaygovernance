@@ -3,7 +3,7 @@ using Registry.Domain.Common;
 namespace Registry.Domain.Agents;
 
 /// <summary>
-/// One evaluation result for an agent (EV-I04, EV-O01, ADR-0016 decision 2): which suite ran, the score, and the
+/// One evaluation result for an agent (ADR-0016 decision 2): which suite ran, the score, and the
 /// dataset and its owner. Results are append-only; the latest is shown on the agent and at recertification.
 /// </summary>
 public sealed class AgentEvaluation : IAuditable
@@ -80,7 +80,7 @@ public sealed class AgentEvaluation : IAuditable
 }
 
 /// <summary>
-/// Where an alert of one severity goes for an agent (CP-O04, ADR-0016 decision 3). The sponsor is the fallback.
+/// Where an alert of one severity goes for an agent (ADR-0016 decision 3). The sponsor is the fallback.
 /// </summary>
 /// <param name="Severity"><c>info</c>, <c>warn</c> or <c>critical</c>.</param>
 /// <param name="Role">Receiving role or team.</param>

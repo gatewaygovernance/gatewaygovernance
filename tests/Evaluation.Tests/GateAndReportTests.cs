@@ -11,7 +11,7 @@ using Evaluation.Harness.Scoring;
 namespace Evaluation.Tests;
 
 /// <summary>
-/// EV-F09, EV-F12, EV-F14, EV-S02, EV-F02, EV-F11, EV-F15, EV-I04: gates per tier, cohort fairness, sealed artifacts,
+/// Gates per tier, cohort fairness, sealed artifacts,
 /// comparison, the review queue, candidate promotion and registry publishing.
 /// </summary>
 public sealed class GateAndReportTests : IDisposable
@@ -71,7 +71,7 @@ public sealed class GateAndReportTests : IDisposable
         Assert.True(externalAgent.Blocks);
     }
 
-    /// <summary>A sealed artifact detects any later change (EV-S02).</summary>
+    /// <summary>A sealed artifact detects any later change.</summary>
     [Fact]
     public void Artifacts_DetectTampering()
     {
@@ -109,7 +109,7 @@ public sealed class GateAndReportTests : IDisposable
         Assert.Throws<InvalidOperationException>(() => Comparison.Render([("a", a), ("b", Fixtures.Result([], datasetSha: "OTHER"))]));
     }
 
-    /// <summary>Failed high-risk items always go to human review; decisions record the reviewer and cannot be overwritten (EV-F11).</summary>
+    /// <summary>Failed high-risk items always go to human review; decisions record the reviewer and cannot be overwritten.</summary>
     [Fact]
     public void ReviewQueue_RecordsReviewers()
     {
@@ -124,7 +124,7 @@ public sealed class GateAndReportTests : IDisposable
         Assert.Throws<InvalidOperationException>(() => HumanReview.Record(queue, "risky-fail", "Someone Else", "pass", null, DateTimeOffset.UtcNow));
     }
 
-    /// <summary>A promoted production exchange is redacted and waits for review before it can run (EV-F15).</summary>
+    /// <summary>A promoted production exchange is redacted and waits for review before it can run.</summary>
     [Fact]
     public void PromotedItems_AreRedactedAndPending()
     {
@@ -135,7 +135,7 @@ public sealed class GateAndReportTests : IDisposable
         Assert.False(DatasetValidator.Validate(Fixtures.Dataset(item)).Usable);
     }
 
-    /// <summary>The registry entry carries the dataset version, owner, score and the artifact's hash (EV-I04, EV-F14).</summary>
+    /// <summary>The registry entry carries the dataset version, owner, score and the artifact's hash.</summary>
     [Fact]
     public async Task Publishing_RecordsTheArtifactHash()
     {

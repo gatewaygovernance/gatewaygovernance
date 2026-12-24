@@ -42,7 +42,7 @@ public sealed class ShadowModeTests : GatewayTestBase
     }
 
     /// <summary>
-    /// A persona the policy does not list (so AS-01 has nothing to check) gets no shadow tools, and a shadow call is
+    /// A persona the policy does not list (so persona-assurance has nothing to check) gets no shadow tools, and a shadow call is
     /// inspected against the persona's contract-granted data classes.
     /// </summary>
     [Fact]
@@ -86,7 +86,7 @@ public sealed class ShadowModeTests : GatewayTestBase
         Assert.Equal(AuditDecisions.Allow, auditEvent.Decision);
     }
 
-    /// <summary>EP-01 enforcement is never shadowed: a throttled agent hits its reduced ceiling and a denied agent is refused.</summary>
+    /// <summary>Operator enforcement is never shadowed: a throttled agent hits its reduced ceiling and a denied agent is refused.</summary>
     [Fact]
     public async Task OperatorEnforcement_IsNeverShadowed()
     {

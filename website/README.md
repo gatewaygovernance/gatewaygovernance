@@ -8,5 +8,5 @@ npx wrangler dev       # preview at http://localhost:8787
 npx wrangler deploy    # publish to gatewaygovernance.ai (needs `npx wrangler login`)
 ```
 
-Control names, IDs and refusal reasons on the page come from the code (`GatewayControls`, `LlmControls`,
-`RegistryControls`, `GatewayReasons`). Update the page when they change.
+Control labels are the primary NIST references in `ControlCatalog`, and refusal reasons come from `GatewayReasons`.
+Update the page when they change.

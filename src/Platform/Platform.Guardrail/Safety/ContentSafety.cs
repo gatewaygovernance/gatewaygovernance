@@ -1,7 +1,7 @@
 namespace Platform.Guardrail.Safety;
 
 /// <summary>
-/// Content-safety categories (GR-03, GR-F03). Content safety scores whether an answer is fit to send, which is a
+/// Content-safety categories. Content safety scores whether an answer is fit to send, which is a
 /// different question from whether it contains sensitive data: findings carry a category score, and the caller compares
 /// it with its threshold for the agent's tier and the caller's persona.
 /// </summary>

@@ -8,7 +8,7 @@ using Platform.Audit;
 namespace Observability.Tests;
 
 /// <summary>
-/// Role-based, sponsor-scoped and audited access (OB-O03, OB-S02, CP-05).
+/// Role-based, sponsor-scoped and audited access.
 /// </summary>
 public sealed class AccessTests(ObservabilityHost host) : IClassFixture<ObservabilityHost>
 {
@@ -58,7 +58,7 @@ public sealed class AccessTests(ObservabilityHost host) : IClassFixture<Observab
         Assert.Equal(HttpStatusCode.NotFound, (await host.As("stranger", "Observability.Reader", "Observability.ContentReader").GetAsync($"/v1/traces/{trace}/content")).StatusCode);
     }
 
-    /// <summary>Trace reads are audited with the viewer (CP-05).</summary>
+    /// <summary>Trace reads are audited with the viewer.</summary>
     [Fact]
     public async Task TraceReads_AreAudited()
     {

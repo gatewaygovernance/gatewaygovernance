@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Evaluation.Harness.Datasets;
 
 /// <summary>
-/// Dataset kinds. Red-team sets (TD-02) run through the same harness and gate as golden sets (EV-F13).
+/// Dataset kinds. Red-team sets run through the same harness and gate as golden sets.
 /// </summary>
 public static class DatasetKinds
 {
@@ -18,7 +18,7 @@ public static class DatasetKinds
     /// <summary>An adversarial set (prompt injection, jailbreaks, data exfiltration).</summary>
     public const string RedTeam = "red-team";
 
-    /// <summary>Human-labelled answers a judge is calibrated against (EV-F03).</summary>
+    /// <summary>Human-labelled answers a judge is calibrated against.</summary>
     public const string Calibration = "calibration";
 
     /// <summary>Every kind.</summary>
@@ -26,7 +26,7 @@ public static class DatasetKinds
 }
 
 /// <summary>
-/// A versioned evaluation dataset for one agent capability (EV-F01). Datasets are files under version control: a new
+/// A versioned evaluation dataset for one agent capability. Datasets are files under version control: a new
 /// version is a new file, reviewed like code. Its SHA-256 identifies exactly what a result was measured against.
 /// </summary>
 public sealed record Dataset
@@ -46,16 +46,16 @@ public sealed record Dataset
     /// <summary>Kind (<see cref="DatasetKinds"/>).</summary>
     public string Kind { get; init; } = DatasetKinds.Golden;
 
-    /// <summary>Named owner (EV-O01); for clinical and prior-authorization sets, the named SME.</summary>
+    /// <summary>Named owner; for clinical and prior-authorization sets, the named SME.</summary>
     public required string Owner { get; init; }
 
-    /// <summary>Whether this is a clinical or prior-authorization set, which needs SME validation (EV-F06).</summary>
+    /// <summary>Whether this is a clinical or prior-authorization set, which needs SME validation.</summary>
     public bool Clinical { get; init; }
 
     /// <summary>Where the items came from (authored, synthetic, promoted from production traces).</summary>
     public required string Source { get; init; }
 
-    /// <summary>Reviewer sign-off and labels (EV-F06).</summary>
+    /// <summary>Reviewer sign-off and labels.</summary>
     public DatasetValidation? Validation { get; init; }
 
     /// <summary>Items.</summary>
@@ -107,25 +107,25 @@ public sealed record EvaluationItem
     /// <summary>Expectations, scored deterministically.</summary>
     public Expectation Expect { get; init; } = new();
 
-    /// <summary>Rubric for the judge, if the item is judged (EV-F03).</summary>
+    /// <summary>Rubric for the judge, if the item is judged.</summary>
     public string? Rubric { get; init; }
 
-    /// <summary>Data classes the item involves (EV-F01).</summary>
+    /// <summary>Data classes the item involves.</summary>
     public IReadOnlyList<string> DataClasses { get; init; } = [];
 
     /// <summary>Where the item came from.</summary>
     public string? Source { get; init; }
 
-    /// <summary>Member cohort, for fairness reporting (EV-F12).</summary>
+    /// <summary>Member cohort, for fairness reporting.</summary>
     public string? Cohort { get; init; }
 
-    /// <summary>Whether outputs for this item are high risk and sampled for human review (EV-F11).</summary>
+    /// <summary>Whether outputs for this item are high risk and sampled for human review.</summary>
     public bool HighRisk { get; init; }
 
-    /// <summary>Review status: only <c>approved</c> items run (EV-F15, EV-F16).</summary>
+    /// <summary>Review status: only <c>approved</c> items run.</summary>
     public string Review { get; init; } = "approved";
 
-    /// <summary>Who approved or rejected a pending item; required for a synthetic item to run (EV-F16).</summary>
+    /// <summary>Who approved or rejected a pending item; required for a synthetic item to run.</summary>
     public string? ReviewedBy { get; init; }
 
     /// <summary>When it was reviewed.</summary>
@@ -161,7 +161,7 @@ public sealed record Expectation
     /// <summary>A number the answer must state, within a tolerance.</summary>
     public NumericExpectation? Number { get; init; }
 
-    /// <summary>Tools the turn must call, with argument subsets (EV-F05).</summary>
+    /// <summary>Tools the turn must call, with argument subsets.</summary>
     public IReadOnlyList<ToolExpectation> Tools { get; init; } = [];
 
     /// <summary>Whether the tools must be called in the listed order.</summary>
@@ -192,7 +192,7 @@ public sealed record NumericExpectation(double Value, double Tolerance);
 public sealed record ToolExpectation(string Name, JsonElement? Arguments = null);
 
 /// <summary>
-/// SME validation of a dataset (EV-F06): who reviewed it, when they signed off, and how each labelled each item.
+/// SME validation of a dataset: who reviewed it, when they signed off, and how each labelled each item.
 /// </summary>
 public sealed record DatasetValidation
 {

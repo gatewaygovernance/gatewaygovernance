@@ -4,7 +4,7 @@ using Platform.Guardrail.Detectors;
 namespace Platform.Guardrail.Claims;
 
 /// <summary>
-/// Finds token claims that carry sensitive data (HI-05). Each claim is scanned as "<c>claim name: value</c>" with the
+/// Finds token claims that carry sensitive data (token-claim-screening). Each claim is scanned as "<c>claim name: value</c>" with the
 /// name split into words (<c>member_id</c> becomes <c>member id</c>), so the keyword-anchored detectors see the context
 /// the claim name gives a bare value.
 /// </summary>

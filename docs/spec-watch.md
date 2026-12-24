@@ -1,6 +1,6 @@
-# MCP Specification Watch (MG-F03)
+# MCP Specification Watch
 
-MG-F03 requires the gateway to track MCP specification revisions within one release cycle. This log records each revision, its impact assessment, and its adoption status.
+The gateway tracks MCP specification revisions within one release cycle. This log records each revision, its impact assessment, and its adoption status.
 
 **Process:**
 1. The spec owner (gateway tech lead) checks for new revisions at every sprint start.
@@ -56,7 +56,7 @@ in [ADR-0009](adr/0009-mcp-2026-07-28.md). The published revision goes beyond th
 | Area | Impact | Plan |
 |---|---|---|
 | Transport | Accept requests without a session when `_meta` names a 2026-07-28+ version. Implement `server/discover`. Validate that `Mcp-Method`/`Mcp-Name` match the body. | New `DiscoverHandler`. `SessionStage` routes by protocol era. |
-| Session binding (MG-10) | Stateless requests have no session to bind. Every request is still fully authenticated (dual token), which is the stronger control. | No session for 2026-07-28 clients. The binding test applies only to session-based revisions. |
+| Session binding (session-binding) | Stateless requests have no session to bind. Every request is still fully authenticated (dual token), which is the stronger control. | No session for 2026-07-28 clients. The binding test applies only to session-based revisions. |
 | Backend client | Prefer `server/discover` with backends and fall back to `initialize`. | Mirror the SDK's probe-and-fallback behavior in `McpBackendClient`. |
 | Policy / audit | Unchanged: the policy unit is still the agent identity and the tool. | None |
 | Schema validation (Phase 5) | Must accept non-object output schemas. | The JSON Schema validator already handles any 2020-12 schema. |

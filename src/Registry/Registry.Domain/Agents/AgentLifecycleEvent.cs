@@ -3,7 +3,7 @@ using Registry.Domain.Common;
 namespace Registry.Domain.Agents;
 
 /// <summary>
-/// A lifecycle event for an agent (ID-I03, AU-01, ADR-0012 decision 10). Each one is recorded in the chained audit
+/// A lifecycle event for an agent (ADR-0012 decision 10). Each one is recorded in the chained audit
 /// trail under its <see cref="Kind"/>, which the audit export forwards to the SIEM, and published on
 /// <c>agent-lifecycle</c>.
 /// </summary>
@@ -51,9 +51,9 @@ public static class AgentLifecycleKinds
     /// <summary>A credential revocation waits for its owner's confirmation, or failed.</summary>
     public const string CredentialRevocationPending = "credential.revocation_pending";
 
-    /// <summary>A gateway credential could not be issued (AU-01: issuance failures are identity events too).</summary>
+    /// <summary>A gateway credential could not be issued (issuance failures are identity events too).</summary>
     public const string CredentialIssueFailed = "credential.issue_failed";
 
-    /// <summary>The agent was promoted across class (ID-06): recorded on the enterprise agent and its application successor.</summary>
+    /// <summary>The agent was promoted across class (class-limits): recorded on the enterprise agent and its application successor.</summary>
     public const string Promoted = "promoted";
 }

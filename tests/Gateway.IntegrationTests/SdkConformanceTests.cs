@@ -8,7 +8,7 @@ using ModelContextProtocol.Protocol;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// Interoperability with the official MCP C# SDK client (MG-F03, MG-A02): an unmodified SDK client, configured only
+/// Interoperability with the official MCP C# SDK client: an unmodified SDK client, configured only
 /// with the gateway URL and the two token headers, can discover and call tools in every supported protocol revision,
 /// stateless (2026-07-28, its default) or session-based.
 /// </summary>

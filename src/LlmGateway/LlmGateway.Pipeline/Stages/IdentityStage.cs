@@ -15,8 +15,8 @@ namespace LlmGateway.Pipeline.Stages;
 /// <summary>
 /// Authenticates the agent credential (ADR-0017 decision 4): a virtual key, checked by introspection, or a workload
 /// token from the agent's identity provider, validated by the shared providers (signature, issuer, audience, expiry,
-/// EB-02 scopes). An optional subject token names the person the agent acts for; without one the call runs as the
-/// <c>system</c> persona. Token claims are screened for sensitive data (HI-05), and replayable subject tokens are
+/// required scopes). An optional subject token names the person the agent acts for; without one the call runs as the
+/// <c>system</c> persona. Token claims are screened for sensitive data (token-claim-screening), and replayable subject tokens are
 /// checked fleet-wide.
 /// </summary>
 public sealed class IdentityStage : ILlmStage
@@ -38,9 +38,9 @@ public sealed class IdentityStage : ILlmStage
     /// <param name="providers">Identity providers.</param>
     /// <param name="replayGuard">Replay guard.</param>
     /// <param name="controls">The gateway's controls.</param>
-    /// <param name="catalog">Detector packs (HI-05).</param>
+    /// <param name="catalog">Detector packs (token-claim-screening).</param>
     /// <param name="options">Gateway options.</param>
-    /// <exception cref="InvalidOperationException">When HI-05 names an unknown pack.</exception>
+    /// <exception cref="InvalidOperationException">When token-claim-screening names an unknown pack.</exception>
     public IdentityStage(
         IVirtualKeyValidator keys,
         IdentityProviderRegistry providers,
@@ -56,7 +56,7 @@ public sealed class IdentityStage : ILlmStage
         _options = options.Value;
         var settings = controls.SettingsFor<TokenClaimSettings>(LlmControls.TokenClaimScreening) ?? new TokenClaimSettings();
         _claims = new TokenClaimScanner(
-            settings.EffectivePacks.Select(p => catalog.Find(p) ?? throw new InvalidOperationException($"HI-05 settings name unknown detector pack '{p}'.")).ToList(),
+            settings.EffectivePacks.Select(p => catalog.Find(p) ?? throw new InvalidOperationException($"token-claim-screening settings name unknown detector pack '{p}'.")).ToList(),
             settings.EffectiveIgnoredFindings);
     }
 
@@ -140,7 +140,7 @@ public sealed class IdentityStage : ILlmStage
     }
 
     /// <summary>
-    /// Records audit-mode findings from validation, and refuses a token whose claims carry sensitive data (HI-05),
+    /// Records audit-mode findings from validation, and refuses a token whose claims carry sensitive data (token-claim-screening),
     /// naming the claims but never their values.
     /// </summary>
     private void Screen(LlmContext context, ValidatedIdentity identity)

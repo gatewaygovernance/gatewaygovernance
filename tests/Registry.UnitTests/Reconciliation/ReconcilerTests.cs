@@ -4,7 +4,7 @@ using Registry.Infrastructure.Reconciliation;
 namespace Registry.UnitTests.Reconciliation;
 
 /// <summary>
-/// Reconciliation logic (plan item 6.10, RG-I03): each kind of seeded drift is detected, and a consistent estate
+/// Reconciliation logic (plan item 6.10): each kind of seeded drift is detected, and a consistent estate
 /// reports none.
 /// </summary>
 public sealed class ReconcilerTests
@@ -81,7 +81,7 @@ public sealed class ReconcilerTests
     }
 
     /// <summary>
-    /// HI-03: a tag that contradicts the registry is a boundary mismatch naming the identity; a missing one is reported
+    /// A tag that contradicts the registry is a boundary mismatch naming the identity; a missing one is reported
     /// as untagged; matching tags and retired agents report nothing.
     /// </summary>
     [Fact]

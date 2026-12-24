@@ -6,14 +6,14 @@ using Registry.Contracts.Catalog;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// ADR-0013 slice 1 through the API: MS-03 refuses tools without metadata, the catalog returns it to gateways, and a
+/// ADR-0013 slice 1 through the API: tool-metadata refuses tools without metadata, the catalog returns it to gateways, and a
 /// grant without a rate takes the tool's default.
 /// </summary>
 /// <param name="postgres">Database fixture.</param>
 [Collection(PostgresCollection.Name)]
 public sealed class ToolMetadataTests(PostgresFixture postgres) : RegistryTestBase(postgres)
 {
-    /// <summary>A tool without writes or scope is refused while MS-03 is enforced.</summary>
+    /// <summary>A tool without writes or scope is refused while tool-metadata is enforced.</summary>
     [Fact]
     public async Task UndeclaredTool_IsRefused()
     {

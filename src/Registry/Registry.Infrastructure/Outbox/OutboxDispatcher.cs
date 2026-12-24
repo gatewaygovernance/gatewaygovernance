@@ -11,7 +11,7 @@ namespace Registry.Infrastructure.Outbox;
 /// <summary>
 /// Publishes outbox messages in occurrence order. Rows are claimed with <c>FOR UPDATE SKIP LOCKED</c> so several
 /// registry replicas can dispatch concurrently without double-publishing; consumers still de-duplicate by message id.
-/// Target latency from commit to publish is well under the 60-second propagation budget (RG-N02).
+/// Target latency from commit to publish is well under the 60-second propagation budget.
 /// </summary>
 /// <param name="configuration">Configuration; <c>Registry:DispatchOutbox=false</c> disables dispatch on this instance.</param>
 /// <param name="scopes">Scope factory (one DbContext per batch).</param>

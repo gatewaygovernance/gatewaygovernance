@@ -1,5 +1,5 @@
 {
-  "displayName": "Agent identities exist only inside the designated boundary (ID-03, HI-03)",
+  "displayName": "Agent identities exist only inside the designated boundary",
   "description": "Denies a user-assigned managed identity that carries the agent registry tag, or the agent name prefix, in any resource group other than the designated agent identity resource groups.",
   "mode": "Indexed",
   "parameters": {

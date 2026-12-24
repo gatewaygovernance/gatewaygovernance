@@ -5,8 +5,8 @@ using Microsoft.Extensions.Options;
 namespace Agent.Sdk.Identity;
 
 /// <summary>
-/// Supplies the agent's own token for a gateway (AR-F04 token acquisition). The agent authenticates only with its
-/// platform identity (AR-01): there is no setting for a key, a client secret or a password.
+/// Supplies the agent's own token for a gateway (token acquisition). The agent authenticates only with its
+/// platform identity: there is no setting for a key, a client secret or a password.
 /// </summary>
 public interface IAgentCredential
 {

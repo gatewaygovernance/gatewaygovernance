@@ -1,6 +1,6 @@
 # Gateway Error Contract
 
-MS-F06, [ADR-0014](../adr/0014-gateway-telemetry.md) decision 4. When the gateway refuses or cannot complete a call,
+See [ADR-0014](../adr/0014-gateway-telemetry.md), decision 4. When the gateway refuses or cannot complete a call,
 the JSON-RPC error carries a stable machine-readable reason in `error.data.reason`. Every reason belongs to exactly one
 class, so a client can decide what to do from the class alone. The class is also the `mcp_gateway.outcome.class` span
 attribute and the `outcome` dimension of `mcp_gateway.tool.calls`. A reason not listed here is classed `internal`.
@@ -24,12 +24,12 @@ Keep this file in step with `GatewayReasonClasses.cs`. A unit test fails if any 
 | `issuer_not_trusted` | The token issuer is not trusted for the presented role. |
 | `token_replayed` | A token was replayed: a single-use assertion presented twice, or a token bound to a different agent. |
 | `persona_unknown` | The subject's persona claim is not a recognized persona. |
-| `scope_insufficient` | The token does not carry every scope its issuer is required to grant for the gateway (EB-02). |
-| `token_claims_sensitive` | A token claim carries sensitive data, which tokens must never convey (HI-05). |
-| `assurance_insufficient` | The subject authenticated below the AAL or IAL its persona requires (AS-01). |
-| `persona_provider_mismatch` | The subject token comes from an identity provider other than its persona's (AS-01). |
-| `session_limit_exceeded` | The MCP session, or the person's authentication, is older than the agent's tier allows (PL-10). Re-initialize or re-authenticate. |
-| `human_approval_required` | A call to a writing tool lacks a valid, unused approval token from the person (PL-09). `data.authorizationDetails` lists the RFC 9396 entry to obtain from the person's identity provider and send in `X-Approval-Token`. |
+| `scope_insufficient` | The token does not carry every scope its issuer is required to grant for the gateway (token-scopes). |
+| `token_claims_sensitive` | A token claim carries sensitive data, which tokens must never convey (token-claim-screening). |
+| `assurance_insufficient` | The subject authenticated below the AAL or IAL its persona requires (persona-assurance). |
+| `persona_provider_mismatch` | The subject token comes from an identity provider other than its persona's (persona-assurance). |
+| `session_limit_exceeded` | The MCP session, or the person's authentication, is older than the agent's tier allows (session-limit). Re-initialize or re-authenticate. |
+| `human_approval_required` | A call to a writing tool lacks a valid, unused approval token from the person (write-approval). `data.authorizationDetails` lists the RFC 9396 entry to obtain from the person's identity provider and send in `X-Approval-Token`. |
 | `session_unknown` | Session id unknown or expired. |
 | `session_mismatch` | Session presented with a different agent identity or environment. |
 | `session_required` | Request without a session id after initialization. |
@@ -40,7 +40,7 @@ Keep this file in step with `GatewayReasonClasses.cs`. A unit test fails if any 
 | `not_granted` | No enforceable grant covers the call. |
 | `resource_scope_violation` | A server returned resource contents outside the resource that was read. |
 | `policy_unavailable` | Policy could not be obtained and the cache has expired. |
-| `agent_denied` | The agent is denied by an enforcement action (EP-01). |
+| `agent_denied` | The agent is denied by an enforcement action. |
 | `deny_all` | All agents are denied (global kill switch). |
 | `agent_suspended` | The agent is suspended. |
 | `origin_not_allowed` |  |
@@ -70,9 +70,9 @@ Keep this file in step with `GatewayReasonClasses.cs`. A unit test fails if any 
 |---|---|
 | `issuer_metadata_unavailable` | The issuer's metadata or signing keys are unreachable or older than the allowed age (fail closed). |
 | `credential_exchange_failed` | Credential exchange for the backend failed. |
-| `credential_injection_failed` | The third-party credential the gateway injects for the backend is unavailable (ID-07, fail closed). |
+| `credential_injection_failed` | The third-party credential the gateway injects for the backend is unavailable (fail closed). |
 | `backend_unavailable` | The backend failed or timed out. |
-| `upstream_bound_exceeded` | The backend's reply exceeded a bound (size or item count, MS-F09); nothing partial is returned. |
+| `upstream_bound_exceeded` | The backend's reply exceeded a bound (size or item count); nothing partial is returned. |
 | `manifest_mismatch` | The backend advertised a tool definition that differs from the pinned manifest. |
 | `audit_unavailable` | Audit could not be recorded, so the call is refused. |
 | `backend_error` | The backend returned a JSON-RPC error without a gateway reason. |

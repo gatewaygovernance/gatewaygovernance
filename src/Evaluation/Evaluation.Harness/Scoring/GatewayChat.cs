@@ -6,7 +6,7 @@ namespace Evaluation.Harness.Scoring;
 
 /// <summary>
 /// The harness's one way to a model: a chat completion through the LLM gateway on the harness's own virtual key, never
-/// a provider directly (EV-I03). The judge and the synthetic item generator both use it, so both are metered and
+/// a provider directly. The judge and the synthetic item generator both use it, so both are metered and
 /// inspected by the gateway.
 /// </summary>
 internal static class GatewayChat

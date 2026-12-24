@@ -54,7 +54,7 @@ public sealed class GatewayOptions
     /// Platform switch for migration shadow mode (plan item 7.2). Off by default: shadow periods in contracts take effect
     /// only where the platform explicitly allows them (pilot environments during migration waves).
     /// </summary>
-    [Obsolete("ADR-0011: set allowPolicyOverrides on MG-02 and MG-05 in the controls file.")]
+    [Obsolete("ADR-0011: set allowPolicyOverrides on contract-authorization and rate-limits in the controls file.")]
     public bool AllowShadowMode { get; set; }
 
     /// <summary>Gateway name reported in <c>initialize</c>, <c>server/discover</c> and result <c>_meta</c>.</summary>

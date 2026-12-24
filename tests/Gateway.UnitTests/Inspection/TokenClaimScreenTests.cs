@@ -7,7 +7,7 @@ using Platform.Identity;
 namespace Gateway.UnitTests.Inspection;
 
 /// <summary>
-/// Token claim screening (HI-05): sensitive identifiers from any industry (payment, banking, health, national ID) are
+/// Token claim screening (token-claim-screening): sensitive identifiers from any industry (payment, banking, health, national ID) are
 /// found through the claim name's context, while the claims an ordinary workforce or workload token carries pass.
 /// </summary>
 public sealed class TokenClaimScreenTests

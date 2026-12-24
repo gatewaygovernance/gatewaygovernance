@@ -7,7 +7,7 @@ using Platform.State.Enforcement;
 namespace Gateway.Policy.Enforcement;
 
 /// <summary>
-/// Graduated enforcement (MG-04, EP-01), applied after the agent is identified and before any contract evaluation:
+/// Graduated enforcement (agent-enforcement-levels), applied after the agent is identified and before any contract evaluation:
 /// a denied or suspended agent (or a global deny-all) is refused regardless of valid tokens or contracts; a throttled
 /// agent proceeds with reduced rate ceilings. A refusal also evicts credentials cached for the agent on this replica.
 /// </summary>

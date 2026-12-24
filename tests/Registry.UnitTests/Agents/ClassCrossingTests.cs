@@ -6,7 +6,7 @@ using Registry.UnitTests.TestSupport;
 namespace Registry.UnitTests.Agents;
 
 /// <summary>
-/// ID-06: enterprise agents may not exceed tier 2, handle regulated data, use non-catalog connectors, serve external
+/// class-limits: enterprise agents may not exceed tier 2, handle regulated data, use non-catalog connectors, serve external
 /// personas or call writing tools; application agents are unaffected.
 /// </summary>
 public sealed class ClassCrossingTests

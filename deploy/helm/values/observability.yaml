@@ -10,7 +10,7 @@ resources:
   limits: { memory: 1536Mi }
 
 autoscaling:
-  minReplicas: 3          # CP-N02: 99.5% with a zone outage; the collector queue covers a full outage
+  minReplicas: 3          # 99.5% with a zone outage; the collector queue covers a full outage
   maxReplicas: 10
 
 ports:
@@ -20,28 +20,28 @@ services:
   - { suffix: "", port: 8080, targetPort: http }
 
 env:
-  Authentication__Authority: https://login.example/tenant/v2.0   # workforce SSO and workload identity (CP-I05)
+  Authentication__Authority: https://login.example/tenant/v2.0   # workforce SSO and workload identity
   Authentication__Audience: api://mcp-observability
   Registry__BaseUrl: https://registry.mcp-registry.svc.cluster.local:8080
   Registry__AuthMode: ManagedIdentity
   Registry__Scope: api://mcp-registry/.default                   # the service's identity holds Registry.Reader
   Messaging__Provider: ServiceBus
   State__Store: Redis                                           # alert de-duplication across replicas
-  Audit__Transport: EventHubs                                   # observability.access events to the SIEM (OB-S02)
+  Audit__Transport: EventHubs                                   # observability.access events to the SIEM
   Observability__Schema: observability
-  Observability__AuditRetentionDays: "2192"                     # six years (CP-O02); lower is refused at startup
+  Observability__AuditRetentionDays: "2192"                     # six years; lower is refused at startup
   Observability__DebugRetentionDays: "30"
   Observability__ContentRetentionDays: "7"
-  Observability__MaxConcurrentWrites: "16"                      # beyond this, 503 + Retry-After (OB-N02)
+  Observability__MaxConcurrentWrites: "16"                      # beyond this, 503 + Retry-After
   Observability__StoragePricePerGbMonth: "0.12"
   Observability__RunbookUrl: https://git.example.com/platform/mcp-gateway/-/blob/main/docs/runbooks/observability.md
   Observability__OnlineEvaluation__SampleRatio: "0.1"
-  # Observability__Judge__Gateway: https://llm-gateway.llm-gateway.svc.cluster.local:8080   # pinned judge on its own key (EV-I03)
+  # Observability__Judge__Gateway: https://llm-gateway.llm-gateway.svc.cluster.local:8080   # pinned judge on its own key
   # Observability__Judge__KeyFile: /mnt/secrets/judge-key
   # Observability__Judge__Model: judge-model
   # Observability__Judge__ModelVersion: 2026-06-01
   # Observability__Judge__Rubrics: /config/rubrics
-  Observability__Replay__MaxPerHour: "20"                       # per caller; each replay spends model tokens (OB-F15)
+  Observability__Replay__MaxPerHour: "20"                       # per caller; each replay spends model tokens
   # A replay target per candidate deployment in the evaluation environment, reached as the harness identity:
   # Observability__Replay__Targets__claims-prompt-v4__AgentId: 00000000-0000-0000-0000-000000000000
   # Observability__Replay__Targets__claims-prompt-v4__BaseUrl: https://claims-assistant-candidate.agents-eval.svc.cluster.local:8080
@@ -69,7 +69,7 @@ networkPolicy:
         - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: otel-collector } }
           podSelector: { matchLabels: { app.kubernetes.io/name: otel-collector } }
       ports: [4318]
-    # PostgreSQL, Redis, Service Bus, Event Hubs, Key Vault private endpoints (approved US regions, CP-N03).
+    # PostgreSQL, Redis, Service Bus, Event Hubs, Key Vault private endpoints (approved US regions).
     - to:
         - ipBlock: { cidr: 10.20.8.0/24 }
       ports: [443, 5432, 10000, 5671]
@@ -81,7 +81,7 @@ networkPolicy:
     - to:
         - ipBlock: { cidr: 10.20.9.4/32 }
       ports: [3128]
-    # Replay targets in the evaluation environment (OB-F15); add when targets are configured.
+    # Replay targets in the evaluation environment; add when targets are configured.
     # - to:
     #     - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: agents-eval } }
     #   ports: [8080, 443]

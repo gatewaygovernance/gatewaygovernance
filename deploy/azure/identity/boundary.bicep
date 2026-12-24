@@ -1,4 +1,4 @@
-// The agent identity boundary (ADR-0024, ID-03, HI-03): one resource group per environment that alone may hold agent
+// The agent identity boundary (ADR-0024): one resource group per environment that alone may hold agent
 // identities, the policies that refuse an agent identity anywhere else or not from an approved template, and the one
 // principal per environment (that environment's provisioning service connection) allowed to write there. Deploy it as a deployment stack with deny
 // settings (deploy-boundary.sh), so even a subscription owner cannot hand-craft an identity in the boundary.
@@ -85,5 +85,5 @@ module perEnvironment 'modules/boundary-group.bicep' = [for (e, i) in environmen
   }
 }]
 
-@description('The agent identity resource groups, for the LC-04 reconciliation to enumerate.')
+@description('The agent identity resource groups, for the directory reconciliation to enumerate.')
 output resourceGroups array = boundaryGroups

@@ -109,7 +109,7 @@ providers with `extraAllowedFqdns`.
 | Parameter | Default | Change it when |
 |---|---|---|
 | `privateCluster` | `true` | You install from outside the VNet; a public API server is limited to `operatorIpRanges` |
-| `aksMinNodes` / `aksMaxNodes` | 3 / 9 | Load testing (MG-N03 scales each gateway to 9 replicas) |
+| `aksMinNodes` / `aksMaxNodes` | 3 / 9 | Load testing scales each gateway to 9 replicas |
 | `postgresZoneRedundant`, `postgresGeoBackup` | `true` | Test environments |
 | `openAiDeployments` | `chat`: `gpt-4.1-mini` | A different model or capacity; `sku: Standard` keeps processing in-region |
 | `firewallSku` | `Standard` | `Premium` for TLS inspection and IDPS |

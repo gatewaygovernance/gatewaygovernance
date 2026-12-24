@@ -9,7 +9,7 @@ using Observability.Core.Storage;
 namespace Observability.Api.Endpoints;
 
 /// <summary>
-/// One roll-up group (OB-F09, OB-I05).
+/// One roll-up group.
 /// </summary>
 /// <param name="Key">Group key (sponsor id, theme, tier or regulated flag).</param>
 /// <param name="Agents">Agents in the group with traffic.</param>
@@ -21,7 +21,7 @@ namespace Observability.Api.Endpoints;
 public sealed record RollupGroup(string Key, int Agents, long Traces, double ErrorRate, long GuardrailBlocks, double HandoffRate, decimal Cost);
 
 /// <summary>
-/// Storage per agent with its estimated monthly cost (OB-O04, CP-O02).
+/// Storage per agent with its estimated monthly cost.
 /// </summary>
 /// <param name="AgentId">Agent, or <c>null</c> for unattributed traces.</param>
 /// <param name="Spans">Spans.</param>

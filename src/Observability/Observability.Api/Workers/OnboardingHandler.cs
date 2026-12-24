@@ -6,7 +6,7 @@ using Platform.Messaging;
 namespace Observability.Api.Workers;
 
 /// <summary>
-/// Provisions the standard pack when the registry creates an agent's identity (OB-O01). An identity exists before an
+/// Provisions the standard pack when the registry creates an agent's identity. An identity exists before an
 /// agent can carry traffic, so the pack is there before the first span. Idempotent: an existing pack is kept.
 /// </summary>
 /// <param name="store">Store.</param>

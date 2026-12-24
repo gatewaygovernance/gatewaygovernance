@@ -2,7 +2,7 @@ namespace Registry.Api.Security;
 
 /// <summary>
 /// Authorization policy names applied to endpoint groups. Every policy except <see cref="Read"/> and
-/// <see cref="Gateway"/> also requires people to have authenticated with MFA (SP-07).
+/// <see cref="Gateway"/> also requires people to have authenticated with MFA (admin-mfa).
 /// </summary>
 public static class RegistryPolicies
 {

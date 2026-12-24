@@ -9,7 +9,7 @@ using Platform.Policy;
 namespace McpServer.Sdk.Tests;
 
 /// <summary>
-/// MS-F05 and GR-07 through the reference connector: governed prompts and resources are listed, served, refused and
+/// Through the reference connector, governed prompts and resources are listed, served, refused and
 /// audited like tools, and identifiers leave only for a caller holding the re-identification scope.
 /// </summary>
 public sealed class ContextTests : IDisposable
@@ -77,7 +77,7 @@ public sealed class ContextTests : IDisposable
         Assert.Equal("scope_insufficient", body!["error"]!["data"]!["reason"]!.GetValue<string>());
     }
 
-    /// <summary>The member's name leaves only with the re-identification scope, and the audit says which data left (GR-07).</summary>
+    /// <summary>The member's name leaves only with the re-identification scope, and the audit says which data left.</summary>
     [Fact]
     public async Task Identifiers_LeaveOnlyWhenReidentified()
     {

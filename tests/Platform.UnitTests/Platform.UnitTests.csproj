@@ -21,6 +21,8 @@
   <ItemGroup>
     <None Include="..\..\docs\schemas\audit-event.v1.schema.json" Link="audit-event.v1.schema.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Audit\Ocsf\*.schema.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\docs\security\control-mapping.md" Link="control-mapping.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Controls\nist-800-53-ids.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

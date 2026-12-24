@@ -6,7 +6,7 @@ using Registry.Contracts.Agents;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// One-call onboarding (ID-F01) through the API: identity administrators register an agent and receive its key in one
+/// One-call onboarding through the API: identity administrators register an agent and receive its key in one
 /// call; repeats are idempotent, never leave two live keys, and refuse a different sponsor.
 /// </summary>
 /// <param name="postgres">Database fixture.</param>

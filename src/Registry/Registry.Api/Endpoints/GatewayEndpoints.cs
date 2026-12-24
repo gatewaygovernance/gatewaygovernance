@@ -13,7 +13,7 @@ using Registry.Infrastructure.Serialization;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// Read API for enforcement points (<c>/v1/gateway</c>, MG-I01, RG-I02): effective policy by identity principal and the
+/// Read API for enforcement points (<c>/v1/gateway</c>): effective policy by identity principal and the
 /// routable catalog. Responses carry an ETag so gateways can revalidate cheaply (<c>If-None-Match</c> returns 304).
 /// Only gateway service principals may call these endpoints.
 /// </summary>

@@ -9,8 +9,8 @@ using Registry.Api.Hosting;
 namespace Registry.Api.Security;
 
 /// <summary>
-/// Requirement on every registry change, approval and administrative read (SP-07, RG-04): a person must have
-/// authenticated with MFA. Separation of duties (SP-06) is only as strong as the authentication of the people who hold
+/// Requirement on every registry change, approval and administrative read (admin-mfa, registry-audit-retention): a person must have
+/// authenticated with MFA. Separation of duties is only as strong as the authentication of the people who hold
 /// the separated roles.
 /// </summary>
 public sealed class MfaRequirement : IAuthorizationRequirement;
@@ -18,7 +18,7 @@ public sealed class MfaRequirement : IAuthorizationRequirement;
 /// <summary>
 /// Evaluates <see cref="MfaRequirement"/>: succeeds for a person whose token proves MFA, and for service principals
 /// (the GitOps pipeline and gateways), which hold only service roles and authenticate with workload identity. The check
-/// follows the SP-07 mode: <c>audit</c> lets a person without MFA through with a warning, <c>off</c> skips it.
+/// follows the admin-mfa mode: <c>audit</c> lets a person without MFA through with a warning, <c>off</c> skips it.
 /// </summary>
 /// <param name="options">Registry options (accepted MFA methods).</param>
 /// <param name="controls">The registry's controls.</param>
@@ -37,7 +37,7 @@ public sealed class MfaRequirementHandler(IOptionsMonitor<RegistryOptions> optio
         }
         else if (mode == ControlMode.Audit)
         {
-            logger.LogWarning("Audit: {Actor} has no MFA authentication method (SP-07 in audit mode).", user.ActorId());
+            logger.LogWarning("Audit: {Actor} has no MFA authentication method (admin-mfa in audit mode).", user.ActorId());
             RegistryControlAudit.Record(context.Resource as HttpContext, RegistryControls.ChangeMfa, "mfa_required");
             context.Succeed(requirement);
         }

@@ -10,9 +10,9 @@ using DomainServerStatus = Registry.Domain.Catalog.ServerStatus;
 namespace Registry.Api.Application.Reports;
 
 /// <summary>
-/// The stack conformance report (MS-A03, ADR-0013): every server that is not retired, with its declared stack, its
+/// The stack conformance report (ADR-0013): every server that is not retired, with its declared stack, its
 /// result against the approved-stack policy, the reasons, its legacy sunset, its manifest signer, whether the
-/// effective policy routes it under the current controls, and the operations fields an active server lacks (MS-O02).
+/// effective policy routes it under the current controls, and the operations fields an active server lacks.
 /// </summary>
 /// <param name="db">Registry database context.</param>
 /// <param name="stack">Approved-stack and signing rules.</param>
@@ -39,7 +39,7 @@ public sealed class StackConformanceReport(RegistryDbContext db, StackConformanc
     }
 
     /// <summary>
-    /// Builds the agent runtime part (AR-A01): every agent that is not retired, with its runtime and result.
+    /// Builds the agent runtime part: every agent that is not retired, with its runtime and result.
     /// </summary>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>One row per agent, ordered by external key.</returns>

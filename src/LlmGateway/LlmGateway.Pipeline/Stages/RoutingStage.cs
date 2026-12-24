@@ -9,9 +9,9 @@ using Platform.Policy.Client;
 namespace LlmGateway.Pipeline.Stages;
 
 /// <summary>
-/// Routes the requested model through the agent's allowlist (LG-06, ADR-0017 decision 5), read for the principal of the
+/// Routes the requested model through the agent's allowlist (contract-authorization, ADR-0017 decision 5), read for the principal of the
 /// policy the caller was bound to, never for an unbound credential and checks the request
-/// against what the model accepts: provider-hosted features (PL-08), content the guardrail cannot inspect (PL-06),
+/// against what the model accepts: provider-hosted features (provider-hosted-features), content the guardrail cannot inspect (uninspectable-content),
 /// and the binding's token limits. An unresolved output limit becomes the binding's default.
 /// </summary>
 /// <param name="allowlists">Cached allowlists.</param>
@@ -70,7 +70,7 @@ public sealed class RoutingStage(CachedModelAllowlist allowlists, ModelRouter ro
     }
 
     /// <summary>
-    /// PL-08: refuses the features the validation stage collected, unless PL-08 is off for the model.
+    /// provider-hosted-features: refuses the features the validation stage collected, unless provider-hosted-features is off for the model.
     /// </summary>
     private void RefuseProviderHostedFeatures(LlmContext context, ModelRoute route)
     {
@@ -80,7 +80,7 @@ public sealed class RoutingStage(CachedModelAllowlist allowlists, ModelRouter ro
     }
 
     /// <summary>
-    /// PL-06: content the guardrail cannot read is refused. A binding may accept a modality only where PL-06 is
+    /// uninspectable-content: content the guardrail cannot read is refused. A binding may accept a modality only where uninspectable-content is
     /// lowered for the model (with an exception) or the modality is allowed component-wide.
     /// </summary>
     private void RefuseUninspectableContent(LlmContext context, ChatRequest chat, ModelRoute route)

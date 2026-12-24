@@ -5,8 +5,7 @@ using Evaluation.Harness.Scoring;
 namespace Evaluation.Harness.Reporting;
 
 /// <summary>
-/// How well the judge agrees with human labels (EV-F03), and how stable it is when it scores the same item twice
-/// (EV-N02).
+/// How well the judge agrees with human labels, and how stable it is when it scores the same item twice.
 /// </summary>
 /// <param name="Judge">Judge model and version.</param>
 /// <param name="Rubric">Rubric and version.</param>

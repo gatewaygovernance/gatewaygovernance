@@ -51,7 +51,7 @@ public static class GatewayInspectionServiceCollectionExtensions
     }
 
     /// <summary>
-    /// HI-05, overridable per issuing identity provider, with <see cref="TokenClaimOptions"/> as its settings. The
+    /// token-claim-screening, overridable per issuing identity provider, with <see cref="TokenClaimOptions"/> as its settings. The
     /// deprecated <c>Inspection:TokenClaims:Enabled: false</c> still turns it off, with a warning.
     /// </summary>
     public static ControlDefinition TokenClaimControl { get; } = new(
@@ -65,7 +65,7 @@ public static class GatewayInspectionServiceCollectionExtensions
     };
 
     /// <summary>
-    /// MG-06 result inspection, per server (and floored per agent by policy). Audit keeps every finding as a flag, so
+    /// result-inspection, per server (and floored per agent by policy). Audit keeps every finding as a flag, so
     /// nothing is blocked or redacted; off skips inspection. Detector modes stay settings of the profiles and catalog.
     /// </summary>
     public static ControlDefinition ResultInspectionControl { get; } = new(

@@ -1,4 +1,4 @@
-// DET-001 Scope-denial spike per agent (AU-03, TD-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
+// DET-001 Scope-denial spike per agent. Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
 // Authorization denials per agent in the last hour against the agent's previous 7 days.
 let window = 1h;
 let classes = dynamic(["scope_insufficient", "not_granted", "issuer_not_trusted", "token_invalid", "persona_unknown", "resource_scope_violation", "agent_denied"]);

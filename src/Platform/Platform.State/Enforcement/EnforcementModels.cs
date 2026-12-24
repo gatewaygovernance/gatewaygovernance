@@ -1,7 +1,7 @@
 namespace Platform.State.Enforcement;
 
 /// <summary>
-/// Graduated enforcement levels exercisable per agent (MG-04). Ordered by severity.
+/// Graduated enforcement levels exercisable per agent (agent-enforcement-levels). Ordered by severity.
 /// </summary>
 public enum EnforcementLevel
 {
@@ -14,7 +14,7 @@ public enum EnforcementLevel
     /// <summary>All calls refused until lifted or expired (temporary).</summary>
     Suspended = 2,
 
-    /// <summary>All calls refused (EP-01 kill switch) until explicitly lifted.</summary>
+    /// <summary>All calls refused (kill switch) until explicitly lifted.</summary>
     Denied = 3,
 }
 
@@ -44,7 +44,7 @@ public sealed record EnforcementAction(
 }
 
 /// <summary>
-/// Shared store of enforcement actions. Reads must reflect a change on every replica within seconds (EP-01: deny on
+/// Shared store of enforcement actions. Reads must reflect a change on every replica within seconds (deny on
 /// the next call).
 /// </summary>
 public interface IEnforcementStore

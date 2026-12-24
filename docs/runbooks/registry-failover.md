@@ -29,7 +29,7 @@
 - **Registry pods unhealthy:** `kubectl -n mcp-registry rollout restart deploy/registry`.
 - **Database lost:** follow [disaster-recovery.md](../operations/disaster-recovery.md) (PITR).
 - **Service Bus outage:** events stay in the outbox (transactional) and dispatch when it recovers.
-  - For urgent suspensions in the meantime, use the gateway admin API directly ([ep01-deny.md](ep01-deny.md)). Gateway enforcement does not depend on the registry.
+  - For urgent suspensions in the meantime, use the gateway admin API directly ([deny-agent.md](deny-agent.md)). Gateway enforcement does not depend on the registry.
 
 ## Verify
 

@@ -1,6 +1,6 @@
 # ADR-0011: Control Configuration Model for a Modular Stack
 
-**Status:** Accepted for build.
+**Status:** Accepted for build. Amended by [ADR-0029](0029-control-keys.md): controls have descriptive keys, not requirement IDs.
 **Date:** 2026-11-05
 
 ## Context

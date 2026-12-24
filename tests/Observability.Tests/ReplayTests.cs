@@ -14,7 +14,7 @@ using Platform.Audit;
 namespace Observability.Tests;
 
 /// <summary>
-/// Replay of a trace against another prompt version through the harness, and the comparison view (OB-F15).
+/// Replay of a trace against another prompt version through the harness, and the comparison view.
 /// </summary>
 public sealed class ReplayTests(ReplayTests.Fixture fixture) : IClassFixture<ReplayTests.Fixture>
 {

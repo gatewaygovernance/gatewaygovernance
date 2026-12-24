@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Rate limiting layer: distributed per-agent and per-tool sliding-window ceilings with throttling, auto-suspend and sponsor alerts (MG-05). -->
+  <!-- Rate limiting layer: distributed per-agent and per-tool sliding-window ceilings with throttling, auto-suspend and sponsor alerts (rate-limits). -->
   <PropertyGroup>
     <RootNamespace>Gateway.RateLimiting</RootNamespace>
   </PropertyGroup>

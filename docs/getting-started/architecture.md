@@ -47,8 +47,10 @@ flowchart LR
 ## Where the controls come from
 
 The controls are designed from public guidance: the NIST AI Risk Management Framework, NIST SP 800-53 and SP 800-207
-(zero trust), and the OWASP Top 10 for LLM applications. The IDs in the code and documentation (`MG-02`, `PL-04`, `LG-06`
-and so on) are the project's own.
+(zero trust), and the OWASP Top 10 for LLM applications. Each switchable
+control has a readable key (`write-approval`) and references to the SP 800-53 controls it relates to. The
+[control mapping](../security/control-mapping.md) lists them all, with how close each match is and the OWASP and MITRE
+ATLAS threats it addresses.
 
 ## Security model in brief
 

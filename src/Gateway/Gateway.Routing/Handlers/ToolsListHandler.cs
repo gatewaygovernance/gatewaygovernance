@@ -14,13 +14,13 @@ using Platform.Policy;
 namespace Gateway.Routing.Handlers;
 
 /// <summary>
-/// <c>tools/list</c>: returns the agent's view of tools (MG-F02) from the registry's pinned catalog, not from live
-/// backends, so a connector restart cannot change what the agent sees (MG-F07) and descriptions are the screened ones.
+/// <c>tools/list</c>: returns the agent's view of tools from the registry's pinned catalog, not from live
+/// backends, so a connector restart cannot change what the agent sees and descriptions are the screened ones.
 /// Tools a server no longer advertises as pinned (rug-pull verdicts) are withheld.
 /// </summary>
 /// <param name="manifests">Manifest verifier.</param>
 /// <param name="options">Gateway options (list caching).</param>
-/// <param name="controls">The gateway's controls (MG-02 mode and shadow periods).</param>
+/// <param name="controls">The gateway's controls (contract-authorization mode and shadow periods).</param>
 /// <param name="clock">Time source.</param>
 public sealed class ToolsListHandler(ManifestVerifier manifests, IOptions<GatewayOptions> options, IControls controls, TimeProvider clock) : IMcpMethodHandler
 {

@@ -3,7 +3,7 @@ using Registry.Domain.Compliance;
 namespace Registry.Domain.Personas;
 
 /// <summary>
-/// What a persona requires of the subject token at the gateways (AS-01, ADR-0012 decision 1): the persona's own AAL,
+/// What a persona requires of the subject token at the gateways (persona-assurance, ADR-0012 decision 1): the persona's own AAL,
 /// raised to the requirement for each regulated category its grants reach. A category without a profile requirement
 /// needs AAL2, the NIST SP 800-63 level for access to personal data. An IAL is required only of external personas that
 /// reach regulated data, since the workforce is proofed by the organisation, not per token.

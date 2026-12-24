@@ -7,7 +7,7 @@ namespace Registry.Infrastructure.Persistence.Configurations;
 
 /// <summary>
 /// Maps <see cref="InvocationAuditRecord"/> to <c>invocation_audit</c> (append-only by trigger), indexed for the
-/// MG-07 query shapes.
+/// call-audit query shapes.
 /// </summary>
 internal sealed class InvocationAuditRecordConfiguration : IEntityTypeConfiguration<InvocationAuditRecord>
 {

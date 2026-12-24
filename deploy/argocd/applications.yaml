@@ -1,4 +1,4 @@
-# GitOps for every runtime setting (MG-F06, MG-N04, MG-08; plan item 6.4). ArgoCD syncs the platform-service chart
+# GitOps for every runtime setting (pipeline-only-config; plan item 6.4). ArgoCD syncs the platform-service chart
 # from this repository with environment values from the GitOps configuration repository. Self-heal reverts manual
 # changes made in the cluster; the drift trigger in notifications.yaml alerts on every out-of-sync detection, so a
 # manual change is both reverted and reported. Registry content (agents, contracts, servers) is applied by the GitOps

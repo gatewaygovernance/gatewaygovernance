@@ -4,7 +4,7 @@ namespace Platform.Identity;
 
 /// <summary>
 /// One trusted identity provider, bound from the <c>IdentityProviders</c> configuration list (version-controlled YAML
-/// or JSON, MG-F06). Adding an IdP is a configuration change, not a code change. Which settings apply depends on the
+/// or JSON). Adding an IdP is a configuration change, not a code change. Which settings apply depends on the
 /// provider type; type-specific defaults (issuer, metadata URL, principal claim) are resolved by the type.
 /// </summary>
 public sealed class IdentityProviderOptions
@@ -79,7 +79,7 @@ public sealed class IdentityProviderOptions
     public TimeSpan ClockSkew { get; set; } = TimeSpan.FromSeconds(60);
 
     /// <summary>
-    /// Longest lifetime a token from this provider may have (ID-05): one hour by default, as federated and interactive
+    /// Longest lifetime a token from this provider may have: one hour by default, as federated and interactive
     /// credentials must be. Raise it only for a mechanism that issues longer tokens (managed identity tokens), and record
     /// the residual window and its owner in docs/operations/credential-lifetimes.md. At most 24 hours.
     /// </summary>
@@ -98,8 +98,8 @@ public sealed class IdentityProviderOptions
     public ReplayProtection? ReplayProtection { get; set; }
 
     /// <summary>
-    /// Scopes every token from this provider must carry, checked on every call (EB-02). A token missing one is refused
-    /// with <c>scope_insufficient</c>. Required unless EB-02 is off for the provider in the controls file.
+    /// Scopes every token from this provider must carry, checked on every call (token-scopes). A token missing one is refused
+    /// with <c>scope_insufficient</c>. Required unless token-scopes is off for the provider in the controls file.
     /// </summary>
     public List<string> RequiredScopes { get; set; } = [];
 
@@ -110,12 +110,12 @@ public sealed class IdentityProviderOptions
     public List<string> ScopeClaims { get; set; } = [];
 
     /// <summary>
-    /// Deprecated (ADR-0011): accepts tokens without a scope check. Set EB-02 <c>off</c> for the provider in the
+    /// Deprecated (ADR-0011): accepts tokens without a scope check. Set token-scopes <c>off</c> for the provider in the
     /// controls file instead, with <c>notApplicable</c> for issuers that cannot express scopes.
     /// </summary>
     public bool AllowUnscopedTokens { get; set; }
 
-    /// <summary>How subject tokens prove assurance levels (AS-01); unmapped evidence counts as AAL1 and IAL1.</summary>
+    /// <summary>How subject tokens prove assurance levels (persona-assurance); unmapped evidence counts as AAL1 and IAL1.</summary>
     public AssuranceOptions Assurance { get; set; } = new();
 
     /// <summary>Scope claims read when <see cref="ScopeClaims"/> is empty.</summary>
@@ -152,7 +152,7 @@ public sealed class IdentityProviderOptions
 
         if (ClockSkew < TimeSpan.Zero || ClockSkew > TimeSpan.FromMinutes(5)) throw Invalid("clock skew must be between 0 and 5 minutes");
         if (MaxMetadataAge < MetadataRefreshInterval) throw Invalid("MaxMetadataAge must be at least MetadataRefreshInterval");
-        if (MaxTokenLifetime < TimeSpan.FromMinutes(5) || MaxTokenLifetime > TimeSpan.FromHours(24)) throw Invalid("MaxTokenLifetime must be between 5 minutes and 24 hours (ID-05)");
+        if (MaxTokenLifetime < TimeSpan.FromMinutes(5) || MaxTokenLifetime > TimeSpan.FromHours(24)) throw Invalid("MaxTokenLifetime must be between 5 minutes and 24 hours");
         Assurance.Validate(Id);
     }
 

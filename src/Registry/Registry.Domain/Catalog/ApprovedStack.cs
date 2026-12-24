@@ -3,7 +3,7 @@ using Registry.Domain.Common;
 namespace Registry.Domain.Catalog;
 
 /// <summary>
-/// What a server or agent is built on (MS-16, MS-F07, ADR-0013 decision 2; AR-F01, ADR-0016 decision 8), as declared
+/// What a server or agent is built on (approved-server-stack, ADR-0013 decision 2, ADR-0016 decision 8), as declared
 /// in its registration. For an agent, the scaffold is its agent framework version.
 /// </summary>
 /// <param name="SdkName">MCP SDK name, e.g. <c>modelcontextprotocol-csharp</c>.</param>
@@ -29,7 +29,7 @@ public sealed record ApprovedSdk(string Name, string MinVersion, DateOnly? Suppo
 /// <param name="Sdks">Approved SDKs.</param>
 /// <param name="ScaffoldMinVersion">Lowest approved scaffold version; <c>null</c> when scaffolds are not governed.</param>
 /// <param name="AgentSdks">SDKs approved for agent runtimes (ADR-0016 decision 8).</param>
-/// <param name="ScaffoldRequired">Whether servers must declare a scaffold version (MS-06, ADR-0020): built from the approved scaffold.</param>
+/// <param name="ScaffoldRequired">Whether servers must declare a scaffold version (ADR-0020): built from the approved scaffold.</param>
 public sealed record ApprovedStackPolicy(
     DateOnly EffectiveFrom, DateOnly? LegacySunset, IReadOnlyList<string> ProtocolVersions, IReadOnlyList<ApprovedSdk> Sdks, string? ScaffoldMinVersion,
     IReadOnlyList<ApprovedSdk>? AgentSdks = null, bool ScaffoldRequired = false)
@@ -94,7 +94,7 @@ public sealed record ApprovedStackPolicy(
     /// </summary>
     private static IEnumerable<string> Problems(ServerStack? stack, DateOnly today, IReadOnlyList<ApprovedSdk> sdks, string? scaffoldMin, bool scaffoldRequired)
     {
-        if (scaffoldRequired && stack?.ScaffoldVersion is null) yield return "No scaffold version is declared; servers are built from the approved scaffold (MS-06).";
+        if (scaffoldRequired && stack?.ScaffoldVersion is null) yield return "No scaffold version is declared; servers are built from the approved scaffold.";
         if (stack?.ProtocolVersion is null) yield return "No MCP protocol version is declared.";
         if (stack?.SdkName is not { } name || stack.SdkVersion is not { } version)
         {
@@ -136,7 +136,7 @@ public enum StackResult
     /// <summary>Registered before the policy took effect; admitted and flagged until the sunset.</summary>
     Legacy,
 
-    /// <summary>Does not meet the policy; refused while MS-16 is enforced.</summary>
+    /// <summary>Does not meet the policy; refused while approved-server-stack is enforced.</summary>
     NonConforming,
 
     /// <summary>Speaks a protocol the gateways cannot negotiate; always refused.</summary>
@@ -154,6 +154,6 @@ public sealed record StackConformance(StackResult Result, IReadOnlyList<string> 
     /// <summary>The result when no policy is configured.</summary>
     public static StackConformance Unevaluated { get; } = new(StackResult.Unevaluated, [], null);
 
-    /// <summary>Whether the server may be routed regardless of MS-16 (conforming, legacy or unevaluated).</summary>
+    /// <summary>Whether the server may be routed regardless of approved-server-stack (conforming, legacy or unevaluated).</summary>
     public bool Admitted => Result is StackResult.Conforming or StackResult.Legacy or StackResult.Unevaluated;
 }

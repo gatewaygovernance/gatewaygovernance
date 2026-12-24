@@ -15,11 +15,10 @@ namespace McpServer.Sdk.Pipeline;
 /// <summary>
 /// Runs in front of the MCP endpoint, before any connector code. It runs after routing and guards every endpoint that
 /// carries <see cref="GuardedMcpEndpoint"/>, so a case or trailing-slash variant of the path that routing still matches
-/// is guarded too. Every request is authenticated (MS-01, MS-02), and a
+/// is guarded too. Every request is authenticated, and a
 /// <c>tools/call</c>, <c>prompts/get</c> or <c>resources/read</c> is authorized against the access contract and attached
 /// as an <see cref="McpCall"/>. A refusal is
-/// a JSON-RPC error with the reason and class in <c>data</c> and the matching HTTP status, and it is audited (MS-F06,
-/// MS-F10 structured denial).
+/// a JSON-RPC error with the reason and class in <c>data</c> and the matching HTTP status, and it is audited (structured denial).
 /// </summary>
 /// <param name="next">Next middleware.</param>
 /// <param name="options">Connector options.</param>

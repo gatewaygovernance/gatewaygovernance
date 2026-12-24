@@ -5,7 +5,7 @@ using Observability.Core.Security;
 namespace Observability.Api.Security;
 
 /// <summary>
-/// What a caller may see (OB-O03): an operator sees every agent; a reader sees the agents they sponsor, matched on
+/// What a caller may see: an operator sees every agent; a reader sees the agents they sponsor, matched on
 /// their registry identity; nobody else sees any.
 /// </summary>
 /// <param name="directory">Registry agents and people.</param>

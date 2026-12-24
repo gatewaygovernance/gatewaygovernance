@@ -3,7 +3,7 @@ using Platform.Identity;
 namespace Gateway.Core.Errors;
 
 /// <summary>
-/// JSON-RPC error codes the gateway returns when it refuses or cannot complete a call (MG-02 structured rejection).
+/// JSON-RPC error codes the gateway returns when it refuses or cannot complete a call (contract-authorization structured rejection).
 /// The gateway's own codes are application-defined (-31xxx), outside the JSON-RPC reserved range: MCP 2026-07-28
 /// reserves -32020..-32099 for codes the specification defines and retires -32000..-32019 for new use. The
 /// machine-readable contract is <c>error.data.reason</c>; codes only group reasons.
@@ -67,22 +67,22 @@ public static class GatewayReasons
     /// <summary>The subject's persona claim is not a recognized persona.</summary>
     public const string PersonaUnknown = IdentityReasons.PersonaUnknown;
 
-    /// <summary>The token does not carry every scope its issuer is required to grant for the gateway (EB-02).</summary>
+    /// <summary>The token does not carry every scope its issuer is required to grant for the gateway (token-scopes).</summary>
     public const string ScopeInsufficient = IdentityReasons.ScopeInsufficient;
 
-    /// <summary>The subject authenticated below the assurance level its persona requires (AS-01).</summary>
+    /// <summary>The subject authenticated below the assurance level its persona requires (persona-assurance).</summary>
     public const string AssuranceInsufficient = IdentityReasons.AssuranceInsufficient;
 
-    /// <summary>The subject token comes from an identity provider other than its persona's (AS-01).</summary>
+    /// <summary>The subject token comes from an identity provider other than its persona's (persona-assurance).</summary>
     public const string PersonaProviderMismatch = IdentityReasons.PersonaProviderMismatch;
 
-    /// <summary>The MCP session, or the person's authentication, is older than the agent's tier allows (PL-10).</summary>
+    /// <summary>The MCP session, or the person's authentication, is older than the agent's tier allows (session-limit).</summary>
     public const string SessionLimitExceeded = IdentityReasons.SessionLimitExceeded;
 
-    /// <summary>A call to a writing tool lacks a valid approval token from the person (PL-09).</summary>
+    /// <summary>A call to a writing tool lacks a valid approval token from the person (write-approval).</summary>
     public const string HumanApprovalRequired = "human_approval_required";
 
-    /// <summary>A token claim carries sensitive data, which tokens must never convey (HI-05).</summary>
+    /// <summary>A token claim carries sensitive data, which tokens must never convey (token-claim-screening).</summary>
     public const string TokenClaimsSensitive = "token_claims_sensitive";
 
     /// <summary>Session id unknown or expired.</summary>
@@ -130,7 +130,7 @@ public static class GatewayReasons
     /// <summary>Policy could not be obtained and the cache has expired.</summary>
     public const string PolicyUnavailable = "policy_unavailable";
 
-    /// <summary>The agent is denied by an enforcement action (EP-01).</summary>
+    /// <summary>The agent is denied by an enforcement action.</summary>
     public const string AgentDenied = "agent_denied";
 
     /// <summary>All agents are denied (global kill switch).</summary>
@@ -145,13 +145,13 @@ public static class GatewayReasons
     /// <summary>Credential exchange for the backend failed.</summary>
     public const string CredentialExchangeFailed = "credential_exchange_failed";
 
-    /// <summary>The third-party credential the gateway injects for the backend is unavailable (ID-07, fail closed).</summary>
+    /// <summary>The third-party credential the gateway injects for the backend is unavailable (fail closed).</summary>
     public const string CredentialInjectionFailed = "credential_injection_failed";
 
     /// <summary>The backend failed or timed out.</summary>
     public const string BackendUnavailable = "backend_unavailable";
 
-    /// <summary>The backend's reply exceeded a bound (size or item count, MS-F09); nothing partial is returned.</summary>
+    /// <summary>The backend's reply exceeded a bound (size or item count); nothing partial is returned.</summary>
     public const string UpstreamBoundExceeded = "upstream_bound_exceeded";
 
     /// <summary>The agent closed the connection before the request completed (audit only).</summary>

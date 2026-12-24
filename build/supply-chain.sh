@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Supply-chain gate (plan item 6.13, MG-O04, PCI DSS 6.3.2): fails on any vulnerable NuGet package (direct or
+# Supply-chain gate (plan item 6.13, PCI DSS 6.3.2): fails on any vulnerable NuGet package (direct or
 # transitive), produces CycloneDX SBOMs for the shipped services, and fails on disallowed or unknown licenses.
 # Container image scanning and signing run in CI (.github/workflows/ci.yml).
 #

@@ -14,7 +14,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// Authoring and history of access contracts (<c>/v1/agents/{agentId}/contracts</c>, <c>/v1/contracts/{id}</c>; RG-F02, RG-02).
+/// Authoring and history of access contracts (<c>/v1/agents/{agentId}/contracts</c>, <c>/v1/contracts/{id}</c>).
 /// Workflow transitions live in <see cref="ContractWorkflowEndpoints"/>.
 /// </summary>
 public static class ContractEndpoints

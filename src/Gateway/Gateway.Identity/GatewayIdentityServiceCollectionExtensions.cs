@@ -15,7 +15,7 @@ namespace Gateway.Identity;
 /// <summary>
 /// Registers the identity layer: token validation from <c>Platform.Identity</c>, the dual-token stage with replay
 /// protection, and the credential forwarding strategies (token exchange, passthrough, and gateway-injected third-party
-/// credentials from the mounted secret store). Passthrough also reports, at startup, when MG-01 leaves it refused.
+/// credentials from the mounted secret store). Passthrough also reports, at startup, when backend-mtls leaves it refused.
 /// </summary>
 public static class GatewayIdentityServiceCollectionExtensions
 {

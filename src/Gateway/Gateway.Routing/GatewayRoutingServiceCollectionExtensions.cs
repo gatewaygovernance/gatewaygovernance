@@ -21,7 +21,7 @@ namespace Gateway.Routing;
 public static class GatewayRoutingServiceCollectionExtensions
 {
     /// <summary>
-    /// MG-01 backend mutual TLS, component-wide (one client certificate for every server). The deprecated
+    /// backend-mtls, component-wide (one client certificate for every server). The deprecated
     /// <c>Backend:RequireMutualTls: false</c> still turns it off, with a warning.
     /// </summary>
     public static ControlDefinition BackendMutualTlsControl { get; } = new(GatewayControls.BackendMutualTls, "The gateway authenticates to MCP servers with mTLS", SupportsAudit: false, [])
@@ -30,7 +30,7 @@ public static class GatewayRoutingServiceCollectionExtensions
     };
 
     /// <summary>
-    /// PL-01 manifest pinning, per server. Audit lets a changed definition through and records it; off skips the check.
+    /// manifest-pinning, per server. Audit lets a changed definition through and records it; off skips the check.
     /// The deprecated <c>Backend:VerifyManifests: false</c> still turns it off, with a warning.
     /// </summary>
     public static ControlDefinition ManifestPinningControl { get; } = new(GatewayControls.ManifestPinning, "Advertised definitions match the pinned manifest", SupportsAudit: true, [ControlTargetKinds.Servers])

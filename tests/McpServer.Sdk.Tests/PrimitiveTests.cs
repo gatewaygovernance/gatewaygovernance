@@ -25,7 +25,7 @@ public sealed class PrimitiveTests
     /// <summary>A connector without tools.</summary>
     private static readonly ToolCatalog NoTools = new([], []);
 
-    /// <summary>A tool without governance, an explicit name or structured output stops the connector (MS-03, MS-10).</summary>
+    /// <summary>A tool without governance, an explicit name or structured output stops the connector (tool-metadata).</summary>
     [Theory]
     [InlineData(nameof(UngovernedTools.NoGovernance), "[ToolGovernance] is required")]
     [InlineData(nameof(UngovernedTools.NoScope), "a required scope is mandatory")]
@@ -68,7 +68,7 @@ public sealed class PrimitiveTests
         Assert.Equal(0, removedForClinician);
     }
 
-    /// <summary>Identifiers leave only for a caller who may re-identify, at any depth, and stop being required (GR-07).</summary>
+    /// <summary>Identifiers leave only for a caller who may re-identify, at any depth, and stop being required.</summary>
     [Fact]
     public void Identifiers_AreRemovedUnlessReidentified()
     {
@@ -87,7 +87,7 @@ public sealed class PrimitiveTests
         Assert.Equal("""["plan"]""", schema!["required"]!.ToJsonString());
     }
 
-    /// <summary>An identifier's data class must be one the tool declares, so every grant acknowledges it (GR-07).</summary>
+    /// <summary>An identifier's data class must be one the tool declares, so every grant acknowledges it.</summary>
     [Fact]
     public void Identifiers_NeedTheirDataClassOnTheTool()
     {
@@ -98,7 +98,7 @@ public sealed class PrimitiveTests
         Assert.Contains("[Identifier(\"demographics\")]", error.Message, StringComparison.Ordinal);
     }
 
-    /// <summary>A prompt without governance or a description stops the connector (MS-F05).</summary>
+    /// <summary>A prompt without governance or a description stops the connector.</summary>
     [Theory]
     [InlineData(nameof(UngovernedContext.NoGovernance), "[ContextGovernance] is required")]
     [InlineData(nameof(UngovernedContext.NoDescription), "a description is required")]
@@ -138,7 +138,7 @@ public sealed class PrimitiveTests
         Assert.False(UriTemplateOverlap.Overlaps("claims://a/{x}", "claims://a/{x}/b"));
     }
 
-    /// <summary>A prompt or resource may not declare a data class the connector's tools mark as identifiers: it is never de-identified (GR-07).</summary>
+    /// <summary>A prompt or resource may not declare a data class the connector's tools mark as identifiers: it is never de-identified.</summary>
     [Fact]
     public void IdentifyingContext_StopsStartup()
     {
@@ -170,7 +170,7 @@ public sealed class PrimitiveTests
         Assert.Equal("""["city"]""", schema["properties"]!["contact"]!["required"]!.ToJsonString());
     }
 
-    /// <summary>The release-gate scan flags a connector that authorizes requests itself (MS-F10).</summary>
+    /// <summary>The release-gate scan flags a connector that authorizes requests itself.</summary>
     [Fact]
     public void ConformanceScan_FindsOwnAuthorization()
     {
@@ -178,7 +178,7 @@ public sealed class PrimitiveTests
 
         var violations = ConnectorConformance.Check(typeof(PrimitiveTests).Assembly, connector.Catalog);
 
-        Assert.Contains(violations, v => v.Contains(nameof(HomeGrownAuthorization), StringComparison.Ordinal) && v.StartsWith("MS-F10", StringComparison.Ordinal));
+        Assert.Contains(violations, v => v.Contains(nameof(HomeGrownAuthorization), StringComparison.Ordinal) && v.Contains("are SDK primitives", StringComparison.Ordinal));
         Assert.Empty(ConnectorConformance.Check(typeof(Program).Assembly, connector.Catalog));
     }
 
@@ -230,7 +230,7 @@ public sealed class PrimitiveTests
         Assert.Throws<InvalidOperationException>(() => new ConnectorOptions { Key = "k", Name = "n", Audience = "a", OwnerEmail = "o", Forwarding = "gateway-injected", Gateway = { AllowWithoutCertificate = true } }.Validate(true));
     }
 
-    /// <summary>Log redaction is not a connector's choice (MS-12).</summary>
+    /// <summary>Log redaction is not a connector's choice.</summary>
     [Fact]
     public void LogRedaction_CannotBeTurnedOff()
     {
@@ -255,7 +255,7 @@ public sealed class PrimitiveTests
         Assert.Equal("Pat Member", JsonSerializer.Deserialize<Sensitive<string>>("\"Pat Member\"").Value);
     }
 
-    /// <summary>Every refusal reason belongs to one of the four error-contract classes (MS-F06).</summary>
+    /// <summary>Every refusal reason belongs to one of the four error-contract classes.</summary>
     [Fact]
     public void EveryReason_HasAClass()
     {

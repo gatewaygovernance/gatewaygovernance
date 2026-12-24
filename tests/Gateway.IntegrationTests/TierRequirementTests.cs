@@ -8,8 +8,8 @@ using Platform.Policy;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// ADR-0012 decision 6: a tier can require the person's approval of every call to a writing tool (PL-09) and limit how
-/// long a session, or the person's authentication, lasts (PL-10).
+/// ADR-0012 decision 6: a tier can require the person's approval of every call to a writing tool (write-approval) and limit how
+/// long a session, or the person's authentication, lasts (session-limit).
 /// </summary>
 public sealed class TierRequirementTests : GatewayTestBase
 {

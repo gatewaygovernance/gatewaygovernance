@@ -14,7 +14,7 @@ public sealed class RegistryOptions
     /// <summary>Apply EF migrations at startup (development/test only; production uses a migration job).</summary>
     public bool ApplyMigrationsOnStartup { get; set; }
 
-    /// <summary>Deprecated (ADR-0011): <c>false</c> turns MG-08 off. Set MG-08 in the registry's controls file instead.</summary>
+    /// <summary>Deprecated (ADR-0011): <c>false</c> turns pipeline-only-config off. Set pipeline-only-config in the registry's controls file instead.</summary>
     public bool RequirePipelineForConfig { get; set; } = true;
 
     /// <summary>Allow <c>http://</c> MCP server endpoints (local development only). Default off.</summary>
@@ -24,7 +24,7 @@ public sealed class RegistryOptions
     public int MaxForwardingExceptionDays { get; set; } = 90;
 
     /// <summary>
-    /// Deprecated (ADR-0011): <c>false</c> turns SP-07 off. Set SP-07 in the registry's controls file instead.
+    /// Deprecated (ADR-0011): <c>false</c> turns admin-mfa off. Set admin-mfa in the registry's controls file instead.
     /// </summary>
     public bool RequireMfa { get; set; } = true;
 

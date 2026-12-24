@@ -49,7 +49,7 @@ public sealed record ContractTermsRequest(
     IReadOnlyList<ContractBudgetDto>? Budgets = null,
     IReadOnlyList<ContractHandoffRouteDto>? Handoff = null);
 
-/// <summary>A handoff route for one persona (ADR-0021, AR-F11, AR-F12).</summary>
+/// <summary>A handoff route for one persona (ADR-0021).</summary>
 /// <param name="Persona">Persona.</param>
 /// <param name="Role">Receiving role.</param>
 /// <param name="Channel">Channel name (resolved by the agent's deployment).</param>

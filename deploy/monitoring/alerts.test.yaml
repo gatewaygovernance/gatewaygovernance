@@ -16,7 +16,7 @@ tests:
       - eval_time: 20m
         alertname: GatewayLatencyP99High
         exp_alerts:
-          - exp_labels: { severity: page, requirement: MG-N01 }
+          - exp_labels: { severity: page }
             exp_annotations: { summary: "Gateway p99 latency is 99.44 ms (budget 50 ms).", runbook: docs/runbooks/latency.md }
       - eval_time: 20m
         alertname: GatewayErrorRateHigh
@@ -26,7 +26,7 @@ tests:
       - eval_time: 10m
         alertname: GatewayReplicasBelowMinimum
         exp_alerts:
-          - exp_labels: { severity: page, requirement: MG-O01, deployment: mcp-gateway }
+          - exp_labels: { severity: page, deployment: mcp-gateway }
             exp_annotations: { summary: "Only 2 gateway replicas are available (minimum 3).", runbook: docs/runbooks/gateway-restart.md }
 
   - interval: 1m
@@ -41,7 +41,7 @@ tests:
       - eval_time: 5m
         alertname: RegistryUnreachable
         exp_alerts:
-          - exp_labels: { severity: page, requirement: RG-N01 }
+          - exp_labels: { severity: page }
             exp_annotations: { summary: "Gateways are serving stale policy or failing closed because the registry is unreachable.", runbook: docs/runbooks/registry-failover.md }
       - eval_time: 30m
         alertname: PolicyCacheMissSpike
@@ -51,12 +51,12 @@ tests:
       - eval_time: 5m
         alertname: AuditBacklogHigh
         exp_alerts:
-          - exp_labels: { severity: page, requirement: MG-07 }
+          - exp_labels: { severity: page, control: call-audit }
             exp_annotations: { summary: "Audit backlog is 6000 events; gateways fail closed at the threshold.", runbook: docs/runbooks/audit-pipeline-outage.md }
       - eval_time: 5m
         alertname: AuditFailingClosed
         exp_alerts:
-          - exp_labels: { severity: page, requirement: MG-07 }
+          - exp_labels: { severity: page, control: call-audit }
             exp_annotations: { summary: "Gateways are refusing traffic because the audit pipeline is down.", runbook: docs/runbooks/audit-pipeline-outage.md }
       - eval_time: 5m
         alertname: BackendCircuitOpened
@@ -75,17 +75,17 @@ tests:
       - eval_time: 4m
         alertname: EnforcementDenyActivated
         exp_alerts:
-          - exp_labels: { severity: page, requirement: EP-01, level: denied }
-            exp_annotations: { summary: "An agent was denied or suspended, or global deny-all was switched on (denied).", runbook: docs/runbooks/ep01-deny.md }
+          - exp_labels: { severity: page, level: denied }
+            exp_annotations: { summary: "An agent was denied or suspended, or global deny-all was switched on (denied).", runbook: docs/runbooks/deny-agent.md }
       - eval_time: 25m
         alertname: InspectionBlockSpike
         exp_alerts:
-          - exp_labels: { severity: page, requirement: MG-06 }
+          - exp_labels: { severity: page, control: result-inspection }
             exp_annotations: { summary: "10% of tool results are being blocked by inspection.", runbook: docs/runbooks/inspection-blocks.md }
       - eval_time: 4m
         alertname: ToolManifestMismatch
         exp_alerts:
-          - exp_labels: { severity: page, requirement: C7, status: mismatch }
+          - exp_labels: { severity: page, status: mismatch }
             exp_annotations: { summary: "A server advertises a tool differently from its pinned manifest (possible rug pull); the tool is withheld.", runbook: docs/runbooks/server-registration.md }
       - eval_time: 5m
         alertname: BreakGlassActive
@@ -103,25 +103,25 @@ tests:
       - eval_time: 70m
         alertname: VendorAgreementsExpiring
         exp_alerts:
-          - exp_labels: { severity: warn, requirement: RG-01 }
+          - exp_labels: { severity: warn, control: identity-attestation }
             exp_annotations: { summary: "2 vendor agreement(s) expire within 30 days; agents depending on them will lose approval.", runbook: docs/runbooks/profile-change.md }
       - eval_time: 70m
         alertname: AttestationsExpiring
         exp_alerts:
-          - exp_labels: { severity: warn, requirement: RG-01 }
+          - exp_labels: { severity: warn, control: identity-attestation }
             exp_annotations: { summary: "3 agent attestation(s) expire within 30 days.", runbook: docs/runbooks/server-registration.md }
       - eval_time: 15m
         alertname: ChangePropagationLag
         exp_alerts:
-          - exp_labels: { severity: page, requirement: RG-N02 }
+          - exp_labels: { severity: page }
             exp_annotations: { summary: "150 registry change events are waiting to be published; gateways may enforce stale contracts.", runbook: docs/runbooks/registry-failover.md }
       - eval_time: 20m
         alertname: AuditExportLag
         exp_alerts:
-          - exp_labels: { severity: warn, requirement: RG-04 }
+          - exp_labels: { severity: warn, control: registry-audit-retention }
             exp_annotations: { summary: "2000 registry audit entries are not yet in the write-once archive.", runbook: docs/runbooks/audit-pipeline-outage.md }
 
-  # ADR-0012 lifecycle backlog and AU-I01 source inactivity.
+  # ADR-0012 lifecycle backlog and source inactivity.
   - interval: 1m
     input_series:
       - { series: 'registry_lifecycle_revocations_pending', values: '2x1700' }
@@ -136,32 +136,32 @@ tests:
       - eval_time: 26h
         alertname: LifecycleRevocationsPending
         exp_alerts:
-          - exp_labels: { severity: warn, requirement: LC-02 }
+          - exp_labels: { severity: warn }
             exp_annotations: { summary: "2 credential revocation(s) for retired or departed-sponsor agents await their owner's confirmation.", runbook: docs/runbooks/agent-lifecycle.md }
       - eval_time: 2h
         alertname: LifecycleSweepStalled
         exp_alerts:
-          - exp_labels: { severity: page, requirement: LC-04 }
+          - exp_labels: { severity: page }
             exp_annotations: { summary: "1 active agent(s) are past expiry or recertification; the lifecycle sweep is not running.", runbook: docs/runbooks/agent-lifecycle.md }
       - eval_time: 1h
         alertname: AuditSourceSilent
         exp_alerts:
-          - exp_labels: { severity: page, requirement: AU-I01, job: mcp-gateway }
+          - exp_labels: { severity: page, job: mcp-gateway }
             exp_annotations: { summary: "mcp-gateway is serving requests but has delivered no audit events for 15 minutes.", runbook: docs/runbooks/audit-pipeline-outage.md }
-          - exp_labels: { severity: page, requirement: AU-I01, job: llm-gateway }
+          - exp_labels: { severity: page, job: llm-gateway }
             exp_annotations: { summary: "llm-gateway is serving requests but has delivered no audit events for 15 minutes.", runbook: docs/runbooks/audit-pipeline-outage.md }
       - eval_time: 27h
         alertname: DirectoryEventsSilent
         exp_alerts:
-          - exp_labels: { severity: warn, requirement: AU-I01 }
+          - exp_labels: { severity: warn }
             exp_annotations: { summary: "No directory audit events reached the registry in 24 hours; out-of-band principal changes are found only at the next scheduled reconciliation.", runbook: docs/runbooks/gitops-drift.md }
       - eval_time: 2h
         alertname: RegistryAuditExportStalled
         exp_alerts:
-          - exp_labels: { severity: warn, requirement: AU-I01 }
+          - exp_labels: { severity: warn }
             exp_annotations: { summary: "The registry audit export has not reduced its lag (500) in 30 minutes.", runbook: docs/runbooks/audit-pipeline-outage.md }
       - eval_time: 2h
         alertname: ReconciliationStale
         exp_alerts:
-          - exp_labels: { severity: warn, requirement: AU-I01 }
+          - exp_labels: { severity: warn }
             exp_annotations: { summary: "No reconciliation run in the last 2 hours; directory and gateway drift is not being detected.", runbook: docs/runbooks/gitops-drift.md }

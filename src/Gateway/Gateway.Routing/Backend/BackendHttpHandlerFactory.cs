@@ -11,7 +11,7 @@ public static class BackendHttpHandlerFactory
     /// Builds the handler.
     /// </summary>
     /// <param name="options">Backend options.</param>
-    /// <param name="requireMutualTls">Whether MG-01 is enforced (present the client certificate).</param>
+    /// <param name="requireMutualTls">Whether backend-mtls is enforced (present the client certificate).</param>
     /// <returns>The handler.</returns>
     public static HttpMessageHandler Create(BackendOptions options, bool requireMutualTls)
     {

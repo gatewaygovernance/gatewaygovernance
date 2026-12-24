@@ -4,7 +4,7 @@ using Platform.Guardrail.Detectors;
 namespace Guardrail.Evaluation;
 
 /// <summary>
-/// Golden-set evaluation (GR-F06, GR-05, GR-O02, ADR-0015 decision 5). Each labelled sample is run through its pack.
+/// Golden-set evaluation (ADR-0015 decision 5). Each labelled sample is run through its pack.
 /// Per finding kind, a true positive is an expected kind that was found, a false positive a kind found but not
 /// expected, and a false negative a kind expected but not found. Recall and precision must meet the thresholds in
 /// <c>evaluation-thresholds.json</c>. The run writes <c>evaluation-report.json</c> with the scores and the sample

@@ -7,7 +7,7 @@ using Platform.Security.Mcp;
 namespace McpServer.Sdk.Governance;
 
 /// <summary>
-/// One governed prompt (MS-F05): its MCP definition, its governance and the manifest hash the catalog must pin.
+/// One governed prompt: its MCP definition, its governance and the manifest hash the catalog must pin.
 /// </summary>
 /// <param name="Name">Prompt name.</param>
 /// <param name="Description">Description.</param>
@@ -34,7 +34,7 @@ public sealed record PromptDescriptor(string Name, string Description, IReadOnly
 }
 
 /// <summary>
-/// One governed resource or resource template (MS-F05): its MCP definition, its governance and the manifest hash the
+/// One governed resource or resource template: its MCP definition, its governance and the manifest hash the
 /// catalog must pin.
 /// </summary>
 /// <param name="Name">Resource name.</param>
@@ -78,10 +78,10 @@ public sealed record ResourceDescriptor(string Name, string? Uri, string? UriTem
 public sealed record GovernedContextType(Type Type);
 
 /// <summary>
-/// The connector's governed prompts and resources (MS-F05), built once at startup. Building fails, and the connector
+/// The connector's governed prompts and resources, built once at startup. Building fails, and the connector
 /// does not start, when any of them lacks governance, an explicit name or a description, a resource's URI is not one
 /// the gateway can check (ADR-0010), two resource templates overlap, or one declares a data class the connector's tools
-/// mark as identifiers (GR-07).
+/// mark as identifiers.
 /// </summary>
 public sealed class ContextCatalog
 {
@@ -177,13 +177,13 @@ public sealed class ContextCatalog
 
     /// <summary>
     /// Refuses a prompt or resource declaring a data class that marks identifiers on this connector: prompts and
-    /// resources are never de-identified, so data of that class must come through a tool (GR-07).
+    /// resources are never de-identified, so data of that class must come through a tool.
     /// </summary>
     private static IEnumerable<string> IdentifyingClasses(IEnumerable<IGovernedCapability> capabilities, ToolCatalog tools)
     {
         var identifying = tools.Tools.SelectMany(t => t.IdentifierClasses).ToHashSet(StringComparer.Ordinal);
         return capabilities.SelectMany(c => c.DataClasses.Where(identifying.Contains).Select(dataClass =>
-            $"{c.Name}: data class '{dataClass}' marks identifiers on this connector, and prompts and resources are never de-identified; serve it through a tool (GR-07)."));
+            $"{c.Name}: data class '{dataClass}' marks identifiers on this connector, and prompts and resources are never de-identified; serve it through a tool."));
     }
 
     /// <summary>

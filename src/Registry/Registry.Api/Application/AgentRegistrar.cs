@@ -8,14 +8,14 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Application;
 
 /// <summary>
-/// Registers a new agent in Draft after validating its references and the class controls (RG-F01). Shared by the
+/// Registers a new agent in Draft after validating its references and the class controls. Shared by the
 /// registration endpoint and one-call onboarding.
 /// </summary>
 /// <param name="db">Registry database context.</param>
 /// <param name="references">Reference validator.</param>
 /// <param name="compliance">Active compliance settings.</param>
 /// <param name="classControl">Agent class control.</param>
-/// <param name="classCrossing">Class crossing control (ID-06).</param>
+/// <param name="classCrossing">Class crossing control (class-limits).</param>
 /// <param name="clock">Clock.</param>
 public sealed class AgentRegistrar(
     RegistryDbContext db,

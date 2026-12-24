@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 namespace Platform.Audit;
 
 /// <summary>
-/// One audit record (MG-07, plan item 4.7), shared by gateways and the registry and written to write-once storage.
+/// One audit record (call-audit, plan item 4.7), shared by gateways and the registry and written to write-once storage.
 /// It describes <i>who</i> did <i>what</i> to <i>which</i> tool or entity and <i>what was decided</i>. It never carries
 /// tool arguments, tool results or tokens: inspection outcomes are counts by finding kind, not content.
 /// </summary>
@@ -180,11 +180,11 @@ public sealed record AuditEvent
     /// <summary>LLM requests: whether a binding failed and the call fell back to another binding of the same model.</summary>
     public bool? FailedOver { get; init; }
 
-    /// <summary>LLM requests: the prompt version the agent declared (<c>X-Prompt-Version</c>), for AU-02 traceability.</summary>
+    /// <summary>LLM requests: the prompt version the agent declared (<c>X-Prompt-Version</c>), for traceability.</summary>
     public string? PromptVersion { get; init; }
 
     /// <summary>
-    /// Whether the event matters to security monitoring (SIEM, MG-I02): any non-allow decision, any inspection
+    /// Whether the event matters to security monitoring (SIEM): any non-allow decision, any inspection
     /// violation, break-glass use, a migration shadow-mode or audit-mode would-be denial, or a change in the
     /// controls a component enforces.
     /// </summary>
@@ -210,25 +210,25 @@ public static class AuditEventTypes
     /// <summary>A component's effective controls, at startup and when an exception ends (ADR-0011); the report is in <c>After</c>.</summary>
     public const string ControlsEffective = "controls.effective";
 
-    /// <summary>A guardrail inspection that found something (GR-I02, ADR-0015): hook findings and the action taken, content-free.</summary>
+    /// <summary>A guardrail inspection that found something (ADR-0015): hook findings and the action taken, content-free.</summary>
     public const string GuardrailDecision = "guardrail.decision";
 
-    /// <summary>An agent identity lifecycle event from the registry (ID-I03, ADR-0012); the kind is in <c>Reason</c>.</summary>
+    /// <summary>An agent identity lifecycle event from the registry (ADR-0012); the kind is in <c>Reason</c>.</summary>
     public const string IdentityLifecycle = "identity.lifecycle";
 
     /// <summary>A model call through the LLM gateway (ADR-0017 decision 9): who, which model, the decision and usage, content-free.</summary>
     public const string LlmRequest = "llm.request";
 
-    /// <summary>A tool call inside an MCP server built on the SDK (ADR-0020, MS-07): agent, person, tool, data classes and outcome, content-free.</summary>
+    /// <summary>A tool call inside an MCP server built on the SDK (ADR-0020): agent, person, tool, data classes and outcome, content-free.</summary>
     public const string McpServerCall = "mcp-server.call";
 
-    /// <summary>An agent read, wrote or deleted conversation state (ADR-0021, AR-05); the operation is in <c>Reason</c>.</summary>
+    /// <summary>An agent read, wrote or deleted conversation state (ADR-0021); the operation is in <c>Reason</c>.</summary>
     public const string AgentContext = "agent.context";
 
-    /// <summary>An agent handed a task to a person, or a person acknowledged or returned it (ADR-0021, AR-F11 to AR-F15).</summary>
+    /// <summary>An agent handed a task to a person, or a person acknowledged or returned it (ADR-0021).</summary>
     public const string AgentHandoff = "agent.handoff";
 
-    /// <summary>Someone read traces, viewed captured content, exported traces or changed a pack in the control plane (ADR-0023, CP-05, OB-S02); the action is in <c>Operation</c>.</summary>
+    /// <summary>Someone read traces, viewed captured content, exported traces or changed a pack in the control plane (ADR-0023); the action is in <c>Operation</c>.</summary>
     public const string ObservabilityAccess = "observability.access";
 }
 

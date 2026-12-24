@@ -6,7 +6,7 @@ using Observability.Tests.Infrastructure;
 namespace Observability.Tests;
 
 /// <summary>
-/// Retention tiers and the storage report (OB-O04, CP-O02), on a host of their own because purges span the schema.
+/// Retention tiers and the storage report, on a host of their own because purges span the schema.
 /// </summary>
 public sealed class RetentionTests(ObservabilityHost host) : IClassFixture<ObservabilityHost>
 {

@@ -2,7 +2,7 @@ namespace Platform.State;
 
 /// <summary>
 /// Where the gateway keeps shared state (sessions, policy cache, enforcement levels, rate counters), bound from
-/// <c>State</c>. Redis is required whenever more than one replica runs (MG-O01).
+/// <c>State</c>. Redis is required whenever more than one replica runs.
 /// </summary>
 public sealed class StateStoreOptions
 {

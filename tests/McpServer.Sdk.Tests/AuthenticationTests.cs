@@ -7,7 +7,7 @@ using Platform.Audit;
 namespace McpServer.Sdk.Tests;
 
 /// <summary>
-/// MS-01, MS-02, MS-05: the connector is an OAuth resource server for its own audience only, reachable only through the
+/// The connector is an OAuth resource server for its own audience only, reachable only through the
 /// gateway, and every call carries both the agent and the person.
 /// </summary>
 public sealed class AuthenticationTests : IDisposable
@@ -65,7 +65,7 @@ public sealed class AuthenticationTests : IDisposable
         Assert.Equal("subject_token_missing", Reason(body).Reason);
     }
 
-    /// <summary>A token issued for another server is refused, however valid otherwise (MS-01).</summary>
+    /// <summary>A token issued for another server is refused, however valid otherwise.</summary>
     [Fact]
     public async Task TokensForAnotherAudience_AreRefused()
     {
@@ -77,7 +77,7 @@ public sealed class AuthenticationTests : IDisposable
         Assert.Equal("authorization", Reason(body).Class);
     }
 
-    /// <summary>Each half of the dual token alone is refused (MS-02).</summary>
+    /// <summary>Each half of the dual token alone is refused.</summary>
     [Fact]
     public async Task EachTokenAlone_IsRefused()
     {
@@ -90,7 +90,7 @@ public sealed class AuthenticationTests : IDisposable
         Assert.Equal((HttpStatusCode.Unauthorized, "subject_token_missing"), (agentOnly.Status, Reason(agentOnly.Body).Reason));
     }
 
-    /// <summary>A request without the gateway's certificate is refused before any token is read (MS-05).</summary>
+    /// <summary>A request without the gateway's certificate is refused before any token is read.</summary>
     [Fact]
     public async Task RequestsNotFromTheGateway_AreRefused()
     {

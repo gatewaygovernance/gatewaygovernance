@@ -3,7 +3,7 @@ using Observability.Core.Model;
 namespace Observability.Core.Analytics;
 
 /// <summary>
-/// Golden signals and AI signals for one agent over a window (OB-F06). Rates are 0 when there was nothing to measure.
+/// Golden signals and AI signals for one agent over a window. Rates are 0 when there was nothing to measure.
 /// </summary>
 /// <param name="WindowHours">Window length in hours.</param>
 /// <param name="Traces">Traces.</param>

@@ -35,6 +35,6 @@
 
 ## Consequences
 
-- The first call per server per verification period pays one extra `tools/list` round trip. Fan-out p99 stays at 2.5 ms ([evidence](../evidence/MG-N01-latency.md)).
+- The first call per server per verification period pays one extra `tools/list` round trip. Fan-out p99 stays at 2.5 ms ([evidence](../evidence/mcp-gateway-latency.md)).
 - A server that legitimately changes a tool must be re-registered through the GitOps pipeline before agents can use the changed tool. This is intended: changes to what models read about tools are reviewed.
 - A server that has never been verified shows its catalog tools until the first call verifies it. Calls are always verified before forwarding.

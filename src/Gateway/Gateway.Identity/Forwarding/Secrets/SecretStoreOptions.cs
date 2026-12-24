@@ -11,6 +11,6 @@ public sealed class SecretStoreOptions
     /// <summary>Directory where the secret sync mounts one file per secret (file name = secret reference).</summary>
     public string SecretsDirectory { get; set; } = "/mnt/secrets/third-party";
 
-    /// <summary>How long a value is reused before the file is read again, so rotations (SC-02) apply without restart.</summary>
+    /// <summary>How long a value is reused before the file is read again, so rotations apply without restart.</summary>
     public TimeSpan RefreshInterval { get; set; } = TimeSpan.FromMinutes(1);
 }

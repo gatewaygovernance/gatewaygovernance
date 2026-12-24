@@ -18,10 +18,10 @@ namespace LlmGateway.Pipeline.Inspection;
 /// </summary>
 public static class InspectionHooks
 {
-    /// <summary>Prompt inspection (PL-04).</summary>
+    /// <summary>Prompt inspection (prompt-inspection).</summary>
     public const string Prompt = "llm.prompt";
 
-    /// <summary>Completion inspection (PL-05).</summary>
+    /// <summary>Completion inspection (completion-inspection).</summary>
     public const string Completion = "llm.completion";
 }
 
@@ -58,22 +58,22 @@ public sealed record InspectionDecision(IReadOnlyList<RedactionSpan> Redactions,
 /// Runs the guardrail over text for one hook and decides per finding. The mode of a sensitive-data finding is the
 /// strictest of the control's setting, the active profiles' mode for its pack and the <c>Inspection:Policy</c> floor
 /// for the agent's tier and persona; agents can only raise it. On prompts, a finding whose mapped data classes do not
-/// all fit the model blocks (PL-07). Outside production, a finding from a pack the active profiles regulate blocks
-/// (ID-01), and so does one on a call without a subject token (the <c>system</c> persona, resolved question 3).
+/// all fit the model blocks (data-model-fit). Outside production, a finding from a pack the active profiles regulate blocks
+/// (nonprod-data), and so does one on a call without a subject token (the <c>system</c> persona, resolved question 3).
 /// Suppressions clear findings for one model, never a prompt-injection block. An unavailable guardrail is a finding: it
 /// blocks where any finding could have redacted or blocked (the strictest of the setting, the profiles' modes and the
-/// policy floors), and always where injection scanning, PL-07, ID-01 or the <c>system</c> rule applied, because text
+/// policy floors), and always where injection scanning, data-model-fit, nonprod-data or the <c>system</c> rule applied, because text
 /// that was not inspected cannot be redacted. A finding the caller cannot redact where it lies blocks instead.
-/// On completions, content safety (PL-11) runs in the same guardrail call: a category whose score reaches the threshold
+/// On completions, content safety (content-safety) runs in the same guardrail call: a category whose score reaches the threshold
 /// for the agent's tier and the caller's persona withholds the answer, and an unavailable guardrail withholds it too.
-/// PL-11 has its own mode, so it runs even where PL-05 is off, and each control's audit mode records without acting.
+/// content-safety has its own mode, so it runs even where completion-inspection is off, and each control's audit mode records without acting.
 /// </summary>
 /// <param name="guardrail">Guardrail.</param>
 /// <param name="controls">The gateway's controls.</param>
 /// <param name="options">Inspection options.</param>
 /// <param name="gateway">Gateway options.</param>
 /// <param name="alerts">Sponsor alerts (a block is critical).</param>
-/// <param name="contentSafety">PL-11 resolution.</param>
+/// <param name="contentSafety">content-safety resolution.</param>
 /// <param name="clock">Clock.</param>
 public sealed class TextInspector(
     IGuardrailClient guardrail,
@@ -87,7 +87,7 @@ public sealed class TextInspector(
     private const string Unavailable = "guardrail-unavailable";
 
     /// <summary>
-    /// Returns whether nothing inspects a hook for the call: its control is off, and for completions PL-11 too.
+    /// Returns whether nothing inspects a hook for the call: its control is off, and for completions content-safety too.
     /// </summary>
     /// <param name="context">Call context, with policy and route resolved.</param>
     /// <param name="hook">Hook.</param>
@@ -216,8 +216,8 @@ public sealed class TextInspector(
     }
 
     /// <summary>
-    /// Decides one finding under each control that acts on it: the hook's control (PL-04 or PL-05) for sensitive data and
-    /// injection, PL-11 for content safety, and both for an inspection that could not run. A content-safety finding below
+    /// Decides one finding under each control that acts on it: the hook's control (prompt-inspection or completion-inspection) for sensitive data and
+    /// injection, content-safety for content safety, and both for an inspection that could not run. A content-safety finding below
     /// its threshold yields nothing.
     /// </summary>
     private IEnumerable<FindingDecision> Decide(
@@ -277,7 +277,7 @@ public sealed class TextInspector(
 
     /// <summary>
     /// The mode of an inspection that could not run: block where any finding could have redacted or blocked, or where a
-    /// rule that blocks whatever the mode (injection scanning, PL-07, ID-01, the <c>system</c> rule) applied; otherwise
+    /// rule that blocks whatever the mode (injection scanning, data-model-fit, nonprod-data, the <c>system</c> rule) applied; otherwise
     /// flag.
     /// </summary>
     private InspectionMode UnavailableMode(LlmContext context, string hook, InspectionMode settingMode, bool injectionRequired)
@@ -303,7 +303,7 @@ public sealed class TextInspector(
         context.RequiredCaller.Persona == LlmCaller.SystemPersona && context.RequiredPolicy.Compliance?.RegulatedCategories is { Count: > 0 };
 
     /// <summary>
-    /// PL-07: whether the data classes a finding reveals are all among the model's. An unmapped kind does not fit.
+    /// data-model-fit: whether the data classes a finding reveals are all among the model's. An unmapped kind does not fit.
     /// </summary>
     private static bool FitsModel(LlmContext context, DetectorRuleDto rule, string kind) =>
         rule.Findings.TryGetValue(kind, out var classes) && classes.Count > 0

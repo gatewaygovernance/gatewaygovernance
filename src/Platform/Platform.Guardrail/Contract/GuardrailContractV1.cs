@@ -9,7 +9,7 @@ namespace Platform.Guardrail.Contract;
 /// <param name="Context">Who and what the text is for.</param>
 /// <param name="Packs">Detector packs to run; <c>null</c> runs the service's configured defaults.</param>
 /// <param name="ScanInjection">Whether to scan for prompt injection; <c>null</c> uses the service's default (on).</param>
-/// <param name="SafetyCategories">Content-safety categories to score (GR-03); <c>null</c> or empty scores none. Additive.</param>
+/// <param name="SafetyCategories">Content-safety categories to score; <c>null</c> or empty scores none. Additive.</param>
 public sealed record GuardrailRequestV1(
     string TraceId,
     IReadOnlyList<GuardrailSegmentV1> Segments,

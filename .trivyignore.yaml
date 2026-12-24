@@ -2,76 +2,63 @@
 # why it is accepted and when the acceptance ends: Trivy reports it again after expired_at, and the scan fails again.
 # Add an entry only through a reviewed pull request, and only when the fix is not ours to ship (an upstream release).
 vulnerabilities:
-  # Kyverno v1.19.2 (the latest release on 2026-11-09) is built with these versions; the fix needs a Kyverno release.
-  # Kyverno runs in-cluster admission only; its webhook is reachable only from the API server.
-  - id: CVE-2026-111943
-    paths: ["ko-app/*"]
-    statement: Go stdlib crypto/x509 in Kyverno v1.19.2; upgrade Kyverno (deploy/versions.env) when a release ships Go 1.26.10 or later.
-    expired_at: 2026-11-30
-  - id: CVE-2026-116587
-    paths: ["ko-app/*"]
-    statement: go-jose in Kyverno v1.19.2 (DoS from crafted JWKs); upgrade Kyverno when a release ships go-jose 4.1.6.
-    expired_at: 2026-11-30
+  # Kyverno v1.20.0 (the latest release on 2026-12-24; v1.20.1 is at rc.2) is built with these versions; the fix needs a
+  # Kyverno release. It runs in-cluster admission only; its webhook is reachable only from the API server.
   - id: CVE-2026-78661
     paths: ["ko-app/*"]
-    statement: golang.org/x/net/html in Kyverno v1.19.2 (DoS from crafted HTML; Kyverno parses no HTML input); upgrade when fixed upstream.
-    expired_at: 2026-11-30
-
-  # cert-manager v1.21.3 (the latest release on 2026-11-09) is built with these versions; the fix needs a cert-manager
-  # release. Its webhook is reachable only from the API server; the controller talks to the API server and ACME issuers.
-  - id: CVE-2026-78661
-    paths: ["app/cmd/*/*", "startupapicheck"]
-    statement: golang.org/x/net/html in cert-manager v1.21.3 (DoS from crafted HTML); upgrade cert-manager (deploy/versions.env) when fixed upstream.
-    expired_at: 2026-11-30
+    statement: golang.org/x/net/html in Kyverno v1.20.0 (DoS from crafted HTML; Kyverno parses no HTML input); upgrade Kyverno.
+    expired_at: 2027-01-20
   - id: CVE-2026-116587
-    paths: ["app/cmd/*/*"]
-    statement: go-jose in cert-manager v1.21.3 (DoS from crafted RSA keys); upgrade cert-manager when a release ships go-jose 4.1.6.
-    expired_at: 2026-11-30
+    paths: ["ko-app/*"]
+    statement: go-jose in Kyverno v1.20.0 (DoS from crafted JWKs); upgrade Kyverno when a release ships go-jose 4.1.6.
+    expired_at: 2027-01-20
 
-  # azure-cli 2.92.0 (the latest release on 2026-11-09). It runs only in one-shot install Jobs (database bootstrap,
+  # Go 1.27.5 fixes (published 2026-12-10) missing from Kyverno v1.20.0 and Trivy v0.77.0, the latest releases on
+  # 2026-12-24. Trivy is a client: it runs in CI and in the stack-health CronJob, and nothing connects to it.
+  - id: CVE-2026-97044
+    paths: ["ko-app/*", "usr/local/bin/trivy"]
+    statement: Go IDNA conversion (DoS from a long Unicode hostname; both reach only configured hosts); upgrade Kyverno and Trivy.
+    expired_at: 2027-01-20
+  - id: CVE-2026-97048
+    paths: ["ko-app/*", "usr/local/bin/trivy"]
+    statement: Go MIME header parsing (DoS from crafted form requests; neither serves forms to untrusted clients); upgrade Kyverno and Trivy.
+    expired_at: 2027-01-20
+  - id: CVE-2026-97049
+    paths: ["ko-app/*", "usr/local/bin/trivy"]
+    statement: Go multipart header memory use (DoS from crafted uploads; neither accepts uploads); upgrade Kyverno and Trivy.
+    expired_at: 2027-01-20
+  - id: CVE-2026-97050
+    paths: ["ko-app/*", "usr/local/bin/trivy"]
+    statement: Go encoding/json error handling (DoS from crafted JSON; availability only); upgrade Kyverno and Trivy.
+    expired_at: 2027-01-20
+  - id: CVE-2026-97053
+    paths: ["ko-app/*", "usr/local/bin/trivy"]
+    statement: Go net/http pooling with an https:// proxy (the platform's egress proxy is http://); upgrade Kyverno and Trivy.
+    expired_at: 2027-01-20
+
+  # Alpine packages in the Trivy v0.77.0 image. CI runs that image with trivy as its entrypoint, and the stack-health
+  # image copies only the trivy binary (a static Go build), so none of these packages runs. Matched by exact package.
+  - id: CVE-2026-107494
+    purls: ["pkg:apk/alpine/libcrypto3@3.5.9-r2", "pkg:apk/alpine/libssl3@3.5.9-r2"]
+    statement: OpenSSL QUIC memory use in the Trivy v0.77.0 image (trivy does not use OpenSSL); upgrade Trivy.
+    expired_at: 2027-01-20
+  - id: CVE-2026-124747
+    purls: ["pkg:apk/alpine/busybox@1.37.0-r32", "pkg:apk/alpine/busybox-binsh@1.37.0-r32", "pkg:apk/alpine/ssl_client@1.37.0-r32"]
+    statement: BusyBox wget FTP resume in the Trivy v0.77.0 image (wget never runs); upgrade Trivy.
+    expired_at: 2027-01-20
+  - id: CVE-2026-38754
+    purls: ["pkg:apk/alpine/busybox@1.37.0-r32", "pkg:apk/alpine/busybox-binsh@1.37.0-r32", "pkg:apk/alpine/ssl_client@1.37.0-r32"]
+    statement: BusyBox shell heap overflow in the Trivy v0.77.0 image (no shell runs); upgrade Trivy.
+    expired_at: 2027-01-20
+
+  # azure-cli 2.94.1 (the latest release on 2026-12-24). It runs only in one-shot install Jobs (database bootstrap,
   # config seeding) that sign in with a workload identity and exit; nothing connects to it. Matched by exact package,
   # so the same CVE in any other image still fails the scan. Upgrade azure-cli (deploy/versions.env) when it ships fixes.
-  - id: CVE-2026-53613
-    purls: ["pkg:rpm/azurelinux/util-linux-libs@2.40.2-6.azl3"]
-    statement: util-linux in azure-cli 2.92.0 (mount TOCTOU; the Job mounts nothing); upgrade azure-cli.
-    expired_at: 2026-11-30
-  - id: CVE-2026-53615
-    purls: ["pkg:rpm/azurelinux/util-linux-libs@2.40.2-6.azl3"]
-    statement: util-linux in azure-cli 2.92.0 (partition metadata; the Job reads no partitions); upgrade azure-cli.
-    expired_at: 2026-11-30
-  - id: CVE-2026-85091
-    purls: ["pkg:rpm/azurelinux/zlib@1.3.2-1.azl3"]
-    statement: zlib gz_vacate in azure-cli 2.92.0 (the Job writes no gzip files); upgrade azure-cli.
-    expired_at: 2026-11-30
-  - id: CVE-2026-69247
-    purls: ["pkg:pypi/cryptography@48.0.1"]
-    statement: cryptography PKCS#7 decryption in azure-cli 2.92.0 (the Job decrypts no PKCS#7); upgrade azure-cli.
-    expired_at: 2026-11-30
-  - id: CVE-2026-69249
-    purls: ["pkg:pypi/cryptography@48.0.1"]
-    statement: cryptography certificate chain handling in azure-cli 2.92.0 (the Job talks only to Entra and the platform); upgrade azure-cli.
-    expired_at: 2026-11-30
-  - id: CVE-2026-114613
-    purls: ["pkg:pypi/msgpack@1.1.2"]
-    statement: msgpack DoS in azure-cli 2.92.0 (the Job deserialises no untrusted msgpack); upgrade azure-cli.
-    expired_at: 2026-11-30
-  - id: GHSA-6v7p-g79w-8964
-    purls: ["pkg:pypi/msgpack@1.1.2"]
-    statement: msgpack Unpacker reuse in azure-cli 2.92.0 (no untrusted input); upgrade azure-cli.
-    expired_at: 2026-11-30
-  - id: CVE-2026-118669
-    purls: ["pkg:pypi/oauthlib@3.2.2"]
-    statement: oauthlib client identity confusion (a server-side flaw; the Job is only an OAuth client); upgrade azure-cli.
-    expired_at: 2026-11-30
   - id: CVE-2025-47273
     purls: ["pkg:pypi/setuptools@70.3.0"]
-    statement: setuptools PackageIndex path traversal in azure-cli 2.92.0 (the Job installs no packages); upgrade azure-cli.
-    expired_at: 2026-11-30
-  - id: CVE-2026-97687
-    purls: ["pkg:pypi/urllib3@2.7.0"]
-    statement: urllib3 HTTPS proxy TLS in azure-cli 2.92.0 (the Job reaches Entra through the platform's egress proxy); upgrade azure-cli.
-    expired_at: 2026-11-30
-  - id: CVE-2026-97689
-    purls: ["pkg:pypi/urllib3@2.7.0"]
-    statement: urllib3 unbounded allocation in azure-cli 2.92.0 (responses only from Entra); upgrade azure-cli.
-    expired_at: 2026-11-30
+    statement: setuptools PackageIndex path traversal in azure-cli 2.94.1 (the Job installs no packages); upgrade azure-cli.
+    expired_at: 2027-01-20
+  - id: CVE-2026-140095
+    purls: ["pkg:pypi/semver@3.0.4"]
+    statement: semver version parsing in azure-cli 2.94.1 (DoS from a crafted version string; the Job parses none from outside); upgrade azure-cli.
+    expired_at: 2027-01-20

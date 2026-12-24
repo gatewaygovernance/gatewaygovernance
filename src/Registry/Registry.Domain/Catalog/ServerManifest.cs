@@ -6,7 +6,7 @@ using Platform.Security.Manifests;
 namespace Registry.Domain.Catalog;
 
 /// <summary>
-/// The server manifest a build pipeline signs (MG-F08, ADR-0013 decision 3): the catalog key and version, the declared
+/// The server manifest a build pipeline signs (manifest-signature, ADR-0013 decision 3): the catalog key and version, the declared
 /// stack, and every capability's pinned manifest hash. The digest is the SHA-256 (lower-case hex) of its canonical JSON,
 /// so a signer can reproduce it from the registration it submits.
 /// </summary>

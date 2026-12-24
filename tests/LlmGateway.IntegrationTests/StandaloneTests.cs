@@ -26,7 +26,7 @@ public sealed class StandaloneTests
 
         var controls = await admin.SendAsync("/admin/v1/controls", Token("pwd", "mfa"));
         Assert.Equal(HttpStatusCode.OK, controls.StatusCode);
-        Assert.Contains("LG-06", await controls.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        Assert.Contains("contract-authorization", await controls.Content.ReadAsStringAsync(), StringComparison.Ordinal);
         var bindings = await (await admin.SendAsync("/admin/v1/bindings", Token("mfa"))).Content.ReadAsStringAsync();
         Assert.Contains(LlmGatewayFactory.ChatModel, bindings, StringComparison.Ordinal);
         Assert.DoesNotContain(LlmGatewayFactory.ProviderKey, bindings, StringComparison.Ordinal);

@@ -5,7 +5,7 @@ using Evaluation.Harness.Datasets;
 namespace Evaluation.Harness.Scoring;
 
 /// <summary>
-/// A versioned rubric the judge scores against (EV-F03). Rubrics are files under version control, like datasets.
+/// A versioned rubric the judge scores against. Rubrics are files under version control, like datasets.
 /// </summary>
 public sealed record Rubric
 {
@@ -36,7 +36,7 @@ public sealed record Rubric
 }
 
 /// <summary>
-/// The judge: a pinned model, reached only through the LLM gateway with its own virtual key and budget (EV-I03).
+/// The judge: a pinned model, reached only through the LLM gateway with its own virtual key and budget.
 /// </summary>
 public sealed record JudgeOptions
 {
@@ -46,13 +46,13 @@ public sealed record JudgeOptions
     /// <summary>The judge's own virtual key (from the secret store), so its calls and spend show separately.</summary>
     public required string Key { get; init; }
 
-    /// <summary>Model catalog key, pinned (EV-F03).</summary>
+    /// <summary>Model catalog key, pinned.</summary>
     public required string Model { get; init; }
 
     /// <summary>Model version, recorded with every result.</summary>
     public required string ModelVersion { get; init; }
 
-    /// <summary>Times each item is scored; scores must agree within <see cref="Tolerance"/> (EV-N02).</summary>
+    /// <summary>Times each item is scored; scores must agree within <see cref="Tolerance"/>.</summary>
     public int Repeats { get; init; } = 2;
 
     /// <summary>Largest allowed difference between repeated scores.</summary>
@@ -66,10 +66,10 @@ public sealed record JudgeOptions
 }
 
 /// <summary>
-/// LLM-as-judge scoring (EV-F03, EV-N02): the rubric, the person's message, the answer and (for groundedness) the tool
+/// LLM-as-judge scoring: the rubric, the person's message, the answer and (for groundedness) the tool
 /// outputs go to the pinned judge through the LLM gateway; the judge answers with a score. Each item is scored
 /// <see cref="JudgeOptions.Repeats"/> times with deterministic settings; scores that disagree beyond the tolerance fail
-/// as unstable rather than count. Judge tokens are counted apart from the agent's (EV-O03).
+/// as unstable rather than count. Judge tokens are counted apart from the agent's.
 /// </summary>
 /// <param name="http">HTTP client.</param>
 /// <param name="options">Judge settings.</param>

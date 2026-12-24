@@ -85,5 +85,5 @@ See [documentation](../contributing/documentation.md). In short: `pip install -r
 
 ## Load and latency tests
 
-`tests/load` holds the k6 scripts behind the latency evidence in `docs/evidence` (MG-N01, LG-N01). The harnesses
+`tests/load` holds the k6 scripts behind the latency evidence in `docs/evidence`. The harnesses
 in `tools/*.LoadHarness` host the gateways with stub backends, so the numbers measure the gateway alone.

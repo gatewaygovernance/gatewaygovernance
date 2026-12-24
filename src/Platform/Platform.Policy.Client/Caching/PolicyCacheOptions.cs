@@ -3,7 +3,7 @@ namespace Platform.Policy.Client.Caching;
 /// <summary>
 /// Policy cache timings, bound from <c>PolicyCache</c>. With invalidation events, changes apply within seconds; without
 /// them (events lost), <see cref="RevalidateAfter"/> plus <see cref="LocalTtl"/> still bound staleness well under the
-/// 60-second propagation requirement (RG-N02).
+/// 60-second propagation requirement.
 /// </summary>
 public sealed class PolicyCacheOptions
 {
@@ -18,7 +18,7 @@ public sealed class PolicyCacheOptions
 
     /// <summary>
     /// Age after which a cached policy is no longer used even if the registry is unreachable; after this the gateway
-    /// fails closed (RG-N01).
+    /// fails closed.
     /// </summary>
     public TimeSpan HardTtl { get; set; } = TimeSpan.FromMinutes(5);
 

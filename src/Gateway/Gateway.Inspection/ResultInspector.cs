@@ -16,7 +16,7 @@ using Platform.Policy.Client;
 namespace Gateway.Inspection;
 
 /// <summary>
-/// Inspects a tool result before it reaches the agent (MG-06, response path). The per-tool mode is raised to the
+/// Inspects a tool result before it reaches the agent (result-inspection, response path). The per-tool mode is raised to the
 /// inspection policy's floor for the agent's tier and the caller's persona, and active suppressions clear the
 /// violations they cover (ADR-0015). Every hook runs; the strictest violation decides: <c>block</c> withholds the result, <c>redact</c> masks violating spans, <c>flag</c>/<c>sample</c> forward and
 /// alert. Missing settings, an unavailable pack, a failing hook, an oversized result or a text blob that does not
@@ -24,7 +24,7 @@ namespace Gateway.Inspection;
 /// </summary>
 /// <param name="hooks">Inspection hooks.</param>
 /// <param name="options">Inspection options.</param>
-/// <param name="controls">The gateway's controls (MG-06 mode).</param>
+/// <param name="controls">The gateway's controls (result-inspection mode).</param>
 /// <param name="alerts">Sponsor alert publisher.</param>
 /// <param name="clock">Time source.</param>
 /// <param name="logger">Logger.</param>
@@ -94,7 +94,7 @@ public sealed class ResultInspector(
     }
 
     /// <summary>
-    /// Returns the MG-06 mode for the request's server and agent.
+    /// Returns the result-inspection mode for the request's server and agent.
     /// </summary>
     private ControlMode Mode(GatewayContext context)
     {
@@ -104,7 +104,7 @@ public sealed class ResultInspector(
     }
 
     /// <summary>
-    /// MG-06 in audit mode: violations that would block or redact are kept as flags (alerted and audited) and recorded
+    /// result-inspection in audit mode: violations that would block or redact are kept as flags (alerted and audited) and recorded
     /// as an audit finding, so the result passes unchanged.
     /// </summary>
     private static List<InspectionFinding> Audited(GatewayContext context, List<InspectionFinding> findings)

@@ -12,7 +12,7 @@ using Platform.Policy;
 namespace LlmGateway.UnitTests;
 
 /// <summary>
-/// Model routing (LG-06), binding validation, virtual key caching, integration settings and the error contract.
+/// Model routing (contract-authorization), binding validation, virtual key caching, integration settings and the error contract.
 /// </summary>
 public sealed class RoutingTests
 {
@@ -109,7 +109,7 @@ public sealed class RoutingTests
     /// <summary>
     /// A valid binding.
     /// </summary>
-    /// <summary>LG-02: a binding that calls a provider model other than the approved one is never used.</summary>
+    /// <summary>A binding that calls a provider model other than the approved one is never used.</summary>
     [Fact]
     public void Binding_ForAnotherProviderModel_IsNotRouted()
     {
@@ -124,7 +124,7 @@ public sealed class RoutingTests
         Assert.Throws<LlmRejection>(() => new ModelRouter(BindingCatalogSource.Fixed(new BindingCatalog([rogue], Adapters, false))).Resolve("m", allowlist, enforce: true));
     }
 
-    /// <summary>LG-F03: a changed providers file takes effect without a restart; an invalid or empty change keeps the last good bindings.</summary>
+    /// <summary>A changed providers file takes effect without a restart; an invalid or empty change keeps the last good bindings.</summary>
     [Fact]
     public async Task Bindings_ReloadWithoutRestart_AndKeepTheLastGoodSet()
     {

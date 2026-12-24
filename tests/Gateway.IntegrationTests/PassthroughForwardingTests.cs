@@ -7,8 +7,8 @@ using Platform.Audit;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// <c>passthrough-mtls</c> sends the raw gateway-audience tokens to the server, so without backend mutual TLS (MG-01)
-/// a compromised server could replay them to the gateway: with MG-01 off, the strategy is refused on every call and
+/// <c>passthrough-mtls</c> sends the raw gateway-audience tokens to the server, so without backend mutual TLS (backend-mtls)
+/// a compromised server could replay them to the gateway: with backend-mtls off, the strategy is refused on every call and
 /// the startup controls report says so.
 /// </summary>
 public sealed class PassthroughForwardingTests : GatewayTestBase
@@ -16,7 +16,7 @@ public sealed class PassthroughForwardingTests : GatewayTestBase
     /// <inheritdoc />
     protected override IReadOnlyDictionary<string, string?> Overrides => new Dictionary<string, string?> { ["Backend:RequireMutualTls"] = "false" };
 
-    /// <summary>Without MG-01 a passthrough call fails closed before the backend sees a token, and startup reports why.</summary>
+    /// <summary>Without backend-mtls a passthrough call fails closed before the backend sees a token, and startup reports why.</summary>
     [Fact]
     public async Task WithoutBackendMutualTls_PassthroughIsRefused()
     {
@@ -32,7 +32,7 @@ public sealed class PassthroughForwardingTests : GatewayTestBase
 }
 
 /// <summary>
-/// With MG-01 enforced, passthrough still never sends the tokens over plain HTTP, where the client certificate does
+/// With backend-mtls enforced, passthrough still never sends the tokens over plain HTTP, where the client certificate does
 /// not apply.
 /// </summary>
 public sealed class PassthroughOverHttpTests : GatewayTestBase

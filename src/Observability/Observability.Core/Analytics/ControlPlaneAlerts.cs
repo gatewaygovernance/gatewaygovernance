@@ -4,8 +4,8 @@ using Platform.Alerts;
 namespace Observability.Core.Analytics;
 
 /// <summary>
-/// Builds control-plane alerts (OB-F10): severity, agent, sponsor and a runbook link, routed to the agent's escalation
-/// route for that severity with the sponsor as the parallel target (CP-O04).
+/// Builds control-plane alerts: severity, agent, sponsor and a runbook link, routed to the agent's escalation
+/// route for that severity with the sponsor as the parallel target.
 /// </summary>
 public static class ControlPlaneAlerts
 {

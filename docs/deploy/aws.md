@@ -13,7 +13,7 @@ use code paths the test suite covers; the gaps are listed at the end.
 |---|---|---|---|
 | AKS | EKS (managed node groups across 3 AZs) | | Yes: the charts are plain Kubernetes |
 | Azure Firewall explicit proxy | An egress proxy (Squid on EC2, or a commercial one) and VPC egress control; or Network Firewall with domain lists | `HTTPS_PROXY`; the charts' proxy CIDR | Yes |
-| ACR + Kyverno keyless verification | ECR + Kyverno (the policy's registry host changes) | `verify-platform-images.yaml` | Yes |
+| ACR + Kyverno keyless verification | ECR + Kyverno (the policies' registry host and credentials provider change) | `verify-platform-images.yaml` | Yes |
 | PostgreSQL Flexible Server, Entra auth | RDS for PostgreSQL | Connection strings **with** a password (from Secrets Manager) | Yes. Passwordless needs RDS IAM authentication (see gaps) |
 | Azure Managed Redis, Entra auth | ElastiCache for Redis (TLS, AUTH token) | `rediss://` connection string with password | Yes |
 | Service Bus | Redis Streams (the `Redis` messaging provider) | `Messaging__Provider: Redis` | Yes. SNS and SQS are a gap |
@@ -35,8 +35,8 @@ use code paths the test suite covers; the gaps are listed at the end.
    - The audit sink on `Http`, to a small collector that forwards to Kinesis Firehose → S3 with Object Lock in
      compliance mode. Set the Object Lock retention to the strictest active compliance profile.
    - The registry's `AuditPipeline__QueryStore: Postgres`.
-5. **Images:** have CI push to ECR. Kyverno verifies the same keyless signatures; only the registry host in the
-   policy changes.
+5. **Images:** have CI push to ECR. Kyverno verifies the same keyless signatures. In the policies, change the
+   registry host, and set `credentials.providers` to `[amazon]`.
 
 ## Gaps before AWS is a supported target
 

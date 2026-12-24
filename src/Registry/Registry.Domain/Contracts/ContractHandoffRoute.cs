@@ -3,17 +3,17 @@ using Registry.Domain.Common;
 namespace Registry.Domain.Contracts;
 
 /// <summary>
-/// Where an agent hands one persona's tasks to a person (AR-F11, AR-F12, ADR-0021), as an approved contract term: the
+/// Where an agent hands one persona's tasks to a person (ADR-0021), as an approved contract term: the
 /// receiving role and channel, the acknowledgement SLA, the fallback when no one acknowledges, whether the raw transcript
 /// may travel, and whether the receiving side is a person reachable in real time.
 /// </summary>
 /// <param name="Persona">Persona the route is for.</param>
 /// <param name="Role">Receiving role (e.g. <c>pharmacy-support</c>).</param>
 /// <param name="Channel">Channel name, resolved to an endpoint by the agent's deployment.</param>
-/// <param name="AckMinutes">Minutes within which a person or system must acknowledge (AR-F14).</param>
+/// <param name="AckMinutes">Minutes within which a person or system must acknowledge.</param>
 /// <param name="Fallback"><c>hold</c> (wait, with a notice) or <c>close</c> (safe closure with next steps).</param>
-/// <param name="TranscriptAllowed">Whether the raw transcript may be sent (AR-F13); otherwise a redacted summary.</param>
-/// <param name="RealTime">Whether the role is a person reachable in real time (required from tier 3, AR-F12).</param>
+/// <param name="TranscriptAllowed">Whether the raw transcript may be sent; otherwise a redacted summary.</param>
+/// <param name="RealTime">Whether the role is a person reachable in real time (required from tier 3).</param>
 public sealed record ContractHandoffRoute(string Persona, string Role, string Channel, int AckMinutes, string Fallback, bool TranscriptAllowed = false, bool RealTime = false)
 {
     /// <summary>Fallback: the task waits with a notice.</summary>

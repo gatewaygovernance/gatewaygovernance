@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Test kit for agents built on the SDK (ADR-0021): fake LLM and MCP gateways that speak the real wire shapes and
-       refusals, a fake handoff channel, a person issuer, an in-memory prompt store, and harness tokens for the evaluation harness (AR-I03). -->
+       refusals, a fake handoff channel, a person issuer, an in-memory prompt store, and harness tokens for the evaluation harness. -->
   <PropertyGroup>
     <RootNamespace>Agent.Sdk.Testing</RootNamespace>
     <Version>1.0.0</Version>

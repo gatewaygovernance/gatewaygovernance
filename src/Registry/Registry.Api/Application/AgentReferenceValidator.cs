@@ -77,7 +77,7 @@ public sealed class AgentReferenceValidator(RegistryDbContext db)
     }
 
     /// <summary>
-    /// Returns the class-crossing violations of a definition (ID-06); empty for application agents.
+    /// Returns the class-crossing violations of a definition (class-limits); empty for application agents.
     /// </summary>
     /// <param name="definition">Agent definition.</param>
     /// <param name="compliance">Active compliance rules.</param>

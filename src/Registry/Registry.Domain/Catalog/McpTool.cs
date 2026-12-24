@@ -9,7 +9,7 @@ namespace Registry.Domain.Catalog;
 
 /// <summary>
 /// A registered tool, including the pinned manifest hash the gateway compares against what the live server advertises
-/// (rug-pull detection, MG-F07).
+/// (rug-pull detection).
 /// </summary>
 public sealed class McpTool : ICatalogCapability
 {

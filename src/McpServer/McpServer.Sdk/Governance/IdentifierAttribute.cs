@@ -1,7 +1,7 @@
 namespace McpServer.Sdk.Governance;
 
 /// <summary>
-/// De-identification by default (GR-07): the property is a direct identifier of a person (a member id, a name, a date
+/// De-identification by default: the property is a direct identifier of a person (a member id, a name, a date
 /// of birth, an address). The connector removes it, at any depth, unless the caller may re-identify: the token carries
 /// the connector's PHI-class re-identification scope (<see cref="ConnectorOptions.ReidentificationScope"/>), and the
 /// persona's grant acknowledges the identifier's data class, which the tool must declare. A non-PHI agent therefore

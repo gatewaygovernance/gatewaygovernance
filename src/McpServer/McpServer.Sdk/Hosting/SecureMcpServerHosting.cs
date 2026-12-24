@@ -51,7 +51,7 @@ public static class SecureMcpServerHosting
     {
         var configuration = builder.Configuration;
         configuration.AddPlatformSources();
-        ObservabilityExtensions.RequireRedaction(configuration, "a connector (MS-12)");
+        ObservabilityExtensions.RequireRedaction(configuration, "a connector");
 
         var section = configuration.GetSection(ConnectorOptions.SectionName);
         var services = builder.Services;
@@ -111,7 +111,7 @@ public static class SecureMcpServerHosting
     }
 
     /// <summary>
-    /// Registers a prompt type (MS-F05). Each <c>[McpServerPrompt]</c> method must carry
+    /// Registers a prompt type. Each <c>[McpServerPrompt]</c> method must carry
     /// <see cref="ContextGovernanceAttribute"/>, an explicit name and a description; startup fails otherwise.
     /// </summary>
     /// <typeparam name="TPrompts">Prompt type.</typeparam>
@@ -125,7 +125,7 @@ public static class SecureMcpServerHosting
     }
 
     /// <summary>
-    /// Registers a resource type (MS-F05). Each <c>[McpServerResource]</c> method must carry
+    /// Registers a resource type. Each <c>[McpServerResource]</c> method must carry
     /// <see cref="ContextGovernanceAttribute"/>, an explicit name, a description, and a static URI or a template of
     /// simple variables; startup fails otherwise.
     /// </summary>
@@ -149,7 +149,7 @@ public static class SecureMcpServerHosting
     {
         var options = app.Services.GetRequiredService<IOptions<ConnectorOptions>>().Value;
         options.Validate(app.Environment.IsDevelopment());
-        ObservabilityExtensions.RequireRedaction(app.Configuration, "a connector (MS-12)");
+        ObservabilityExtensions.RequireRedaction(app.Configuration, "a connector");
         RequireAudienceBinding(app.Configuration, options);
         var tools = app.Services.GetRequiredService<ToolCatalog>();
         var context = app.Services.GetRequiredService<ContextCatalog>();
@@ -173,7 +173,7 @@ public static class SecureMcpServerHosting
     }
 
     /// <summary>
-    /// Token validation against the trusted issuer set (HI-04), built-in provider types only: a connector cannot load
+    /// Token validation against the trusted issuer set, built-in provider types only: a connector cannot load
     /// identity plugins.
     /// </summary>
     private static void AddIdentity(IServiceCollection services, IConfiguration configuration)
@@ -224,7 +224,7 @@ public static class SecureMcpServerHosting
     }
 
     /// <summary>
-    /// Every call needs its tool's scope (MS-10), which is stricter than a provider-wide scope list (EB-02), so a
+    /// Every call needs its tool's scope, which is stricter than a provider-wide scope list (token-scopes), so a
     /// provider entry without <c>RequiredScopes</c> is accepted here instead of failing startup.
     /// </summary>
     private static IConfigurationSection ToolScopesReplaceProviderScopes(IConfiguration configuration)
@@ -237,7 +237,7 @@ public static class SecureMcpServerHosting
     }
 
     /// <summary>
-    /// Under token exchange, every provider trusted for the person must accept exactly this server's audience (MS-01):
+    /// Under token exchange, every provider trusted for the person must accept exactly this server's audience:
     /// a provider that also accepts the gateway's audience would admit a token meant for another hop.
     /// </summary>
     private static void RequireAudienceBinding(IConfiguration configuration, ConnectorOptions options)
@@ -249,7 +249,7 @@ public static class SecureMcpServerHosting
             if (provider is null || !provider.Roles.Contains(TokenRole.Subject)) continue;
             if (provider.Audiences.Count != 1 || provider.Audiences[0] != options.Audience)
             {
-                throw new InvalidOperationException($"Identity provider '{provider.Id}' must accept exactly the audience '{options.Audience}' (MS-01).");
+                throw new InvalidOperationException($"Identity provider '{provider.Id}' must accept exactly the audience '{options.Audience}'.");
             }
         }
     }

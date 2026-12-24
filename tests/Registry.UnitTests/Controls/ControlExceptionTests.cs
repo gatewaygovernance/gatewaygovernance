@@ -23,7 +23,7 @@ public sealed class ControlExceptionTests
         Assertions.ViolatesRule("validation.controlId_invalid", () => Request(controlId: "hi05"));
     }
 
-    /// <summary>The requester cannot approve their own exception (SP-06).</summary>
+    /// <summary>The requester cannot approve their own exception.</summary>
     [Fact]
     public void Approve_RequiresAnotherPerson() =>
         Assertions.ViolatesRule("sod.self_approval", () => Request().Approve("requester", Now));
@@ -33,24 +33,37 @@ public sealed class ControlExceptionTests
     public void Covers_OnlyWhatItNames()
     {
         var exception = Request(targetKind: "servers", targetName: "vendor-docs");
-        Assert.False(exception.Covers("mcp-gateway", "HI-05", "servers", "vendor-docs", Expires, Now));
+        Assert.False(exception.Covers("mcp-gateway", "token-claim-screening", "servers", "vendor-docs", Expires, Now));
 
         exception.Approve("approver", Now);
-        Assert.True(exception.Covers("mcp-gateway", "HI-05", "servers", "vendor-docs", Expires, Now));
-        Assert.False(exception.Covers("mcp-gateway", "HI-05", "servers", "other", Expires, Now));
-        Assert.False(exception.Covers("mcp-gateway", "EB-02", "servers", "vendor-docs", Expires, Now));
-        Assert.False(exception.Covers("registry", "HI-05", "servers", "vendor-docs", Expires, Now));
-        Assert.False(exception.Covers("mcp-gateway", "HI-05", "servers", "vendor-docs", Expires.AddDays(1), Now));
-        Assert.False(exception.Covers("mcp-gateway", "HI-05", "servers", "vendor-docs", Expires, Now.AddDays(30)));
+        Assert.True(exception.Covers("mcp-gateway", "token-claim-screening", "servers", "vendor-docs", Expires, Now));
+        Assert.False(exception.Covers("mcp-gateway", "token-claim-screening", "servers", "other", Expires, Now));
+        Assert.False(exception.Covers("mcp-gateway", "token-scopes", "servers", "vendor-docs", Expires, Now));
+        Assert.False(exception.Covers("registry", "token-claim-screening", "servers", "vendor-docs", Expires, Now));
+        Assert.False(exception.Covers("mcp-gateway", "token-claim-screening", "servers", "vendor-docs", Expires.AddDays(1), Now));
+        Assert.False(exception.Covers("mcp-gateway", "token-claim-screening", "servers", "vendor-docs", Expires, Now.AddDays(30)));
 
         exception.Revoke("approver", "fixed", Now);
-        Assert.False(exception.Covers("mcp-gateway", "HI-05", "servers", "vendor-docs", Expires, Now));
+        Assert.False(exception.Covers("mcp-gateway", "token-claim-screening", "servers", "vendor-docs", Expires, Now));
         Assertions.ViolatesRule("lifecycle.invalid_transition", () => exception.Revoke("approver", "again", Now));
+    }
+
+    /// <summary>A former id is stored as the current key, and a gateway that still claims the former id is confirmed.</summary>
+    [Fact]
+    public void FormerId_IsTheSameControl()
+    {
+        var exception = Request(controlId: "HI-05");
+        exception.Approve("approver", Now);
+
+        Assert.Equal("token-claim-screening", exception.ControlId);
+        Assert.True(exception.Covers("mcp-gateway", "HI-05", null, null, Expires, Now));
+        Assert.True(exception.Covers("mcp-gateway", "token-claim-screening", null, null, Expires, Now));
+        Assert.False(exception.Covers("mcp-gateway", "EB-02", null, null, Expires, Now));
     }
 
     /// <summary>
     /// Requests an exception with defaults.
     /// </summary>
-    private static ControlException Request(string controlId = "HI-05", string? targetKind = null, string? targetName = null, DateOnly? expiresOn = null) =>
+    private static ControlException Request(string controlId = "token-claim-screening", string? targetKind = null, string? targetName = null, DateOnly? expiresOn = null) =>
         ControlException.Request("EXC-2026-001", "mcp-gateway", controlId, targetKind, targetName, "Vendor docs carry public sample member ids.", expiresOn ?? Expires, 90, "requester", Now);
 }

@@ -5,7 +5,7 @@ using Observability.Web.Api;
 namespace Observability.Web.Pages.Traces;
 
 /// <summary>
-/// A trace's captured, masked content (OB-S02): the API checks the content role and audits every view.
+/// A trace's captured, masked content: the API checks the content role and audits every view.
 /// </summary>
 /// <param name="api">The control-plane API.</param>
 public sealed class ContentModel(ControlPlaneClient api) : UiPage(api)

@@ -1,7 +1,7 @@
 namespace Gateway.Core.Errors;
 
 /// <summary>
-/// The published error contract (MS-F06, ADR-0014 decision 4): every reason in <see cref="GatewayReasons"/> belongs to
+/// The published error contract (ADR-0014 decision 4): every reason in <see cref="GatewayReasons"/> belongs to
 /// exactly one of four classes, so clients and dashboards can act on the class without knowing every reason.
 /// </summary>
 public static class GatewayReasonClasses

@@ -11,7 +11,7 @@ using DomainAgents = Registry.Domain.Agents;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// The caller's own view (<c>/v1/me</c>): the agents they sponsor (ID-F04, SP-04, ADR-0012 decision 10).
+/// The caller's own view (<c>/v1/me</c>): the agents they sponsor (ADR-0012 decision 10).
 /// </summary>
 public static class MeEndpoints
 {

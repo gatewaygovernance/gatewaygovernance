@@ -15,22 +15,22 @@ public sealed partial class Agent
     /// <summary>Last-seen updates closer together than this are skipped, so busy agents do not flood the audit trail.</summary>
     private static readonly TimeSpan LastSeenGranularity = TimeSpan.FromHours(1);
 
-    /// <summary>When the agent expires (LC-03); renewed by recertification. <c>null</c> when its class never expires.</summary>
+    /// <summary>When the agent expires; renewed by recertification. <c>null</c> when its class never expires.</summary>
     public DateTimeOffset? ExpiresAt { get; private set; }
 
-    /// <summary>When the next recertification is due (SP-05).</summary>
+    /// <summary>When the next recertification is due.</summary>
     public DateTimeOffset? RecertificationDueAt { get; private set; }
 
     /// <summary>When the agent was last recertified.</summary>
     public DateTimeOffset? LastRecertifiedAt { get; private set; }
 
-    /// <summary>When the sponsor left, while no one has been reassigned (SP-03).</summary>
+    /// <summary>When the sponsor left, while no one has been reassigned.</summary>
     public DateTimeOffset? SponsorVacantSince { get; private set; }
 
     /// <summary>Deadline for reassigning the sponsor; the agent is suspended after it.</summary>
     public DateTimeOffset? SponsorReassignmentDueAt { get; private set; }
 
-    /// <summary>When retirement started (LC-02).</summary>
+    /// <summary>When retirement started.</summary>
     public DateTimeOffset? RetiringSince { get; private set; }
 
     /// <summary>Why the agent is being retired.</summary>
@@ -100,7 +100,7 @@ public sealed partial class Agent
     }
 
     /// <summary>
-    /// Records that a person left (SP-03). When they sponsor the agent, the reassignment timer starts; when they are a
+    /// Records that a person left. When they sponsor the agent, the reassignment timer starts; when they are a
     /// per-environment sponsor, that override is removed so the agent's sponsor is accountable.
     /// </summary>
     /// <param name="personId">Departed person.</param>
@@ -143,7 +143,7 @@ public sealed partial class Agent
     }
 
     /// <summary>
-    /// Suspends the agent and every active identity after the sponsor reassignment deadline passed (SP-03).
+    /// Suspends the agent and every active identity after the sponsor reassignment deadline passed.
     /// </summary>
     /// <param name="now">Current time.</param>
     /// <returns>The identities suspended now, whose credentials the caller revokes.</returns>
@@ -157,7 +157,7 @@ public sealed partial class Agent
     }
 
     /// <summary>
-    /// Starts retirement (LC-02 step 1): the agent becomes <see cref="LifecycleState.Retiring"/>, which the effective
+    /// Starts retirement (step 1): the agent becomes <see cref="LifecycleState.Retiring"/>, which the effective
     /// policy treats as not active, so every gateway refuses it on the next call.
     /// </summary>
     /// <param name="reason">Why.</param>
@@ -175,7 +175,7 @@ public sealed partial class Agent
     }
 
     /// <summary>
-    /// Disables every identity not yet disabled (LC-02 step 3).
+    /// Disables every identity not yet disabled (step 3).
     /// </summary>
     /// <param name="now">Current time.</param>
     /// <returns>The identities disabled now.</returns>
@@ -187,7 +187,7 @@ public sealed partial class Agent
     }
 
     /// <summary>
-    /// Finishes retirement (LC-02 step 4) once every credential revocation is done.
+    /// Finishes retirement (step 4) once every credential revocation is done.
     /// </summary>
     /// <param name="now">Current time.</param>
     /// <exception cref="DomainRuleException">When the agent is not retiring.</exception>
@@ -227,7 +227,7 @@ public sealed partial class Agent
         Record(AgentLifecycleKinds.CredentialIssueFailed, $"{environment}: gateway key not issued ({reason})", now);
 
     /// <summary>
-    /// Records a class promotion (ID-06) on this enterprise agent and its active application-class successor. The
+    /// Records a class promotion (class-limits) on this enterprise agent and its active application-class successor. The
     /// caller then retires this agent.
     /// </summary>
     /// <param name="successor">The re-registered application-class agent.</param>
@@ -240,7 +240,7 @@ public sealed partial class Agent
         if (Class != AgentClass.Enterprise) throw new DomainRuleException("promotion.not_enterprise", "Only an enterprise agent is promoted; this agent is already application class.");
         if (successor.Class != AgentClass.Application || successor.LifecycleState != LifecycleState.Active)
         {
-            throw new DomainRuleException("promotion.successor_not_ready", "The successor must be an active application-class agent, re-registered and re-assessed (ID-06, GV-G12).");
+            throw new DomainRuleException("promotion.successor_not_ready", "The successor must be an active application-class agent, re-registered and re-assessed (class-limits).");
         }
 
         Record(AgentLifecycleKinds.Promoted, $"promoted to application agent {successor.ExternalKey} ({successor.Id})", now);

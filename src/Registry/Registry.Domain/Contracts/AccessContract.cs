@@ -6,8 +6,8 @@ using Registry.Domain.Compliance;
 namespace Registry.Domain.Contracts;
 
 /// <summary>
-/// A versioned, machine-readable access contract (RG-02): the only source both gateways enforce from. Each version
-/// passes submit, compliance review and approval by three different people (SP-06), and its grants are frozen once
+/// A versioned, machine-readable access contract: the only source both gateways enforce from. Each version
+/// passes submit, compliance review and approval by three different people, and its grants are frozen once
 /// submitted. History is immutable: changes produce a new version.
 /// </summary>
 public sealed class AccessContract : AggregateRoot, IAuditable
@@ -54,7 +54,7 @@ public sealed class AccessContract : AggregateRoot, IAuditable
     /// <summary>Spend and usage ceilings (ADR-0016).</summary>
     public List<ContractBudget> Budgets { get; private set; } = [];
 
-    /// <summary>Where each persona's tasks go when the agent hands off to a person (ADR-0021, AR-F11, AR-F12).</summary>
+    /// <summary>Where each persona's tasks go when the agent hands off to a person (ADR-0021).</summary>
     public List<ContractHandoffRoute> HandoffRoutes { get; private set; } = [];
 
     /// <summary>Who submitted the version for review.</summary>

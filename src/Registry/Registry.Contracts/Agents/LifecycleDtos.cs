@@ -65,7 +65,7 @@ public sealed record RiskAxesDto(int Persona, int Data, int Action, int OutputIm
 public sealed record RiskDeclarationDto(string Action, string OutputImpact, string Channel);
 
 /// <summary>
-/// Request for a five-axis risk assessment (GV-G11). The registry computes the persona and data axes from the agent's
+/// Request for a five-axis risk assessment. The registry computes the persona and data axes from the agent's
 /// latest contract and declared categories; the proposer may raise them, and declares the other three.
 /// </summary>
 /// <param name="Declaration">Declared action, output impact and channel.</param>

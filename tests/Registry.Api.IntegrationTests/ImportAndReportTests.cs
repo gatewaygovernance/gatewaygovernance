@@ -7,7 +7,7 @@ using Registry.Contracts.Reports;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// Registration campaign tooling (RG-A01, RG-I01) and inventory reports (RG-F04, RG-F05) under the HIPAA profile.
+/// Registration campaign tooling and inventory reports under the HIPAA profile.
 /// </summary>
 [Collection(PostgresCollection.Name)]
 public sealed class ImportAndReportTests(PostgresFixture postgres) : RegistryTestBase(postgres)
@@ -110,7 +110,7 @@ public sealed class ImportAndReportTests(PostgresFixture postgres) : RegistryTes
 
     /// <summary>
     /// Registers the catalog server the sample's low-code agent connects to: enterprise agents may use catalog
-    /// connectors only (ID-06), so the catalog is applied before agents, as the pipeline does.
+    /// connectors only (class-limits), so the catalog is applied before agents, as the pipeline does.
     /// </summary>
     private async Task CatalogSampleConnectorsAsync()
     {

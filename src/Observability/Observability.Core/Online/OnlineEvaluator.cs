@@ -9,7 +9,7 @@ using Observability.Core.Storage;
 namespace Observability.Core.Online;
 
 /// <summary>
-/// Online evaluation settings (<c>Observability:OnlineEvaluation</c>, EV-F07).
+/// Online evaluation settings (<c>Observability:OnlineEvaluation</c>).
 /// </summary>
 public sealed class OnlineEvaluationOptions
 {
@@ -27,7 +27,7 @@ public sealed class OnlineEvaluationOptions
 }
 
 /// <summary>
-/// Scores a sample of production traces whose content was captured (EV-F07), with the same scorers as offline runs. A
+/// Scores a sample of production traces whose content was captured, with the same scorers as offline runs. A
 /// completion that needed masking at ingestion leaked regulated data, so it fails <c>phi_leak</c>; a judge, when
 /// configured, scores the rubric. Scores feed the drift signal.
 /// </summary>

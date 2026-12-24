@@ -21,18 +21,18 @@ public static class IdentityReasons
     /// <summary>The subject's persona claim is not a recognized persona.</summary>
     public const string PersonaUnknown = "persona_unknown";
 
-    /// <summary>The token does not carry every scope its issuer is required to grant for the gateway (EB-02).</summary>
+    /// <summary>The token does not carry every scope its issuer is required to grant for the gateway (token-scopes).</summary>
     public const string ScopeInsufficient = "scope_insufficient";
 
     /// <summary>The token names a different environment from the gateway's.</summary>
     public const string EnvironmentMismatch = "environment_mismatch";
 
-    /// <summary>The subject authenticated below the assurance level its persona requires (AS-01).</summary>
+    /// <summary>The subject authenticated below the assurance level its persona requires (persona-assurance).</summary>
     public const string AssuranceInsufficient = "assurance_insufficient";
 
-    /// <summary>The subject token comes from an identity provider other than its persona's (AS-01).</summary>
+    /// <summary>The subject token comes from an identity provider other than its persona's (persona-assurance).</summary>
     public const string PersonaProviderMismatch = "persona_provider_mismatch";
 
-    /// <summary>The MCP session, or the person's authentication, is older than the agent's tier allows (PL-10).</summary>
+    /// <summary>The MCP session, or the person's authentication, is older than the agent's tier allows (session-limit).</summary>
     public const string SessionLimitExceeded = "session_limit_exceeded";
 }

@@ -7,7 +7,7 @@ enforce. The full reference is [`openapi/registry.json`](openapi/registry.json).
 - **Audience:** `api://mcp-registry` (Entra), or the audience configured in `Authentication`.
 - **Writes are audited:** every write lands in the hash-chained, append-only registry trail
   ([audit schema](audit-schema.md)), with the caller, the before and after state, and the trace id.
-- **Configuration is pipeline-owned:** while control MG-08 is enforced (the default), agents, contracts, servers and
+- **Configuration is pipeline-owned:** while control pipeline-only-config is enforced (the default), agents, contracts, servers and
   other configuration-owned entities are written only by the GitOps pipeline (`tools/Registry.ConfigApplier`). The
   `registry.config-write` policy refuses everyone else.
 
@@ -20,7 +20,7 @@ Policies marked MFA also require a multi-factor `amr` claim on the token.
 |---|---|---|---|
 | `registry.read` | Reader, Editor, Approver, Admin, ComplianceReviewer, SecurityReviewer, IdentityAdmin, SponsorAssigner, DetectionOwner, Pipeline | | Reading anything |
 | `registry.write` | Editor, Admin | Yes | Drafts, assessments, imports, evaluations |
-| `registry.config-write` | Pipeline (Editor and Admin only when MG-08 is off) | Yes | Agents, contracts, servers, models, personas |
+| `registry.config-write` | Pipeline (Editor and Admin only when pipeline-only-config is off) | Yes | Agents, contracts, servers, models, personas |
 | `registry.approve` | Approver | Yes | Approving assessments, attestations, lifecycle changes, break-glass |
 | `registry.review` | ComplianceReviewer | Yes | Compliance review of access contracts |
 | `registry.security-review` | SecurityReviewer | Yes | The data and action axes of risk assessments |

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys the agent identity boundary (ADR-0024, ID-03, HI-03) as a subscription deployment stack with deny settings:
+# Deploys the agent identity boundary (ADR-0024) as a subscription deployment stack with deny settings:
 # the stack's deny assignment stops every principal except the provisioning service connections from writing to the
 # agent identity resource groups, so an identity cannot be hand-crafted there even by a subscription owner, and the
 # policies stop an agent identity anywhere else. Each environment's connection holds Managed Identity Contributor on its

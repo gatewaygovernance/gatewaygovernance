@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Shared runtime state for gateways: Redis or in-memory selection, the enforcement store (EP-01) and sliding-window rate limiters. -->
+  <!-- Shared runtime state for gateways: Redis or in-memory selection, the enforcement store and sliding-window rate limiters. -->
   <PropertyGroup>
     <RootNamespace>Platform.State</RootNamespace>
   </PropertyGroup>

@@ -4,7 +4,7 @@ using Registry.UnitTests.TestSupport;
 namespace Registry.UnitTests.Risk;
 
 /// <summary>
-/// Separation-of-duties rules on risk assessment approvals (SP-06).
+/// Separation-of-duties rules on risk assessment approvals.
 /// </summary>
 public sealed class RiskAssessmentTests
 {

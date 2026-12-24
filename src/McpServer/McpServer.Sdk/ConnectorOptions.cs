@@ -4,7 +4,7 @@ namespace McpServer.Sdk;
 
 /// <summary>
 /// Who the connector is and how the gateway reaches it, bound from <c>McpServer</c> (ADR-0020). Everything else the
-/// security primitives need comes from the shared platform sections: <c>IdentityProviders</c> (HI-04 issuer set),
+/// security primitives need comes from the shared platform sections: <c>IdentityProviders</c> (the issuer set),
 /// <c>Registry</c> (access contracts), <c>Audit</c> and <c>Telemetry</c>.
 /// </summary>
 public sealed class ConnectorOptions
@@ -21,21 +21,21 @@ public sealed class ConnectorOptions
     /// <summary>Server version (semantic).</summary>
     public string Version { get; set; } = "1.0.0";
 
-    /// <summary>Owner mailbox recorded in the catalog (MS-O02).</summary>
+    /// <summary>Owner mailbox recorded in the catalog.</summary>
     public string OwnerEmail { get; set; } = string.Empty;
 
-    /// <summary>Runbook link recorded in the catalog (MS-O02).</summary>
+    /// <summary>Runbook link recorded in the catalog.</summary>
     public string? RunbookUrl { get; set; }
 
-    /// <summary>On-call rotation recorded in the catalog (MS-O02).</summary>
+    /// <summary>On-call rotation recorded in the catalog.</summary>
     public string? OnCall { get; set; }
 
     /// <summary>Public MCP endpoint the gateway calls (recorded in the catalog).</summary>
     public string Endpoint { get; set; } = string.Empty;
 
     /// <summary>
-    /// This server's token audience (resource indicator, RFC 8707). Tokens issued for any other audience are refused
-    /// (MS-01), and protected-resource metadata publishes it as the resource.
+    /// This server's token audience (resource indicator, RFC 8707). Tokens issued for any other audience are refused,
+    /// and protected-resource metadata publishes it as the resource.
     /// </summary>
     public string Audience { get; set; } = string.Empty;
 
@@ -64,7 +64,7 @@ public sealed class ConnectorOptions
     public GatewayChannelOptions Gateway { get; set; } = new();
 
     /// <summary>
-    /// The PHI-class scope that lets a caller receive identifiers (GR-07). Without it on the token, every property
+    /// The PHI-class scope that lets a caller receive identifiers. Without it on the token, every property
     /// marked <c>[Identifier]</c> is removed; when unset, no caller re-identifies.
     /// </summary>
     public string? ReidentificationScope { get; set; }
@@ -106,7 +106,7 @@ public sealed class ConnectorOptions
 }
 
 /// <summary>
-/// The gateway channel (MS-05, ADR-0002): only the gateway's client certificate may reach the connector, so a request
+/// The gateway channel (ADR-0002): only the gateway's client certificate may reach the connector, so a request
 /// that did not come through the gateway is refused even on a network path that should not exist.
 /// </summary>
 public sealed class GatewayChannelOptions

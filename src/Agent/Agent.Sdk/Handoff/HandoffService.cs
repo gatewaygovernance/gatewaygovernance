@@ -44,15 +44,15 @@ public enum HandoffState
 /// <param name="TranscriptAllowed">Whether the route allowed the transcript.</param>
 /// <param name="RaisedAt">When it was raised.</param>
 /// <param name="AckDeadline">When the fallback runs if no one acknowledges.</param>
-/// <param name="TraceParent">W3C trace context of the turn that raised it; the return continues it (OB-F14).</param>
+/// <param name="TraceParent">W3C trace context of the turn that raised it; the return continues it.</param>
 /// <param name="State">Where it stands.</param>
-/// <param name="ActedBy">The staff member who acknowledged or returned it (AU-01).</param>
+/// <param name="ActedBy">The staff member who acknowledged or returned it.</param>
 public sealed record HandoffRecord(
     string Id, string ConversationId, string SubjectKey, string Persona, string Trigger, string Role, string Channel, HandoffFallback Fallback, bool TranscriptAllowed,
     DateTimeOffset RaisedAt, DateTimeOffset AckDeadline, string? TraceParent, HandoffState State = HandoffState.Open, string? ActedBy = null);
 
 /// <summary>
-/// The human-handoff primitive (AR-F04, AR-F11 to AR-F15). A handoff:
+/// The human-handoff primitive. A handoff:
 /// <list type="bullet">
 /// <item>stops the agent: the conversation stays with a person until a person returns it;</item>
 /// <item>is delivered to the persona's receiving role and channel as a work item, never as advisory text alone;</item>
@@ -162,7 +162,7 @@ public sealed class HandoffService
 
     /// <summary>
     /// Returns the task to the agent: only on this explicit action by a person holding the handoff's receiving role,
-    /// never the person the handoff is for, recorded with their identity, on the handoff's trace (AR-F15).
+    /// never the person the handoff is for, recorded with their identity, on the handoff's trace.
     /// </summary>
     /// <param name="id">Handoff id.</param>
     /// <param name="staff">Who returned it (a staff persona, checked by the caller).</param>
@@ -202,7 +202,7 @@ public sealed class HandoffService
     }
 
     /// <summary>
-    /// Runs the fallback of every open handoff past its SLA (AR-F14).
+    /// Runs the fallback of every open handoff past its SLA.
     /// </summary>
     /// <returns>How many fell back.</returns>
     public async Task<int> SweepAsync()
@@ -218,7 +218,7 @@ public sealed class HandoffService
     }
 
     /// <summary>
-    /// Anonymizes every handoff record of a person, on their deletion request (AR-05). The record keeps what audit
+    /// Anonymizes every handoff record of a person, on their deletion request. The record keeps what audit
     /// needs (id, persona, trigger, role, times, the staff member who acted) but no longer names the person or the
     /// conversation; one still waiting is closed, since the conversation it would return to is gone.
     /// </summary>
@@ -295,7 +295,7 @@ public sealed class HandoffService
     }
 
     /// <summary>
-    /// Builds the payload (AR-F13): enough for a person to continue without re-asking.
+    /// Builds the payload: enough for a person to continue without re-asking.
     /// </summary>
     private HandoffPayload Payload(HandoffRecord handoff, Conversation conversation)
     {
@@ -325,7 +325,7 @@ public sealed class HandoffService
 }
 
 /// <summary>
-/// What a channel receives (AR-F13).
+/// What a channel receives.
 /// </summary>
 /// <param name="Id">Handoff id (the user's reference).</param>
 /// <param name="Agent">Agent key.</param>

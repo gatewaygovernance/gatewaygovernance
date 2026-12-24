@@ -4,7 +4,7 @@ using Platform.Guardrail.Detectors;
 namespace Platform.Observability.Logging;
 
 /// <summary>
-/// Masks sensitive data in application log text (LG-05, OB-I03, CP-02) with every built-in detector pack: card and
+/// Masks sensitive data in application log text with every built-in detector pack: card and
 /// account numbers, health identifiers, government ids, email addresses and phone numbers. Logs are written to be
 /// content-free; this is the backstop for a value that reaches a message anyway, such as through an exception from a
 /// dependency, so it never reaches the logging platform.

@@ -4,7 +4,7 @@ using Registry.Domain.Common;
 namespace Registry.Domain.Contracts;
 
 /// <summary>
-/// A spend or usage ceiling in a contract (LG-02, LG-04, ADR-0016 decision 6), for the whole agent or one persona.
+/// A spend or usage ceiling in a contract (budgets, ADR-0016 decision 6), for the whole agent or one persona.
 /// It changes only through the contract workflow, like rate ceilings.
 /// </summary>
 /// <param name="Persona">Persona the budget is for; <c>null</c> for the agent as a whole.</param>

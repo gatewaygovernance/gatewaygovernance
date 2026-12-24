@@ -1,6 +1,6 @@
 namespace Registry.Contracts.Reports;
 
-/// <summary>Onboarding time for one MCP server (MG-O03: at most one hour from merge to active).</summary>
+/// <summary>Onboarding time for one MCP server (at most one hour from merge to active).</summary>
 /// <param name="ServerKey">Server key.</param>
 /// <param name="MergedAt">Registration merge time.</param>
 /// <param name="ActivatedAt">Activation time.</param>
@@ -18,7 +18,7 @@ public sealed record OnboardingSlaReport(int ObjectiveMinutes, IReadOnlyList<Onb
 /// <param name="ProfileId">Profile id.</param>
 /// <param name="ProfileName">Profile name.</param>
 /// <param name="ProfileVersion">Profile version.</param>
-/// <param name="ControlCitations">Requirement id to citations.</param>
+/// <param name="ControlCitations">Control key to citations.</param>
 /// <param name="RegulatedCategories">Regulated categories the profile defines.</param>
 public sealed record ProfileEvidence(
     string ProfileId,
@@ -40,6 +40,11 @@ public sealed record CategoryAccessEvidence(
     int Servers,
     int PassthroughExceptions);
 
+/// <summary>The NIST SP 800-53 Rev. 5 controls one of our controls relates to.</summary>
+/// <param name="References">Control ids, primary first.</param>
+/// <param name="Fit">How closely it matches the primary one: <c>exact</c>, <c>partial</c> or <c>broad</c>.</param>
+public sealed record ControlReference(IReadOnlyList<string> References, string Fit);
+
 /// <summary>Compliance evidence report across the active profiles.</summary>
 /// <param name="GeneratedAt">Generation time.</param>
 /// <param name="Profiles">Per-profile evidence.</param>
@@ -48,6 +53,7 @@ public sealed record CategoryAccessEvidence(
 /// <param name="DetectorPacks">Detector packs and default modes the gateway must run.</param>
 /// <param name="CategoryAccess">Regulated-category access evidence.</param>
 /// <param name="AuditChainIntact">Result of the audit hash-chain verification.</param>
+/// <param name="ControlReferences">NIST SP 800-53 references of every cited control, by control key.</param>
 public sealed record ComplianceEvidenceReport(
     DateTimeOffset GeneratedAt,
     IReadOnlyList<ProfileEvidence> Profiles,
@@ -55,4 +61,5 @@ public sealed record ComplianceEvidenceReport(
     bool RetentionImmutable,
     IReadOnlyDictionary<string, string> DetectorPacks,
     IReadOnlyList<CategoryAccessEvidence> CategoryAccess,
-    bool AuditChainIntact);
+    bool AuditChainIntact,
+    IReadOnlyDictionary<string, ControlReference> ControlReferences);

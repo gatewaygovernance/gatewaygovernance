@@ -1,5 +1,5 @@
 {
-  "description": "Minimum recall and precision per finding kind, and per content-safety category for each tier and audience (GR-05, GR-F03, ADR-0015). Raise thresholds as the corpus grows; never lower one without a recorded decision.",
+  "description": "Minimum recall and precision per finding kind, and per content-safety category for each tier and audience (ADR-0015). Raise thresholds as the corpus grows; never lower one without a recorded decision.",
   "default": { "recall": 0.95, "precision": 0.90 },
   "kinds": {},
   "safety": { "recall": 0.95, "precision": 0.95 }

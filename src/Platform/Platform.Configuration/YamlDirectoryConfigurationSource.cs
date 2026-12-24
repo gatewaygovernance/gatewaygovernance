@@ -4,7 +4,7 @@ using YamlDotNet.RepresentationModel;
 namespace Platform.Configuration;
 
 /// <summary>
-/// Loads every <c>*.yaml</c> / <c>*.yml</c> file in a directory (version-controlled configuration, MG-F06) into
+/// Loads every <c>*.yaml</c> / <c>*.yml</c> file in a directory (version-controlled configuration) into
 /// configuration. Files are read in name order; lists with the same path in several files are concatenated, so one
 /// identity provider per file works as well as one file listing them all.
 /// </summary>

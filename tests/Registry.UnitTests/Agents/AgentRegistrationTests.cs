@@ -21,7 +21,7 @@ public sealed class AgentRegistrationTests
         Assertions.ViolatesRule("compliance.unknown_category", () => Agent.Register("other", definition, fixture.Compliance, fixture.Now));
     }
 
-    /// <summary>The creation path assigns the class; an omitted class is filled in (ID-04).</summary>
+    /// <summary>The creation path assigns the class; an omitted class is filled in (agent-class).</summary>
     /// <param name="createdVia">Creation path.</param>
     /// <param name="expected">Assigned class.</param>
     [Theory]
@@ -35,7 +35,7 @@ public sealed class AgentRegistrationTests
         Assert.Equal(expected, Agent.Register("derived", definition, fixture.Compliance, fixture.Now).Class);
     }
 
-    /// <summary>A declared class that contradicts the creation path is refused, on registration and on update (ID-04).</summary>
+    /// <summary>A declared class that contradicts the creation path is refused, on registration and on update (agent-class).</summary>
     [Fact]
     public void DeclaredClass_ContradictingCreationPath_IsRejected()
     {

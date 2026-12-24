@@ -1,6 +1,6 @@
 # Disaster Recovery: MCP Gateway and Agent Registry
 
-Plan items 6.5 and 6.9; requirements MG-N02 (BIA category one), MG-N04 (configuration restorable from git within the RTO) and RG-O02 (tested backup and restore).
+Plan items 6.5 and 6.9; they cover BIA category one, configuration restorable from git within the RTO, and tested backup and restore.
 
 > **Targets are proposed.** Confirm them against the BCP's category-one values with the BCP owner before go-live.
 
@@ -12,7 +12,7 @@ Plan items 6.5 and 6.9; requirements MG-N02 (BIA category one), MG-N04 (configur
 | Shared state (Redis) | Sessions, policy cache, enforcement, rate counters, verdicts | n/a (reconstructible) | 15 min | See note below. |
 | Registry database | System of record and chained audit trail | 5 min | 1 h | Flexible Server zone-redundant HA, PITR (35 days), geo-redundant backup |
 | Audit pipeline | Event Hubs → ADX → immutable Blob | 0 for accepted requests | 1 h | See note below. |
-| Configuration | Helm values, IdP YAML, profiles, agents/contracts/servers | 0 | 30 min | Everything lives in git, applied by ArgoCD and the registry config pipeline (MG-N04). |
+| Configuration | Helm values, IdP YAML, profiles, agents/contracts/servers | 0 | 30 min | Everything lives in git, applied by ArgoCD and the registry config pipeline. |
 
 **Redis recovery.** Rebuilt empty, with these effects:
 
@@ -29,13 +29,13 @@ Plan items 6.5 and 6.9; requirements MG-N02 (BIA category one), MG-N04 (configur
 
 **Enforcement after a Redis loss.** Enforcement state lives in Redis, and the registry keeps an audited mirror (`enforcement-changed`). After a Redis rebuild, re-apply in-force denials and suspensions from `GET /v1/enforcement-records` before reopening traffic. The reconciliation job then reports any remaining `enforcement-mismatch`.
 
-## Archive retrieval (AU-I02)
+## Archive retrieval
 
 Audit events stay 90 days in the hot table and for the composed retention (six years under HIPAA) in the write-once
 archive, as daily Parquet partitions behind the `AuditArchive` external table.
 
 1. **One agent or trace:** `GET /v1/audit/invocations?agentId=<id>&from=<UTC>&to=<UTC>` searches the hot and cold
-   tiers in one query, and the query itself is recorded in the registry trail (MG-07).
+   tiers in one query, and the query itself is recorded in the registry trail (call-audit).
 2. **Ad hoc, as an auditor:** query the archive directly; the day partition keeps the scan small:
    ```kusto
    AuditArchive
@@ -49,7 +49,7 @@ archive, as daily Parquet partitions behind the `AuditArchive` external table.
 4. **Integrity:** registry entries carry `ChainSequence` and `ChainHash`. Compare a restored entry with
    `GET /v1/audit/verify` for the same sequence; gateway events are matched by `EventId` with the SIEM's copy.
 
-## Audit delivery (AU-N01)
+## Audit delivery
 
 Delivery is durable end to end: each source buffers in its event sink and fails closed once the backlog passes
 `Audit:FailClosedBacklog`, Event Hubs keeps three replicas, and ADX seals ingestion batches within 30 seconds.
@@ -78,7 +78,7 @@ Delivery is durable end to end: each source buffers in its event sink and fails 
 
 The same checks run automatically in `RestoreDrillTests`: logical backup and restore into a fresh database, chain verification, immutability, and continued chaining.
 
-## Gateway rebuild from git (MG-N04)
+## Gateway rebuild from git
 
 1. Provision the cluster from IaC.
 2. Install ArgoCD and apply [deploy/argocd/applications.yaml](../../deploy/argocd/applications.yaml).
@@ -92,6 +92,6 @@ The same checks run automatically in `RestoreDrillTests`: logical backup and res
 | Registry PITR restore with chain verification | Quarterly | Restore log plus `/v1/audit/verify` output |
 | Zone failure (cordon one zone's nodes under k6 load) | Semi-annual | k6 summary showing zero failed calls (PDB and zone spread) |
 | Region rebuild from git | Annual | Timeline against RTO |
-| Archive retrieval: one event at least six months old, by agent, matched to its SIEM copy (AU-I02) | Quarterly | Query output with `EventId`, `TraceId` and `ChainHash` |
-| Audit delivery latency and loss (AU-N01) | Monthly and under load | `AuditDeliveryLatency()` and `AuditDeliveryCounts()` output against the delivered counters |
+| Archive retrieval: one event at least six months old, by agent, matched to its SIEM copy | Quarterly | Query output with `EventId`, `TraceId` and `ChainHash` |
+| Audit delivery latency and loss | Monthly and under load | `AuditDeliveryLatency()` and `AuditDeliveryCounts()` output against the delivered counters |
 | Audit pipeline outage (Event Hubs unavailable) | Semi-annual | Gateways fail closed (`audit_unavailable`), recover, zero lost events (`AuditFailClosedTests` is the automated equivalent) |

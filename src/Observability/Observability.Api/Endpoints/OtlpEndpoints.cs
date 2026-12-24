@@ -10,7 +10,7 @@ using Observability.Core.Security;
 namespace Observability.Api.Endpoints;
 
 /// <summary>
-/// The OTLP/HTTP trace receiver (OB-I01, CP-I01). Responses follow the OTLP specification: 200 with a partial success
+/// The OTLP/HTTP trace receiver. Responses follow the OTLP specification: 200 with a partial success
 /// for rejected spans, 400 for a body that is not an export, and 503 with <c>Retry-After</c> when the service is
 /// saturated or its store is unavailable, which exporters retry.
 /// </summary>

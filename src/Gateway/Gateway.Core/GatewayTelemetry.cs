@@ -4,7 +4,7 @@ using System.Diagnostics.Metrics;
 namespace Gateway.Core;
 
 /// <summary>
-/// OpenTelemetry sources for the gateway (MG-I02): one span per pipeline stage, plus request and decision metrics.
+/// OpenTelemetry sources for the gateway: one span per pipeline stage, plus request and decision metrics.
 /// </summary>
 public static class GatewayTelemetry
 {
@@ -35,13 +35,13 @@ public static class GatewayTelemetry
     /// <summary>Server circuits opened.</summary>
     public static readonly Counter<long> CircuitsOpened = Meter.CreateCounter<long>("mcp_gateway.backend.circuits_opened");
 
-    /// <summary>Enforcement changes by level (EP-01 activations are <c>denied</c> and global <c>deny_all</c>).</summary>
+    /// <summary>Enforcement changes by level (activations are <c>denied</c> and global <c>deny_all</c>).</summary>
     public static readonly Counter<long> EnforcementChanges = Meter.CreateCounter<long>("mcp_gateway.enforcement.changes");
 
-    /// <summary>Tool calls by agent, server, tool and outcome class (OB-F06: per-agent tool failure rate).</summary>
+    /// <summary>Tool calls by agent, server, tool and outcome class (per-agent tool failure rate).</summary>
     public static readonly Counter<long> ToolCalls = Meter.CreateCounter<long>("mcp_gateway.tool.calls");
 
-    /// <summary>Calls whose result inspection blocked, by agent and server (OB-F06: per-agent guardrail block rate).</summary>
+    /// <summary>Calls whose result inspection blocked, by agent and server (per-agent guardrail block rate).</summary>
     public static readonly Counter<long> GuardrailBlocks = Meter.CreateCounter<long>("mcp_gateway.guardrail.blocks");
 
     /// <summary>

@@ -3,10 +3,10 @@ using Platform.Controls.Model;
 namespace Platform.Identity.Providers.Scopes;
 
 /// <summary>
-/// Wraps every configured provider (built-in and plugin types alike) so scope validation (EB-02) cannot be skipped by
+/// Wraps every configured provider (built-in and plugin types alike) so scope validation (token-scopes) cannot be skipped by
 /// a provider implementation: after the inner provider validates issuer, audience, signature and expiry, the token's
 /// scopes are read from the configured scope claims and every <see cref="IdentityProviderOptions.RequiredScopes"/>
-/// entry must be present. The validated identity carries the scopes it was found to hold. The check follows the EB-02
+/// entry must be present. The validated identity carries the scopes it was found to hold. The check follows the token-scopes
 /// mode for the provider: <c>audit</c> lets the token through with a finding, <c>off</c> skips it. A provider with no
 /// required scopes fails every enforced or audited check, so an expired exception cannot leave it unchecked.
 /// </summary>
@@ -21,7 +21,7 @@ public sealed class ScopeEnforcingIdentityProvider : IIdentityProvider
     /// </summary>
     /// <param name="inner">Provider that validates the token.</param>
     /// <param name="options">The provider's options (required scopes and scope claims).</param>
-    /// <param name="mode">The EB-02 mode in force for this provider.</param>
+    /// <param name="mode">The token-scopes mode in force for this provider.</param>
     public ScopeEnforcingIdentityProvider(IIdentityProvider inner, IdentityProviderOptions options, Func<ControlMode> mode)
     {
         _inner = inner;

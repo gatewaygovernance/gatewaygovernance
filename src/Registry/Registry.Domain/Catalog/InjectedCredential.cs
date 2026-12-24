@@ -5,16 +5,16 @@ namespace Registry.Domain.Catalog;
 
 /// <summary>
 /// A third-party credential the gateway holds and injects at call time for a server that cannot accept a federated or
-/// workload identity token (ID-07 default pattern). The agent never sees it; only its reference is registered here, the
-/// value lives in the platform secret store. Each one is a recorded deviation from ID-02 with an owner and a rotation
-/// schedule (SC-02).
+/// workload identity token (default pattern). The agent never sees it; only its reference is registered here, the
+/// value lives in the platform secret store. Each one is a recorded deviation from workload identity with an
+/// owner and a rotation schedule.
 /// </summary>
 /// <param name="SecretRef">Name of the secret in the gateway's mounted secret store (lower-case slug, never a value).</param>
 /// <param name="HeaderName">HTTP header the credential is sent in (e.g. <c>Authorization</c>, <c>X-Api-Key</c>).</param>
 /// <param name="Scheme">Optional scheme prefix (e.g. <c>Bearer</c>); <c>null</c> sends the raw value.</param>
 /// <param name="OwnerId">Person accountable for the credential and its rotation.</param>
 /// <param name="RotationDays">Rotation schedule in days (1-365).</param>
-/// <param name="DeviationReference">Reference to the approved ID-02 deviation (e.g. a decision-log or ticket id).</param>
+/// <param name="DeviationReference">Reference to the approved deviation (e.g. a decision-log or ticket id).</param>
 public sealed partial record InjectedCredential(
     string SecretRef,
     string HeaderName,
@@ -48,7 +48,7 @@ public sealed partial record InjectedCredential(
 
         if (credential is null)
         {
-            throw new DomainRuleException("catalog.credential_missing", "Gateway-injected forwarding requires an injected credential (ID-07).");
+            throw new DomainRuleException("catalog.credential_missing", "Gateway-injected forwarding requires an injected credential.");
         }
 
         var secretRef = Guard.NotBlank(credential.SecretRef, "secretRef");

@@ -50,4 +50,4 @@ agents:
     modelsUsed:
       - { vendor: Example Model Provider, modelId: model-small }
     connectors:
-      - { mcpServerKey: formulary-mcp }   # enterprise (low-code) agents may use catalog connectors only (ID-06): apply config/servers first
+      - { mcpServerKey: formulary-mcp }   # enterprise (low-code) agents may use catalog connectors only (class-limits): apply config/servers first

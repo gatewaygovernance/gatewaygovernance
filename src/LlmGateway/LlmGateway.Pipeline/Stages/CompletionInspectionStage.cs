@@ -4,7 +4,7 @@ using LlmGateway.Pipeline.Model;
 namespace LlmGateway.Pipeline.Stages;
 
 /// <summary>
-/// PL-05: inspects a non-streamed answer before it is returned: the output text and the tool calls, because data leaving
+/// completion-inspection: inspects a non-streamed answer before it is returned: the output text and the tool calls, because data leaving
 /// through a tool call is still leaving. Tool-call arguments are inspected decoded, value by value (see
 /// <see cref="InspectionSegments"/>). Streamed answers are inspected window by window by the streaming responder instead.
 /// </summary>

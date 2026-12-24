@@ -6,7 +6,7 @@ using Observability.Core.Model;
 namespace Observability.Core.Replay;
 
 /// <summary>
-/// One side of a replay comparison (OB-F15): what a turn did, without content.
+/// One side of a replay comparison: what a turn did, without content.
 /// </summary>
 /// <param name="Status">Turn status.</param>
 /// <param name="Reason">Reason code, when the turn did not complete.</param>
@@ -49,7 +49,7 @@ public sealed record ReplaySide(string? Status, string? Reason, string? Model, s
 }
 
 /// <summary>
-/// A replay of one production trace against another prompt version or model (OB-F15), linked both ways: to the
+/// A replay of one production trace against another prompt version or model, linked both ways: to the
 /// original trace, and to the replay's own trace.
 /// </summary>
 /// <param name="Id">Replay id.</param>

@@ -8,7 +8,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Application.Lifecycle;
 
 /// <summary>
-/// The retirement process (LC-02, ADR-0012 decision 8). Each step commits on its own and is idempotent, so a failure
+/// The retirement process (ADR-0012 decision 8). Each step commits on its own and is idempotent, so a failure
 /// resumes from where it stopped, on the next call or the next lifecycle sweep:
 /// <list type="number">
 /// <item>Deny: the agent becomes retiring, so the effective policy is empty and gateways drop their cached copy.</item>

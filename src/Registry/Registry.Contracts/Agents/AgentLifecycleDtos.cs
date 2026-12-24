@@ -13,7 +13,7 @@ public enum RecertificationDecision
     Retire,
 }
 
-/// <summary>Request to record that a person has left (SP-03).</summary>
+/// <summary>Request to record that a person has left.</summary>
 /// <param name="Reason">Source of the signal, e.g. an HR ticket or SCIM event id.</param>
 public sealed record PersonDeactivationRequest(string Reason);
 
@@ -103,15 +103,15 @@ public sealed record RetirementResponse(AgentResponse Agent, bool Retired, IRead
 /// <param name="Suspended">Agents suspended for expiry or overdue recertification.</param>
 /// <param name="SponsorSuspensions">Agents suspended because a departed sponsor was not reassigned.</param>
 /// <param name="RetirementsCompleted">Retirements completed.</param>
-/// <param name="DeadEscalationPaths">Active agents with no critical route and no sponsor in place (CP-O05).</param>
+/// <param name="DeadEscalationPaths">Active agents with no critical route and no sponsor in place.</param>
 public sealed record LifecycleSweepReport(DateTimeOffset RanAt, int Scheduled, int Suspended, int SponsorSuspensions, int RetirementsCompleted, int DeadEscalationPaths = 0);
 
-/// <summary>Request to promote an enterprise agent to its application-class successor (ID-06).</summary>
+/// <summary>Request to promote an enterprise agent to its application-class successor (class-limits).</summary>
 /// <param name="SuccessorId">The re-registered, active application-class agent.</param>
 /// <param name="Reason">Why (e.g. the change ticket).</param>
 public sealed record PromotionRequest(Guid SuccessorId, string Reason);
 
-/// <summary>What one departure poll found (SP-03).</summary>
+/// <summary>What one departure poll found.</summary>
 /// <param name="RanAt">When.</param>
 /// <param name="Checked">Sponsors looked up in the directory.</param>
 /// <param name="Departed">People recorded as departed.</param>
@@ -139,12 +139,12 @@ public sealed record EvaluationRequest(string Suite, double Score, string Datase
 /// <param name="RecordedBy">Recording principal.</param>
 public sealed record EvaluationResponse(Guid Id, Guid AgentId, string Suite, double Score, string Dataset, string DatasetOwner, DateTimeOffset EvaluatedAt, string? Evidence, string RecordedBy);
 
-/// <summary>Whether one agent may call another (AR-F08).</summary>
+/// <summary>Whether one agent may call another.</summary>
 /// <param name="Allowed">Whether the call may proceed.</param>
 /// <param name="Reason">Why not, when refused.</param>
 public sealed record DelegationDecision(bool Allowed, string? Reason);
 
-/// <summary>An agent in its sponsor's view (ID-F04, SP-04).</summary>
+/// <summary>An agent in its sponsor's view.</summary>
 /// <param name="Id">Agent.</param>
 /// <param name="ExternalKey">External key.</param>
 /// <param name="Name">Name.</param>

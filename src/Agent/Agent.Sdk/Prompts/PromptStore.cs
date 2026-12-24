@@ -9,7 +9,7 @@ using Microsoft.Extensions.Options;
 namespace Agent.Sdk.Prompts;
 
 /// <summary>
-/// One prompt version from the store (AR-I02). The version id goes to the LLM gateway and onto every span, so an answer
+/// One prompt version from the store. The version id goes to the LLM gateway and onto every span, so an answer
 /// traces to the exact prompt that produced it.
 /// </summary>
 /// <param name="Name">Prompt name.</param>
@@ -88,7 +88,7 @@ public sealed class PromptStoreOptions
     {
         if (Endpoint is null)
         {
-            if (!isDevelopment) throw Invalid("Endpoint is required outside Development (AR-I02)");
+            if (!isDevelopment) throw Invalid("Endpoint is required outside Development");
             return;
         }
 

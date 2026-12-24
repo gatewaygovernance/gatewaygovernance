@@ -1,5 +1,5 @@
 {
-  "displayName": "Agent identities federate only with this environment's approved issuers (ID-01, ID-02)",
+  "displayName": "Agent identities federate only with this environment's approved issuers",
   "description": "Inside an agent identity resource group, denies a federated identity credential from any issuer not approved for this environment, or for any audience but the token exchange. A production identity therefore cannot be used from non-production compute, and no agent identity holds a secret.",
   "mode": "All",
   "parameters": {

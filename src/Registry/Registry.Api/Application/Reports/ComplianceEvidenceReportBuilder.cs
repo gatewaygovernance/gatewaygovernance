@@ -1,3 +1,4 @@
+using Platform.Controls.Catalog;
 using Microsoft.EntityFrameworkCore;
 using Registry.Contracts.Reports;
 using Registry.Domain.Agents;
@@ -70,6 +71,15 @@ public sealed class ComplianceEvidenceReportBuilder(
             compliance.Retention.Immutable,
             compliance.Detectors.ToDictionary(d => d.Key, d => d.Value.ToString().ToLowerInvariant()),
             categoryAccess,
-            (await auditVerifier.VerifyAsync(cancellationToken)).Intact);
+            (await auditVerifier.VerifyAsync(cancellationToken)).Intact,
+            References());
     }
+
+    /// <summary>
+    /// Returns the NIST references of the controls the active profiles cite.
+    /// </summary>
+    private Dictionary<string, ControlReference> References() =>
+        compliance.Profiles.SelectMany(p => p.ControlCitations.Keys).Distinct(StringComparer.Ordinal)
+            .Select(ControlCatalog.Find).OfType<CatalogEntry>()
+            .ToDictionary(e => e.Key, e => new ControlReference(e.References, e.Fit.ToString().ToLowerInvariant()), StringComparer.Ordinal);
 }

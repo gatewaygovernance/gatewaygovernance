@@ -1,3 +1,4 @@
+using Platform.Controls.Catalog;
 using Platform.Identity;
 
 namespace Gateway.Core.Controls;
@@ -11,45 +12,44 @@ public static class GatewayControls
     /// <summary>Component name; the controls file is <c>{Component}.yaml</c>.</summary>
     public const string Component = "mcp-gateway";
 
-    /// <summary>EB-02: tokens must carry the scopes their identity provider is required to grant.</summary>
+    /// <summary>token-scopes: tokens must carry the scopes their identity provider is required to grant.</summary>
     public const string TokenScopes = IdentityControls.TokenScopes;
 
-    /// <summary>AS-01: the subject meets its persona's identity provider and assurance levels.</summary>
+    /// <summary>persona-assurance: the subject meets its persona's identity provider and assurance levels.</summary>
     public const string PersonaAssurance = IdentityControls.PersonaAssurance;
 
-    /// <summary>PL-09: at tiers that require it, every call to a writing tool needs the person's approval token.</summary>
-    public const string WriteApproval = "PL-09";
+    /// <summary>write-approval: at tiers that require it, every call to a writing tool needs the person's approval token.</summary>
+    public const string WriteApproval = ControlKeys.WriteApproval;
 
-    /// <summary>PL-10: sessions and the person's authentication last no longer than the agent's tier allows.</summary>
+    /// <summary>session-limit: sessions and the person's authentication last no longer than the agent's tier allows.</summary>
     public const string SessionLimit = IdentityControls.SessionLimit;
 
-    /// <summary>HI-05: no sensitive data in token claims.</summary>
-    public const string TokenClaimScreening = "HI-05";
+    /// <summary>token-claim-screening: no sensitive data in token claims.</summary>
+    public const string TokenClaimScreening = ControlKeys.TokenClaimScreening;
 
-    /// <summary>ID-01: identities outside production see no capability touching regulated data.</summary>
-    public const string NonProductionRegulatedData = "ID-01";
+    /// <summary>nonprod-data: identities outside production see no capability touching regulated data.</summary>
+    public const string NonProductionRegulatedData = ControlKeys.NonProductionData;
 
-    /// <summary>SP-07: administrators must prove MFA on the admin plane.</summary>
-    public const string AdminMfa = "SP-07";
+    /// <summary>admin-mfa: administrators must prove MFA on the admin plane.</summary>
+    public const string AdminMfa = ControlKeys.AdminMfa;
 
-    /// <summary>MG-02: a capability the contract does not grant is refused (default deny; never off).</summary>
-    public const string ContractAuthorization = "MG-02";
+    /// <summary>contract-authorization: a capability the contract does not grant is refused (default deny; never off).</summary>
+    public const string ContractAuthorization = ControlKeys.ContractAuthorization;
 
-    /// <summary>MG-05: agent and capability rate ceilings.</summary>
-    public const string RateLimits = "MG-05";
+    /// <summary>rate-limits: agent and capability rate ceilings.</summary>
+    public const string RateLimits = ControlKeys.RateLimits;
 
-    /// <summary>MG-01: the gateway authenticates to MCP servers with its mTLS client certificate (ADR-0002).</summary>
-    public const string BackendMutualTls = "MG-01";
+    /// <summary>backend-mtls: the gateway authenticates to MCP servers with its mTLS client certificate (ADR-0002).</summary>
+    public const string BackendMutualTls = ControlKeys.BackendMutualTls;
 
-    /// <summary>MG-06: tool, prompt and resource results are inspected (sensitive data, prompt injection, guardrail).</summary>
-    public const string ResultInspection = "MG-06";
+    /// <summary>result-inspection: tool, prompt and resource results are inspected (sensitive data, prompt injection, guardrail).</summary>
+    public const string ResultInspection = ControlKeys.ResultInspection;
 
     /// <summary>
-    /// PL-01: what a server advertises matches the pinned manifest (rug-pull defence). <c>PL-</c> ids are stack-level
-    /// controls added after the first requirement set.
+    /// manifest-pinning: what a server advertises matches the pinned manifest (rug-pull defence).
     /// </summary>
-    public const string ManifestPinning = "PL-01";
+    public const string ManifestPinning = ControlKeys.ManifestPinning;
 
-    /// <summary>The deprecated platform switch that let contracts' shadow periods relax MG-02 and MG-05.</summary>
+    /// <summary>The deprecated platform switch that let contracts' shadow periods relax contract-authorization and rate-limits.</summary>
     public const string LegacyShadowSwitch = "Gateway:AllowShadowMode";
 }

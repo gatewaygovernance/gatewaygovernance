@@ -5,7 +5,7 @@ using Registry.Domain.Common;
 namespace Registry.Api.Application.Catalog;
 
 /// <summary>
-/// Screens capability metadata for prompt injection before it can be registered (tool poisoning, MG-06). Tool, prompt
+/// Screens capability metadata for prompt injection before it can be registered (tool poisoning, result-inspection). Tool, prompt
 /// and resource descriptions, schemas and argument descriptions are read by the model on every discovery call, so any
 /// heuristic match blocks registration until the owner rewrites the text. This is deliberately stricter than result
 /// inspection. (Rendered prompt text is not part of the registration; it is inspected on every <c>prompts/get</c>.)

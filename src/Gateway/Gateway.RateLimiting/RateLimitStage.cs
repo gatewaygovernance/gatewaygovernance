@@ -14,7 +14,7 @@ using Platform.State.RateLimiting;
 namespace Gateway.RateLimiting;
 
 /// <summary>
-/// Per-agent and per-capability rate ceilings for tool calls, prompt retrievals and resource reads (MG-05, SC-5).
+/// Per-agent and per-capability rate ceilings for tool calls, prompt retrievals and resource reads (rate-limits, SC-5).
 /// Requests that target no capability (<c>initialize</c>, the list methods, <c>ping</c>) have their own agent-wide
 /// ceiling, so a loop of them cannot flood session state or the backends.
 /// Ceilings come from the access contract (or defaults) and shrink while the agent is throttled. A breach returns 429 with Retry-After and alerts the sponsor;
@@ -24,7 +24,7 @@ namespace Gateway.RateLimiting;
 /// <param name="enforcement">Enforcement store (for auto-suspend).</param>
 /// <param name="alerts">Sponsor alert publisher.</param>
 /// <param name="options">Rate limit options.</param>
-/// <param name="controls">The gateway's controls (MG-05 mode and shadow periods).</param>
+/// <param name="controls">The gateway's controls (rate-limits mode and shadow periods).</param>
 /// <param name="clock">Time source.</param>
 public sealed class RateLimitStage(
     IRateLimiter limiter,
@@ -49,7 +49,7 @@ public sealed class RateLimitStage(
         var settings = options.Value;
         var throttled = context.Items.TryGetValue(EnforcementStage.LevelItem, out var level) && level is EnforcementLevel.Throttled;
 
-        // An EP-01 throttle is an operator's enforcement decision: neither shadow nor audit mode relaxes it.
+        // A throttle is an operator's enforcement decision: neither shadow nor audit mode relaxes it.
         bool Shadowed() => !throttled && ShadowMode.TryRecord(context, controls, GatewayControls.RateLimits, clock.GetUtcNow(), GatewayReasons.RateLimited);
 
         var agentCeiling = settings.Effective(policy.AgentCallsPerMinute ?? settings.DefaultAgentCallsPerMinute, throttled);

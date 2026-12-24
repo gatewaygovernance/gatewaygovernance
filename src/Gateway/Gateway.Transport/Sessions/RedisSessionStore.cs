@@ -7,7 +7,7 @@ using StackExchange.Redis;
 namespace Gateway.Transport.Sessions;
 
 /// <summary>
-/// Redis-backed session store so any replica can serve any session and sessions survive rolling upgrades (MG-O01).
+/// Redis-backed session store so any replica can serve any session and sessions survive rolling upgrades.
 /// Keys are session-id hashes; entries expire with the session's idle/absolute lifetime.
 /// </summary>
 /// <param name="redis">Redis connection.</param>

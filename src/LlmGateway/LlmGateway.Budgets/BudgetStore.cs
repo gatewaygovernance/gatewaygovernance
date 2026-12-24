@@ -63,7 +63,7 @@ public sealed record UsageRecord(
     string RequestId);
 
 /// <summary>
-/// Budget state (LG-04). A reservation is atomic and conditional: it succeeds only if every line has room, so
+/// Budget state (budgets). A reservation is atomic and conditional: it succeeds only if every line has room, so
 /// concurrent calls cannot overrun a budget together.
 /// </summary>
 public interface IBudgetStore
@@ -91,7 +91,7 @@ public interface IBudgetStore
 }
 
 /// <summary>
-/// Raised when the budget store cannot be reached; LG-04 in enforce then refuses the call.
+/// Raised when the budget store cannot be reached; budgets in enforce then refuses the call.
 /// </summary>
 /// <param name="message">Message.</param>
 /// <param name="inner">Underlying failure.</param>

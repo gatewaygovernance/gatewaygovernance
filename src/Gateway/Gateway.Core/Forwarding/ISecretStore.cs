@@ -2,7 +2,7 @@ namespace Gateway.Core.Forwarding;
 
 /// <summary>
 /// How a request that used an injected credential is marked, so its audit event names the credential (by its secret
-/// reference, never its value) and the secret store's access log can be joined to the agent and trace (SC-03).
+/// reference, never its value) and the secret store's access log can be joined to the agent and trace.
 /// </summary>
 public static class InjectedCredentials
 {
@@ -14,8 +14,8 @@ public static class InjectedCredentials
 }
 
 /// <summary>
-/// Source of third-party credentials the gateway injects on behalf of agents (ID-07). Values come from the platform
-/// secret store (mounted by the cluster's existing secret sync, SC-N01) and are held in memory only.
+/// Source of third-party credentials the gateway injects on behalf of agents. Values come from the platform
+/// secret store (mounted by the cluster's existing secret sync) and are held in memory only.
 /// </summary>
 public interface ISecretStore
 {

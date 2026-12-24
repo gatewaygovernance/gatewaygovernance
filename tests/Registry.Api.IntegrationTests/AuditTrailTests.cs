@@ -7,7 +7,7 @@ using Registry.Contracts.Audit;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// Immutable, attributable audit trail (RG-03, RG-04): database-enforced append-only and hash-chain verification.
+/// Immutable, attributable audit trail (registry-audit-trail, registry-audit-retention): database-enforced append-only and hash-chain verification.
 /// </summary>
 [Collection(PostgresCollection.Name)]
 public sealed class AuditTrailTests(PostgresFixture postgres) : RegistryTestBase(postgres)

@@ -1,7 +1,7 @@
 namespace Registry.Contracts.Audit;
 
 /// <summary>
-/// Directory audit events forwarded to the registry (HI-03): any change to a workload principal, such as creation,
+/// Directory audit events forwarded to the registry: any change to a workload principal, such as creation,
 /// tag or credential changes. The registry only uses them to reconcile early; it reads the directory itself.
 /// </summary>
 /// <param name="Events">Events, 1-500.</param>

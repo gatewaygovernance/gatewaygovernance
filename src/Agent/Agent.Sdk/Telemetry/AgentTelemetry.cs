@@ -4,7 +4,7 @@ using System.Diagnostics.Metrics;
 namespace Agent.Sdk.Telemetry;
 
 /// <summary>
-/// The agent's OpenTelemetry instruments (AR-I01): agent, model and tool spans in one trace that continues into both
+/// The agent's OpenTelemetry instruments: agent, model and tool spans in one trace that continues into both
 /// gateways, with the OpenTelemetry GenAI attribute names and the prompt version on each. Spans never carry prompt,
 /// answer or tool content.
 /// </summary>
@@ -49,7 +49,7 @@ public static class AgentTelemetry
         /// <summary>Prompt version (<c>name@version</c>).</summary>
         public const string PromptVersion = "agent.prompt.version";
 
-        /// <summary>Conversation id: the session the control plane groups traces by (OB-F04).</summary>
+        /// <summary>Conversation id: the session the control plane groups traces by.</summary>
         public const string ConversationId = "gen_ai.conversation.id";
 
         /// <summary>Persona of the person.</summary>
@@ -58,7 +58,7 @@ public static class AgentTelemetry
         /// <summary>Turn status.</summary>
         public const string Status = "agent.turn.status";
 
-        /// <summary>Which bound stopped the turn (AR-F07).</summary>
+        /// <summary>Which bound stopped the turn.</summary>
         public const string StopReason = "agent.turn.stop_reason";
 
         /// <summary>Tool iterations used.</summary>
@@ -70,7 +70,7 @@ public static class AgentTelemetry
         /// <summary>Gateway refusal class.</summary>
         public const string RefusalClass = "agent.refusal.class";
 
-        /// <summary>Handoff trigger: the reason code on the <c>handoff</c> span (OB-F14).</summary>
+        /// <summary>Handoff trigger: the reason code on the <c>handoff</c> span.</summary>
         public const string HandoffTrigger = "agent.handoff.trigger";
 
         /// <summary>Handoff id.</summary>

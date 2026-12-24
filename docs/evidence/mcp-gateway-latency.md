@@ -1,4 +1,4 @@
-# MG-N01 Evidence: Gateway Latency Budget
+# Gateway Latency Budget
 
 **Requirement:** The gateway adds at most 50 ms at p99 per call, excluding guardrail inspection.
 **Date:** 2026-10-03
@@ -17,7 +17,7 @@
 - **Harness:** [tools/Gateway.LoadHarness](../../tools/Gateway.LoadHarness). It runs the real gateway pipeline and replaces only the external dependencies:
   - **Real pipeline:** dual-token JWT validation, session binding, policy cache, enforcement check, tool authorization, distributed rate limiting, routing and credential forwarding.
   - **Replaced dependencies:** the IdPs (stub OIDC metadata and JWKS), the registry (fake policy source) and the backend (an instant in-process responder).
-  - **What the numbers mean:** the measured latency is gateway processing plus loopback HTTP, which matches MG-N01's "excluding backend" framing.
+  - **What the numbers mean:** the measured latency is gateway processing plus loopback HTTP. The budget also excludes the backend.
 - **Load:** [tests/load/gateway-latency.js](../../tests/load/gateway-latency.js) runs in k6 (`grafana/k6` container), with a constant 300 requests/s of authorized `tools/call` for 60 s (18,004 requests).
 - **Threshold:** `http_req_duration{kind:call}` p(99) < 50 ms, with checks passing on > 99.9% of calls.
 - **Host:** a developer workstation (Windows 11, Docker Desktop), using a Release build of .NET 10.0.401.

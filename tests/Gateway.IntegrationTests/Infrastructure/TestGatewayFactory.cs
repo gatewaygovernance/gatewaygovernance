@@ -20,7 +20,7 @@ namespace Gateway.IntegrationTests.Infrastructure;
 
 /// <summary>
 /// Hosts the real gateway with stub issuers (agents, humans, a SAML IdP), a fake registry, and the SDK-built test backend.
-/// Everything security-relevant (token validation, sessions, policy, forwarding) runs unmodified, MG-01 included: the
+/// Everything security-relevant (token validation, sessions, policy, forwarding) runs unmodified, backend-mtls included: the
 /// backend client loads a self-signed client certificate, though its requests are then served in process.
 /// </summary>
 /// <param name="backend">Test backend.</param>

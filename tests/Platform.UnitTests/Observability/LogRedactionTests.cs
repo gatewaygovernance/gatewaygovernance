@@ -6,7 +6,7 @@ using Platform.Observability.Logging;
 namespace Platform.UnitTests.Observability;
 
 /// <summary>
-/// LG-05 and OB-I03: sensitive data that reaches a log line is masked before it leaves the process, while ordinary
+/// Sensitive data that reaches a log line is masked before it leaves the process, while ordinary
 /// operational text (ids, statuses, timestamps) is left alone.
 /// </summary>
 public sealed class LogRedactionTests

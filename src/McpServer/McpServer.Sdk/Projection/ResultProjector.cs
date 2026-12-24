@@ -6,8 +6,8 @@ namespace McpServer.Sdk.Projection;
 /// <summary>
 /// How many properties left a result, by rule.
 /// </summary>
-/// <param name="Projected">Removed by persona projection (MS-04).</param>
-/// <param name="Deidentified">Identifiers removed by de-identification (GR-07).</param>
+/// <param name="Projected">Removed by persona projection.</param>
+/// <param name="Deidentified">Identifiers removed by de-identification.</param>
 public readonly record struct ProjectionCounts(int Projected, int Deidentified)
 {
     /// <summary>Every property removed.</summary>
@@ -24,7 +24,7 @@ public readonly record struct ProjectionCounts(int Projected, int Deidentified)
 }
 
 /// <summary>
-/// Applies minimum-necessary projection (MS-04) and de-identification (GR-07) to a structured result: every property
+/// Applies minimum-necessary projection and de-identification to a structured result: every property
 /// the caller's persona may not see, and every identifier the caller may not re-identify, is removed at any depth
 /// before the result leaves the connector.
 /// </summary>

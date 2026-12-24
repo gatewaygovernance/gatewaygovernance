@@ -24,7 +24,7 @@ public static class IntegrationTopics
     /// <summary>A gateway saw a server advertise a tool whose manifest differs from its pinned hash (rug-pull, C7).</summary>
     public const string ToolManifestMismatch = "tool-manifest-mismatch";
 
-    /// <summary>Reconciliation found drift between the registry, the directory and the gateways (RG-I03).</summary>
+    /// <summary>Reconciliation found drift between the registry, the directory and the gateways.</summary>
     public const string ReconciliationDrift = "reconciliation-drift";
 
     /// <summary>Agent lifecycle events for the SIEM and sponsors (identity created, sponsor changed, scope changed, suspended, ...).</summary>

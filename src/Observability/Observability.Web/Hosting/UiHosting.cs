@@ -14,7 +14,7 @@ using StackExchange.Redis;
 namespace Observability.Web.Hosting;
 
 /// <summary>
-/// Wires the control-plane UI (ADR-0023 decision 10, CP-I05): OpenID Connect sign-in with the workforce identity
+/// Wires the control-plane UI (ADR-0023 decision 10): OpenID Connect sign-in with the workforce identity
 /// provider (authorization code with PKCE), an encrypted session cookie holding the tokens on the server side, role
 /// checks from the ID token's roles, the API client that forwards the user's token, and the security headers.
 /// </summary>

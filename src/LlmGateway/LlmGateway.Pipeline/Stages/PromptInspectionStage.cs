@@ -4,7 +4,7 @@ using LlmGateway.Pipeline.Model;
 namespace LlmGateway.Pipeline.Stages;
 
 /// <summary>
-/// PL-04: inspects everything the request sends upstream: message text and names, tool-call names and arguments, tool
+/// prompt-inspection: inspects everything the request sends upstream: message text and names, tool-call names and arguments, tool
 /// names, descriptions and parameter schemas, the tool choice, the response format and the stop sequences. JSON is
 /// inspected decoded, value by value (see <see cref="InspectionSegments"/>). Prompt injection is looked for in
 /// <c>user</c> and <c>tool</c> messages, because tool results are where indirect injection arrives, and in tool

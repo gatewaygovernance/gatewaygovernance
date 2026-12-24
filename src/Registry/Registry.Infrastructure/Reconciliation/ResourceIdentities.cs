@@ -20,7 +20,7 @@ public sealed record ResourceIdentity(string ResourceId, string Name, string Res
 
 /// <summary>
 /// Reads the agent identities that exist as cloud resources, wherever they are, so identities outside the boundary
-/// are found too (HI-03).
+/// are found too.
 /// </summary>
 public interface IResourceIdentitySource
 {

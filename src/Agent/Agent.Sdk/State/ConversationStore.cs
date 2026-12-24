@@ -12,13 +12,13 @@ public enum ConversationState
     /// <summary>The agent is working on it.</summary>
     Active,
 
-    /// <summary>Handed to a person; the agent does not continue until a person returns it (AR-F15).</summary>
+    /// <summary>Handed to a person; the agent does not continue until a person returns it.</summary>
     HandedOff,
 
-    /// <summary>The handoff was not acknowledged in time; the user was told to wait (AR-F14 hold).</summary>
+    /// <summary>The handoff was not acknowledged in time; the user was told to wait (hold).</summary>
     Held,
 
-    /// <summary>Closed safely with next steps for the user (AR-F14 closure).</summary>
+    /// <summary>Closed safely with next steps for the user (closure).</summary>
     Closed,
 }
 
@@ -40,7 +40,7 @@ public sealed record Conversation(
     string? Notice = null);
 
 /// <summary>
-/// Conversation state (AR-F06, AR-05): sealed with the agent's key, bound to the agent, the person and the conversation,
+/// Conversation state: sealed with the agent's key, bound to the agent, the person and the conversation,
 /// expiring with the session, deletable per person, and audited on every read, write and deletion. Storage keys hold a
 /// keyed pseudonym of the person, never the identifier.
 /// </summary>
@@ -77,7 +77,7 @@ public sealed class ConversationStore(SealedBlobs blobs, ContextAudit audit, IOp
     }
 
     /// <summary>
-    /// Deletes everything held for a person (AR-05 deletion on request).
+    /// Deletes everything held for a person (deletion on request).
     /// </summary>
     /// <param name="caller">The person.</param>
     /// <returns>How many conversations were deleted.</returns>

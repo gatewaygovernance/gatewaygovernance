@@ -5,7 +5,7 @@ using Registry.Domain.Agents;
 namespace Registry.Api.Controls;
 
 /// <summary>
-/// Applies the ID-04 mode to an agent registration or update: <c>enforce</c> refuses a declared class that contradicts
+/// Applies the agent-class mode to an agent registration or update: <c>enforce</c> refuses a declared class that contradicts
 /// the creation path, <c>audit</c> keeps it and logs a warning, <c>off</c> keeps it silently.
 /// </summary>
 /// <param name="controls">The registry's controls.</param>
@@ -25,7 +25,7 @@ public sealed class AgentClassControl(IControls controls, ILogger<AgentClassCont
         if (mode == ControlMode.Audit && AgentClassRules.Contradicts(definition.Class, definition.CreatedVia))
         {
             logger.LogWarning(
-                "Audit: agent {ExternalKey} declares class {Declared}, which contradicts creation path {CreatedVia} (ID-04 in audit mode).",
+                "Audit: agent {ExternalKey} declares class {Declared}, which contradicts creation path {CreatedVia} (agent-class in audit mode).",
                 externalKey, definition.Class, definition.CreatedVia);
             RegistryControlAudit.Record(http.HttpContext, RegistryControls.AgentClassByCreationPath, "class_mismatch");
         }

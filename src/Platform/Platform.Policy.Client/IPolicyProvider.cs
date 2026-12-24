@@ -3,7 +3,7 @@ using Platform.Policy;
 namespace Platform.Policy.Client;
 
 /// <summary>
-/// Supplies effective policies from the registry (the only source of allowlists, MG-I01).
+/// Supplies effective policies from the registry (the only source of allowlists).
 /// </summary>
 public interface IPolicyProvider
 {
@@ -33,7 +33,7 @@ public interface IPolicySource
 }
 
 /// <summary>
-/// Raised when policy cannot be obtained safely. The gateway fails closed on this (RG-N01).
+/// Raised when policy cannot be obtained safely. The gateway fails closed on this.
 /// </summary>
 public sealed class PolicyUnavailableException : Exception
 {

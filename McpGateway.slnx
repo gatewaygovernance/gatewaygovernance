@@ -51,6 +51,7 @@
     <Project Path="src/Platform/Platform.Audit/Platform.Audit.csproj" />
     <Project Path="src/Platform/Platform.Configuration/Platform.Configuration.csproj" />
     <Project Path="src/Platform/Platform.Controls/Platform.Controls.csproj" />
+    <Project Path="src/Platform/Platform.Controls.Catalog/Platform.Controls.Catalog.csproj" />
     <Project Path="src/Platform/Platform.Guardrail/Platform.Guardrail.csproj" />
     <Project Path="src/Platform/Platform.Identity/Platform.Identity.csproj" />
     <Project Path="src/Platform/Platform.Messaging/Platform.Messaging.csproj" />
