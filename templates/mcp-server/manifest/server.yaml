@@ -11,7 +11,7 @@ forwarding: token-exchange
 stack:
   sdk:
     name: modelcontextprotocol-csharp
-    version: 2.2.0
+    version: 2.5.0
   scaffold: 1.0.0
   protocolVersion: 2026-07-28
 tools:

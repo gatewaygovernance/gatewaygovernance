@@ -138,7 +138,7 @@ The shipped tests are the release gate. Keep them, and add your own for each too
 Regenerate the registration whenever a tool changes:
 
 ```bash
-dotnet run --project src/<Name> -- --write-manifest manifest/server.yaml
+dotnet run --project src/<Name> -- --write-manifest "$PWD/manifest/server.yaml"
 ```
 
 Then:
