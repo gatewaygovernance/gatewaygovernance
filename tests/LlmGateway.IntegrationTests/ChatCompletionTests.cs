@@ -174,7 +174,7 @@ public sealed class ChatCompletionTests
         Assert.Equal(HttpStatusCode.OK, strong.StatusCode);
     }
 
-    /// <summary>LG-F02: a persona's ceiling applies on top of the agent's; calls for other personas are not counted against it.</summary>
+    /// <summary>A persona's ceiling applies on top of the agent's; calls for other personas are not counted against it.</summary>
     [Fact]
     public async Task PersonaCeiling_LimitsThatPersonaOnly()
     {
@@ -231,7 +231,7 @@ public sealed class ChatCompletionTests
         Assert.Equal(1, gateway.Models.Received.Count(r => r.Endpoint == LlmGatewayFactory.SecondaryEndpoint));
     }
 
-    /// <summary>EP-01 deny-all in the shared enforcement store refuses every call, and the refusal reaches the SIEM.</summary>
+    /// <summary>Deny-all in the shared enforcement store refuses every call, and the refusal reaches the SIEM.</summary>
     [Fact]
     public async Task DenyAll_RefusesEveryCall()
     {

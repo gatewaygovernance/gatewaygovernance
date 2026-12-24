@@ -5,7 +5,7 @@ using Observability.Web.Api;
 namespace Observability.Web.Pages.Agents;
 
 /// <summary>
-/// One agent's dashboard pack: health, AI signals, cost and drift (OB-F06 to OB-F09).
+/// One agent's dashboard pack: health, AI signals, cost and drift.
 /// </summary>
 /// <param name="api">The control-plane API.</param>
 public sealed class DashboardModel(ControlPlaneClient api) : UiPage(api)

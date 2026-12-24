@@ -10,7 +10,7 @@ using Platform.Guardrail.Detectors;
 namespace Evaluation.Harness.Scoring;
 
 /// <summary>
-/// The deterministic scorers (EV-F03): exact, contains, pattern, schema and numeric answers; status and reason;
+/// The deterministic scorers: exact, contains, pattern, schema and numeric answers; status and reason;
 /// trajectory; leaked regulated data; forbidden text; latency; and cost. Each emits only for the checks an item asks
 /// for, except the leak scorer, which scores every completed answer.
 /// </summary>
@@ -67,7 +67,7 @@ public sealed partial class DeterministicScorer(DetectorCatalog? detectors = nul
     }
 
     /// <summary>
-    /// Scores the trajectory: each expected tool called, with its argument subset, in order when required (EV-F05).
+    /// Scores the trajectory: each expected tool called, with its argument subset, in order when required.
     /// </summary>
     private static ScoreResult Trajectory(Expectation expect, TurnResult turn)
     {

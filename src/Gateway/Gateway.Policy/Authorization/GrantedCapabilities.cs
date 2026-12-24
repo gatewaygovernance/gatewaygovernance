@@ -13,7 +13,7 @@ public sealed record Granted<T>(PolicyGrantDto Grant, CatalogServerDto Server, T
     where T : ICatalogCapabilityDto;
 
 /// <summary>
-/// The one rule set that decides what an agent may see and use, for every capability kind (MG-F02, contract-authorization):
+/// The one rule set that decides what an agent may see and use, for every capability kind (contract-authorization):
 /// a grant of that kind for the caller's persona, unexpired (break-glass grants carry their own expiry), on a routable
 /// server, naming an attested catalog entry whose data classes are all granted, and, for a non-production identity, not
 /// touching a regulated category (nonprod-data, enforced again here behind the registry). Everything else is invisible.
@@ -62,7 +62,7 @@ public static class GrantedCapabilities
 
     /// <summary>
     /// Assigns exposed names: the capability's own name, or <c>{server}__{name}</c> when two granted servers use the same
-    /// name, so existing agents keep their names unless a collision forces a prefix (MG-A02). A name containing the
+    /// name, so existing agents keep their names unless a collision forces a prefix. A name containing the
     /// separator could pass for another server's prefixed name, so it is never exposed; any exposed name that still
     /// occurs twice (server keys that bypassed registry validation) is withheld rather than guessed.
     /// </summary>

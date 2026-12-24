@@ -10,7 +10,7 @@ using Platform.Audit;
 namespace Agent.Sdk.Tests;
 
 /// <summary>
-/// AR-01, AR-05, AR-F06, AR-I02, AR-F12: callers are validated before anything runs; state is sealed, scoped per person
+/// Callers are validated before anything runs; state is sealed, scoped per person
 /// and audited; prompts come from the store by label, intact; every served persona has a route.
 /// </summary>
 public sealed class IdentityStateAndPromptTests : IAsyncLifetime
@@ -33,7 +33,7 @@ public sealed class IdentityStateAndPromptTests : IAsyncLifetime
         Assert.Empty(_agent.Llm.Requests);
     }
 
-    /// <summary>A persona the agent has no handoff route for is not served (AR-F12: no one is dropped silently).</summary>
+    /// <summary>A persona the agent has no handoff route for is not served (no one is dropped silently).</summary>
     [Fact]
     public async Task PersonasWithoutARoute_AreNotServed()
     {
@@ -86,7 +86,7 @@ public sealed class IdentityStateAndPromptTests : IAsyncLifetime
         Assert.DoesNotContain("Hello from Alice", bobMessages);
     }
 
-    /// <summary>A new prompt version applies on the next turn without a deploy, and its version reaches the gateway (AR-I02).</summary>
+    /// <summary>A new prompt version applies on the next turn without a deploy, and its version reaches the gateway.</summary>
     [Fact]
     public async Task PromptVersions_ApplyWithoutADeploy()
     {

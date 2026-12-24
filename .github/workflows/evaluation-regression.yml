@@ -1,4 +1,4 @@
-# Evaluation regression (ADR-0022, EV-F08, EV-I01): every change to what shapes an agent's answers runs each agent's
+# Evaluation regression (ADR-0022): every change to what shapes an agent's answers runs each agent's
 # datasets in the regression environment, with no manual trigger. That covers prompts (the prompt store sends a
 # repository_dispatch), models, routing, connectors, contracts and guardrail policy. The gate result and the sealed
 # artifact attach to the run, and the registry records the score.
@@ -28,8 +28,8 @@ jobs:
     # Runs once a regression environment is configured; until then there is nothing to evaluate against.
     if: vars.HARNESS_TOKEN_ENDPOINT != ''
     runs-on: ubuntu-latest
-    environment: regression   # only the regression environment runs evaluations (EV-F08)
-    timeout-minutes: 45       # a full suite fits the release pipeline (EV-N01)
+    environment: regression   # only the regression environment runs evaluations
+    timeout-minutes: 45       # a full suite fits the release pipeline
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4

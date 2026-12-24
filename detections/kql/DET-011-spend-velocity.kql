@@ -1,4 +1,4 @@
-// DET-011 Spend velocity against the agent's baseline (AU-03, ADR-0017, budgets). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
+// DET-011 Spend velocity against the agent's baseline (ADR-0017, budgets). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
 // Spend in the last hour more than 4 standard deviations above the agent's 14-day hourly baseline, any exhausted
 // budget, or any budget at 100 %. OCSF: API Activity (6003), denied; severity medium.
 let hourly = AuditEvents

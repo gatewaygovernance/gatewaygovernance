@@ -1,4 +1,4 @@
-# Agent pipeline for Azure DevOps (ADR-0021, AR-I04): the same gates as the GitHub workflow, from
+# Agent pipeline for Azure DevOps (ADR-0021): the same gates as the GitHub workflow, from
 # build/gates.sh. Add the organisation's SonarQube quality-gate task after the gates when the project uses it. The evaluation gate is part of the tests; a
 # failed gate fails the run, and the image stage never runs.
 trigger: { branches: { include: [main] } }
@@ -13,7 +13,7 @@ resources:
   repositories:
     - { repository: platform, type: git, name: platform/gatewaygovernance, ref: refs/heads/main }
 
-# One identity per environment, provisioned as that environment is deployed (ID-01, ID-03). Set the registry ids and
+# One identity per environment, provisioned as that environment is deployed. Set the registry ids and
 # each cluster's OIDC issuer as pipeline variables.
 parameters:
   - name: environments

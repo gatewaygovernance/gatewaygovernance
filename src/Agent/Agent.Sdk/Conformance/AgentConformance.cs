@@ -3,7 +3,7 @@ using System.Reflection;
 namespace Agent.Sdk.Conformance;
 
 /// <summary>
-/// The release gate's scan of an agent assembly (AR-F03, AR-G01, AR-F09, AR-01, AR-F04). An agent fails it when it:
+/// The release gate's scan of an agent assembly. An agent fails it when it:
 /// <list type="bullet">
 /// <item>brings a model provider SDK, or a second agent framework (calls must go through the LLM gateway);</item>
 /// <item>builds its own MCP or HTTP client to tools, or a domain-system client (tools must go through the MCP gateway);</item>
@@ -15,31 +15,31 @@ public static class AgentConformance
 {
     private static readonly (string Prefix, string Rule)[] Forbidden =
     [
-        ("OpenAI", "AR-F03: a model provider SDK; models are reached through the LLM gateway"),
-        ("Azure.AI.OpenAI", "AR-F03: a model provider SDK; models are reached through the LLM gateway"),
-        ("Azure.AI.Inference", "AR-F03: a model provider SDK; models are reached through the LLM gateway"),
-        ("Anthropic", "AR-F03: a model provider SDK; models are reached through the LLM gateway"),
-        ("Google.Cloud.AIPlatform", "AR-F03: a model provider SDK; models are reached through the LLM gateway"),
-        ("Google.GenAI", "AR-F03: a model provider SDK; models are reached through the LLM gateway"),
-        ("AWSSDK.BedrockRuntime", "AR-F03: a model provider SDK; models are reached through the LLM gateway"),
-        ("Mistral", "AR-F03: a model provider SDK; models are reached through the LLM gateway"),
-        ("OllamaSharp", "AR-F03: a model provider SDK; models are reached through the LLM gateway"),
-        ("Microsoft.SemanticKernel", "AR-G01: a second agent framework needs a deviation ADR"),
-        ("LangChain", "AR-G01: a second agent framework needs a deviation ADR"),
-        ("AutoGen", "AR-G01: a second agent framework needs a deviation ADR"),
-        ("ModelContextProtocol", "AR-F03: tools are reached through the SDK's MCP gateway client only"),
-        ("Qdrant", "AR-F09: retrieval is an MCP tool, not an embedded vector store"),
-        ("Pinecone", "AR-F09: retrieval is an MCP tool, not an embedded vector store"),
-        ("Milvus", "AR-F09: retrieval is an MCP tool, not an embedded vector store"),
-        ("Weaviate", "AR-F09: retrieval is an MCP tool, not an embedded vector store"),
-        ("Azure.Search.Documents", "AR-F09: retrieval is an MCP tool, not an embedded vector store"),
-        ("Npgsql", "AR-F06: state lives in the SDK's store; domain data comes through tools"),
-        ("Microsoft.Data.SqlClient", "AR-F06: state lives in the SDK's store; domain data comes through tools"),
-        ("Microsoft.EntityFrameworkCore", "AR-F06: state lives in the SDK's store; domain data comes through tools"),
-        ("MongoDB.Driver", "AR-F06: state lives in the SDK's store; domain data comes through tools"),
-        ("StackExchange.Redis", "AR-F06: state lives in the SDK's store; domain data comes through tools"),
-        ("Azure.Identity", "AR-01: the agent authenticates only through the SDK's workload identity"),
-        ("Microsoft.Identity.Client", "AR-01: the agent authenticates only through the SDK's workload identity"),
+        ("OpenAI", "a model provider SDK; models are reached through the LLM gateway"),
+        ("Azure.AI.OpenAI", "a model provider SDK; models are reached through the LLM gateway"),
+        ("Azure.AI.Inference", "a model provider SDK; models are reached through the LLM gateway"),
+        ("Anthropic", "a model provider SDK; models are reached through the LLM gateway"),
+        ("Google.Cloud.AIPlatform", "a model provider SDK; models are reached through the LLM gateway"),
+        ("Google.GenAI", "a model provider SDK; models are reached through the LLM gateway"),
+        ("AWSSDK.BedrockRuntime", "a model provider SDK; models are reached through the LLM gateway"),
+        ("Mistral", "a model provider SDK; models are reached through the LLM gateway"),
+        ("OllamaSharp", "a model provider SDK; models are reached through the LLM gateway"),
+        ("Microsoft.SemanticKernel", "a second agent framework needs a deviation ADR"),
+        ("LangChain", "a second agent framework needs a deviation ADR"),
+        ("AutoGen", "a second agent framework needs a deviation ADR"),
+        ("ModelContextProtocol", "tools are reached through the SDK's MCP gateway client only"),
+        ("Qdrant", "retrieval is an MCP tool, not an embedded vector store"),
+        ("Pinecone", "retrieval is an MCP tool, not an embedded vector store"),
+        ("Milvus", "retrieval is an MCP tool, not an embedded vector store"),
+        ("Weaviate", "retrieval is an MCP tool, not an embedded vector store"),
+        ("Azure.Search.Documents", "retrieval is an MCP tool, not an embedded vector store"),
+        ("Npgsql", "state lives in the SDK's store; domain data comes through tools"),
+        ("Microsoft.Data.SqlClient", "state lives in the SDK's store; domain data comes through tools"),
+        ("Microsoft.EntityFrameworkCore", "state lives in the SDK's store; domain data comes through tools"),
+        ("MongoDB.Driver", "state lives in the SDK's store; domain data comes through tools"),
+        ("StackExchange.Redis", "state lives in the SDK's store; domain data comes through tools"),
+        ("Azure.Identity", "the agent authenticates only through the SDK's workload identity"),
+        ("Microsoft.Identity.Client", "the agent authenticates only through the SDK's workload identity"),
     ];
 
     /// <summary>

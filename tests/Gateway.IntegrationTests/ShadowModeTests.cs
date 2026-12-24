@@ -86,7 +86,7 @@ public sealed class ShadowModeTests : GatewayTestBase
         Assert.Equal(AuditDecisions.Allow, auditEvent.Decision);
     }
 
-    /// <summary>EP-01 enforcement is never shadowed: a throttled agent hits its reduced ceiling and a denied agent is refused.</summary>
+    /// <summary>Operator enforcement is never shadowed: a throttled agent hits its reduced ceiling and a denied agent is refused.</summary>
     [Fact]
     public async Task OperatorEnforcement_IsNeverShadowed()
     {

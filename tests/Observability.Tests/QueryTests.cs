@@ -15,14 +15,13 @@ using Platform.Messaging;
 namespace Observability.Tests;
 
 /// <summary>
-/// Search, sessions, alerts, packs, roll-ups, feedback, export and online evaluation through the service (OB-F04 to
-/// OB-F13, OB-I05, OB-I06, OB-O01, EV-F07).
+/// Search, sessions, alerts, packs, roll-ups, feedback, export and online evaluation through the service.
 /// </summary>
 public sealed class QueryTests(ObservabilityHost host) : IClassFixture<ObservabilityHost>
 {
     private HttpClient Operator => host.As("operator", "Observability.Operator");
 
-    /// <summary>Traces are found by any captured dimension (OB-F11).</summary>
+    /// <summary>Traces are found by any captured dimension.</summary>
     [Fact]
     public async Task Search_ByAnyDimension()
     {
@@ -46,7 +45,7 @@ public sealed class QueryTests(ObservabilityHost host) : IClassFixture<Observabi
         Assert.Equal(HttpStatusCode.BadRequest, (await Operator.GetAsync("/v1/traces?attribute=user.email&value=x")).StatusCode);
     }
 
-    /// <summary>Every trace of one session is found (CP-F07).</summary>
+    /// <summary>Every trace of one session is found.</summary>
     [Fact]
     public async Task Session_ReturnsEveryTrace()
     {
@@ -58,7 +57,7 @@ public sealed class QueryTests(ObservabilityHost host) : IClassFixture<Observabi
         Assert.Equal(2, (await Operator.GetFromJsonAsync<List<TraceSummary>>($"/v1/sessions/{session}"))!.Count);
     }
 
-    /// <summary>Spend past 90% of the contract budget raises a critical alert on the critical route (OB-F08, OB-F10).</summary>
+    /// <summary>Spend past 90% of the contract budget raises a critical alert on the critical route.</summary>
     [Fact]
     public async Task BurnRate_RaisesAnAlert()
     {
@@ -78,7 +77,7 @@ public sealed class QueryTests(ObservabilityHost host) : IClassFixture<Observabi
         Assert.Equal(0.95m, cost.ByTool["(none)"]);
     }
 
-    /// <summary>A provider model change not seen in the baseline raises a routed critical drift alert (OB-F07, CP-F05).</summary>
+    /// <summary>A provider model change not seen in the baseline raises a routed critical drift alert.</summary>
     [Fact]
     public async Task ModelChange_RaisesARoutedAlert()
     {
@@ -95,7 +94,7 @@ public sealed class QueryTests(ObservabilityHost host) : IClassFixture<Observabi
         Assert.Equal("backfill", (await host.Store.PackAsync(agent.Id, CancellationToken.None))!.ProvisionedBy);
     }
 
-    /// <summary>The registry's identity-created event provisions the pack before any traffic (OB-O01, OB-F09).</summary>
+    /// <summary>The registry's identity-created event provisions the pack before any traffic.</summary>
     [Fact]
     public async Task Onboarding_ProvisionsThePack()
     {
@@ -113,7 +112,7 @@ public sealed class QueryTests(ObservabilityHost host) : IClassFixture<Observabi
         Assert.Equal(0, body.GetProperty("health").GetProperty("traces").GetInt64());
     }
 
-    /// <summary>Roll-ups group by registry metadata (OB-I05, OB-F09).</summary>
+    /// <summary>Roll-ups group by registry metadata.</summary>
     [Fact]
     public async Task Rollups_GroupByRegistryMetadata()
     {
@@ -131,7 +130,7 @@ public sealed class QueryTests(ObservabilityHost host) : IClassFixture<Observabi
         Assert.Equal(HttpStatusCode.BadRequest, (await Operator.GetAsync("/v1/rollups?groupBy=colour")).StatusCode);
     }
 
-    /// <summary>Feedback attaches to the trace, is masked, and is queryable (OB-F13, CP-F06).</summary>
+    /// <summary>Feedback attaches to the trace, is masked, and is queryable.</summary>
     [Fact]
     public async Task Feedback_AttachesToTheTrace()
     {
@@ -150,7 +149,7 @@ public sealed class QueryTests(ObservabilityHost host) : IClassFixture<Observabi
         Assert.Single((await Operator.GetFromJsonAsync<List<TraceFeedback>>($"/v1/agents/{agent.Id}/feedback?kind=flag"))!);
     }
 
-    /// <summary>Flagged traces export as pending dataset items with masked text, linked to the trace (OB-I06, OB-F15).</summary>
+    /// <summary>Flagged traces export as pending dataset items with masked text, linked to the trace.</summary>
     [Fact]
     public async Task Export_ProducesPendingItemsWithoutPhi()
     {
@@ -178,7 +177,7 @@ public sealed class QueryTests(ObservabilityHost host) : IClassFixture<Observabi
         Assert.Contains(Observability.Core.Export.TraceExport.NotCaptured, await withoutContent.Content.ReadAsStringAsync());
     }
 
-    /// <summary>Captured traces are scored online; a completion that needed masking fails the leak check (EV-F07).</summary>
+    /// <summary>Captured traces are scored online; a completion that needed masking fails the leak check.</summary>
     [Fact]
     public async Task OnlineEvaluation_ScoresCapturedTraces()
     {
@@ -196,7 +195,7 @@ public sealed class QueryTests(ObservabilityHost host) : IClassFixture<Observabi
         Assert.True(OnlineEvaluator.InSample("any", 1) && !OnlineEvaluator.InSample("any", 0));
     }
 
-    /// <summary>A regulated-data agent never keeps content, even from the LLM gateway (OB-F05).</summary>
+    /// <summary>A regulated-data agent never keeps content, even from the LLM gateway.</summary>
     [Fact]
     public async Task RegulatedAgents_KeepNoContent()
     {

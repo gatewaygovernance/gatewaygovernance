@@ -7,10 +7,10 @@ using Platform.Guardrail.Contract;
 namespace Gateway.Inspection.Hooks;
 
 /// <summary>
-/// Adapter for a guardrail service speaking contract v1 (ADR-0015, MG-I04): the <c>Guardrail.Api</c> service or any
+/// Adapter for a guardrail service speaking contract v1 (ADR-0015): the <c>Guardrail.Api</c> service or any
 /// implementation of it. It POSTs the result segments and receives content-free findings with an action. A timeout,
 /// error, malformed reply or unknown requested pack is itself a finding in the configured mode, so block mode denies
-/// and flag mode forwards and alerts (GR-N02).
+/// and flag mode forwards and alerts.
 /// </summary>
 /// <param name="httpClients">HTTP client factory (named client <see cref="ClientName"/>).</param>
 /// <param name="options">Inspection options.</param>

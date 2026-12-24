@@ -128,7 +128,7 @@ public sealed partial class ControlException : IAuditable
     }
 
     /// <summary>
-    /// Approves the request; the approver must not be the requester (SP-06 separation of duties).
+    /// Approves the request; the approver must not be the requester (separation of duties).
     /// </summary>
     /// <param name="approverId">Approver.</param>
     /// <param name="now">Current time.</param>

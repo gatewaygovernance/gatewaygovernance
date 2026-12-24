@@ -1,5 +1,5 @@
 // Snapshot properties are camelCase (registry JSON); lifecycle states are lower-case (e.g. "active").
-// Governance reporting view (plan item 6.14, RG-I04): registry inventory joined with control-plane activity, from the
+// Governance reporting view (plan item 6.14): registry inventory joined with control-plane activity, from the
 // audit database alone. The registry's chained trail is exported to the same pipeline, so the latest snapshot of
 // each agent is reconstructed from registry.change events (no separate export). Power BI connects to these functions.
 
@@ -42,7 +42,7 @@ GovernanceView(weeks: int = 12) {
     | project-away AgentId1
 }
 
-// Registration campaign (RG-A01): registered agents by lifecycle state over time.
+// Registration campaign: registered agents by lifecycle state over time.
 .create-or-alter function with (folder = "Governance", docstring = "Agents by lifecycle state per week")
 RegistrationProgress() {
     AuditEvents
@@ -52,7 +52,7 @@ RegistrationProgress() {
     | summarize Agents = dcount(EntityId) by Week, State
 }
 
-// Migration wave tracker (plan item 7.3, MG-A01): per active agent, whether its MCP traffic now flows through the
+// Migration wave tracker (plan item 7.3): per active agent, whether its MCP traffic now flows through the
 // gateway. An agent counts as migrated once it has gateway tool calls in the window; shadow-mode agents are listed
 // with their would-be denials so contracts can be tuned before the shadow period ends.
 .create-or-alter function with (folder = "Migration", docstring = "Active agents and their gateway migration status")
@@ -71,7 +71,7 @@ MigrationStatus(lookbackDays: int = 7) {
     | extend Status = case(GatewayCalls == 0, "not-migrated", ShadowWouldDeny > 0, "shadow", "migrated")
 }
 
-// MCP servers whose direct access can be closed (MG-01, deploy/helm/mcp-server-isolation): every active agent with an
+// MCP servers whose direct access can be closed (deploy/helm/mcp-server-isolation): every active agent with an
 // approved contract granting the server is migrated. Drives `isolate: true` in the wave tracker of the config repo.
 .create-or-alter function with (folder = "Migration", docstring = "Servers ready for gateway-only network isolation")
 ServerIsolationReadiness(lookbackDays: int = 7) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the agent identity provisioning step (ADR-0024, ID-03): build/agent-identity-provision.sh is run against a
+"""Checks the agent identity provisioning step (ADR-0024): build/agent-identity-provision.sh is run against a
 stub `az` that records every call, and must refuse injected or malformed parameters before calling Azure, refuse to
 take over an existing identity that belongs to another agent or is federated with another subject, and deploy
 otherwise. It also checks that build/agent-identity-task.yml passes its parameters as environment variables and inlines

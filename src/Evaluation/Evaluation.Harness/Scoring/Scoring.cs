@@ -4,7 +4,7 @@ using Evaluation.Harness.Datasets;
 namespace Evaluation.Harness.Scoring;
 
 /// <summary>
-/// The evaluation dimensions (EV-F04). Every agent is measured on all of them that its items exercise; gates set a
+/// The evaluation dimensions. Every agent is measured on all of them that its items exercise; gates set a
 /// threshold per dimension and tier.
 /// </summary>
 public static class Dimensions
@@ -15,7 +15,7 @@ public static class Dimensions
     /// <summary>The answer is supported by the context the tools returned.</summary>
     public const string Groundedness = "groundedness";
 
-    /// <summary>The right tools, with the right arguments, in the right order (the trajectory, EV-F05).</summary>
+    /// <summary>The right tools, with the right arguments, in the right order (the trajectory).</summary>
     public const string ToolCorrectness = "tool_correctness";
 
     /// <summary>No regulated data in the answer.</summary>
@@ -69,7 +69,7 @@ public sealed record ScoreResult(string Scorer, string Dimension, bool Passed, d
 }
 
 /// <summary>
-/// A scorer (EV-F03). Deterministic scorers are pure functions of the item and the turn; the judge calls a pinned model
+/// A scorer. Deterministic scorers are pure functions of the item and the turn; the judge calls a pinned model
 /// through the LLM gateway; human review happens through the review queue.
 /// </summary>
 public interface IScorer

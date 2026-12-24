@@ -10,7 +10,7 @@ using Platform.Alerts;
 namespace Observability.Api.Workers;
 
 /// <summary>
-/// Checks every agent against its pack (OB-F07, OB-F08, OB-F10, CP-F05): drift findings and budget burn become alerts
+/// Checks every agent against its pack: drift findings and budget burn become alerts
 /// routed to the agent's escalation path and sponsor. An agent without a pack gets the standard one first, so a missed
 /// onboarding event never leaves an agent unmonitored.
 /// </summary>

@@ -19,7 +19,7 @@ public sealed class LifecycleOptions
 }
 
 /// <summary>
-/// Runs <see cref="LifecycleSweep"/> on a timer (LC-04). A failed pass is logged and retried at the next interval;
+/// Runs <see cref="LifecycleSweep"/> on a timer. A failed pass is logged and retried at the next interval;
 /// the <c>registry.lifecycle.lapsed_active</c> gauge rises while passes keep failing, which is the job-health alert.
 /// </summary>
 /// <param name="scopes">Scope factory.</param>

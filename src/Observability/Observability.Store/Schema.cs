@@ -4,7 +4,7 @@ namespace Observability.Store;
 
 /// <summary>
 /// The control plane's tables. Indexes cover the dashboard and search paths: agent and time, session, subject, and
-/// expiry for the purge (OB-N03).
+/// expiry for the purge.
 /// </summary>
 internal static partial class Schema
 {

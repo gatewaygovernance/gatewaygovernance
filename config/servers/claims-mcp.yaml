@@ -1,4 +1,4 @@
-# MCP server registration (config-as-code, MG-F06). Applied by the pipeline principal; activation is an approver action.
+# MCP server registration (config-as-code). Applied by the pipeline principal; activation is an approver action.
 key: claims-mcp
 name: Claims MCP
 endpoint: https://claims-mcp.internal/mcp

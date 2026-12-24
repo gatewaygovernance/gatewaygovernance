@@ -21,7 +21,7 @@ namespace Observability.Api.Endpoints;
 public sealed record ExportRequest(Guid AgentId, IReadOnlyList<string>? TraceIds = null, int Days = 30);
 
 /// <summary>
-/// Feedback on traces (OB-F13, CP-F06) and export of traces as evaluation dataset items (OB-I06, OB-F15).
+/// Feedback on traces and export of traces as evaluation dataset items.
 /// </summary>
 public static class FeedbackEndpoints
 {

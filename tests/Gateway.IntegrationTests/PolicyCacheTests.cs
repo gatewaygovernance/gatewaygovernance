@@ -7,7 +7,7 @@ namespace Gateway.IntegrationTests;
 
 /// <summary>
 /// Policy caching with long TTLs: the registry is not called on every request, and a registry change event
-/// (contract-changed) reaches the gateway and forces a refetch (RG-N02, consumer side).
+/// (contract-changed) reaches the gateway and forces a refetch (consumer side).
 /// </summary>
 public sealed class PolicyCacheTests : GatewayTestBase
 {
@@ -45,7 +45,7 @@ public sealed class PolicyCacheTests : GatewayTestBase
 }
 
 /// <summary>
-/// Fail-closed after the hard TTL (RG-N01): once a cached policy is older than the hard TTL and the registry is still
+/// Fail-closed after the hard TTL: once a cached policy is older than the hard TTL and the registry is still
 /// down, requests are refused.
 /// </summary>
 public sealed class PolicyHardTtlTests : GatewayTestBase

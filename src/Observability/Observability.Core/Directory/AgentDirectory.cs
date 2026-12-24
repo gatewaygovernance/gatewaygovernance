@@ -3,7 +3,7 @@ using Platform.Policy;
 namespace Observability.Core.Directory;
 
 /// <summary>
-/// What the control plane needs about an agent from its registry record (OB-I05): grouping, routing and budget. The
+/// What the control plane needs about an agent from its registry record: grouping, routing and budget. The
 /// registry stays the source of truth; this is a cached read.
 /// </summary>
 /// <param name="Id">Agent id.</param>
@@ -61,7 +61,7 @@ public interface IAgentDirectory
     Task<AgentProfile?> FindAsync(Guid id, CancellationToken cancellationToken);
 
     /// <summary>
-    /// The registry person ids of an identity provider subject (OB-O03 sponsor scoping).
+    /// The registry person ids of an identity provider subject (sponsor scoping).
     /// </summary>
     /// <param name="subject">Token subject (<c>oid</c> or <c>sub</c>).</param>
     /// <param name="cancellationToken">Cancellation token.</param>

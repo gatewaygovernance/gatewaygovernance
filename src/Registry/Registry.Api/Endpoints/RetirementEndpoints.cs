@@ -12,7 +12,7 @@ using DomainLifecycle = Registry.Domain.Lifecycle;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// Retirement (LC-02) and credential revocations (ADR-0012 decision 8). Starting retirement needs Admin; confirming a
+/// Retirement and credential revocations (ADR-0012 decision 8). Starting retirement needs Admin; confirming a
 /// revocation the provisioner could not do needs an identity administrator.
 /// </summary>
 public static class RetirementEndpoints

@@ -1,6 +1,6 @@
 # The connector on the platform-service chart (ADR-0020). Environment overrides (identities, Key Vault, issuer
-# configuration, gateway thumbprints) come from the GitOps repository's values-<env>.yaml. MS-I04: the standard
-# container platform; MS-N03: three replicas at rest, up to three times that under load; MS-N06: stateless pods.
+# configuration, gateway thumbprints) come from the GitOps repository's values-<env>.yaml. Runs on the standard
+# container platform: three replicas at rest, up to three times that under load; stateless pods.
 name: claims-status-mcp
 
 image:
@@ -43,7 +43,7 @@ keyVault:
 
 networkPolicy:
   ingress:
-    # The gateway only (MS-05); the mcp-server-isolation chart adds the namespace-wide default deny.
+    # The gateway only; the mcp-server-isolation chart adds the namespace-wide default deny.
     - from:
         - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-gateway } }
           podSelector: { matchLabels: { app.kubernetes.io/name: mcp-gateway } }

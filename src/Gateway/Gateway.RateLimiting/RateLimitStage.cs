@@ -49,7 +49,7 @@ public sealed class RateLimitStage(
         var settings = options.Value;
         var throttled = context.Items.TryGetValue(EnforcementStage.LevelItem, out var level) && level is EnforcementLevel.Throttled;
 
-        // An EP-01 throttle is an operator's enforcement decision: neither shadow nor audit mode relaxes it.
+        // A throttle is an operator's enforcement decision: neither shadow nor audit mode relaxes it.
         bool Shadowed() => !throttled && ShadowMode.TryRecord(context, controls, GatewayControls.RateLimits, clock.GetUtcNow(), GatewayReasons.RateLimited);
 
         var agentCeiling = settings.Effective(policy.AgentCallsPerMinute ?? settings.DefaultAgentCallsPerMinute, throttled);

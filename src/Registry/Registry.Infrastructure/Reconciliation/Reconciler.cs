@@ -7,7 +7,7 @@ namespace Registry.Infrastructure.Reconciliation;
 /// <param name="ExternalKey">External key.</param>
 /// <param name="State">Lifecycle state.</param>
 /// <param name="Principals">Identity principals across environments.</param>
-/// <param name="Identities">Per-environment identities with the tags their directory principals must carry (HI-03); <c>null</c> to skip tag checks.</param>
+/// <param name="Identities">Per-environment identities with the tags their directory principals must carry; <c>null</c> to skip tag checks.</param>
 public sealed record AgentSnapshot(Guid Id, string ExternalKey, LifecycleState State, IReadOnlyList<string> Principals, IReadOnlyList<IdentitySnapshot>? Identities = null);
 
 /// <summary>One environment's identity and the tags its directory principal must carry.</summary>
@@ -42,14 +42,14 @@ public sealed record EnforcementEntry(string Source, Guid? AgentId, string Level
 public sealed record Drift(string Kind, string Subject, string Detail, Guid? AgentId = null, string? Environment = null, string? Action = null);
 
 /// <summary>
-/// Compares the registry with the directory and the gateways (RG-I03, directory-reconciliation) and reports drift. Pure logic: the sources
+/// Compares the registry with the directory and the gateways (directory-reconciliation) and reports drift. Pure logic: the sources
 /// are read through APIs by <see cref="ReconciliationService"/>.
 /// <list type="bullet">
 /// <item><c>unregistered-principal</c>: tagged as an agent in Entra, unknown to the registry (shadow agent).</item>
 /// <item><c>missing-principal</c>: a registry agent's principal does not exist in Entra.</item>
 /// <item><c>disabled-principal</c>: an active agent's principal is disabled in Entra.</item>
 /// <item><c>retired-principal-enabled</c>: a retired agent's principal can still sign in.</item>
-/// <item><c>untagged-principal</c>: an identity's principal lacks a governance or boundary tag (HI-03).</item>
+/// <item><c>untagged-principal</c>: an identity's principal lacks a governance or boundary tag.</item>
 /// <item><c>boundary-mismatch</c>: an identity's principal carries a tag that contradicts the registry (another
 /// registry id, environment, class, sponsor or boundary): the principal was changed outside governance, so the
 /// identity is suspended.</item>
@@ -172,7 +172,7 @@ public static class Reconciler
     /// The key of a <c>key:value</c> tag.
     /// </summary>
     /// <summary>
-    /// Compares the agent identities that exist as cloud resources with the registry (HI-03, ID-03): each must sit in
+    /// Compares the agent identities that exist as cloud resources with the registry: each must sit in
     /// the boundary resource group of its registered environment, carry a template tag, and carry the registry's
     /// governance tags; one the registry does not know is drift.
     /// </summary>

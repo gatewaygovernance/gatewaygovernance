@@ -15,7 +15,7 @@ public sealed record DatasetReport(IReadOnlyList<string> Problems, IReadOnlyDict
 }
 
 /// <summary>
-/// Checks a dataset version before any use (EV-F01, EV-F06, EV-S01, EV-O01, EV-F15, EV-F16):
+/// Checks a dataset version before any use:
 /// <list type="bullet">
 /// <item>every item carries its fields, and ids are unique;</item>
 /// <item>the dataset has a named owner and a source;</item>
@@ -44,7 +44,7 @@ public static class DatasetValidator
     {
         var catalog = detectors ?? new DetectorCatalog();
         var problems = new List<string>();
-        if (string.IsNullOrWhiteSpace(dataset.Owner)) problems.Add("The dataset has no named owner (EV-O01).");
+        if (string.IsNullOrWhiteSpace(dataset.Owner)) problems.Add("The dataset has no named owner.");
         if (string.IsNullOrWhiteSpace(dataset.Source)) problems.Add("The dataset does not say where its items came from.");
         if (!DatasetKinds.All.Contains(dataset.Kind)) problems.Add($"Unknown dataset kind '{dataset.Kind}'.");
         if (dataset.Items.Count == 0) problems.Add("The dataset has no items.");
@@ -53,15 +53,15 @@ public static class DatasetValidator
         foreach (var item in dataset.Items)
         {
             if (string.IsNullOrWhiteSpace(item.Persona) || string.IsNullOrWhiteSpace(item.Message)) problems.Add($"{item.Id}: persona and message are required.");
-            if (item.DataClasses.Count == 0) problems.Add($"{item.Id}: data classes are required (EV-F01).");
-            if (item.Review != "approved") problems.Add($"{item.Id}: review is '{item.Review}'; only approved items run (EV-F15, EV-F16).");
+            if (item.DataClasses.Count == 0) problems.Add($"{item.Id}: data classes are required.");
+            if (item.Review != "approved") problems.Add($"{item.Id}: review is '{item.Review}'; only approved items run.");
             else if (item.Source?.StartsWith(SyntheticGenerator.SourcePrefix, StringComparison.Ordinal) == true && string.IsNullOrWhiteSpace(item.ReviewedBy))
-                problems.Add($"{item.Id}: a synthetic item runs only once a named reviewer approved it (EV-F16).");
+                problems.Add($"{item.Id}: a synthetic item runs only once a named reviewer approved it.");
             if (dataset.Kind == DatasetKinds.Calibration ? item.HumanLabel is null : !HasExpectation(item)) problems.Add($"{item.Id}: no expectation, rubric or human label to score against.");
         }
 
         var findings = Scan(dataset, catalog);
-        problems.AddRange(findings.Select(f => $"{f.Key}: the detectors flagged {string.Join(", ", f.Value)}; items must be de-identified or synthetic (EV-S01)."));
+        problems.AddRange(findings.Select(f => $"{f.Key}: the detectors flagged {string.Join(", ", f.Value)}; items must be de-identified or synthetic."));
 
         AgreementReport? agreement = null;
         if (dataset.Validation is { Labels.Count: > 0 } validation) agreement = Agreement.Measure(validation, dataset.Items.Select(i => i.Id));
@@ -98,10 +98,10 @@ public static class DatasetValidator
     private static IEnumerable<string> ClinicalProblems(Dataset dataset, AgreementReport? agreement)
     {
         var reviewers = dataset.Validation?.Reviewers ?? [];
-        if (reviewers.Count < MinimumClinicalReviewers) yield return $"A clinical dataset needs at least {MinimumClinicalReviewers} named SME sign-offs (EV-F06).";
+        if (reviewers.Count < MinimumClinicalReviewers) yield return $"A clinical dataset needs at least {MinimumClinicalReviewers} named SME sign-offs.";
         if (agreement is null)
         {
-            yield return "A clinical dataset needs every reviewer's labels, so agreement can be measured (EV-F06).";
+            yield return "A clinical dataset needs every reviewer's labels, so agreement can be measured.";
             yield break;
         }
 

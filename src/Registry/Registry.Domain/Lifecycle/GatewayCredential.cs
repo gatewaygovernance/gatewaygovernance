@@ -6,7 +6,7 @@ using Registry.Domain.Common;
 namespace Registry.Domain.Lifecycle;
 
 /// <summary>
-/// A gateway credential ("virtual key", EB-01, LG-I01, ADR-0016 decision 7) bound to exactly one agent identity. The
+/// A gateway credential ("virtual key", ADR-0016 decision 7) bound to exactly one agent identity. The
 /// secret is shown once at issue; the registry keeps only its SHA-256 hash, so a database read cannot reveal a usable
 /// key. A key works only while it is unrevoked, unexpired, and its agent and identity are active.
 /// </summary>

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# The connector's release gates (ADR-0020), shared by every CI system so they cannot drift (MS-I03, MS-I07, MS-13).
+# The connector's release gates (ADR-0020), shared by every CI system so they cannot drift.
 # Any failure blocks the release:
 #   1. build with warnings as errors, and every test (conformance scan, manifest drift, contract verification)
-#   2. the committed registration matches the code (MS-08)
-#   3. the conformance scan of the published assembly (MS-F10, MS-G01, MS-I02, MS-14)
-#   4. no vulnerable package, direct or transitive (MS-13)
-#   5. a CycloneDX SBOM for the release (MS-13)
-#   6. no secret in the repository (MS-15)
+#   2. the committed registration matches the code
+#   3. the conformance scan of the published assembly
+#   4. no vulnerable package, direct or transitive
+#   5. a CycloneDX SBOM for the release
+#   6. no secret in the repository
 # Image scanning and signing run in the pipeline after these gates.
 #
 #   build/gates.sh [output-dir]      (default: artifacts)

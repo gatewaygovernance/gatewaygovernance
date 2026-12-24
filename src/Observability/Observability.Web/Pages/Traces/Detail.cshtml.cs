@@ -6,8 +6,7 @@ using Observability.Web.Api;
 namespace Observability.Web.Pages.Traces;
 
 /// <summary>
-/// One trace: its spans as a tree, scores, feedback, replays, and the feedback and replay forms (OB-F04, OB-F12,
-/// OB-F13, OB-F15).
+/// One trace: its spans as a tree, scores, feedback, replays, and the feedback and replay forms.
 /// </summary>
 /// <param name="api">The control-plane API.</param>
 public sealed class DetailModel(ControlPlaneClient api) : UiPage(api)

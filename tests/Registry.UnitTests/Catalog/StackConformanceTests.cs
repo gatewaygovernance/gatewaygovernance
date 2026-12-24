@@ -49,7 +49,7 @@ public sealed class StackConformanceTests
         Assert.NotEmpty((Policy with { ProtocolVersions = [] }).Validate());
     }
 
-    /// <summary>With the scaffold required, a server that declares none does not conform (MS-06, ADR-0020).</summary>
+    /// <summary>With the scaffold required, a server that declares none does not conform (ADR-0020).</summary>
     [Fact]
     public void RequiredScaffolds_MustBeDeclared()
     {

@@ -48,7 +48,7 @@ detectors:
       diagnosis-code: clinical
       drug-code: prescription
       date-of-birth: demographics
-  - pack: health-identifiers             # ADR-0015 GR-F01
+  - pack: health-identifiers             # ADR-0015
     defaultMode: block
     findings:
       npi: provider-directory

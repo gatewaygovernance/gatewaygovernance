@@ -1,7 +1,7 @@
 namespace Registry.Domain.Agents;
 
 /// <summary>
-/// An agent's identity in one environment (SP-01, ID-01, ADR-0012 decision 2): the registered environment plus a state
+/// An agent's identity in one environment (ADR-0012 decision 2): the registered environment plus a state
 /// of its own, so production can be suspended without touching staging, and when the gateway last saw it.
 /// </summary>
 public sealed class AgentIdentity

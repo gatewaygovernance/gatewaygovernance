@@ -8,7 +8,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Application;
 
 /// <summary>
-/// Registers a new agent in Draft after validating its references and the class controls (RG-F01). Shared by the
+/// Registers a new agent in Draft after validating its references and the class controls. Shared by the
 /// registration endpoint and one-call onboarding.
 /// </summary>
 /// <param name="db">Registry database context.</param>

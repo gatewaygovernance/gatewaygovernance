@@ -1,7 +1,7 @@
 namespace Agent.Sdk.Handoff;
 
 /// <summary>
-/// What became of a staff member's acknowledgement or return of a handoff (AR-F14, AR-F15).
+/// What became of a staff member's acknowledgement or return of a handoff.
 /// </summary>
 public enum HandoffActionOutcome
 {

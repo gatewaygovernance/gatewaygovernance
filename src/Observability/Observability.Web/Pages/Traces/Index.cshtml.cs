@@ -5,7 +5,7 @@ using Observability.Web.Api;
 namespace Observability.Web.Pages.Traces;
 
 /// <summary>
-/// Trace search by any captured dimension (OB-F11, CP-F07).
+/// Trace search by any captured dimension.
 /// </summary>
 /// <param name="api">The control-plane API.</param>
 public sealed class SearchModel(ControlPlaneClient api) : UiPage(api)

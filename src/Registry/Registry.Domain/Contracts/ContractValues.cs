@@ -4,7 +4,7 @@ namespace Registry.Domain.Contracts;
 
 /// <summary>
 /// One permission in an access contract: a persona may use a capability (call a tool, get a prompt, read a resource)
-/// on a server, touching exactly the listed data classes (persona x capability x data class, RG-F02).
+/// on a server, touching exactly the listed data classes (persona x capability x data class).
 /// </summary>
 /// <param name="Persona">Subject persona from the active profiles.</param>
 /// <param name="ServerKey">MCP server catalog key.</param>
@@ -12,7 +12,7 @@ namespace Registry.Domain.Contracts;
 /// <param name="DataClasses">Data classes acknowledged for the capability; must equal its declared classes.</param>
 /// <param name="CallsPerMinute">Per-capability rate ceiling for this agent, or <c>null</c> for the gateway default.</param>
 /// <param name="Kind">Capability kind; grants stored before prompts and resources existed are tools.</param>
-/// <param name="CaptureContent">Whether telemetry may record this capability's arguments and results (OB-S01, ADR-0016); never over regulated data.</param>
+/// <param name="CaptureContent">Whether telemetry may record this capability's arguments and results (ADR-0016); never over regulated data.</param>
 public sealed record ContractGrant(
     string Persona, string ServerKey, string ToolName, IReadOnlyList<string> DataClasses, int? CallsPerMinute, CapabilityKind Kind = CapabilityKind.Tool, bool CaptureContent = false);
 

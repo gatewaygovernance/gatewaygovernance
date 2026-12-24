@@ -15,7 +15,7 @@ namespace McpServer.Sdk.Pipeline;
 /// <param name="Policy">The agent's effective policy (access contract).</param>
 /// <param name="Catalog">The capability as registered in the catalog.</param>
 /// <param name="Audience">The persona's audience.</param>
-/// <param name="Reidentify">Whether identifiers may leave the connector (GR-07).</param>
+/// <param name="Reidentify">Whether identifiers may leave the connector.</param>
 public sealed record McpCall(McpCaller Caller, IGovernedCapability Capability, EffectivePolicyDto Policy, ICatalogCapabilityDto Catalog, string Audience, bool Reidentify = false)
 {
     private const string ItemKey = "mcp-server.call";

@@ -38,7 +38,7 @@ public static class LlmControls
     /// <summary>data-model-fit: detected data class must fit the model.</summary>
     public const string DataClassFit = ControlKeys.DataModelFit;
 
-    /// <summary>content-safety: harmful answers are withheld (GR-03).</summary>
+    /// <summary>content-safety: harmful answers are withheld.</summary>
     public const string ContentSafety = ControlKeys.ContentSafety;
 
     /// <summary>provider-hosted-features: refuse provider-hosted tools and provider-side state.</summary>

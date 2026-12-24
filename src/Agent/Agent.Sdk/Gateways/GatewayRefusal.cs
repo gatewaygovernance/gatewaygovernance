@@ -19,7 +19,7 @@ public static class RefusalClasses
 }
 
 /// <summary>
-/// A refusal from a gateway, read from its structured error (AR-F04 structured denial handling): the reason and class
+/// A refusal from a gateway, read from its structured error (structured denial handling): the reason and class
 /// come from the gateway, never from parsing message text.
 /// </summary>
 public sealed class GatewayRefusal : Exception
@@ -54,13 +54,13 @@ public sealed class GatewayRefusal : Exception
     public TimeSpan? RetryAfter { get; }
 
     /// <summary>
-    /// Whether the refusal means the agent may not act at all any more (next-call deny, EP-01): the turn stops and
+    /// Whether the refusal means the agent may not act at all any more (next-call deny): the turn stops and
     /// nothing is retried.
     /// </summary>
     public bool AgentBarred => Reason is "agent_denied" or "agent_suspended" or "deny_all" or "agent_not_active" or "identity_not_active" or "agent_not_registered";
 
     /// <summary>
-    /// Whether the guardrail withheld content (a guardrail block or a regulated-data event, AR-F11).
+    /// Whether the guardrail withheld content (a guardrail block or a regulated-data event).
     /// </summary>
     public bool GuardrailBlock => Reason is "content_unsafe" or "completion_blocked" or "prompt_blocked" or "inspection_blocked";
 

@@ -10,7 +10,7 @@ namespace Registry.Api.Security;
 
 /// <summary>
 /// Requirement on every registry change, approval and administrative read (admin-mfa, registry-audit-retention): a person must have
-/// authenticated with MFA. Separation of duties (SP-06) is only as strong as the authentication of the people who hold
+/// authenticated with MFA. Separation of duties is only as strong as the authentication of the people who hold
 /// the separated roles.
 /// </summary>
 public sealed class MfaRequirement : IAuthorizationRequirement;

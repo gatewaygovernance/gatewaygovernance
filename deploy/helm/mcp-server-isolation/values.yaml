@@ -15,7 +15,7 @@ operationalPeers: []
 # Applied to every pod in the namespace unless narrowed (an MCP server namespace hosts only the server).
 podSelector: {}
 
-# Egress (MS-11, MS-F11, ADR-0013): off by default, because the server's own chart may already govern it. When on,
+# Egress (ADR-0013): off by default, because the server's own chart may already govern it. When on,
 # egress is denied except DNS and the listed destinations. Generate the list from the server's registration with
 #   Registry.ConfigApplier --emit-egress-values <server-key>
 # Entries with a cidr render as a standard NetworkPolicy. Host-only entries need an FQDN-aware CNI (Cilium) and

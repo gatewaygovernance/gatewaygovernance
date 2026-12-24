@@ -1,7 +1,7 @@
 namespace Platform.Policy;
 
 /// <summary>
-/// Everything a gateway needs to enforce one agent identity (MG-I01, RG-02): who the agent is, whether it may act at
+/// Everything a gateway needs to enforce one agent identity: who the agent is, whether it may act at
 /// all, what its enforceable contract grants, and the pinned catalog entries those grants reference. Gateways cache
 /// this and never keep their own allowlists.
 /// </summary>
@@ -87,7 +87,7 @@ public sealed record PolicyTierRequirementsDto(bool RequireHumanApprovalForWrite
 /// <param name="IdentityProvider">Gateway identity provider the persona's tokens must come from, or <c>null</c> for any trusted one.</param>
 /// <param name="MinimumAal">Lowest authenticator assurance level (NIST SP 800-63B) accepted.</param>
 /// <param name="MinimumIal">Lowest identity assurance level accepted, or <c>null</c>: set for external personas that reach regulated data.</param>
-/// <param name="Audience"><c>internal</c> or <c>external</c>; external-persona calls are always sampled (OB-O02).</param>
+/// <param name="Audience"><c>internal</c> or <c>external</c>; external-persona calls are always sampled.</param>
 public sealed record PolicyPersonaDto(string Id, string? IdentityProvider, int MinimumAal, int? MinimumIal, string Audience = PolicyPersonaDto.Internal)
 {
     /// <summary>The organisation's own workforce.</summary>
@@ -97,7 +97,7 @@ public sealed record PolicyPersonaDto(string Id, string? IdentityProvider, int M
     public const string External = "external";
 }
 
-/// <summary>Where an agent's alerts of one severity go (ADR-0016 decision 3, CP-O04).</summary>
+/// <summary>Where an agent's alerts of one severity go (ADR-0016 decision 3).</summary>
 /// <param name="Severity"><c>info</c>, <c>warn</c> or <c>critical</c>.</param>
 /// <param name="Role">Receiving role or team.</param>
 /// <param name="Channel">Delivery channel (pager service, queue, mailbox).</param>
@@ -120,7 +120,7 @@ public sealed record PolicyBudgetDto(string? Persona, long? TokensPerDay, decima
 /// <param name="BreakGlass">Whether the grant is emergency (break-glass) access; every use is flagged and alerted.</param>
 /// <param name="ExpiresAt">Hard expiry the gateway enforces itself (break-glass grants), independent of caching.</param>
 /// <param name="Kind">Capability kind (<see cref="CapabilityKinds"/>); <c>tool</c> when absent.</param>
-/// <param name="CaptureContent">Whether telemetry may record this grant's content (OB-S01); off unless the contract says so.</param>
+/// <param name="CaptureContent">Whether telemetry may record this grant's content; off unless the contract says so.</param>
 public sealed record PolicyGrantDto(
     string Persona,
     string ServerKey,
@@ -133,7 +133,7 @@ public sealed record PolicyGrantDto(
     bool CaptureContent = false);
 
 /// <summary>
-/// Credential forwarding strategy names as they appear in the gateway catalog view (ADR-0002, ID-07).
+/// Credential forwarding strategy names as they appear in the gateway catalog view (ADR-0002).
 /// </summary>
 public static class CredentialForwardingNames
 {
@@ -148,7 +148,7 @@ public static class CredentialForwardingNames
 }
 
 /// <summary>
-/// What a gateway needs to inject a third-party credential (ID-07): where the secret is and how to send it. The value
+/// What a gateway needs to inject a third-party credential: where the secret is and how to send it. The value
 /// itself is read from the gateway's secret store at call time and never travels in a policy.
 /// </summary>
 /// <param name="SecretRef">Name of the secret in the gateway's mounted secret store.</param>
@@ -220,7 +220,7 @@ public interface ICatalogCapabilityDto
 /// <param name="Prompts">Prompts with pinned manifest hashes (absent from older registries).</param>
 /// <param name="Resources">Resources and resource templates with pinned manifest hashes (absent from older registries).</param>
 /// <param name="InjectedCredential">Credential to inject (<c>gateway-injected</c> forwarding only).</param>
-/// <param name="Bounds">Per-server limits (MS-F09); each applies only up to the gateway's own ceiling.</param>
+/// <param name="Bounds">Per-server limits; each applies only up to the gateway's own ceiling.</param>
 public sealed record CatalogServerDto(
     string Key,
     string Name,
@@ -269,7 +269,7 @@ public sealed record CatalogServerDto(
     };
 }
 
-/// <summary>Per-server limits (MS-F09, ADR-0013 decision 6).</summary>
+/// <summary>Per-server limits (ADR-0013 decision 6).</summary>
 /// <param name="TimeoutSeconds">Longest call.</param>
 /// <param name="MaxResponseBytes">Largest reply.</param>
 /// <param name="MaxItems">Most entries in a reply's result list (content, tools, prompts, resources).</param>

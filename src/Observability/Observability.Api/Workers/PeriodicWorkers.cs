@@ -75,7 +75,7 @@ public sealed class MonitorWorker(AgentMonitor monitor, IOptions<JobOptions> job
 }
 
 /// <summary>
-/// Runs the retention purge (OB-O04).
+/// Runs the retention purge.
 /// </summary>
 /// <param name="store">Store.</param>
 /// <param name="clock">Time source.</param>
@@ -93,7 +93,7 @@ public sealed class RetentionWorker(IObservabilityStore store, TimeProvider cloc
 }
 
 /// <summary>
-/// Runs online evaluation (EV-F07) over the last day's captured traces.
+/// Runs online evaluation over the last day's captured traces.
 /// </summary>
 /// <param name="evaluator">Evaluator.</param>
 /// <param name="options">Online evaluation settings.</param>

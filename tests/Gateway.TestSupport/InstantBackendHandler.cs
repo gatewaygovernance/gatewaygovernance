@@ -6,7 +6,7 @@ namespace Gateway.TestSupport;
 
 /// <summary>
 /// A minimal in-process MCP backend that answers instantly (no network, no work), so load tests measure only the
-/// gateway's own overhead (MG-N01 excludes backend time). It advertises the <see cref="TestCatalog"/> tools so pinned
+/// gateway's own overhead (the latency budget excludes backend time). It advertises the <see cref="TestCatalog"/> tools so pinned
 /// manifests verify, and speaks both protocol eras (it answers <c>server/discover</c>, so the gateway calls it
 /// statelessly).
 /// </summary>

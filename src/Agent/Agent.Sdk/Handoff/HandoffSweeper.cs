@@ -5,7 +5,7 @@ using Microsoft.Extensions.Options;
 namespace Agent.Sdk.Handoff;
 
 /// <summary>
-/// Runs the fallback of handoffs nobody acknowledged within their SLA (AR-F14). Every replica sweeps; the fallback is
+/// Runs the fallback of handoffs nobody acknowledged within their SLA. Every replica sweeps; the fallback is
 /// idempotent, so overlapping sweeps are harmless.
 /// </summary>
 /// <param name="handoffs">Handoff service.</param>

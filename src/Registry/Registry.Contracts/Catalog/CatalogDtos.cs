@@ -9,17 +9,17 @@ public enum CredentialForwarding
     /// <summary>Tokens forwarded unchanged over mTLS.</summary>
     PassthroughMtls,
 
-    /// <summary>The gateway injects a third-party credential it holds; caller tokens are not forwarded (ID-07).</summary>
+    /// <summary>The gateway injects a third-party credential it holds; caller tokens are not forwarded.</summary>
     GatewayInjected,
 }
 
-/// <summary>A third-party credential the gateway injects for a server (ID-07); the value never leaves the secret store.</summary>
+/// <summary>A third-party credential the gateway injects for a server; the value never leaves the secret store.</summary>
 /// <param name="SecretRef">Name of the secret in the gateway's mounted secret store.</param>
 /// <param name="HeaderName">Header the credential is sent in.</param>
 /// <param name="Scheme">Optional scheme prefix (e.g. <c>Bearer</c>).</param>
 /// <param name="OwnerId">Person accountable for the credential and its rotation.</param>
 /// <param name="RotationDays">Rotation schedule in days.</param>
-/// <param name="DeviationReference">Reference to the approved ID-02 deviation.</param>
+/// <param name="DeviationReference">Reference to the approved deviation.</param>
 public sealed record InjectedCredentialDto(string SecretRef, string HeaderName, string? Scheme, Guid OwnerId, int RotationDays, string DeviationReference);
 
 /// <summary>Catalog status of a server.</summary>
@@ -108,10 +108,10 @@ public sealed record ToolDto(
 /// <param name="InjectedCredential">Credential the gateway injects (gateway-injected forwarding only).</param>
 /// <param name="Stack">SDK, scaffold and protocol the server is built on (ADR-0013).</param>
 /// <param name="ManifestSignature">Compact JWS over the manifest digest from the build pipeline (manifest-signature).</param>
-/// <param name="RunbookUrl">Runbook link (MS-O02).</param>
-/// <param name="OnCall">On-call rota or contact (MS-O02).</param>
-/// <param name="Egress">Destinations the server may reach (MS-11).</param>
-/// <param name="Bounds">Per-server limits (MS-F09).</param>
+/// <param name="RunbookUrl">Runbook link.</param>
+/// <param name="OnCall">On-call rota or contact.</param>
+/// <param name="Egress">Destinations the server may reach.</param>
+/// <param name="Bounds">Per-server limits.</param>
 public sealed record McpServerRequest(
     string Name,
     string Endpoint,
@@ -132,13 +132,13 @@ public sealed record McpServerRequest(
     IReadOnlyList<EgressRuleDto>? Egress = null,
     ServerBoundsSpec? Bounds = null);
 
-/// <summary>A destination a server may reach (MS-11).</summary>
+/// <summary>A destination a server may reach.</summary>
 /// <param name="Host">Host name.</param>
 /// <param name="Port">TCP port.</param>
 /// <param name="Cidr">Address range, when known.</param>
 public sealed record EgressRuleDto(string Host, int Port, string? Cidr = null);
 
-/// <summary>Per-server limits (MS-F09); each only tightens the gateway's ceiling.</summary>
+/// <summary>Per-server limits; each only tightens the gateway's ceiling.</summary>
 /// <param name="TimeoutSeconds">Longest call, 1-300 seconds.</param>
 /// <param name="MaxResponseBytes">Largest reply, 1 KiB-100 MiB.</param>
 /// <param name="MaxItems">Most entries in a result list, 1-10000.</param>
@@ -151,7 +151,7 @@ public sealed record ServerBoundsSpec(int? TimeoutSeconds, int? MaxResponseBytes
 /// <param name="ProtocolVersion">MCP protocol revision.</param>
 public sealed record ServerStackDto(string? SdkName, string? SdkVersion, string? ScaffoldVersion, string? ProtocolVersion);
 
-/// <summary>A server's stack conformance (MS-A03).</summary>
+/// <summary>A server's stack conformance.</summary>
 /// <param name="Key">Catalog key.</param>
 /// <param name="Status">Catalog status.</param>
 /// <param name="Stack">Declared stack.</param>
@@ -160,12 +160,12 @@ public sealed record ServerStackDto(string? SdkName, string? SdkVersion, string?
 /// <param name="SunsetOn">Last day a legacy server is admitted.</param>
 /// <param name="SignatureKeyId">Trusted key that signed its manifest, if any.</param>
 /// <param name="Routable">Whether the effective policy routes it under the current controls.</param>
-/// <param name="MissingOperations">Operations fields an active server lacks (<c>runbookUrl</c>, <c>onCall</c>; MS-O02).</param>
+/// <param name="MissingOperations">Operations fields an active server lacks (<c>runbookUrl</c>, <c>onCall</c>).</param>
 public sealed record StackConformanceDto(
     string Key, ServerStatus Status, ServerStackDto? Stack, string Result, IReadOnlyList<string> Reasons, DateOnly? SunsetOn, string? SignatureKeyId, bool Routable,
     IReadOnlyList<string> MissingOperations);
 
-/// <summary>An agent's runtime conformance (AR-A01).</summary>
+/// <summary>An agent's runtime conformance.</summary>
 /// <param name="AgentKey">Agent external key.</param>
 /// <param name="Runtime">Declared runtime.</param>
 /// <param name="Result"><c>unevaluated</c>, <c>conforming</c>, <c>legacy</c>, <c>non-conforming</c> or <c>protocol-refused</c>.</param>

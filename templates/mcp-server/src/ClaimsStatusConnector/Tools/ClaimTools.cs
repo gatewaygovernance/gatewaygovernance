@@ -38,8 +38,8 @@ public sealed partial class ClaimTools(ClaimsApi claims)
 
 /// <summary>
 /// What <c>claim_status</c> returns. Properties marked <see cref="VisibleToAttribute"/> reach only the personas or
-/// audience named; the SDK removes them for everyone else before the result leaves the connector (MS-04). Properties
-/// marked <see cref="IdentifierAttribute"/> leave only for a caller holding the re-identification scope (GR-07).
+/// audience named; the SDK removes them for everyone else before the result leaves the connector. Properties
+/// marked <see cref="IdentifierAttribute"/> leave only for a caller holding the re-identification scope.
 /// </summary>
 /// <param name="ClaimId">Claim number.</param>
 /// <param name="Status">Adjudication status.</param>

@@ -8,7 +8,7 @@ using Platform.Observability.Logging;
 namespace Observability.Api.Replay;
 
 /// <summary>
-/// Replays one production trace through the evaluation harness (OB-F15): the trace becomes the same item an
+/// Replays one production trace through the evaluation harness: the trace becomes the same item an
 /// export would produce, and the harness runs it as one turn on the target deployment's own API, as the harness
 /// identity for the trace's persona, and scores it against what the original did.
 /// </summary>

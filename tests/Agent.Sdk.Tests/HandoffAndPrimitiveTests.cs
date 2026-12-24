@@ -12,7 +12,7 @@ using Microsoft.Extensions.Options;
 namespace Agent.Sdk.Tests;
 
 /// <summary>
-/// AR-F11 to AR-F15 and the building blocks: a failed delivery falls back at once, an acknowledged handoff does not fall
+/// Handoffs and the building blocks: a failed delivery falls back at once, an acknowledged handoff does not fall
 /// back, the workload credential uses no secret, and the options and the conformance scan refuse unsafe agents.
 /// </summary>
 public sealed class HandoffAndPrimitiveTests : IAsyncLifetime
@@ -83,7 +83,7 @@ public sealed class HandoffAndPrimitiveTests : IAsyncLifetime
         await _agent.AuditEventAsync(e => e.Reason == "refused:resume:ownhandoff" && e.ActorId == "people:m-1");
     }
 
-    /// <summary>Deleting a person's context also takes their name off every handoff record, and closes one still waiting (AR-05).</summary>
+    /// <summary>Deleting a person's context also takes their name off every handoff record, and closes one still waiting.</summary>
     [Fact]
     public async Task DeletedContext_AnonymizesHandoffs()
     {
@@ -144,7 +144,7 @@ public sealed class HandoffAndPrimitiveTests : IAsyncLifetime
         Assert.Contains($"Bearer {TestAgentCredential.TokenFor("api://registry/.default")}", _agent.Registry.Authorizations);
     }
 
-    /// <summary>From tier 3, a persona whose route does not reach a person in real time is not served (AR-F12).</summary>
+    /// <summary>From tier 3, a persona whose route does not reach a person in real time is not served.</summary>
     [Fact]
     public async Task HigherTiers_NeedRealTimeRoutes()
     {
@@ -224,12 +224,12 @@ public sealed class HandoffAndPrimitiveTests : IAsyncLifetime
 
     /// <summary>The release-gate scan flags provider SDKs, second frameworks, direct tool clients and vector stores; the reference agent passes.</summary>
     [Theory]
-    [InlineData("OpenAI", "AR-F03")]
-    [InlineData("Anthropic.SDK", "AR-F03")]
-    [InlineData("Microsoft.SemanticKernel.Core", "AR-G01")]
-    [InlineData("ModelContextProtocol.Core", "AR-F03")]
-    [InlineData("Qdrant.Client", "AR-F09")]
-    [InlineData("Azure.Identity", "AR-01")]
+    [InlineData("OpenAI", "a model provider SDK")]
+    [InlineData("Anthropic.SDK", "a model provider SDK")]
+    [InlineData("Microsoft.SemanticKernel.Core", "a second agent framework")]
+    [InlineData("ModelContextProtocol.Core", "tools are reached through the SDK's MCP gateway client only")]
+    [InlineData("Qdrant.Client", "retrieval is an MCP tool")]
+    [InlineData("Azure.Identity", "the agent authenticates only through the SDK's workload identity")]
     public void ConformanceScan_FindsForbiddenReferences(string reference, string rule)
     {
         Assert.StartsWith(rule, Assert.Single(AgentConformance.Check([reference, "System.Runtime"])), StringComparison.Ordinal);

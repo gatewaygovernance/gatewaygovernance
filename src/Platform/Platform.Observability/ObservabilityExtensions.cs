@@ -23,7 +23,7 @@ public static class ObservabilityExtensions
     public const string RedactLogsKey = "Telemetry:RedactLogs";
 
     /// <summary>
-    /// Refuses a configuration that turns log redaction off (LG-05, MS-12, AR-03): it is never the deployer's choice.
+    /// Refuses a configuration that turns log redaction off: it is never the deployer's choice.
     /// </summary>
     /// <param name="configuration">Configuration.</param>
     /// <param name="component">Component kind, for the message.</param>

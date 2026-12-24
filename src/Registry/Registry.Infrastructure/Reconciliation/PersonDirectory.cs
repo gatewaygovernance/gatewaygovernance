@@ -21,7 +21,7 @@ public enum PersonAccountState
 
 /// <summary>
 /// Reads people's accounts from the identity directory, so a sponsor's departure is found even when no deactivation
-/// event reached the registry (SP-03).
+/// event reached the registry.
 /// </summary>
 public interface IPersonDirectory
 {

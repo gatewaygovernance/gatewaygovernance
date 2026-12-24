@@ -35,7 +35,7 @@ public sealed class GatewayCredentialTests(PostgresFixture postgres) : RegistryT
         await As(TestUsers.IdentityAdmin).SendOkAsync<GatewayCredentialDto>(HttpMethod.Post, $"{path}/{issued.Credential.Id}/revocation", new CredentialRevocationRequest("rotated"));
         Assert.Equal(CredentialIntrospection.Inactive, await Introspect(issued.Key));
 
-        // AU-01: the refused issuance is an identity event too.
+        // The refused issuance is an identity event too.
         var trail = await As(TestUsers.Admin).SendOkAsync<List<AuditEventDto>>(HttpMethod.Get, $"/v1/audit?entityType=AgentLifecycle&entityId={agent.Id}");
         Assert.Contains(trail, e => e.Action == "credential.issue_failed");
         Assert.Contains(trail, e => e.Action == "credential.issued");

@@ -1,6 +1,6 @@
 namespace Registry.Contracts.Reports;
 
-/// <summary>Onboarding time for one MCP server (MG-O03: at most one hour from merge to active).</summary>
+/// <summary>Onboarding time for one MCP server (at most one hour from merge to active).</summary>
 /// <param name="ServerKey">Server key.</param>
 /// <param name="MergedAt">Registration merge time.</param>
 /// <param name="ActivatedAt">Activation time.</param>

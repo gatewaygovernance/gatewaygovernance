@@ -1,7 +1,7 @@
 namespace Registry.Domain.Contracts;
 
 /// <summary>
-/// Workflow state of an access-contract version (RG-F03). Whether an approved version is in force is derived from its
+/// Workflow state of an access-contract version. Whether an approved version is in force is derived from its
 /// effective window and version number, not stored.
 /// </summary>
 public enum ContractStatus

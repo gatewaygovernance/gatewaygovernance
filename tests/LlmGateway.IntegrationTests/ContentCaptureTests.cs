@@ -37,7 +37,7 @@ public sealed class ContentCaptureTests
     }
 
     /// <summary>
-    /// OB-F02: the span carries sampling parameters, the declared prompt version, cost and the fallback flag, and the
+    /// The span carries sampling parameters, the declared prompt version, cost and the fallback flag, and the
     /// audit event the prompt version; a prompt version that is not a short identifier is refused.
     /// </summary>
     [Fact]

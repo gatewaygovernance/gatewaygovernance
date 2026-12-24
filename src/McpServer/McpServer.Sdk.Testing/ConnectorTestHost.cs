@@ -87,7 +87,7 @@ public class ConnectorTestHost<TEntry> : WebApplicationFactory<TEntry>
             .GetSection(ConnectorOptions.SectionName).Get<ConnectorOptions>() ?? throw new InvalidOperationException("appsettings.json has no McpServer section.");
         var generated = ServerManifest.Render(registered, Catalog, Context).ReplaceLineEndings("\n").TrimEnd();
         var committed = File.Exists(committedPath) ? File.ReadAllText(committedPath).ReplaceLineEndings("\n").TrimEnd() : null;
-        return committed == generated ? null : $"{committedPath} differs from the code; run the connector with --write-manifest and submit the result for re-registration (MS-08).";
+        return committed == generated ? null : $"{committedPath} differs from the code; run the connector with --write-manifest and submit the result for re-registration.";
     }
 
     /// <summary>

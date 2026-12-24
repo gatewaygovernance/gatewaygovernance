@@ -1,4 +1,4 @@
-# Supply Chain and Licensing (MG-O04, PCI DSS 6.3.2)
+# Supply Chain and Licensing (PCI DSS 6.3.2)
 
 Plan item 6.13. Gates run in CI ([.github/workflows/ci.yml](../../.github/workflows/ci.yml)) and locally (`build/supply-chain.sh`).
 

@@ -4,7 +4,7 @@ using Microsoft.Extensions.Options;
 namespace Gateway.Inspection;
 
 /// <summary>
-/// A minimum inspection mode for agents at or above a risk tier, optionally for one persona (GR-F04, GR-06, ADR-0015
+/// A minimum inspection mode for agents at or above a risk tier, optionally for one persona (ADR-0015
 /// decision 3). Rows are cumulative: a tier-3 row also applies at tier 4.
 /// </summary>
 public sealed class InspectionPolicyRule
@@ -20,7 +20,7 @@ public sealed class InspectionPolicyRule
 }
 
 /// <summary>
-/// A governed suppression of one finding kind for one server, or one tool on it (GR-F05, ADR-0015 decision 4). It has
+/// A governed suppression of one finding kind for one server, or one tool on it (ADR-0015 decision 4). It has
 /// an owner, a reason and an expiry; an expired suppression is ignored.
 /// </summary>
 public sealed class SuppressionOptions

@@ -10,7 +10,7 @@ using Platform.Audit;
 namespace Observability.Api.Endpoints;
 
 /// <summary>
-/// Per-agent views (OB-F06 to OB-F10): the dashboard pack and its panels, signals, cost, drift and feedback, and pack
+/// Per-agent views: the dashboard pack and its panels, signals, cost, drift and feedback, and pack
 /// threshold changes. Every view is scoped to the caller's agents.
 /// </summary>
 public static class AgentEndpoints

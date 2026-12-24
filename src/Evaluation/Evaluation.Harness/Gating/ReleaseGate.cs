@@ -5,7 +5,7 @@ using Evaluation.Harness.Running;
 namespace Evaluation.Harness.Gating;
 
 /// <summary>
-/// Release-gate thresholds (EV-F09, EV-O02): per risk tier, a minimum pass rate per dimension, the dimensions that must
+/// Release-gate thresholds: per risk tier, a minimum pass rate per dimension, the dimensions that must
 /// be measured, and the largest allowed gap between member cohorts. The file is versioned and changes only through
 /// review, like every other policy file.
 /// </summary>
@@ -65,7 +65,7 @@ public sealed record TierThresholds
     /// <summary>Dimensions a run must measure to pass.</summary>
     public IReadOnlyList<string> Required { get; init; } = [];
 
-    /// <summary>Largest allowed pass-rate gap between cohorts (EV-F12), if checked.</summary>
+    /// <summary>Largest allowed pass-rate gap between cohorts, if checked.</summary>
     public double? MaxCohortGap { get; init; }
 }
 
@@ -80,7 +80,7 @@ public sealed record TierThresholds
 public sealed record GateDecision(bool Passed, bool Blocks, IReadOnlyList<string> Failures, string ThresholdsVersion, int Tier);
 
 /// <summary>
-/// Applies the thresholds to a run (EV-F09). Any item that could not run fails the gate, so an outage cannot pass a
+/// Applies the thresholds to a run. Any item that could not run fails the gate, so an outage cannot pass a
 /// release.
 /// </summary>
 public static class ReleaseGate
@@ -110,7 +110,7 @@ public static class ReleaseGate
         if (row.MaxCohortGap is { } gap && result.Cohorts.Count > 1)
         {
             var spread = result.Cohorts.Max(c => c.PassRate) - result.Cohorts.Min(c => c.PassRate);
-            if (spread > gap) failures.Add($"cohort gap {spread:0.000} above {gap:0.000} (EV-F12).");
+            if (spread > gap) failures.Add($"cohort gap {spread:0.000} above {gap:0.000}.");
         }
 
         var passed = failures.Count == 0;

@@ -1,4 +1,4 @@
-// DET-002 Volume deviation from the agent's baseline (AU-03, TD-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
+// DET-002 Volume deviation from the agent's baseline. Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-compromised-identity.md
 // Calls in the last hour more than 4 standard deviations above the agent's 14-day hourly baseline.
 let hourly = AuditEvents
     | where Timestamp > ago(14d) and EventType == "mcp.request" and Method == "tools/call"

@@ -127,12 +127,12 @@
 // Hot tier: 90 days queryable; nothing is deleted before export (continuous export runs every few minutes).
 .alter-merge table AuditEvents policy retention softdelete = 90d recoverability = enabled
 
-// AU-N01: events reach the SIEM within 5 minutes. Batches seal after at most 30 seconds (the default is 5 minutes, which
+// Events reach the SIEM within 5 minutes. Batches seal after at most 30 seconds (the default is 5 minutes, which
 // alone would use the whole budget).
 .alter table AuditEvents policy ingestionbatching '{"MaximumBatchingTimeSpan": "00:00:30", "MaximumNumberOfItems": 500, "MaximumRawDataSizeMB": 1024}'
 
-// AU-N01 evidence: delivery latency (ingestion time minus event time) per source. P99 must stay under 5 minutes.
-.create-or-alter function with (folder = "Operations", docstring = "AU-N01: audit delivery latency per source")
+// Evidence: delivery latency (ingestion time minus event time) per source. P99 must stay under 5 minutes.
+.create-or-alter function with (folder = "Operations", docstring = "audit delivery latency per source")
 AuditDeliveryLatency(window: timespan = 1d) {
     AuditEvents
     | where ingestion_time() > ago(window)
@@ -140,9 +140,9 @@ AuditDeliveryLatency(window: timespan = 1d) {
     | summarize Events = count(), P50 = percentile(Latency, 50), P99 = percentile(Latency, 99), Late = countif(Latency > 5m) by Source
 }
 
-// AU-N01 evidence: events per source and hour, to reconcile with the sources' platform_audit_events_delivered_total.
+// Evidence: events per source and hour, to reconcile with the sources' platform_audit_events_delivered_total.
 // Loss is the shortfall against the delivered counter; it must stay below 0.01 %.
-.create-or-alter function with (folder = "Operations", docstring = "AU-N01: audit events per source and hour")
+.create-or-alter function with (folder = "Operations", docstring = "audit events per source and hour")
 AuditDeliveryCounts(window: timespan = 1d) {
     AuditEvents
     | where Timestamp > ago(window)

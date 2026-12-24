@@ -1,4 +1,4 @@
-# Incident: Wrong Answer to an External User (TD-03)
+# Incident: Wrong Answer to an External User
 
 **Signal.** A customer, member or partner reports a wrong, harmful or unauthorized answer from an agent. Or an external
 persona's call is under review.
@@ -21,7 +21,7 @@ trust.
 ## Act
 
 1. **Contain.** If the agent keeps answering wrongly, suspend it (`POST /v1/agents/{id}/transitions` to `Suspended`).
-   For urgency, deny it at the gateway as well ([ep01-deny.md](ep01-deny.md)).
+   For urgency, deny it at the gateway as well ([deny-agent.md](deny-agent.md)).
 2. **Correct the record with the user,** through the owning business process. The sponsor leads.
 3. **Re-assess.** If output reaches external parties more than the assessment assumed, propose a new five-axis
    assessment. The re-tier rules then apply to its next contract.

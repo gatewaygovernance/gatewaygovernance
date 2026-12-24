@@ -10,7 +10,7 @@ image:
   digest: ""        # sha256:...
   pullPolicy: IfNotPresent
 
-# HA (MG-O01, MG-N02): at least three replicas across zones; at most one unavailable during voluntary disruptions.
+# HA: at least three replicas across zones; at most one unavailable during voluntary disruptions.
 replicas: 3
 podDisruptionBudget:
   maxUnavailable: 1
@@ -18,7 +18,7 @@ topologySpread:
   zoneKey: topology.kubernetes.io/zone
   maxSkew: 1
 
-# Scale-out on demand (MG-N03): CPU HPA up to 3x steady state.
+# Scale-out on demand: CPU HPA up to 3x steady state.
 autoscaling:
   enabled: true
   minReplicas: 3

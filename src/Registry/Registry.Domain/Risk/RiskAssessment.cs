@@ -4,7 +4,7 @@ using Registry.Domain.Compliance;
 namespace Registry.Domain.Risk;
 
 /// <summary>
-/// A risk-tier assessment of an agent (RG-F06) and the approvals recorded against it. Separation of duties is enforced:
+/// A risk-tier assessment of an agent and the approvals recorded against it. Separation of duties is enforced:
 /// the assessor cannot approve, and each approver may approve only once.
 /// </summary>
 public sealed class RiskAssessment : IAuditable
@@ -78,7 +78,7 @@ public sealed class RiskAssessment : IAuditable
     public bool IsFiveAxis => Axes is not null;
 
     /// <summary>
-    /// Proposes a five-axis assessment (GV-G11): the tier is the highest axis, and no axis may be below what the
+    /// Proposes a five-axis assessment: the tier is the highest axis, and no axis may be below what the
     /// registry computed from the agent's grants and categories.
     /// </summary>
     /// <param name="agentId">Assessed agent.</param>
@@ -123,7 +123,7 @@ public sealed class RiskAssessment : IAuditable
 
     /// <summary>
     /// Returns whether this assessment covers what a contract would let the agent reach: five-axis, confirmed, and at
-    /// least the computed persona and data axes (GV-G12).
+    /// least the computed persona and data axes.
     /// </summary>
     /// <param name="computed">Scores computed for the contract.</param>
     /// <returns><c>true</c> when it covers them.</returns>

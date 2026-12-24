@@ -7,7 +7,7 @@ using Evaluation.Harness.Reporting;
 using Evaluation.Harness.Running;
 using Evaluation.Harness.Scoring;
 
-// The evaluation pipeline task (ADR-0022, EV-I01). Exit codes: 0 passed (or failed without blocking), 1 blocked by the
+// The evaluation pipeline task (ADR-0022). Exit codes: 0 passed (or failed without blocking), 1 blocked by the
 // gate or an invalid dataset, 2 a usage or runtime error.
 var arguments = Arguments.Parse(args);
 try
@@ -31,7 +31,7 @@ catch (Exception ex) when (ex is ArgumentException or InvalidOperationException 
     return 2;
 }
 
-// validate --dataset <file>: field, PHI, review and SME checks (EV-F01, EV-F06, EV-S01).
+// validate --dataset <file>: field, PHI, review and SME checks.
 static int Validate(Arguments arguments)
 {
     var report = DatasetValidator.Validate(Dataset.Load(arguments.Required("dataset")));
@@ -82,7 +82,7 @@ static async Task<int> RunAsync(Arguments arguments)
     return gate.Blocks ? 1 : 0;
 }
 
-// compare <label>=<artifact>#<sha256> ... [--unanchored]: side by side on one dataset (EV-F02, EV-F10). Each run is
+// compare <label>=<artifact>#<sha256> ... [--unanchored]: side by side on one dataset. Each run is
 // checked against the hash recorded in the registry or release; --unanchored accepts self-consistent files instead.
 static int Compare(Arguments arguments)
 {
@@ -104,7 +104,7 @@ static int Compare(Arguments arguments)
     return 0;
 }
 
-// calibrate --dataset <calibration set> --rubrics --rubric <id> --judge-...: judge against human labels (EV-F03, EV-N02).
+// calibrate --dataset <calibration set> --rubrics --rubric <id> --judge-...: judge against human labels.
 static async Task<int> CalibrateAsync(Arguments arguments)
 {
     using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
@@ -121,14 +121,14 @@ static async Task<int> CalibrateAsync(Arguments arguments)
     return report.WithinTolerance ? 0 : 1;
 }
 
-// review --queue <file> --item <id> --reviewer <name> --decision pass|fail [--note]: the human review log (EV-F11).
+// review --queue <file> --item <id> --reviewer <name> --decision pass|fail [--note]: the human review log.
 static int Review(Arguments arguments)
 {
     HumanReview.Record(arguments.Required("queue"), arguments.Required("item"), arguments.Required("reviewer"), arguments.Required("decision"), arguments.Optional("note"), DateTimeOffset.UtcNow);
     return 0;
 }
 
-// promote --id --persona --message --data-classes a,b --source <trace> --out <file>: a pending candidate (EV-F15).
+// promote --id --persona --message --data-classes a,b --source <trace> --out <file>: a pending candidate.
 static int Promote(Arguments arguments)
 {
     var item = HumanReview.Promote(
@@ -139,7 +139,7 @@ static int Promote(Arguments arguments)
 }
 
 // generate --dataset <seed> --count <n> --generator-gateway --generator-key-file --generator-model --generator-version --out <file>:
-//     synthetic candidates, all pending review (EV-F16).
+//     synthetic candidates, all pending review.
 static async Task<int> GenerateAsync(Arguments arguments)
 {
     using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
@@ -157,7 +157,7 @@ static async Task<int> GenerateAsync(Arguments arguments)
     return 0;
 }
 
-// approve --dataset <file> --item <id>[,<id>...] --reviewer <name> [--reject]: records the review of pending items (EV-F15, EV-F16).
+// approve --dataset <file> --item <id>[,<id>...] --reviewer <name> [--reject]: records the review of pending items.
 static int Approve(Arguments arguments)
 {
     var path = arguments.Required("dataset");

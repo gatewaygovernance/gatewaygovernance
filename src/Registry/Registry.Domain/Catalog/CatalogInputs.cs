@@ -95,12 +95,12 @@ public sealed record ResourceDefinition(
 /// <param name="MergedAt">Time the registration change was merged (onboarding SLA start).</param>
 /// <param name="Prompts">Declared prompts.</param>
 /// <param name="Resources">Declared resources and resource templates.</param>
-/// <param name="InjectedCredential">Credential the gateway injects (gateway-injected forwarding only, ID-07).</param>
+/// <param name="InjectedCredential">Credential the gateway injects (gateway-injected forwarding only).</param>
 /// <param name="Stack">SDK, scaffold and protocol the server is built on (ADR-0013 decision 2).</param>
 /// <param name="ManifestSignature">Compact JWS over the server's manifest digest, from its build pipeline (manifest-signature).</param>
-/// <param name="Operations">Runbook and on-call (MS-O02).</param>
-/// <param name="Egress">Destinations the server may reach (MS-11).</param>
-/// <param name="Bounds">Per-server limits the gateway applies (MS-F09).</param>
+/// <param name="Operations">Runbook and on-call.</param>
+/// <param name="Egress">Destinations the server may reach.</param>
+/// <param name="Bounds">Per-server limits the gateway applies.</param>
 public sealed record McpServerDefinition(
     string Name,
     string Endpoint,

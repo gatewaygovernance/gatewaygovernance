@@ -4,7 +4,7 @@ using StackExchange.Redis;
 namespace Platform.State.Enforcement;
 
 /// <summary>
-/// Redis-backed enforcement actions (EP-01). Every replica keeps a snapshot of all actions that is refreshed at most one
+/// Redis-backed enforcement actions. Every replica keeps a snapshot of all actions that is refreshed at most one
 /// second after a change: immediately on the pub/sub notification, and by expiry otherwise. So a deny takes effect on
 /// the next call across the fleet without a Redis round trip on every request.
 /// </summary>

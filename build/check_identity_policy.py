@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the agent identity policies (ADR-0024, ID-03, HI-03) against what the templates create and what a
+"""Checks the agent identity policies (ADR-0024) against what the templates create and what a
 hand-crafted identity would look like: the template path is allowed, every way around it is denied.
 
     python3 build/check_identity_policy.py

@@ -1,8 +1,8 @@
 # Latency Above Budget
 
-**Signal.** `GatewayLatencyP99High`: gateway p99 above 50 ms for 10 minutes (MG-N01). The metric covers gateway processing, excluding backend time only where the backend is fast. Check whether a slow backend dominates.
+**Signal.** `GatewayLatencyP99High`: gateway p99 above 50 ms for 10 minutes. The metric covers gateway processing, excluding backend time only where the backend is fast. Check whether a slow backend dominates.
 
-**Impact.** Agents see slower tool calls. Sustained breaches violate MG-N01.
+**Impact.** Agents see slower tool calls. Sustained breaches violate the gateway latency budget.
 
 ## Diagnose
 

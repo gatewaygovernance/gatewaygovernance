@@ -6,7 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// Dual-token validation (MG-I03, MG-03): both tokens required, each from an issuer trusted for its role, with strict
+/// Dual-token validation: both tokens required, each from an issuer trusted for its role, with strict
 /// signature, audience, lifetime and algorithm checks.
 /// </summary>
 public sealed class IdentityTests : GatewayTestBase

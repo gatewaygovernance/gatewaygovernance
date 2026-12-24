@@ -4,7 +4,7 @@ using Platform.Policy;
 namespace Gateway.Routing.Backend;
 
 /// <summary>
-/// The limits that apply to one server's calls (MS-F09, ADR-0013 decision 6): its registered bounds, each capped by
+/// The limits that apply to one server's calls (ADR-0013 decision 6): its registered bounds, each capped by
 /// the gateway's own <see cref="BackendOptions"/> ceiling, so a registration can only tighten a limit.
 /// </summary>
 /// <param name="Timeout">Longest call.</param>

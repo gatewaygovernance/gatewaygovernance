@@ -4,11 +4,11 @@ using System.Text.Json.Serialization;
 namespace Platform.Security.Data;
 
 /// <summary>
-/// A value that may be regulated data (PHI, cardholder data, personal data) inside connector or agent code (MS-12,
-/// AR-03). Its text form is always <c>[REDACTED]</c>, so it cannot reach a log message, an exception message or a span
+/// A value that may be regulated data (PHI, cardholder data, personal data) inside connector or agent code.
+/// Its text form is always <c>[REDACTED]</c>, so it cannot reach a log message, an exception message or a span
 /// through string formatting; serializing it writes the value itself. Use it for upstream models, prompts, tool results
 /// and intermediate values. Connector result types stay plain records, so their output schema stays exact; they are
-/// projected per persona instead (MS-04).
+/// projected per persona instead.
 /// </summary>
 /// <typeparam name="T">Underlying type.</typeparam>
 /// <param name="Value">The value.</param>

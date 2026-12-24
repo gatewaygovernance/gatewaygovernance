@@ -76,7 +76,7 @@ resource siemConsumer 'Microsoft.EventHub/namespaces/eventhubs/consumergroups@20
   name: 'siem'
 }
 
-// Key Vault diagnostics (SC-03, ADR-0025). Azure Monitor diagnostic settings send to Event Hubs with an authorization
+// Key Vault diagnostics (ADR-0025). Azure Monitor diagnostic settings send to Event Hubs with an authorization
 // rule, so they get a namespace of their own with one send-only rule; the audit namespace keeps local auth off.
 resource diagnosticsHubs 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: '${namePrefix}-diag-ehns'

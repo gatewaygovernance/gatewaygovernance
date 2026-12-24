@@ -10,8 +10,8 @@ using Platform.Policy;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// Tool composition (Phase 5): one agent connection fans out to several servers (MG-F04); arguments and structured
-/// results are schema-checked (MG-F05); the agent's view comes from the pinned catalog (MG-F07); a server that changes
+/// Tool composition (Phase 5): one agent connection fans out to several servers; arguments and structured
+/// results are schema-checked; the agent's view comes from the pinned catalog; a server that changes
 /// a tool's advertised definition has that tool withheld fleet-wide (rug pull, C7); one failing server does not affect
 /// the others (5.8).
 /// </summary>

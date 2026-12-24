@@ -1,4 +1,4 @@
-// DET-012 Silent provider-side model change (AU-03, ADR-0017, contract-authorization). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
+// DET-012 Silent provider-side model change (ADR-0017, contract-authorization). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
 // A provider binding answered with a model identity it has not reported in the previous 30 days: the provider changed
 // the model behind a pinned version without notice. Every output since the change traces to the new identity through
 // UpstreamModel. Also: calls that fell back to another binding at more than 5 % of a binding's hourly traffic.

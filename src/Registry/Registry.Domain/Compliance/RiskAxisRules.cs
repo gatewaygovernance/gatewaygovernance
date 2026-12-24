@@ -1,7 +1,7 @@
 namespace Registry.Domain.Compliance;
 
 /// <summary>
-/// How each of the five risk axes is scored from 1 to 4 (GV-G11, ADR-0012 decision 4). A profile can set any value;
+/// How each of the five risk axes is scored from 1 to 4 (ADR-0012 decision 4). A profile can set any value;
 /// several profiles compose to the highest score per value, and anything unset keeps the platform default.
 /// </summary>
 /// <param name="Persona">Score by persona audience (<c>internal</c>, <c>external</c>).</param>

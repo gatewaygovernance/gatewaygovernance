@@ -7,7 +7,7 @@ using Platform.Alerts;
 namespace Observability.Tests;
 
 /// <summary>
-/// Signals, cost and drift computations (OB-F06 to OB-F08).
+/// Signals, cost and drift computations.
 /// </summary>
 public sealed class AnalyticsTests
 {
@@ -31,7 +31,7 @@ public sealed class AnalyticsTests
         Assert.Equal(0, AgentSignals.From(new SignalCounts(0, 0, null, null, null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), TimeSpan.FromHours(1)).ErrorRate);
     }
 
-    /// <summary>The forecast adds the trailing daily burn for the days left; the alert follows the budget (OB-F08).</summary>
+    /// <summary>The forecast adds the trailing daily burn for the days left; the alert follows the budget.</summary>
     [Fact]
     public void Cost_IsAttributedAndForecast()
     {
@@ -49,7 +49,7 @@ public sealed class AnalyticsTests
         Assert.Null(CostReport.For(Agent with { MonthlyBudget = null }, data with { MonthToDate = 10_000m }, now, 0.9).AlertSeverity);
     }
 
-    /// <summary>Each drift signal fires past its threshold and stays quiet below the sample minimum (OB-F07).</summary>
+    /// <summary>Each drift signal fires past its threshold and stays quiet below the sample minimum.</summary>
     [Fact]
     public void Drift_DetectsEachSignal()
     {
@@ -90,7 +90,7 @@ public sealed class AnalyticsTests
         Assert.Equal(2, new DriftThresholds { ToolDivergence = 0, MinimumSamples = 0 }.Problems().Count);
     }
 
-    /// <summary>Alerts carry the route for their severity and a runbook link (OB-F10).</summary>
+    /// <summary>Alerts carry the route for their severity and a runbook link.</summary>
     [Fact]
     public void Alerts_AreRouted()
     {

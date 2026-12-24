@@ -8,7 +8,7 @@ using Testcontainers.Redis;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// Production state on Redis across two replicas: an EP-01 deny set on one replica applies on the other, and rate
+/// Production state on Redis across two replicas: a deny set on one replica applies on the other, and rate
 /// counters are shared (no per-pod overshoot).
 /// </summary>
 public sealed class RedisFleetTests : IAsyncLifetime

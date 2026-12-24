@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- How a gateway obtains effective policy: the resilient AI Registry client, its token sources, and the two-tier policy cache (RG-N01). -->
+  <!-- How a gateway obtains effective policy: the resilient AI Registry client, its token sources, and the two-tier policy cache. -->
   <PropertyGroup>
     <RootNamespace>Platform.Policy.Client</RootNamespace>
   </PropertyGroup>

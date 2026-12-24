@@ -4,7 +4,7 @@ namespace Platform.Identity;
 
 /// <summary>
 /// One trusted identity provider, bound from the <c>IdentityProviders</c> configuration list (version-controlled YAML
-/// or JSON, MG-F06). Adding an IdP is a configuration change, not a code change. Which settings apply depends on the
+/// or JSON). Adding an IdP is a configuration change, not a code change. Which settings apply depends on the
 /// provider type; type-specific defaults (issuer, metadata URL, principal claim) are resolved by the type.
 /// </summary>
 public sealed class IdentityProviderOptions
@@ -79,7 +79,7 @@ public sealed class IdentityProviderOptions
     public TimeSpan ClockSkew { get; set; } = TimeSpan.FromSeconds(60);
 
     /// <summary>
-    /// Longest lifetime a token from this provider may have (ID-05): one hour by default, as federated and interactive
+    /// Longest lifetime a token from this provider may have: one hour by default, as federated and interactive
     /// credentials must be. Raise it only for a mechanism that issues longer tokens (managed identity tokens), and record
     /// the residual window and its owner in docs/operations/credential-lifetimes.md. At most 24 hours.
     /// </summary>
@@ -152,7 +152,7 @@ public sealed class IdentityProviderOptions
 
         if (ClockSkew < TimeSpan.Zero || ClockSkew > TimeSpan.FromMinutes(5)) throw Invalid("clock skew must be between 0 and 5 minutes");
         if (MaxMetadataAge < MetadataRefreshInterval) throw Invalid("MaxMetadataAge must be at least MetadataRefreshInterval");
-        if (MaxTokenLifetime < TimeSpan.FromMinutes(5) || MaxTokenLifetime > TimeSpan.FromHours(24)) throw Invalid("MaxTokenLifetime must be between 5 minutes and 24 hours (ID-05)");
+        if (MaxTokenLifetime < TimeSpan.FromMinutes(5) || MaxTokenLifetime > TimeSpan.FromHours(24)) throw Invalid("MaxTokenLifetime must be between 5 minutes and 24 hours");
         Assurance.Validate(Id);
     }
 

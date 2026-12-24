@@ -5,7 +5,7 @@ using Platform.Audit;
 namespace Platform.UnitTests;
 
 /// <summary>
-/// AU-F01: the published audit schema (<c>docs/schemas/audit-event.v1.schema.json</c>) and <see cref="AuditEvent"/>
+/// The published audit schema (<c>docs/schemas/audit-event.v1.schema.json</c>) and <see cref="AuditEvent"/>
 /// agree, so a property cannot be added, renamed or removed in one without the other, and every event type is listed.
 /// </summary>
 public sealed class AuditSchemaContractTests

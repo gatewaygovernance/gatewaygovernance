@@ -11,7 +11,7 @@ using Platform.Audit;
 namespace Observability.Api.Endpoints;
 
 /// <summary>
-/// Replay of a trace against another prompt version or model through the harness, and the comparison view (OB-F15).
+/// Replay of a trace against another prompt version or model through the harness, and the comparison view.
 /// Replaying sends the trace's captured message to an agent, so it needs the replay and content roles within the
 /// caller's scope, it is rate limited per caller, and it is audited before it runs.
 /// </summary>

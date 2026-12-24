@@ -36,7 +36,7 @@ public sealed record AiModelDefinition(
     Guid VendorId, string ModelId, IReadOnlyList<string> Versions, IReadOnlyList<string> DataClasses, int? RetentionDays, bool TrainingOptOut, string? OptOutEvidence, ModelStatus Status);
 
 /// <summary>
-/// An approved model in the registry's model catalog (LG-02, contract-authorization, LG-09, ADR-0016 decision 5). It may receive a data
+/// An approved model in the registry's model catalog (contract-authorization, ADR-0016 decision 5). It may receive a data
 /// class only when its vendor holds the agreements that class's category requires, the same rule that applies to agent
 /// vendors.
 /// </summary>

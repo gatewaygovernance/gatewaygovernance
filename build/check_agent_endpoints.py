@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agent endpoint guardrail (plan item 7.5, MG-01 / MG-A01).
+"""Agent endpoint guardrail (plan item 7.5).
 
 Fails an agent repository's build when its code or configuration points an MCP client at anything other than the
 gateway: any URL whose host is a registered MCP server, or any MCP-looking URL (path ending in /mcp or /sse) on a host

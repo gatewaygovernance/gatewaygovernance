@@ -25,7 +25,7 @@ namespace Agent.Sdk.Hosting;
 
 /// <summary>
 /// Builds an agent on the SDK (ADR-0021): <c>builder.AddGovernedAgent()</c>, then <c>app.MapGovernedAgent()</c>. The
-/// agent is a containerized API service (AR-F02) whose every primitive is wired here: the person's token validated and
+/// agent is a containerized API service whose every primitive is wired here: the person's token validated and
 /// forwarded, the agent's workload identity, the two gateway clients, the prompt store, the bounded loop, sealed and
 /// audited state, the handoff primitive, forced log redaction, telemetry and health endpoints.
 /// </summary>
@@ -35,7 +35,7 @@ public static class AgentHosting
     public const string ReadinessTag = "ready";
 
     /// <summary>Component description for the redaction check.</summary>
-    private const string Component = "an agent (AR-03)";
+    private const string Component = "an agent";
 
     /// <summary>
     /// Registers the SDK.

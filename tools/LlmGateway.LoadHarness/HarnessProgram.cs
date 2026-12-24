@@ -13,7 +13,7 @@ namespace LlmGateway.LoadHarness;
 /// <summary>
 /// Hosts the full LLM gateway pipeline (workload-token validation, policy, enforcement, validation, routing, rate
 /// limits, budgets, prompt and completion inspection, audit) against a stub issuer, a policy file and an instant model
-/// provider, and exposes <c>/harness/tokens</c> so k6 can authenticate (LG-N01). Budgets are in memory, so the
+/// provider, and exposes <c>/harness/tokens</c> so k6 can authenticate. Budgets are in memory, so the
 /// environment is <c>staging</c>; the budget store's own latency is a dependency, measured apart.
 /// <c>/harness/stages</c> gives mean milliseconds per stage, and <c>/harness/requests</c> server-side percentiles of
 /// whole requests, so client and network noise can be told apart from gateway time.

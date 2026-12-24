@@ -7,14 +7,14 @@
 effectiveFrom: 2026-12-01
 legacySunset: 2027-06-30
 protocolVersions: [2026-07-28, 2025-11-25, 2025-06-18]
-# One approved stack for connectors (MS-I01, ADR-0020): the C# MCP SDK under McpServer.Sdk, built from the scaffold
+# One approved stack for connectors (ADR-0020): the C# MCP SDK under McpServer.Sdk, built from the scaffold
 # (templates/mcp-server), whose version is the declared scaffold version. Another SDK or language, or a server built
-# outside the scaffold, needs a deviation ADR reviewed by EA and InfoSec (MS-G01), recorded as an approved-server-stack exception.
+# outside the scaffold, needs a deviation ADR reviewed by EA and InfoSec, recorded as an approved-server-stack exception.
 sdks:
   - { name: modelcontextprotocol-csharp, minVersion: 2.2.0 }
 scaffolds: { minVersion: 1.0.0, required: true }
-# Agent runtimes (ADR-0016 decision 8, ADR-0021): one approved agent SDK, language and runtime (AR-F01): Agent.Sdk on
+# Agent runtimes (ADR-0016 decision 8, ADR-0021): one approved agent SDK, language and runtime: Agent.Sdk on
 # .NET, declared as the runtime's SDK. Agents still on another SDK are legacy until legacySunset and then fail the
-# release gate (AR-O03); a new agent on anything else needs a deviation ADR (AR-A01, AR-G01).
+# release gate; a new agent on anything else needs a deviation ADR.
 agentSdks:
   - { name: gatewaygovernance-agent-sdk, minVersion: 1.0.0 }

@@ -170,7 +170,7 @@ public sealed class AgentLifecycleTests
     /// Returns an active application agent.
     /// </summary>
     /// <summary>
-    /// class-limits and AU-01: promotion needs an active application-class successor and is recorded on both agents; an
+    /// class-limits: promotion needs an active application-class successor and is recorded on both agents; an
     /// application agent is not promoted again.
     /// </summary>
     [Fact]

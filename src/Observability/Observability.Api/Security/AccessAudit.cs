@@ -6,7 +6,7 @@ using Platform.Audit;
 namespace Observability.Api.Security;
 
 /// <summary>
-/// Audits every access to trace data (CP-05, OB-S02, AU-03): trace reads, searches, content views, exports and pack
+/// Audits every access to trace data: trace reads, searches, content views, exports and pack
 /// changes and replays, with the viewer's identity, sent once to the SIEM through the fail-closed sink. Nothing here carries
 /// content.
 /// </summary>

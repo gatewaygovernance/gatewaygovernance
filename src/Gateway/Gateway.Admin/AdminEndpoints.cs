@@ -25,7 +25,7 @@ public sealed record EnforcementRequest(EnforcementLevel Level, string Reason, D
 public sealed record DenyAllRequest(bool DenyAll, string Reason);
 
 /// <summary>
-/// Admin plane endpoints (<c>/admin/v1</c>): EP-01 enforcement, deny-all, cache flush, and the effective-controls
+/// Admin plane endpoints (<c>/admin/v1</c>): enforcement, deny-all, cache flush, and the effective-controls
 /// report (ADR-0011). Every action records who
 /// made it; changes are published for registry mirroring and SIEM.
 /// </summary>
@@ -34,7 +34,7 @@ public static class AdminEndpoints
     /// <summary>Authorization policy for admin endpoints.</summary>
     public const string Policy = "gateway-admin";
 
-    /// <summary>Read-only admin policy: MFA administrators, or the reconciliation job's app identity (RG-I03).</summary>
+    /// <summary>Read-only admin policy: MFA administrators, or the reconciliation job's app identity.</summary>
     public const string ReadPolicy = "gateway-admin-read";
 
     /// <summary>

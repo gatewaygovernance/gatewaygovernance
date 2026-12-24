@@ -4,7 +4,7 @@ using Platform.Guardrail.Safety;
 namespace Guardrail.Evaluation;
 
 /// <summary>
-/// The content-safety category test set per tier (GR-F03, GR-03, GR-05). Every sample is scored by the built-in
+/// The content-safety category test set per tier. Every sample is scored by the built-in
 /// classifier and compared with the shipped thresholds (<see cref="SafetyThresholds.Defaults"/>) for each tier and
 /// audience. A sample is expected to be withheld where its severity says so; per profile and category, recall and
 /// precision must meet the <c>safety</c> thresholds in <c>evaluation-thresholds.json</c>. The run writes

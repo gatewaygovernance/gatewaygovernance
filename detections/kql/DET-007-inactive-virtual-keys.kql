@@ -1,4 +1,4 @@
-// DET-007 Inactive or unknown virtual keys (AU-03, ADR-0017). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
+// DET-007 Inactive or unknown virtual keys (ADR-0017). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
 // The same refused key (by fingerprint, never the key) presented five or more times in 15 minutes: a leaked, revoked
 // or guessed key in use. OCSF: Authentication (3002), failure; severity medium.
 AuditEvents

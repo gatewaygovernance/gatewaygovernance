@@ -1,4 +1,4 @@
-// k6 latency gate for MG-N01: the gateway adds at most 50 ms at p99 per call, excluding inspection.
+// k6 latency gate: the gateway adds at most 50 ms at p99 per call, excluding inspection.
 // Runs against tools/Gateway.LoadHarness (instant backend), so measured latency is gateway overhead plus loopback.
 //
 //   docker run --rm -i -e GATEWAY_URL=http://host.docker.internal:5099 grafana/k6 run - < tests/load/gateway-latency.js

@@ -13,7 +13,7 @@ public sealed record AuditVerification(bool Intact, long EventsVerified, long? F
 
 /// <summary>
 /// Walks the audit trail in sequence order, recomputing each hash and checking each link to the previous event.
-/// Used by the verification endpoint and after restore drills (RG-O02).
+/// Used by the verification endpoint and after restore drills.
 /// </summary>
 /// <param name="db">Registry database context.</param>
 public sealed class AuditChainVerifier(RegistryDbContext db)

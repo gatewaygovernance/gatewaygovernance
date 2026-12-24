@@ -7,8 +7,8 @@ using Gateway.TestSupport;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// Tool discovery and invocation through the gateway: filtered views (MG-F02), default deny (contract-authorization), passthrough
-/// forwarding of the dual token (MG-03), and fail-closed behaviour for unavailable forwarding or backends.
+/// Tool discovery and invocation through the gateway: filtered views, default deny (contract-authorization), passthrough
+/// forwarding of the dual token, and fail-closed behaviour for unavailable forwarding or backends.
 /// </summary>
 public sealed class ToolRoutingTests : GatewayTestBase
 {
@@ -47,7 +47,7 @@ public sealed class ToolRoutingTests : GatewayTestBase
         Assert.Contains("Claim C12345678", reply.Result!["content"]![0]!["text"]!.ToString());
     }
 
-    /// <summary>Passthrough forwards both tokens byte-for-byte (MG-03).</summary>
+    /// <summary>Passthrough forwards both tokens byte-for-byte.</summary>
     [Fact]
     public async Task Passthrough_ForwardsTokensUnchanged()
     {

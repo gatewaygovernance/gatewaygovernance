@@ -1,4 +1,4 @@
-# Azure DevOps step template that provisions an application agent's identity for one environment (ADR-0024, ID-03),
+# Azure DevOps step template that provisions an application agent's identity for one environment (ADR-0024),
 # as that environment is deployed. It runs under the environment's provisioning service connection,
 # agent-identity-provisioner-<environment>, the only principal the identity boundary lets write that environment's agent
 # identities; a hand-crafted identity is refused by the boundary's deny settings and policies. Give each connection

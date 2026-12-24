@@ -21,7 +21,7 @@ public sealed record NormalizedBatch(IReadOnlyList<SpanRecord> Spans, int Reject
 /// verified, every stored string is masked, and content survives only when the policy allows it.
 /// </summary>
 /// <param name="options">Control-plane settings.</param>
-/// <param name="redactor">Masks regulated data in stored strings (CP-02).</param>
+/// <param name="redactor">Masks regulated data in stored strings.</param>
 internal sealed class SpanNormalizer(ObservabilityOptions options, LogRedactor redactor)
 {
     private static readonly HashSet<string> LlmOperations = new(StringComparer.Ordinal) { "chat", "text_completion", "generate_content" };
@@ -183,7 +183,7 @@ internal sealed class SpanNormalizer(ObservabilityOptions options, LogRedactor r
     }
 
     /// <summary>
-    /// The span kind (OB-F01).
+    /// The span kind.
     /// </summary>
     internal static string Classify(string name, string? operation, string service)
     {

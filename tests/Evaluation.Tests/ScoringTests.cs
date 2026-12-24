@@ -8,7 +8,7 @@ using Evaluation.Harness.Scoring;
 namespace Evaluation.Tests;
 
 /// <summary>
-/// EV-F03, EV-F04, EV-F05, EV-N02: the deterministic scorers and the judge.
+/// The deterministic scorers and the judge.
 /// </summary>
 public sealed class ScoringTests
 {
@@ -33,7 +33,7 @@ public sealed class ScoringTests
         Assert.True(schema.Single(r => r.Scorer == "schema").Passed);
     }
 
-    /// <summary>The trajectory scorer checks tools, argument subsets and order (EV-F05).</summary>
+    /// <summary>The trajectory scorer checks tools, argument subsets and order.</summary>
     [Fact]
     public async Task Trajectories_Score()
     {
@@ -69,7 +69,7 @@ public sealed class ScoringTests
         Assert.Equal([false, false], slow.Where(r => r.Dimension is Dimensions.Latency or Dimensions.Cost).Select(r => r.Passed));
     }
 
-    /// <summary>The judge is called through the LLM gateway with its own key, pinned and deterministic, and repeated (EV-I03, EV-N02).</summary>
+    /// <summary>The judge is called through the LLM gateway with its own key, pinned and deterministic, and repeated.</summary>
     [Fact]
     public async Task Judge_ScoresThroughTheGatewayAndRepeats()
     {
@@ -89,7 +89,7 @@ public sealed class ScoringTests
         Assert.Equal(80, judge.Tokens);
     }
 
-    /// <summary>Repeated judge scores that disagree beyond the tolerance fail as unstable (EV-N02).</summary>
+    /// <summary>Repeated judge scores that disagree beyond the tolerance fail as unstable.</summary>
     [Fact]
     public async Task UnstableJudges_Fail()
     {
@@ -102,7 +102,7 @@ public sealed class ScoringTests
         Assert.StartsWith("judge_unstable", result.Detail, StringComparison.Ordinal);
     }
 
-    /// <summary>Calibration reports the judge's agreement with human labels and its repeat spread (EV-F03).</summary>
+    /// <summary>Calibration reports the judge's agreement with human labels and its repeat spread.</summary>
     [Fact]
     public async Task Calibration_ReportsAgreement()
     {

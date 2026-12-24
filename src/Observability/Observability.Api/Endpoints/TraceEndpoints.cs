@@ -9,7 +9,7 @@ using Platform.Audit;
 namespace Observability.Api.Endpoints;
 
 /// <summary>
-/// Trace retrieval and search (OB-F04, OB-F11, CP-F07) and captured content (OB-S02). Every read is scoped to the
+/// Trace retrieval and search and captured content. Every read is scoped to the
 /// caller's agents and audited.
 /// </summary>
 public static class TraceEndpoints
@@ -97,7 +97,7 @@ public static class TraceEndpoints
     }
 
     /// <summary>
-    /// Every trace of one session (CP-F07).
+    /// Every trace of one session.
     /// </summary>
     private static async Task<IResult> SessionAsync(string sessionId, ClaimsPrincipal user, IObservabilityStore store, ViewerScope scope, AccessAudit audit, CancellationToken cancellationToken)
     {

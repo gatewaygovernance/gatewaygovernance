@@ -23,7 +23,7 @@ public sealed class ControlExceptionTests
         Assertions.ViolatesRule("validation.controlId_invalid", () => Request(controlId: "hi05"));
     }
 
-    /// <summary>The requester cannot approve their own exception (SP-06).</summary>
+    /// <summary>The requester cannot approve their own exception.</summary>
     [Fact]
     public void Approve_RequiresAnotherPerson() =>
         Assertions.ViolatesRule("sod.self_approval", () => Request().Approve("requester", Now));

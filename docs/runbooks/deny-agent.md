@@ -1,4 +1,4 @@
-# Denying or Suspending an Agent (EP-01) and Global Deny-All
+# Denying or Suspending an Agent and Global Deny-All
 
 **Signal.** One of:
 

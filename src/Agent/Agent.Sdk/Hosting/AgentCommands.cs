@@ -5,8 +5,7 @@ using Microsoft.AspNetCore.Builder;
 namespace Agent.Sdk.Hosting;
 
 /// <summary>
-/// Pipeline commands an agent answers instead of serving: <c>--check-conformance</c> runs the release-gate scan
-/// (AR-F03, AR-G01).
+/// Pipeline commands an agent answers instead of serving: <c>--check-conformance</c> runs the release-gate scan.
 /// </summary>
 public static class AgentCommands
 {

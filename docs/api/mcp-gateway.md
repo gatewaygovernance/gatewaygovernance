@@ -38,7 +38,7 @@ Accept: application/json, text/event-stream
 1. **Identity:** validates both tokens; checks token lifetime, audience, issuer and replay. Screens claims (token-claim-screening).
 2. **Policy:** loads the agent's effective policy from the registry (cached, fail closed). It checks that the access
    contract grants the tool to the person's persona.
-3. **Enforcement and limits:** applies graduated enforcement (EP-01: a suspended agent is denied on its next call),
+3. **Enforcement and limits:** applies graduated enforcement (a suspended agent is denied on its next call),
    then rate limits per agent, per tool and per person.
 4. **Inspection:** detector packs from the active compliance profiles run on arguments and results (block, redact,
    flag). Prompt-injection screening runs on tool output.

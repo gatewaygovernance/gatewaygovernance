@@ -11,13 +11,13 @@ using Microsoft.Extensions.Options;
 namespace Agent.Sdk.Loop;
 
 /// <summary>
-/// Runs one turn of the agent loop (AR-F07): the system prompt from the store, the conversation, the person's message,
+/// Runs one turn of the agent loop: the system prompt from the store, the conversation, the person's message,
 /// then model calls and tool calls through the two gateways until the model answers or a bound stops the turn.
 /// <list type="bullet">
 /// <item><b>Bounds:</b> tool iterations, wall-clock time and tokens per turn; a stop is a structured result, a span
-/// attribute and a handoff (AR-F11).</item>
+/// attribute and a handoff.</item>
 /// <item><b>Refusals:</b> a guardrail block hands off; a barred agent stops at once (next-call deny); a rate limit
-/// reports when to retry; nothing is retried that the gateways refused (AR-F04 structured denial handling).</item>
+/// reports when to retry; nothing is retried that the gateways refused (structured denial handling).</item>
 /// <item><b>Handoff:</b> the model can ask for a person with a built-in tool, for the user or when it is not
 /// confident; repeated tool failures hand off too. A conversation with a person does not run.</item>
 /// </list>

@@ -80,7 +80,7 @@ public sealed class GatewayAuditEventFactory(IOptions<GatewayOptions> options, T
     }
 
     /// <summary>
-    /// Creates the guardrail decision event for a call whose inspection found something (GR-I02): the request event's
+    /// Creates the guardrail decision event for a call whose inspection found something: the request event's
     /// identity, trace and target, with the inspection outcome as the decision and the findings by hook and kind.
     /// </summary>
     /// <param name="request">The call's request event.</param>

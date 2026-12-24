@@ -86,7 +86,7 @@ public sealed class CatalogTests(PostgresFixture postgres) : RegistryTestBase(po
     }
 
     /// <summary>
-    /// A gateway-injected server (ID-07) persists its credential reference, and only the reference; its owner must be a
+    /// A gateway-injected server persists its credential reference, and only the reference; its owner must be a
     /// registered person, and as a PHI server it needs a forwarding exception to activate.
     /// </summary>
     [Fact]
@@ -111,7 +111,7 @@ public sealed class CatalogTests(PostgresFixture postgres) : RegistryTestBase(po
         Assert.Equal((CredentialForwarding.GatewayInjected, ServerStatus.Active, credential), (stored.Forwarding, stored.Status, stored.InjectedCredential));
     }
 
-    /// <summary>Activated servers appear in the onboarding SLA report (MG-O03).</summary>
+    /// <summary>Activated servers appear in the onboarding SLA report.</summary>
     [Fact]
     public async Task ActivatedServer_IsMeasuredForOnboardingSla()
     {

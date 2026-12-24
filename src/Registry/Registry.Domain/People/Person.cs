@@ -44,7 +44,7 @@ public sealed class Person : IAuditable
     /// <summary>Whether the person may currently hold agent roles.</summary>
     public bool Active { get; private set; }
 
-    /// <summary>When the person was recorded as having left (SP-03), if they have.</summary>
+    /// <summary>When the person was recorded as having left, if they have.</summary>
     public DateTimeOffset? DeactivatedAt { get; private set; }
 
     /// <inheritdoc />
@@ -89,7 +89,7 @@ public sealed class Person : IAuditable
         Guard.Optional(identityProviderId) != IdentityProviderId || Guard.Optional(identityProviderSubject) != IdentityProviderSubject || active != Active;
 
     /// <summary>
-    /// Records that the person has left (SP-03). They can no longer hold agent roles.
+    /// Records that the person has left. They can no longer hold agent roles.
     /// </summary>
     /// <param name="now">Current time.</param>
     /// <returns><c>true</c> when this is the first record of the departure.</returns>

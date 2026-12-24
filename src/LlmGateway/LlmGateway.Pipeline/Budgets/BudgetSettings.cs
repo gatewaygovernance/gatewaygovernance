@@ -26,12 +26,12 @@ public sealed class RateCeilingSettings
     /// <summary>Tokens per minute, counted at the worst case (estimated input plus the output limit).</summary>
     public long TokensPerMinute { get; set; } = 200_000;
 
-    /// <summary>Multiplier applied to both ceilings while the agent is throttled (EP-01).</summary>
+    /// <summary>Multiplier applied to both ceilings while the agent is throttled.</summary>
     public double ThrottleFactor { get; set; } = 0.1;
 
     /// <summary>
     /// Ceilings per persona (the subject's persona, or <c>system</c> without one), applied per agent on top of the
-    /// agent's own (LG-F02, budgets).
+    /// agent's own (budgets).
     /// </summary>
     public Dictionary<string, PersonaCeiling> Personas { get; set; } = new(StringComparer.Ordinal);
 }

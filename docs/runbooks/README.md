@@ -1,6 +1,6 @@
 # Runbooks: MCP Gateway and Agent Registry
 
-Plan item 6.8 (MG-O02). Each alert in [deploy/monitoring/alerts.yaml](../../deploy/monitoring/alerts.yaml) links to one of these. Every runbook follows the same shape: **Signal**, **Impact**, **Diagnose**, **Act**, **Verify**, **Escalate**.
+Plan item 6.8. Each alert in [deploy/monitoring/alerts.yaml](../../deploy/monitoring/alerts.yaml) links to one of these. Every runbook follows the same shape: **Signal**, **Impact**, **Diagnose**, **Act**, **Verify**, **Escalate**.
 
 | Runbook | Alerts / situations |
 |---|---|
@@ -9,7 +9,7 @@ Plan item 6.8 (MG-O02). Each alert in [deploy/monitoring/alerts.yaml](../../depl
 | [registry-failover.md](registry-failover.md) | Registry unreachable, change-propagation lag |
 | [cache-flush.md](cache-flush.md) | Policy cache miss spike, stale policy after an urgent change |
 | [audit-pipeline-outage.md](audit-pipeline-outage.md) | Audit backlog, gateways failing closed, export lag |
-| [ep01-deny.md](ep01-deny.md) | Denying or suspending an agent, global deny-all |
+| [deny-agent.md](deny-agent.md) | Denying or suspending an agent, global deny-all |
 | [break-glass.md](break-glass.md) | Emergency access and post-incident review |
 | [agent-lifecycle.md](agent-lifecycle.md) | Retirement, pending credential revocations, departed sponsors, recertification, sweep stalled |
 | [incident-compromised-identity.md](incident-compromised-identity.md) | DET-001/002/004/005, leaked agent credentials |

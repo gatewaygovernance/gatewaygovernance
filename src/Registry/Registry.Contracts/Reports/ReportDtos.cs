@@ -14,7 +14,7 @@ public sealed record CountDto(string Key, string Label, int Count);
 /// <param name="RolledUpCount">Agents assigned to the theme or any descendant.</param>
 public sealed record ThemeCountDto(Guid ThemeId, string Name, Guid? ParentThemeId, int DirectCount, int RolledUpCount);
 
-/// <summary>Registry inventory summary (RG-F04, RG-F05). Retired agents are excluded except in the state breakdown.</summary>
+/// <summary>Registry inventory summary. Retired agents are excluded except in the state breakdown.</summary>
 /// <param name="TotalAgents">All registered agents, including retired.</param>
 /// <param name="RegulatedDataAgents">Non-retired agents touching a regulated category.</param>
 /// <param name="ByLifecycleState">Counts per lifecycle state.</param>
@@ -51,7 +51,7 @@ public sealed record AgentReadinessDto(
 /// <param name="Message">Explanation.</param>
 public sealed record BlockerDto(string Code, string Message);
 
-/// <summary>Registration-campaign completeness (RG-A01): which agents are blocked from approval or activation, and why.</summary>
+/// <summary>Registration-campaign completeness: which agents are blocked from approval or activation, and why.</summary>
 /// <param name="TotalAgents">Non-retired agents.</param>
 /// <param name="ReadyCount">Agents with no blockers for their next state (or already active).</param>
 /// <param name="Agents">Agents with at least one blocker.</param>

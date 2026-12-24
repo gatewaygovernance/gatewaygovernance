@@ -7,7 +7,7 @@ using Platform.Policy;
 namespace LlmGateway.Pipeline.Inspection;
 
 /// <summary>
-/// content-safety settings (content safety on answers, GR-03 and GR-F03).
+/// content-safety settings (content safety on answers).
 /// </summary>
 public sealed class ContentSafetySettings : IValidatedSettings
 {

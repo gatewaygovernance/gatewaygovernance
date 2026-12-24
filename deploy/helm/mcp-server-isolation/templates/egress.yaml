@@ -6,7 +6,7 @@
 {{- if and $hostOnly (not .Values.egress.fqdn.enabled) }}
 {{- fail (printf "egress entries without cidr (%v) need egress.fqdn.enabled and an FQDN-aware CNI; refusing to render an egress policy that would block or allow them silently" (len $hostOnly)) }}
 {{- end }}
-# MS-11 / MS-F11 (ADR-0013): egress default-deny for the namespace, then DNS and the declared destinations only.
+# Egress (ADR-0013): default-deny for the namespace, then DNS and the declared destinations only.
 # Generated values: Registry.ConfigApplier --emit-egress-values <server-key>.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

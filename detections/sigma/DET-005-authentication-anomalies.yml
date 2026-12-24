@@ -1,7 +1,7 @@
 title: MCP gateway token replay or untrusted issuer
 id: 6f1e2a40-4c55-4f0e-9a51-7f6b0c1d0005
 status: experimental
-description: Any token replay or token from an untrusted issuer presented to the gateway (DET-005, AU-03).
+description: Any token replay or token from an untrusted issuer presented to the gateway (DET-005).
 author: Registry.DetectionOwner
 references:
   - docs/runbooks/incident-compromised-identity.md

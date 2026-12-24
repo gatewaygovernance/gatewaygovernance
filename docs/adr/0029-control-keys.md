@@ -39,10 +39,11 @@
 - **Audit events change.** The reason is now `audit:write-approval:...`, and `X-Control-Audit` and `controls.effective`
   use the keys. Stored events keep the old IDs, so a query or SIEM rule that spans the upgrade must match both. The
   shipped detections do not match on control IDs.
-- **Alert labels change.** The `requirement` label of the shipped alerts uses the keys where one exists. Update any
-  Alertmanager route that matches the old value.
+- **Alert labels change.** Alerts for a control carry its key in a `control` label, which replaces `requirement`. Update
+  any Alertmanager route that matches the old label.
 - The next release removes the former IDs, the extra floor entries and the wider schema patterns.
-- Other requirement IDs in comments and documents (`EP-01`, `OB-F15`) are not controls and are unchanged here.
+- The other requirement IDs (`EP-01`, `OB-F15`) were never defined in public, so they are removed from code, config and
+  documents. Earlier ADRs keep them as part of the record.
 
 ## Former IDs
 

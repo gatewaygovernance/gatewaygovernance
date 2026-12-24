@@ -1,4 +1,4 @@
-# Admission control for platform images (MG-O04, supply chain): a pod in a platform namespace runs only images from the
+# Admission control for platform images (supply chain): a pod in a platform namespace runs only images from the
 # platform registry, pinned by digest, signed keyless by this repository's CI workflow on main, and carrying the
 # CycloneDX SBOM attestation that workflow attaches (.github/workflows/ci.yml, job images). Anything else is refused
 # at admission, so a tag pushed by hand, a re-tagged image or an image from another registry never starts.

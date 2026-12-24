@@ -14,7 +14,7 @@ public sealed class NormalizerTests
     private readonly SpanNormalizer _normalizer = new(new ObservabilityOptions(), LogRedactor.Default);
     private readonly Guid _agent = Guid.NewGuid();
 
-    /// <summary>Every span kind of the trace model is recognized (OB-F01, OB-F14).</summary>
+    /// <summary>Every span kind of the trace model is recognized.</summary>
     [Fact]
     public void SpanKinds_AreClassified()
     {
@@ -28,7 +28,7 @@ public sealed class NormalizerTests
         Assert.Equal(SpanKinds.Internal, SpanNormalizer.Classify("GET /healthz", null, "claims-assistant"));
     }
 
-    /// <summary>Content is kept only from a platform source, for an agent that may keep it, and masked (OB-F05, OB-S01, CP-02).</summary>
+    /// <summary>Content is kept only from a platform source, for an agent that may keep it, and masked.</summary>
     [Fact]
     public void ContentIsKept_OnlyWhenEveryConditionHolds()
     {
@@ -107,7 +107,7 @@ public sealed class NormalizerTests
         Assert.DoesNotContain("pat@example.com", stored.StatusMessage);
     }
 
-    /// <summary>A workload's agent claims stay unverified; a platform span establishes the trace's agent (OB-F04).</summary>
+    /// <summary>A workload's agent claims stay unverified; a platform span establishes the trace's agent.</summary>
     [Fact]
     public void WorkloadClaims_AreUnverified()
     {
@@ -139,7 +139,7 @@ public sealed class NormalizerTests
         Assert.Single(batch.Spans);
     }
 
-    /// <summary>Audit-relevant spans get the six-year class, others the debugging class (OB-O04, CP-O02).</summary>
+    /// <summary>Audit-relevant spans get the six-year class, others the debugging class.</summary>
     [Fact]
     public void Retention_FollowsTheClass()
     {
