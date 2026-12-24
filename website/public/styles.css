@@ -127,12 +127,52 @@ code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
 .verdict dt { font-size: .9rem; color: #cfc8b6; }
 .verdict dd { font: 600 1.05rem ui-monospace, Consolas, monospace; color: var(--signal); }
 
-/* Stack */
-.parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
-.parts li { padding: 24px; background: #f4f1e9; border-radius: 6px; }
-.parts .wide { grid-column: span 2; padding-block: 32px; background: var(--go); color: #fff; }
-.parts .wide h3 { font-size: 1.8rem; }
-.parts p { margin-top: 8px; }
+/* Stack map */
+.stack .picker { margin-top: 28px; }
+.map {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px 56px; margin-top: 24px;
+  grid-template-areas: ". registry ." "agent mcp servers" "agent llm models" "audit guardrail control" "platform platform platform";
+}
+.part {
+  position: relative; display: block; min-height: 84px; padding: 16px 20px 12px; border: 2px solid transparent; border-radius: 6px;
+  background: #f4f1e9; color: var(--ink); font: 1rem/1.35 Overpass, "Segoe UI", sans-serif; text-align: left; cursor: pointer;
+}
+.part b { display: block; font-size: 1.3rem; line-height: 1.2; }
+.part span { display: block; margin-top: 3px; }
+.part .n { font-weight: 700; }
+.part:hover { border-color: var(--ink); }
+.part.on { background: var(--signal); }
+.part[aria-pressed=true] { border-color: var(--ink); background: var(--signal); }
+.registry { grid-area: registry; } .agent { grid-area: agent; } .mcp { grid-area: mcp; } .servers { grid-area: servers; }
+.llm { grid-area: llm; } .models { grid-area: models; } .audit { grid-area: audit; } .guardrail { grid-area: guardrail; }
+.control { grid-area: control; } .platform { grid-area: platform; }
+.platform { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; min-height: 0; }
+.models { border: 2px dashed var(--soft); background: transparent; }
+
+/* Links between parts: a line in the gap, with an arrowhead where the call goes. */
+.mcp::before, .llm::before, .servers::before, .models::before, .registry::after, .mcp::after, .guardrail::before {
+  content: ""; position: absolute; background: var(--ink); pointer-events: none;
+}
+.mcp::before, .llm::before, .servers::before, .models::before {
+  right: calc(100% + 2px); top: calc(50% - 7px); width: 56px; height: 14px;
+  clip-path: polygon(0 5px, 42px 5px, 42px 0, 100% 50%, 42px 100%, 42px 9px, 0 9px);
+}
+.registry::after, .mcp::after, .guardrail::before { left: calc(50% - 2px); width: 4px; height: 20px; }
+.registry::after, .mcp::after { top: calc(100% + 2px); }
+.guardrail::before { bottom: calc(100% + 2px); }
+
+.placed { margin-top: 28px; scroll-margin-top: 24px; }
+.placed:not(.ready) { display: none; }
+.placed > p { max-width: 68ch; margin-top: 6px; color: var(--soft); }
+.placed ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; margin-top: 20px; }
+.placed li { padding-top: 12px; border-top: 4px solid var(--rule); }
+.placed li.on { border-color: var(--signal); }
+.placed li b, .placed li span { display: block; }
+.placed li span { font-size: .95rem; color: var(--soft); }
+.placed a { display: block; padding-block: 5px 3px; }
+.placed .flat { gap: 0 32px; }
+.placed .flat li { padding-top: 6px; border-top: 1px solid var(--rule); }
+.cat li { scroll-margin-top: 24px; }
 
 /* Controls */
 .controls { background: #f4f1e9; }
@@ -218,7 +258,7 @@ footer :focus-visible, .profiles :focus-visible, .modes pre:focus-visible { outl
 
 @media (max-width: 860px) {
   .intro, .controls-head, .cat, .modes, .facts, .terms { grid-template-columns: minmax(0, 1fr); }
-  .parts, .profiles ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .placed ol, .profiles ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* The gates become a list: one short barrier beside each name. */
   .gates { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-bottom: 20px; }
@@ -230,11 +270,21 @@ footer :focus-visible, .profiles :focus-visible, .modes pre:focus-visible { outl
   .gates .open .boom { transform: rotate(-24deg); }
   .road { display: none; }
   .verdict { grid-template-columns: minmax(0, 1fr); }
+
+  /* The map becomes one column; each gateway's destination sits under it. */
+  .map {
+    grid-template-columns: minmax(0, 1fr); gap: 8px;
+    grid-template-areas: "agent" "registry" "mcp" "servers" "llm" "models" "guardrail" "audit" "control" "platform";
+  }
+  .part, .platform { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; min-height: 0; padding: 12px 16px 9px; }
+  .part b { font-size: 1.15rem; }
+  .part span:not(.n) { display: none; }
+  .servers, .models { margin-left: 24px; }
+  .part::before, .part::after { display: none; }
 }
 
 @media (max-width: 560px) {
-  .cat ul, .coverage ul, .parts { grid-template-columns: minmax(0, 1fr); }
-  .parts .wide { grid-column: auto; }
+  .cat ul, .coverage ul, .placed ol { grid-template-columns: minmax(0, 1fr); }
   .top nav { gap: 0 16px; }
 }
 
