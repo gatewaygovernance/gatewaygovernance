@@ -27,9 +27,9 @@
   },
   "exceptions": [
     {
-      "component": "Microsoft.Graph@6.7.0",
+      "component": "Microsoft.Graph@6.13.0",
       "license": "MIT",
-      "reference": "Verified from the package's embedded LICENSE.txt (MIT) on 2026-10-03; NuGet metadata uses a license file, not an expression."
+      "reference": "Verified from the package's embedded LICENSE.txt (MIT) on 2026-12-24; NuGet metadata uses a license file, not an expression."
     },
     {
       "component": "Microsoft.Graph.Core@4.0.1",
