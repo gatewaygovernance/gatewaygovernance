@@ -5,7 +5,7 @@ namespace Agent.Sdk.State;
 
 /// <summary>
 /// Where encrypted conversation blobs live: the platform state store (Redis) in deployments, memory in development and
-/// tests. Agent processes hold no state of their own (AR-N02).
+/// tests. Agent processes hold no state of their own.
 /// </summary>
 public interface IStateBlobs
 {

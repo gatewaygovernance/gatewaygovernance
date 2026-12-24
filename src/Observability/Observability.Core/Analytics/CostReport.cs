@@ -4,7 +4,7 @@ using Observability.Core.Model;
 namespace Observability.Core.Analytics;
 
 /// <summary>
-/// An agent's cost report (OB-F08): attribution, burn rate, month-end forecast and the burn alert it calls for.
+/// An agent's cost report: attribution, burn rate, month-end forecast and the burn alert it calls for.
 /// </summary>
 /// <param name="AgentId">Agent.</param>
 /// <param name="UseCase">Use case (the registry business theme).</param>

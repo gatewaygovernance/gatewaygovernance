@@ -147,7 +147,7 @@ public interface IObservabilityStore
     Task AddScoresAsync(IReadOnlyList<OnlineScore> scores, CancellationToken cancellationToken);
 
     /// <summary>
-    /// Records a replay (OB-F15).
+    /// Records a replay.
     /// </summary>
     /// <param name="replay">Replay.</param>
     /// <param name="answer">The replayed answer, masked.</param>

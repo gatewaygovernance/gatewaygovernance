@@ -4,7 +4,8 @@
     <RootNamespace>Registry.Domain</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Dependency-free primitives shared with gateways (canonical JSON, manifest hashing). -->
+    <!-- Dependency-free primitives shared with gateways (canonical JSON, manifest hashing, control keys). -->
     <ProjectReference Include="..\..\Platform\Platform.Security\Platform.Security.csproj" />
+    <ProjectReference Include="..\..\Platform\Platform.Controls.Catalog\Platform.Controls.Catalog.csproj" />
   </ItemGroup>
 </Project>

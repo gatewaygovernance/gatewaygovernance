@@ -42,7 +42,7 @@ public sealed class NegativeTokenTests : GatewayTestBase
 
     /// <summary>
     /// A valid agent token without the scope its issuer must grant is refused on every call with a structured 403 and an
-    /// RFC 6750 <c>insufficient_scope</c> challenge (EB-02); a token with the scope among others is accepted.
+    /// RFC 6750 <c>insufficient_scope</c> challenge (token-scopes); a token with the scope among others is accepted.
     /// </summary>
     /// <param name="roles">Application roles on the token.</param>
     /// <param name="accepted">Expected outcome.</param>
@@ -68,7 +68,7 @@ public sealed class NegativeTokenTests : GatewayTestBase
         Assert.StartsWith("Bearer error=\"insufficient_scope\"", reply.Headers.WwwAuthenticate.ToString());
     }
 
-    /// <summary>A valid human token carrying a health identifier in a claim is refused, naming the claim but not its value (HI-05).</summary>
+    /// <summary>A valid human token carrying a health identifier in a claim is refused, naming the claim but not its value (token-claim-screening).</summary>
     [Fact]
     public async Task SubjectToken_WithSensitiveClaim_IsForbidden()
     {

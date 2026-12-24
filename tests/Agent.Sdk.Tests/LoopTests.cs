@@ -6,7 +6,7 @@ using Agent.Sdk.Tests.Infrastructure;
 namespace Agent.Sdk.Tests;
 
 /// <summary>
-/// AR-F07, AR-F04, AR-F11, AR-N03: the loop is bounded and every stop is a structured result and a handoff; refusals
+/// The loop is bounded and every stop is a structured result and a handoff; refusals
 /// from both gateways are handled by class; streaming passes text through as the gateway releases it.
 /// </summary>
 public sealed class LoopTests : IAsyncLifetime
@@ -82,7 +82,7 @@ public sealed class LoopTests : IAsyncLifetime
         Assert.Contains("not_granted", toolMessage["content"]!.GetValue<string>(), StringComparison.Ordinal);
     }
 
-    /// <summary>A suspended agent stops on its next call, at either gateway, with a notice and no handoff (EP-01).</summary>
+    /// <summary>A suspended agent stops on its next call, at either gateway, with a notice and no handoff.</summary>
     [Theory]
     [InlineData("llm")]
     [InlineData("mcp")]

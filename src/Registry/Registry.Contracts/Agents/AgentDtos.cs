@@ -47,7 +47,7 @@ public sealed record ConnectorDto(string McpServerKey, Guid? VendorId, string? S
 /// <param name="SponsorId">Accountable sponsor.</param>
 /// <param name="OperatorId">Operator, if assigned.</param>
 /// <param name="ReviewerId">Reviewer, if assigned.</param>
-/// <param name="Class">Agent classification; optional, assigned by <paramref name="CreatedVia"/> (ID-04). A contradicting value is refused.</param>
+/// <param name="Class">Agent classification; optional, assigned by <paramref name="CreatedVia"/> (agent-class). A contradicting value is refused.</param>
 /// <param name="RiskTier">Risk tier 1-4.</param>
 /// <param name="SensitiveDataCategories">Sensitive data category ids from the active compliance profiles.</param>
 /// <param name="BusinessThemeId">Business theme.</param>
@@ -80,7 +80,7 @@ public sealed record AgentRequest(
     IReadOnlyList<EscalationRouteDto>? Escalation = null,
     Registry.Contracts.Catalog.ServerStackDto? Runtime = null);
 
-/// <summary>Where an alert of one severity goes (CP-O04).</summary>
+/// <summary>Where an alert of one severity goes.</summary>
 /// <param name="Severity"><c>info</c>, <c>warn</c> or <c>critical</c>.</param>
 /// <param name="Role">Receiving role or team.</param>
 /// <param name="Channel">Delivery channel.</param>

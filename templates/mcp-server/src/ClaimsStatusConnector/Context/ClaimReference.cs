@@ -7,7 +7,7 @@ using ModelContextProtocol.Server;
 namespace ClaimsStatusConnector.Context;
 
 /// <summary>
-/// Read-only reference context (MS-F05): the claim status codes, as one document and one code at a time. Resources
+/// Read-only reference context: the claim status codes, as one document and one code at a time. Resources
 /// carry reference data, never a person's data; anything about a member is a tool, where the SDK projects and
 /// de-identifies it.
 /// </summary>

@@ -14,7 +14,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// Risk-tier assessments and their approvals (<c>/v1/agents/{id}/risk-assessments</c>, RG-F06). The caller is recorded as
+/// Risk-tier assessments and their approvals (<c>/v1/agents/{id}/risk-assessments</c>). The caller is recorded as
 /// assessor or approver; separation of duties is enforced by the domain.
 /// </summary>
 public static class RiskAssessmentEndpoints
@@ -34,7 +34,7 @@ public static class RiskAssessmentEndpoints
     }
 
     /// <summary>
-    /// Proposes a five-axis assessment (GV-G11): persona and data axes computed from the agent's latest contract and
+    /// Proposes a five-axis assessment: persona and data axes computed from the agent's latest contract and
     /// declared categories (the proposer may raise them), the other three declared.
     /// </summary>
     private static async Task<IResult> FiveAxisAsync(

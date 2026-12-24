@@ -11,7 +11,7 @@ using Platform.Audit.Transports;
 namespace McpServer.Sdk.Tests;
 
 /// <summary>
-/// MS-04, MS-07, MS-I05, MS-N01: an authorized call is projected per persona, audited with identities and data classes
+/// An authorized call is projected per persona, audited with identities and data classes
 /// but no content, and traced with the control-plane attributes and upstream time; a domain-system failure is classed
 /// as upstream.
 /// </summary>
@@ -39,7 +39,7 @@ public sealed class CallTests : IDisposable
         Assert.DoesNotContain("paid", text, StringComparison.Ordinal);
     }
 
-    /// <summary>Tool spans carry the control-plane attributes and continue the caller's trace (MS-I05).</summary>
+    /// <summary>Tool spans carry the control-plane attributes and continue the caller's trace.</summary>
     [Fact]
     public async Task Calls_AreTraced()
     {

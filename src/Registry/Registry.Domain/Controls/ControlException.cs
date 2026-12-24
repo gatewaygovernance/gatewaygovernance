@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Platform.Controls.Catalog;
 using Registry.Domain.Common;
 
 namespace Registry.Domain.Controls;
@@ -41,7 +42,7 @@ public sealed partial class ControlException : IAuditable
     /// <summary>Component the exception applies to (<c>mcp-gateway</c>, <c>registry</c>, ...).</summary>
     public string Component { get; private set; } = string.Empty;
 
-    /// <summary>Control id (e.g. <c>HI-05</c>).</summary>
+    /// <summary>Control key (e.g. <c>token-claim-screening</c>).</summary>
     public string ControlId { get; private set; } = string.Empty;
 
     /// <summary>Target kind (<c>agents</c>, <c>servers</c>, <c>providers</c>, <c>models</c>), or <c>null</c> for the component default.</summary>
@@ -85,7 +86,7 @@ public sealed partial class ControlException : IAuditable
     /// </summary>
     /// <param name="reference">Reference cited in controls files.</param>
     /// <param name="component">Component.</param>
-    /// <param name="controlId">Control id.</param>
+    /// <param name="controlId">Control key, or a former id.</param>
     /// <param name="targetKind">Target kind, or <c>null</c>.</param>
     /// <param name="targetName">Target name, with a target kind.</param>
     /// <param name="reason">Justification.</param>
@@ -114,7 +115,7 @@ public sealed partial class ControlException : IAuditable
             Id = Guid.NewGuid(),
             Reference = Matching(reference, ReferencePattern(), "reference"),
             Component = Matching(component, ComponentPattern(), "component"),
-            ControlId = Matching(controlId, ControlIdPattern(), "controlId"),
+            ControlId = KnownControl(controlId),
             TargetKind = targetKind,
             TargetName = targetName is null ? null : Guard.NotBlank(targetName, "targetName"),
             Reason = Guard.NotBlank(reason, "reason"),
@@ -127,7 +128,7 @@ public sealed partial class ControlException : IAuditable
     }
 
     /// <summary>
-    /// Approves the request; the approver must not be the requester (SP-06 separation of duties).
+    /// Approves the request; the approver must not be the requester (separation of duties).
     /// </summary>
     /// <param name="approverId">Approver.</param>
     /// <param name="now">Current time.</param>
@@ -169,7 +170,7 @@ public sealed partial class ControlException : IAuditable
     /// Returns whether the record approves what a controls file claims.
     /// </summary>
     /// <param name="component">Component.</param>
-    /// <param name="controlId">Control id.</param>
+    /// <param name="controlId">Control key, or a former id.</param>
     /// <param name="targetKind">Target kind, or <c>null</c>.</param>
     /// <param name="targetName">Target name, or <c>null</c>.</param>
     /// <param name="claimedExpiry">Expiry the file gives; must not outlast the record.</param>
@@ -180,7 +181,7 @@ public sealed partial class ControlException : IAuditable
         && DateOnly.FromDateTime(now.UtcDateTime) <= ExpiresOn
         && claimedExpiry <= ExpiresOn
         && Component == component
-        && ControlId == controlId
+        && ControlId == ControlCatalog.Canonical(controlId)
         && TargetKind == targetKind
         && TargetName == targetName;
 
@@ -214,6 +215,15 @@ public sealed partial class ControlException : IAuditable
     }
 
     /// <summary>
+    /// Returns the current key of a known control.
+    /// </summary>
+    private static string KnownControl(string controlId)
+    {
+        var id = Guard.NotBlank(controlId, "controlId");
+        return ControlCatalog.IsControl(id) ? ControlCatalog.Canonical(id) : throw new DomainRuleException("validation.controlId_invalid", $"'{id}' is not a known control.");
+    }
+
+    /// <summary>
     /// Returns a trimmed value that matches a pattern.
     /// </summary>
     private static string Matching(string value, Regex pattern, string field)
@@ -227,7 +237,4 @@ public sealed partial class ControlException : IAuditable
 
     [GeneratedRegex("^[a-z0-9][a-z0-9-]{1,63}$")]
     private static partial Regex ComponentPattern();
-
-    [GeneratedRegex("^[A-Z]{2,3}-[A-Z0-9]{1,4}$")]
-    private static partial Regex ControlIdPattern();
 }

@@ -5,7 +5,7 @@ using LlmGateway.IntegrationTests.Infrastructure;
 namespace LlmGateway.IntegrationTests;
 
 /// <summary>
-/// PL-04 and PL-05 cover every field that reaches the provider or the agent: tool definitions, the response format,
+/// prompt-inspection and completion-inspection cover every field that reaches the provider or the agent: tool definitions, the response format,
 /// stop sequences and names in requests, and tool-call arguments both ways, inspected decoded so JSON escapes hide
 /// nothing.
 /// </summary>

@@ -12,8 +12,8 @@ using Platform.Policy;
 namespace McpServer.Sdk.Identity;
 
 /// <summary>
-/// OAuth 2.0 protected-resource metadata (RFC 9728, MS-01): the resource is this server's audience, the authorization
-/// servers are the trusted issuers that vouch for the person (the HI-04 issuer set), and the scopes are the tools'
+/// OAuth 2.0 protected-resource metadata (RFC 9728): the resource is this server's audience, the authorization
+/// servers are the trusted issuers that vouch for the person (the issuer set), and the scopes are the tools'
 /// scopes. Published at the root well-known path and at the path-suffixed one the MCP authorization specification uses.
 /// </summary>
 public static class ProtectedResourceMetadata

@@ -28,7 +28,7 @@ who also hold `Observability.ContentReader`. Each view is audited as `content.vi
 The control plane accepts OTLP/HTTP protobuf from the platform collector only. The collector marks each span's source
 trust: platform for the gateways, workload for agents and MCP servers. Workload spans never drive an agent's signals.
 Writes are idempotent (an exporter retry is safe). Under load the control plane answers 503 with `Retry-After`, and
-the collector's durable queue holds the spans (OB-N02).
+the collector's durable queue holds the spans.
 
 ## Stack health
 

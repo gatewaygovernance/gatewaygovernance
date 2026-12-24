@@ -7,7 +7,7 @@ using Platform.Security.Manifests;
 namespace Gateway.Policy.Approval;
 
 /// <summary>
-/// The person's approval of one tool call (PL-09, ADR-0012 decision 6). An agent can answer a prompt in its own client,
+/// The person's approval of one tool call (write-approval, ADR-0012 decision 6). An agent can answer a prompt in its own client,
 /// so an approval is proven by a token from the person's own identity provider: a subject token whose RFC 9396
 /// <c>authorization_details</c> names this server, tool and argument digest. The client obtains it by step-up or CIBA
 /// with the details the gateway's refusal lists, and presents it in <see cref="Header"/>.

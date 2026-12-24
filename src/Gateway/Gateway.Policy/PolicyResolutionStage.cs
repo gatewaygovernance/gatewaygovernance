@@ -16,10 +16,10 @@ using Platform.Policy.Client;
 namespace Gateway.Policy;
 
 /// <summary>
-/// Resolves the agent's effective policy from the registry (MG-I01) and refuses agents that are unregistered (including
-/// a principal from a provider other than the one that vouches for it, ADR-0012), registered for another environment, or not Active, subjects below their persona's assurance (AS-01), and sessions
-/// past the tier's limit (PL-10). Registry failure propagates as <see cref="PolicyUnavailableException"/> and is
-/// answered with 503 (fail closed, RG-N01). With ID-01 off for the agent, the policy's regulated categories are
+/// Resolves the agent's effective policy from the registry and refuses agents that are unregistered (including
+/// a principal from a provider other than the one that vouches for it, ADR-0012), registered for another environment, or not Active, subjects below their persona's assurance (persona-assurance), and sessions
+/// past the tier's limit (session-limit). Registry failure propagates as <see cref="PolicyUnavailableException"/> and is
+/// answered with 503 (fail closed). With nonprod-data off for the agent, the policy's regulated categories are
 /// cleared, so capability views stop hiding regulated tools outside production.
 /// </summary>
 /// <param name="policies">Policy provider.</param>
@@ -69,7 +69,7 @@ public sealed class PolicyResolutionStage(IPolicyProvider policies, IOptions<Gat
     }
 
     /// <summary>
-    /// PL-10: refuses a session or a person's authentication older than the agent's tier allows.
+    /// session-limit: refuses a session or a person's authentication older than the agent's tier allows.
     /// </summary>
     private void CheckSessionLimit(GatewayContext context, EffectivePolicyDto policy)
     {
@@ -88,7 +88,7 @@ public sealed class PolicyResolutionStage(IPolicyProvider policies, IOptions<Gat
     }
 
     /// <summary>
-    /// AS-01: refuses a subject below its persona's identity provider or assurance levels, in the mode set for the agent.
+    /// persona-assurance: refuses a subject below its persona's identity provider or assurance levels, in the mode set for the agent.
     /// </summary>
     private void CheckAssurance(GatewayContext context, EffectivePolicyDto policy)
     {

@@ -22,7 +22,7 @@ public sealed record CredentialRevocationRequest(string Reason);
 public sealed record GatewayCredentialDto(
     Guid Id, Guid AgentId, string PrincipalId, string Last4, string IssuedBy, DateTimeOffset IssuedAt, DateTimeOffset ExpiresAt, DateTimeOffset? RevokedAt, string? RevocationReason, bool Usable);
 
-/// <summary>One-call onboarding (ID-F01): register the agent and issue a gateway key for one of its identities.</summary>
+/// <summary>One-call onboarding: register the agent and issue a gateway key for one of its identities.</summary>
 /// <param name="Agent">Registration; the agent is created in Draft and still needs approval, attestation and activation.</param>
 /// <param name="Environment">Identity environment to issue the key for (<c>prod</c> when omitted).</param>
 /// <param name="CredentialLifetimeDays">Key lifetime, 1-90 days; 30 when omitted.</param>

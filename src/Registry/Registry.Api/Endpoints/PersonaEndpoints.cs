@@ -11,7 +11,7 @@ namespace Registry.Api.Endpoints;
 
 /// <summary>
 /// Personas (<c>/v1/personas</c>, ADR-0012 decision 1): read by anyone with registry access, defined and updated as
-/// configuration (pipeline only while MG-08 is enforced), never deleted — a persona no longer in use is set to
+/// configuration (pipeline only while pipeline-only-config is enforced), never deleted — a persona no longer in use is set to
 /// <c>reserved</c>.
 /// </summary>
 public static class PersonaEndpoints

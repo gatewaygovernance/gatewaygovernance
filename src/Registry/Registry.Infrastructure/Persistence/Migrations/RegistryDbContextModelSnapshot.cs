@@ -456,8 +456,8 @@ namespace Registry.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("ControlId")
                         .IsRequired()
-                        .HasMaxLength(16)
-                        .HasColumnType("character varying(16)");
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
 
                     b.Property<DateTimeOffset?>("DecidedAt")
                         .HasColumnType("timestamp with time zone");

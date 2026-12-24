@@ -1,4 +1,4 @@
-# Control-plane UI on the platform-service chart (ADR-0023 decision 10, CP-I05). Workforce users sign in with the
+# Control-plane UI on the platform-service chart (ADR-0023 decision 10). Workforce users sign in with the
 # identity provider; the UI calls the control-plane API with each user's own token, so the API scopes and audits them.
 name: control-plane-ui
 
@@ -21,7 +21,7 @@ services:
 
 env:
   ControlPlaneUi__ApiUrl: https://observability.mcp-observability.svc.cluster.local:8080
-  ControlPlaneUi__Authority: https://login.example/tenant/v2.0          # workforce SSO (CP-I05)
+  ControlPlaneUi__Authority: https://login.example/tenant/v2.0          # workforce SSO
   ControlPlaneUi__ClientId: control-plane-ui
   # No client secret: the app registration trusts this pod's workload identity token (federated credential, entra.bicep).
   # An identity provider without federated credentials uses ControlPlaneUi__ClientSecretFile and a mounted secret.

@@ -1,4 +1,4 @@
-# LLM Gateway: Provider Outage, Budget Exhaustion and Model-Traffic Detections (TD-03, ADR-0017)
+# LLM Gateway: Provider Outage, Budget Exhaustion and Model-Traffic Detections (ADR-0017)
 
 **Signal.** One of:
 
@@ -42,7 +42,7 @@
    and issue a new one; with `Credentials: file`, remove its hash from the key file. Follow
    [incident-compromised-identity.md](incident-compromised-identity.md).
 6. **DET-009 or DET-010:** follow [incident-regulated-data.md](incident-regulated-data.md). Deny the agent if needed
-   ([ep01-deny.md](ep01-deny.md)); the enforcement store is shared with the MCP gateway.
+   ([deny-agent.md](deny-agent.md)); the enforcement store is shared with the MCP gateway.
 7. **DET-012:** the provider changed the model behind a pinned version. Find the affected outputs by
    `ProviderBinding` and `UpstreamModel` in the audit store. Ask the model owner whether the change was announced;
    if it was not, disable the binding in `providers.yaml` until the model is re-approved. Fallback without a model

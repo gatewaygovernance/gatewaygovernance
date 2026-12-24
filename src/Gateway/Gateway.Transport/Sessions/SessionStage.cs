@@ -10,7 +10,7 @@ using Microsoft.Extensions.Options;
 namespace Gateway.Transport.Sessions;
 
 /// <summary>
-/// Session binding (MG-10) for legacy protocol revisions: after <c>initialize</c>, every request must present a live
+/// Session binding (session-binding) for legacy protocol revisions: after <c>initialize</c>, every request must present a live
 /// session that was created by the same agent principal and issuer, in this environment, with the negotiated protocol
 /// version. A session can never be reused by another agent or across environments. Modern (stateless) requests have no
 /// session: each is authenticated and authorized on its own, and any <c>Mcp-Session-Id</c> header they carry is ignored.

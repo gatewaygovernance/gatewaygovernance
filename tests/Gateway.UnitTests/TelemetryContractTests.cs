@@ -20,7 +20,7 @@ namespace Gateway.UnitTests;
 /// </summary>
 public sealed class TelemetryContractTests
 {
-    /// <summary>Every published reason maps to one of the four classes (MS-F06).</summary>
+    /// <summary>Every published reason maps to one of the four classes.</summary>
     [Fact]
     public void EveryReason_HasAClass()
     {
@@ -51,7 +51,7 @@ public sealed class TelemetryContractTests
     private static SubjectPseudonymizer Pseudonymizer(string? key) =>
         new(Options.Create(new TelemetryOptions { SubjectHmacKey = key }), NullLogger<SubjectPseudonymizer>.Instance);
 
-    /// <summary>OB-O02: an allowed listing is kept only when the subject's persona is external.</summary>
+    /// <summary>An allowed listing is kept only when the subject's persona is external.</summary>
     [Fact]
     public void ExternalPersonaCalls_AreAlwaysKept()
     {

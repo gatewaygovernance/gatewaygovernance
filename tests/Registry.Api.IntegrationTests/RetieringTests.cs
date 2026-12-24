@@ -8,7 +8,7 @@ namespace Registry.Api.IntegrationTests;
 
 /// <summary>
 /// ADR-0012 slice 2 through the API: a contract version that adds a persona cannot be approved until a five-axis
-/// assessment covering it is proposed, confirmed by a security reviewer and approved for its tier (GV-G11, GV-G12).
+/// assessment covering it is proposed, confirmed by a security reviewer and approved for its tier.
 /// </summary>
 /// <param name="postgres">Database fixture.</param>
 [Collection(PostgresCollection.Name)]
@@ -48,8 +48,11 @@ public sealed class RetieringTests(PostgresFixture postgres) : RegistryTestBase(
         // The approved tier-4 assessment raises the agent's tier, and the HIPAA tier-4 floors and requirements reach the gateway.
         var policy = await As(TestUsers.Gateway).SendOkAsync<EffectivePolicyDto>(HttpMethod.Get, "/v1/gateway/policies/spn-retier");
         Assert.Equal(4, policy.RiskTier);
-        Assert.Equal("enforce", policy.ControlFloors!["MG-02"]);
-        Assert.Equal("enforce", policy.ControlFloors["ID-01"]);
+        Assert.Equal("enforce", policy.ControlFloors!["contract-authorization"]);
+        Assert.Equal("enforce", policy.ControlFloors["nonprod-data"]);
+
+        // Gateways older than ADR-0029 know the controls by their former ids only.
+        Assert.All(["MG-02", "LG-06", "MG-05", "PL-03", "ID-01"], id => Assert.Equal("enforce", policy.ControlFloors[id]));
         Assert.Equal(new PolicyTierRequirementsDto(true, 30), policy.TierRequirements);
 
         // A newer, unapproved, lower assessment does not lower the tier (audit 2026-11, finding 8).

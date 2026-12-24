@@ -7,7 +7,7 @@ namespace Agent.Sdk.Identity;
 
 /// <summary>
 /// The person a turn is for: their validated identity and their token exactly as presented, which the agent forwards to
-/// both gateways unchanged (HI-02 dual-token propagation).
+/// both gateways unchanged (dual-token propagation).
 /// </summary>
 /// <param name="Subject">Validated person.</param>
 /// <param name="Token">The person's token.</param>
@@ -36,7 +36,7 @@ public sealed class CallerRejectedException(int status, string reason, string me
 }
 
 /// <summary>
-/// Validates the person's token on each call to the agent's API: a trusted issuer for people (HI-04), this agent's
+/// Validates the person's token on each call to the agent's API: a trusted issuer for people, this agent's
 /// audience, and a persona. Anything else is refused before any agent code runs.
 /// </summary>
 /// <param name="options">Agent options.</param>

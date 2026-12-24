@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Audit event schema shared by gateways and the registry (payload-free, MG-07), plus bounded, fail-closed event sinks and transports: Azure Event Hubs (production), Redis Streams (dev), HTTP (SIEM webhook), in-memory (tests). -->
+  <!-- Audit event schema shared by gateways and the registry (payload-free, call-audit), plus bounded, fail-closed event sinks and transports: Azure Event Hubs (production), Redis Streams (dev), HTTP (SIEM webhook), in-memory (tests). -->
   <PropertyGroup>
     <RootNamespace>Platform.Audit</RootNamespace>
   </PropertyGroup>

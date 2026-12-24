@@ -29,10 +29,10 @@ public static class ControlsHarness
     public static readonly DateTimeOffset Now = new(2026, 11, 5, 12, 0, 0, TimeSpan.Zero);
 
     /// <summary>A control overridable per provider, supporting audit, with settings.</summary>
-    public static readonly ControlDefinition Scopes = new("EB-02", "Token scopes", SupportsAudit: true, [ControlTargetKinds.Providers]) { SettingsType = typeof(TestSettings) };
+    public static readonly ControlDefinition Scopes = new("token-scopes", "Token scopes", SupportsAudit: true, [ControlTargetKinds.Providers]) { SettingsType = typeof(TestSettings) };
 
     /// <summary>A component-wide control without audit support.</summary>
-    public static readonly ControlDefinition ClassRule = new("ID-04", "Agent class", SupportsAudit: false, []);
+    public static readonly ControlDefinition ClassRule = new("agent-class", "Agent class", SupportsAudit: false, []);
 
     /// <summary>
     /// Validates YAML for component <c>test</c>.

@@ -5,7 +5,7 @@ using Platform.Identity;
 namespace Gateway.UnitTests.Identity;
 
 /// <summary>
-/// ID-05: a token issued for longer than its issuer may grant is refused (one hour by default); an issuer configured
+/// A token issued for longer than its issuer may grant is refused (one hour by default); an issuer configured
 /// for a longer mechanism (managed identity) accepts up to its maximum; the maximum itself is bounded.
 /// </summary>
 public sealed class TokenLifetimeTests

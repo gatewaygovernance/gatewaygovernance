@@ -10,7 +10,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// Identity attestations for agents (<c>/v1/agents/{id}/attestations</c>, RG-01). The caller is recorded as attester.
+/// Identity attestations for agents (<c>/v1/agents/{id}/attestations</c>, identity-attestation). The caller is recorded as attester.
 /// </summary>
 public static class AttestationEndpoints
 {

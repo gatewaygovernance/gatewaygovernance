@@ -18,7 +18,7 @@ using Platform.Policy.Client;
 namespace Gateway.Policy.Approval;
 
 /// <summary>
-/// Settings of PL-09 in the controls file.
+/// Settings of write-approval in the controls file.
 /// </summary>
 public sealed class WriteApprovalSettings
 {
@@ -27,7 +27,7 @@ public sealed class WriteApprovalSettings
 }
 
 /// <summary>
-/// PL-09: when the agent's tier requires it, a call to a tool that writes (or does not declare that it only reads)
+/// write-approval: when the agent's tier requires it, a call to a tool that writes (or does not declare that it only reads)
 /// needs the person's approval of that exact call (<see cref="ToolCallApproval"/>). The approval token must come from a
 /// trusted subject issuer, name the same person as the subject token, be recent, cover this server, tool and argument
 /// digest, and is accepted once. A refusal lists the authorization details the client must obtain.

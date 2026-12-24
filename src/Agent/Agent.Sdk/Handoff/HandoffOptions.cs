@@ -1,7 +1,7 @@
 namespace Agent.Sdk.Handoff;
 
 /// <summary>
-/// Why a task goes to a person (AR-F11). Every trigger is always on: an agent cannot opt out of any of them.
+/// Why a task goes to a person. Every trigger is always on: an agent cannot opt out of any of them.
 /// </summary>
 public static class HandoffTriggers
 {
@@ -20,12 +20,12 @@ public static class HandoffTriggers
     /// <summary>The answer fell in a high-risk output class (content safety, NFR-AITRUST-02).</summary>
     public const string HighRiskOutput = "high_risk_output";
 
-    /// <summary>A loop bound stopped the turn (AR-F07).</summary>
+    /// <summary>A loop bound stopped the turn.</summary>
     public const string BoundedStop = "bounded_stop";
 }
 
 /// <summary>
-/// What happens when a handoff is not acknowledged within its SLA (AR-F14).
+/// What happens when a handoff is not acknowledged within its SLA.
 /// </summary>
 public enum HandoffFallback
 {
@@ -49,7 +49,7 @@ public enum HandoffRouteSource
 }
 
 /// <summary>
-/// Handoff settings, bound from <c>Handoff</c> (AR-F12). The routes (receiving role, channel, SLA, fallback per persona)
+/// Handoff settings, bound from <c>Handoff</c>. The routes (receiving role, channel, SLA, fallback per persona)
 /// are contract terms, read from the registry with the agent's own identity; this section holds only what belongs to
 /// the deployment: where each channel is, and who may act on a handoff.
 /// </summary>
@@ -175,10 +175,10 @@ public sealed class HandoffRoute
     /// <summary>What happens when no one acknowledges in time.</summary>
     public HandoffFallback Fallback { get; set; } = HandoffFallback.Hold;
 
-    /// <summary>Whether the raw transcript may be sent; otherwise the summary is redacted (AR-F13).</summary>
+    /// <summary>Whether the raw transcript may be sent; otherwise the summary is redacted.</summary>
     public bool TranscriptAllowed { get; set; }
 
-    /// <summary>Whether the role is a person reachable in real time (required from risk tier 3, AR-F12).</summary>
+    /// <summary>Whether the role is a person reachable in real time (required from risk tier 3).</summary>
     public bool RealTime { get; set; }
 }
 

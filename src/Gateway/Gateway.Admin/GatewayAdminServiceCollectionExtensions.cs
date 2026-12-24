@@ -21,7 +21,7 @@ public static class GatewayAdminServiceCollectionExtensions
     public const string Scheme = "GatewayAdmin";
 
     /// <summary>
-    /// SP-07 on the admin plane. The deprecated <c>Admin:RequireMfa: false</c> still turns it off, with a warning.
+    /// admin-mfa on the admin plane. The deprecated <c>Admin:RequireMfa: false</c> still turns it off, with a warning.
     /// </summary>
     public static ControlDefinition AdminMfaControl { get; } = new(GatewayControls.AdminMfa, "Administrators prove MFA", SupportsAudit: true, [])
     {

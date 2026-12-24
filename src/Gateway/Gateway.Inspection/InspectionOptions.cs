@@ -42,12 +42,12 @@ public sealed class InspectionOptions
     public Platform.Guardrail.Detectors.DetectorCatalog DetectorCatalog() =>
         new(CustomPacks.Select(p => new Platform.Guardrail.Detectors.CustomPack(p.Id, p.Patterns)));
 
-    /// <summary>Screening of token claims for sensitive data (HI-05).</summary>
+    /// <summary>Screening of token claims for sensitive data (token-claim-screening).</summary>
     public TokenClaimOptions TokenClaims { get; set; } = new();
 }
 
 /// <summary>
-/// Token claim screening settings (HI-05): tokens carrying sensitive data in any claim are refused.
+/// Token claim screening settings (token-claim-screening): tokens carrying sensitive data in any claim are refused.
 /// </summary>
 public sealed class TokenClaimOptions
 {

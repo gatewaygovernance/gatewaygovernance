@@ -1,5 +1,5 @@
-// The enterprise agent identity template (ADR-0024, ID-03, ID-04): created by the low-code path (ID-F03), it
-// federates with the approved low-code platform (AR-F10) for the one agent it runs. Deploy it once per environment
+// The enterprise agent identity template (ADR-0024, agent-class): created by the low-code path, it
+// federates with the approved low-code platform for the one agent it runs. Deploy it once per environment
 // with the provisioning service connection, from the registry's enterprise onboarding.
 //
 //   az deployment group create -g rg-agent-identities-<env> -f deploy/azure/identity/enterprise-agent.bicep \
@@ -13,7 +13,7 @@ param agentKey string
 @description('Registry id of the agent.')
 param registryId string
 
-@description('Registry id of the sponsor (the creating user, ID-F03).')
+@description('Registry id of the sponsor (the creating user).')
 param sponsorId string
 
 @description('Environment being deployed.')

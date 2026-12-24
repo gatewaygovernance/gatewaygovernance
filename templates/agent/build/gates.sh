@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# The agent's release gates (ADR-0021), shared by every CI system so they cannot drift (AR-I04, AR-04). Any failure
+# The agent's release gates (ADR-0021), shared by every CI system so they cannot drift. Any failure
 # blocks the release:
 #   1. build with warnings as errors, and every test, including the evaluation suite through the production path
-#      (AR-I03) and the handoff, state and gateway tests
+#   and the handoff, state and gateway tests
 #   2. the conformance scan of the built assembly: no model provider SDK, second framework, vector store, database or
-#      credential library (AR-F03, AR-G01, AR-F09, AR-01)
-#   3. no vulnerable package, direct or transitive (AR-04)
-#   4. a CycloneDX SBOM for the release (AR-04)
-#   5. no secret in the repository (AR-01)
-# The endpoint guardrail (MG-01) runs as its own workflow; image scanning and signing run after these gates.
+#      credential library
+#   3. no vulnerable package, direct or transitive
+#   4. a CycloneDX SBOM for the release
+#   5. no secret in the repository
+# The endpoint guardrail runs as its own workflow; image scanning and signing run after these gates.
 #
 #   build/gates.sh [output-dir]      (default: artifacts)
 set -euo pipefail

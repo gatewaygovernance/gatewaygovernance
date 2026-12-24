@@ -38,7 +38,7 @@ public sealed partial class ProviderBinding
     /// <summary>Path of the embeddings endpoint below <see cref="Endpoint"/>; the adapter's default when empty.</summary>
     public string? EmbeddingsPath { get; set; }
 
-    /// <summary>Non-text content types this binding accepts where PL-06 is lowered for the model.</summary>
+    /// <summary>Non-text content types this binding accepts where uninspectable-content is lowered for the model.</summary>
     public List<string> Modalities { get; set; } = [];
 
     /// <summary>Token limits.</summary>

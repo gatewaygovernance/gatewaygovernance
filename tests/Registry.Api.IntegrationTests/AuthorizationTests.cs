@@ -12,7 +12,7 @@ using Registry.Contracts.People;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// Admin-plane access control (RG-04, SP-07): authentication required, role-based policies enforced.
+/// Admin-plane access control (registry-audit-retention, admin-mfa): authentication required, role-based policies enforced.
 /// </summary>
 [Collection(PostgresCollection.Name)]
 public sealed class AuthorizationTests(PostgresFixture postgres) : RegistryTestBase(postgres)
@@ -38,7 +38,7 @@ public sealed class AuthorizationTests(PostgresFixture postgres) : RegistryTestB
     }
 
     /// <summary>
-    /// A person without MFA can read but cannot change anything (SP-07); the pipeline service principal needs no MFA.
+    /// A person without MFA can read but cannot change anything (admin-mfa); the pipeline service principal needs no MFA.
     /// </summary>
     [Fact]
     public async Task Changes_RequireMfa_ForPeopleOnly()

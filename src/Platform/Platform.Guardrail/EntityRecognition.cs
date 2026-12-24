@@ -5,7 +5,7 @@ using Platform.Guardrail.Detectors;
 namespace Platform.Guardrail;
 
 /// <summary>
-/// Optional named-entity recognition for names, addresses and other free-text identifiers (GR-F01, ADR-0015
+/// Optional named-entity recognition for names, addresses and other free-text identifiers (ADR-0015
 /// decision 2). Pattern packs stay deterministic; recognition is an opt-in addition.
 /// </summary>
 public interface IEntityRecognizer

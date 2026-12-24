@@ -9,16 +9,16 @@ using Registry.Infrastructure.Serialization;
 namespace Registry.Api.Application.Import;
 
 /// <summary>
-/// Runs an idempotent, atomic bulk import for the registration campaign (RG-A01, RG-I01). Sections are applied in
+/// Runs an idempotent, atomic bulk import for the registration campaign. Sections are applied in
 /// dependency order (people, themes, vendors, agents). If any item fails, or the run is a dry run, nothing is saved.
 /// Re-importing the same document reports every item as unchanged.
 /// </summary>
 /// <param name="db">Registry database context.</param>
 /// <param name="compliance">Composed compliance rules.</param>
 /// <param name="clock">Time source.</param>
-/// <param name="classControl">The ID-04 control.</param>
+/// <param name="classControl">The agent-class control.</param>
 /// <param name="actor">Importing principal.</param>
-/// <param name="classCrossing">The ID-06 control.</param>
+/// <param name="classCrossing">The class-limits control.</param>
 public sealed class ImportService(
     RegistryDbContext db, ComplianceContext compliance, TimeProvider clock, AgentClassControl classControl, IAuditActor actor, ClassCrossingControl classCrossing)
 {

@@ -1,7 +1,7 @@
 # The agent on the platform-service chart (ADR-0021). Environment overrides (identities, Key Vault, issuer
 # configuration, gateway and channel URLs) come from the GitOps repository's values-<env>.yaml.
-# AR-F02: a containerized API service on the standard platform. AR-N02: stateless pods, state in the platform store.
-# AR-02: egress only to the LLM gateway, the MCP gateway, the identity authority, the prompt store, the state store, the
+# A containerized API service on the standard platform: stateless pods, with state in the platform store.
+# Egress only to the LLM gateway, the MCP gateway, the identity authority, the prompt store, the state store, the
 # registry (the agent's own terms) and the handoff channel; never to a model provider or a connector.
 name: claims-assistant
 
@@ -15,7 +15,7 @@ ports:
   - { name: http, containerPort: 8080 }
 probePort: http
 
-# Workload identity federation (AR-01): the platform projects a signed token into the pod; no secret is mounted for it.
+# Workload identity federation: the platform projects a signed token into the pod; no secret is mounted for it.
 workloadIdentity:
   clientId: ""    # set per environment; also AgentIdentity__ClientId
   tenantId: ""
@@ -46,7 +46,7 @@ networkPolicy:
         - namespaceSelector: { matchLabels: { mcp.example/role: agent-frontend } }
       ports: [8080]
   egress:
-    # The LLM gateway and the MCP gateway (AR-02, AR-F03).
+    # The LLM gateway and the MCP gateway.
     - to:
         - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: llm-gateway } }
           podSelector: { matchLabels: { app.kubernetes.io/name: llm-gateway } }

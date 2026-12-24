@@ -1,7 +1,7 @@
-# Control Plane: Ingestion, Drift and Budget Alerts, Access, Replay and Retention (CP-O03, ADR-0023)
+# Control Plane: Ingestion, Drift and Budget Alerts, Access, Replay and Retention (ADR-0023)
 
 **Owner.** The AI platform team owns the control plane and is on call for it through `mcp-platform-oncall`. Drift and
-budget alerts go to each agent's escalation route for their severity, with its sponsor as a parallel target (CP-O04).
+budget alerts go to each agent's escalation route for their severity, with its sponsor as a parallel target.
 The sections below are the targets of the runbook link on every alert.
 
 **Signal.** One of:
@@ -9,7 +9,7 @@ The sections below are the targets of the runbook link on every alert.
 - An alert of kind `drift_*` or `budget_burn` on `sponsor-alerts`.
 - `observability.ingest.saturated` rising, or the collector's sending queue growing.
 - `/readyz` failing, or the store unreachable.
-- An `observability.access` event that needs review (AU-03).
+- An `observability.access` event that needs review.
 
 **Impact.** The control plane is off the request path. When it is down, agents and gateways keep serving, the
 collector's file-backed queue holds spans, and audit events still reach the SIEM directly. Dashboards and alerts are
@@ -60,7 +60,7 @@ provider change is a model change.
 
 A provider answered with a response model or model version not seen in the last seven days. This is **critical**.
 
-- Treat it as an unannounced provider change (LG-06).
+- Treat it as an unannounced provider change (contract-authorization).
 - Confirm on the LLM gateway that the binding and pinned version are unchanged ([llm-gateway.md](llm-gateway.md), DET-012).
 - If the change is unexpected, pin or fail over the binding, and run the agent's golden and red-team sets before
   restoring traffic.
@@ -85,10 +85,10 @@ it (**warn**).
 - **Thresholds:** an Operator changes an agent's drift thresholds with `PUT /v1/agents/{id}/pack/drift`. Every change
   is audited (`pack.change`).
 - **Content capture:**
-  - it is never switched on here. It follows the access contract (OB-S01, ADR-0017 decision 8);
+  - it is never switched on here. It follows the access contract (ADR-0017 decision 8);
   - an agent that handles regulated data never keeps content;
   - viewing content needs `Observability.ContentReader`, and every view is audited (`content.view`).
-- **Replay a suspect trace (OB-F15):** on the trace's page, choose a target and *Replay*. The comparison view opens
+- **Replay a suspect trace:** on the trace's page, choose a target and *Replay*. The comparison view opens
   with the original and replayed turns side by side.
   - It needs `Observability.Replayer` and `Observability.ContentReader`.
   - Targets are evaluation-environment deployments that operators configure under `Observability:Replay:Targets`,
@@ -115,8 +115,8 @@ it (**warn**).
   - audit-relevant spans are kept 2,192 days, other spans 30, content 7;
   - the purge runs daily;
   - `GET /v1/reports/storage` (Operator) gives bytes and estimated monthly cost per agent for the monthly cost
-    review (CP-O02, OB-O04).
-- **Access review (AU-03):** each quarter, review `observability.access` events in the SIEM, chiefly `content.view`,
+    review.
+- **Access review:** each quarter, review `observability.access` events in the SIEM, chiefly `content.view`,
   `trace.export` and `trace.replay`. Check them against the role assignments for `Observability.ContentReader`,
   `Observability.Exporter` and `Observability.Replayer`.
 

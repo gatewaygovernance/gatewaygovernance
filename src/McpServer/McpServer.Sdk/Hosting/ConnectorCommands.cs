@@ -10,8 +10,8 @@ namespace McpServer.Sdk.Hosting;
 
 /// <summary>
 /// Pipeline commands a connector answers instead of serving: <c>--write-manifest &lt;path&gt;</c> regenerates the
-/// registration, <c>--check-manifest &lt;path&gt;</c> fails when the committed one differs from the code (MS-08), and
-/// <c>--check-conformance</c> runs the release-gate scan (MS-F10).
+/// registration, <c>--check-manifest &lt;path&gt;</c> fails when the committed one differs from the code, and
+/// <c>--check-conformance</c> runs the release-gate scan.
 /// </summary>
 public static class ConnectorCommands
 {
@@ -47,7 +47,7 @@ public static class ConnectorCommands
                     return true;
                 }
 
-                output.WriteLine($"{path} differs from the code; run --write-manifest and submit it for re-registration (MS-08).");
+                output.WriteLine($"{path} differs from the code; run --write-manifest and submit it for re-registration.");
                 exitCode = 1;
                 return true;
             case "--check-conformance":

@@ -12,7 +12,7 @@ public enum CredentialForwarding
     PassthroughMtls,
 
     /// <summary>
-    /// For third-party targets that cannot accept a federated token (ID-07): the gateway injects a credential it holds
+    /// For third-party targets that cannot accept a federated token: the gateway injects a credential it holds
     /// (<see cref="InjectedCredential"/>) and forwards neither caller token. Needs an unexpired exception when the
     /// server handles regulated data, because the target cannot see who the human is.
     /// </summary>
@@ -35,7 +35,7 @@ public enum ServerStatus
 }
 
 /// <summary>
-/// Attestation state of an individual tool (RG-01). Only attested tools are discoverable.
+/// Attestation state of an individual tool (identity-attestation). Only attested tools are discoverable.
 /// </summary>
 public enum ToolAttestationStatus
 {

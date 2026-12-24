@@ -4,7 +4,7 @@ using Observability.Core.Packs;
 namespace Observability.Core.Analytics;
 
 /// <summary>
-/// One agent's dashboard (OB-F09): its pack and every panel's data.
+/// One agent's dashboard: its pack and every panel's data.
 /// </summary>
 /// <param name="Agent">Registry metadata.</param>
 /// <param name="Pack">Pack.</param>

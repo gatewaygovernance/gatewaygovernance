@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 namespace Agent.Sdk.State;
 
 /// <summary>
-/// Typed, encrypted state (AR-05): AES-256-GCM with the key from the secret store, and the storage key as associated
+/// Typed, encrypted state: AES-256-GCM with the key from the secret store, and the storage key as associated
 /// data, so a blob decrypts only under the key it was written to. A blob that fails authentication is refused.
 /// </summary>
 public sealed class SealedBlobs

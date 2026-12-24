@@ -5,7 +5,7 @@ namespace Gateway.Inspection;
 
 /// <summary>
 /// Reports suppressions that have expired (and are ignored) or expire soon, so their owners renew or remove them
-/// (GR-F05, ADR-0015 decision 4).
+/// (ADR-0015 decision 4).
 /// </summary>
 /// <param name="options">Inspection options.</param>
 public sealed class SuppressionExpiryWarnings(IOptions<InspectionOptions> options) : IControlsWarningSource

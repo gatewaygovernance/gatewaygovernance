@@ -41,10 +41,10 @@ detectors:
 auditRequiredFields: [agentId, subjectId, tool, decision, traceId]
 
 controlCitations:
-  MG-02: ["GDPR Art. 5(1)(c)", "GDPR Art. 25"]
-  RG-01: ["GDPR Art. 28", "GDPR Art. 30"]
+  contract-authorization: ["GDPR Art. 5(1)(c)", "GDPR Art. 25"]
+  identity-attestation: ["GDPR Art. 28", "GDPR Art. 30"]
 
 # Controls this regime requires (ADR-0011). Starter mapping: review with compliance before relying on it.
 requiredControls:
-  - { control: HI-05, minimumMode: enforce, exceptionsAllowed: true }
-  - { control: ID-01, minimumMode: enforce, exceptionsAllowed: true }
+  - { control: token-claim-screening, minimumMode: enforce, exceptionsAllowed: true }
+  - { control: nonprod-data, minimumMode: enforce, exceptionsAllowed: true }

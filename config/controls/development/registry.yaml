@@ -4,5 +4,5 @@
 component: registry
 
 controls:
-  SP-07: { mode: off }
-  MG-08: { mode: off }   # editors may change configuration directly
+  admin-mfa: { mode: off }
+  pipeline-only-config: { mode: off }   # editors may change configuration directly

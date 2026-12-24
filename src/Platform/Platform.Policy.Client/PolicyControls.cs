@@ -1,4 +1,5 @@
 using Platform.Controls;
+using Platform.Controls.Catalog;
 using Platform.Controls.Model;
 using Platform.Policy;
 
@@ -39,8 +40,12 @@ public static class PolicyControls
         policy.ShadowUntil is { } until && now < until && controls.AllowsPolicyOverrides(controlId);
 
     /// <summary>
-    /// Returns the floor the policy sets for a control, if any.
+    /// Returns the strictest floor the policy sets for a control, if any. A registry older than ADR-0029 names it by a
+    /// former id.
     /// </summary>
     private static ControlMode? Floor(EffectivePolicyDto policy, string controlId) =>
-        policy.ControlFloors?.TryGetValue(controlId, out var text) == true && ControlModes.TryParse(text, out var floor) ? floor : null;
+        policy.ControlFloors?
+            .Where(entry => ControlCatalog.Canonical(entry.Key) == controlId)
+            .Select(entry => ControlModes.TryParse(entry.Value, out var floor) ? floor : (ControlMode?)null)
+            .Max();
 }

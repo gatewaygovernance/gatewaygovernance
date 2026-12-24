@@ -1,4 +1,4 @@
-// Sends one Key Vault's access log to the audit store (SC-03, ADR-0025): every vault that holds a platform or
+// Sends one Key Vault's access log to the audit store (ADR-0025): every vault that holds a platform or
 // injected credential gets this diagnostic setting, so each secret read reaches SecretAccess and is correlated to the
 // agent and trace. Deploy it in the vault's resource group with main.bicep's diagnostics outputs:
 //

@@ -19,10 +19,10 @@ public static class RegistryRoles
     /// <summary>Administrative actions: retirement, audit access.</summary>
     public const string Admin = "Registry.Admin";
 
-    /// <summary>Compliance review of access contracts (RG-F03).</summary>
+    /// <summary>Compliance review of access contracts.</summary>
     public const string ComplianceReviewer = "Registry.ComplianceReviewer";
 
-    /// <summary>The GitOps pipeline principal: the only writer of configuration-owned entities in production (MG-08).</summary>
+    /// <summary>The GitOps pipeline principal: the only writer of configuration-owned entities in production (pipeline-only-config).</summary>
     public const string Pipeline = "Registry.Pipeline";
 
     /// <summary>Gateway service principals reading effective policies and the catalog.</summary>
@@ -43,10 +43,10 @@ public static class RegistryRoles
     /// <summary>Owns detection content (WP7); reads the registry.</summary>
     public const string DetectionOwner = "Registry.DetectionOwner";
 
-    /// <summary>The directory's audit-log forwarder, which may only report directory events (HI-03).</summary>
+    /// <summary>The directory's audit-log forwarder, which may only report directory events.</summary>
     public const string DirectoryWebhook = "Registry.DirectoryWebhook";
 
-    /// <summary>Roles held by people; their holders must prove MFA for changes (SP-07).</summary>
+    /// <summary>Roles held by people; their holders must prove MFA for changes (admin-mfa).</summary>
     public static IReadOnlyList<string> PersonRoles { get; } = [Reader, Editor, Approver, Admin, ComplianceReviewer, SecurityReviewer, IdentityAdmin, SponsorAssigner, DetectionOwner];
 
     /// <summary>Roles held by workload identities (pipeline, gateways).</summary>

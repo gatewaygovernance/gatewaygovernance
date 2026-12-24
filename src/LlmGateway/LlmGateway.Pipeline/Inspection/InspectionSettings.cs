@@ -46,7 +46,7 @@ public static class InspectionModes
 }
 
 /// <summary>
-/// PL-04 settings (prompt inspection).
+/// prompt-inspection settings (prompt inspection).
 /// </summary>
 public sealed class PromptInspectionSettings
 {
@@ -64,7 +64,7 @@ public sealed class PromptInspectionSettings
 }
 
 /// <summary>
-/// PL-05 settings (completion inspection).
+/// completion-inspection settings.
 /// </summary>
 public sealed class CompletionInspectionSettings
 {
@@ -118,8 +118,8 @@ public sealed class LlmInspectionOptions
     public List<ModelSuppression> Suppressions { get; set; } = [];
 
     /// <summary>
-    /// Content-safety rules added to the built-in ones in library mode (PL-11); the guardrail service has its own. A rule
-    /// may define a new category, which PL-11 then lists.
+    /// Content-safety rules added to the built-in ones in library mode (content-safety); the guardrail service has its own. A rule
+    /// may define a new category, which content-safety then lists.
     /// </summary>
     public List<SafetyRuleSettings> SafetyRules { get; set; } = [];
 

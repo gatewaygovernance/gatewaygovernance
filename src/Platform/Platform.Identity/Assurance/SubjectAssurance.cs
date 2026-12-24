@@ -3,7 +3,7 @@ using Platform.Policy;
 namespace Platform.Identity.Assurance;
 
 /// <summary>
-/// AS-01: the person an agent acts for must have authenticated, through the persona's own identity provider, at or
+/// persona-assurance: the person an agent acts for must have authenticated, through the persona's own identity provider, at or
 /// above the persona's minimum levels. Both gateways apply it the same way; each turns a shortfall into its own error.
 /// </summary>
 public static class SubjectAssurance

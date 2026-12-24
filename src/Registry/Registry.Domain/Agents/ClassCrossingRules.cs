@@ -8,10 +8,10 @@ using Registry.Domain.Risk;
 namespace Registry.Domain.Agents;
 
 /// <summary>
-/// The class-crossing guard (ID-06, GV-G12): an enterprise agent, built on the low-code path, stays inside what that
+/// The class-crossing guard (class-limits): an enterprise agent, built on the low-code path, stays inside what that
 /// path is approved for. It holds no regulated data, serves no external persona, calls no writing tool, uses only
 /// catalog connectors, and stays at tier 2 or below. Going further means re-registering it as an application agent
-/// through the engineering pipeline (ID-04). Application agents are unaffected.
+/// through the engineering pipeline (agent-class). Application agents are unaffected.
 /// </summary>
 public static class ClassCrossingRules
 {

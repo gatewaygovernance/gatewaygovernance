@@ -5,7 +5,7 @@ using Platform.Messaging;
 namespace Platform.Alerts;
 
 /// <summary>
-/// Publishes sponsor alerts to the <c>sponsor-alerts</c> topic (MG-05), at most once per agent and kind per window.
+/// Publishes sponsor alerts to the <c>sponsor-alerts</c> topic (rate-limits), at most once per agent and kind per window.
 /// Alerting failures are logged and never fail the agent's call.
 /// </summary>
 /// <param name="transport">Message transport.</param>

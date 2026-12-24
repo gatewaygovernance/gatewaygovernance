@@ -13,7 +13,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Infrastructure.AuditPipeline;
 
 /// <summary>
-/// An invocation audit query (MG-07: by agent, tool, subject, time range, decision).
+/// An invocation audit query (call-audit: by agent, tool, subject, time range, decision).
 /// </summary>
 /// <param name="AgentId">Agent filter.</param>
 /// <param name="Tool">Tool filter.</param>

@@ -6,7 +6,7 @@ using Platform.Policy;
 namespace Platform.Policy.Client.Caching;
 
 /// <summary>
-/// Two-tier policy cache in front of the registry (RG-N01, MG-N01): an in-process L1 for the hot path and a shared
+/// Two-tier policy cache in front of the registry: an in-process L1 for the hot path and a shared
 /// L2 that survives pod restarts. Shared entries are revalidated with the registry after
 /// <see cref="PolicyCacheOptions.RevalidateAfter"/>; during a registry outage they keep enforcement running until
 /// <see cref="PolicyCacheOptions.HardTtl"/>, after which the gateway fails closed.

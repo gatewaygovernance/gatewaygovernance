@@ -15,7 +15,7 @@ namespace Registry.Api.Endpoints;
 
 /// <summary>
 /// The model catalog (<c>/v1/models</c>, ADR-0016 decision 5) and the routing allowlist for the LLM gateway. Models
-/// are owned configuration, written through the pipeline (MG-08).
+/// are owned configuration, written through the pipeline (pipeline-only-config).
 /// </summary>
 public static class ModelEndpoints
 {

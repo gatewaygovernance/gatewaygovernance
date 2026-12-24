@@ -71,21 +71,21 @@ public sealed class ResultShape
     /// <summary>
     /// Builds the shape of a type, or <c>null</c> for a type without properties. A type whose serialized members are
     /// not all known from its declaration fails: an opaque value, extension data, or a polymorphic type, since
-    /// projection and de-identification could not see what it carries (MS-04, GR-07).
+    /// projection and de-identification could not see what it carries.
     /// </summary>
     private static ResultShape? Build(Type type, JsonSerializerOptions options, int depth)
     {
         if (depth > MaxDepth) throw new InvalidOperationException($"Result type '{type.Name}' nests deeper than {MaxDepth} levels.");
-        if (IsOpaque(type)) throw new InvalidOperationException($"'{type.Name}' in the result is opaque to projection; use a record type, so every property's rules are known (MS-04).");
+        if (IsOpaque(type)) throw new InvalidOperationException($"'{type.Name}' in the result is opaque to projection; use a record type, so every property's rules are known.");
         var info = options.GetTypeInfo(type);
-        if (info.PolymorphismOptions is not null) throw new InvalidOperationException($"'{type.Name}' in the result is polymorphic; projection cannot know the rules of a derived type (MS-04).");
+        if (info.PolymorphismOptions is not null) throw new InvalidOperationException($"'{type.Name}' in the result is polymorphic; projection cannot know the rules of a derived type.");
         switch (info.Kind)
         {
             case JsonTypeInfoKind.Enumerable or JsonTypeInfoKind.Dictionary when info.ElementType is { } element:
                 return Build(element, options, depth + 1) is { } items ? new ResultShape(new Dictionary<string, ShapeField>(), items) : null;
             case JsonTypeInfoKind.Object:
                 if (info.Properties.FirstOrDefault(p => p.IsExtensionData) is { } extension)
-                    throw new InvalidOperationException($"'{type.Name}.{extension.Name}' is [JsonExtensionData]; projection cannot know what it carries (MS-04).");
+                    throw new InvalidOperationException($"'{type.Name}.{extension.Name}' is [JsonExtensionData]; projection cannot know what it carries.");
                 var fields = info.Properties.ToDictionary(
                     p => p.Name,
                     p => new ShapeField(Rule<VisibleToAttribute>(p), Build(p.PropertyType, options, depth + 1), Rule<IdentifierAttribute>(p)),
@@ -109,7 +109,7 @@ public sealed class ResultShape
 /// </summary>
 /// <param name="Visibility">Who may see it; <c>null</c> for every granted persona.</param>
 /// <param name="Shape">Rules of its value, when it is an object or a collection.</param>
-/// <param name="Identifier">Its identifier rule, when it identifies a person (GR-07).</param>
+/// <param name="Identifier">Its identifier rule, when it identifies a person.</param>
 public sealed record ShapeField(VisibleToAttribute? Visibility, ResultShape? Shape, IdentifierAttribute? Identifier = null)
 {
     /// <summary>Whether some callers do not receive it.</summary>

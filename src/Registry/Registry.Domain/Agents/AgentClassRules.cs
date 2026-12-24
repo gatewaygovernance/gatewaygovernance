@@ -3,7 +3,7 @@ using Registry.Domain.Common;
 namespace Registry.Domain.Agents;
 
 /// <summary>
-/// Agent class is assigned by creation path, never self-declared (ID-04): the engineering pipeline produces
+/// Agent class is assigned by creation path, never self-declared (agent-class): the engineering pipeline produces
 /// application agents and the low-code path produces enterprise agents.
 /// </summary>
 public static class AgentClassRules

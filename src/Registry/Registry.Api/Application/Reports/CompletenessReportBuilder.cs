@@ -7,7 +7,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Application.Reports;
 
 /// <summary>
-/// Builds the registration-campaign completeness report (RG-A01). It runs the same lifecycle guards as real
+/// Builds the registration-campaign completeness report. It runs the same lifecycle guards as real
 /// transitions, so a blocker shown here is exactly what would stop the transition. Active agents are re-checked against
 /// the activation guards to surface lapsed attestations or vendor agreements.
 /// </summary>

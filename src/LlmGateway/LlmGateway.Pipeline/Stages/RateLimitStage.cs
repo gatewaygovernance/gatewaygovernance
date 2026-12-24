@@ -10,8 +10,8 @@ using Platform.State.RateLimiting;
 namespace LlmGateway.Pipeline.Stages;
 
 /// <summary>
-/// PL-03: per-agent ceilings on requests and tokens per minute, plus optional per-persona ceilings for each agent, in
-/// the shared sliding-window limiter (Redis, so every replica counts together). Tokens are counted at the worst case before the call. A throttled agent (EP-01) gets a
+/// rate-limits: per-agent ceilings on requests and tokens per minute, plus optional per-persona ceilings for each agent, in
+/// the shared sliding-window limiter (Redis, so every replica counts together). Tokens are counted at the worst case before the call. A throttled agent gets a
 /// fraction of each ceiling. In audit, or during a shadow period where allowed, a breach is recorded, not refused.
 /// </summary>
 /// <param name="limiter">Rate limiter.</param>

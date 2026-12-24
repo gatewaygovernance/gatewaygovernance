@@ -6,7 +6,7 @@ using Platform.Identity;
 namespace McpServer.Sdk.Errors;
 
 /// <summary>
-/// A refusal by a security primitive (structured denial, MS-F10). It becomes a JSON-RPC error whose <c>data</c> carries
+/// A refusal by a security primitive (structured denial). It becomes a JSON-RPC error whose <c>data</c> carries
 /// the reason and its class, with the HTTP status that matches, and it is audited. Messages never contain tokens,
 /// claim values or tool content.
 /// </summary>

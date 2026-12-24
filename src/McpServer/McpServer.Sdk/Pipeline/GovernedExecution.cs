@@ -23,8 +23,7 @@ public sealed record Delivery(ProjectionCounts Removed, IReadOnlyList<string> De
 
 /// <summary>
 /// Runs one authorized tool call, prompt or resource read the same way: only when the guard authorized exactly this
-/// request, inside its span, with the golden-signal metrics, and audited once with what it delivered (MS-07, MS-O03,
-/// MS-I05).
+/// request, inside its span, with the golden-signal metrics, and audited once with what it delivered.
 /// </summary>
 public static class GovernedExecution
 {

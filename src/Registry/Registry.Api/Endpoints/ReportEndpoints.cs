@@ -3,7 +3,7 @@ using Registry.Api.Application.Reports;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// Inventory, campaign and governance reports (<c>/v1/reports</c>, RG-F04, RG-A01, MG-O03).
+/// Inventory, campaign and governance reports (<c>/v1/reports</c>).
 /// </summary>
 public static class ReportEndpoints
 {

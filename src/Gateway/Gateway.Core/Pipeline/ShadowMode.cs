@@ -8,7 +8,7 @@ namespace Gateway.Core.Pipeline;
 /// Would-be denials of agent-scoped controls that are not enforced for this agent (plan item 7.2, ADR-0011). Two
 /// things relax a control: the contract's shadow period, where the controls file sets <c>allowPolicyOverrides</c>
 /// (reason <c>shadow:...</c>), and the controls file's own <c>audit</c> mode (reason <c>audit:{control}:...</c>). Both
-/// are capped by the floors the policy sets. Identity, sessions, EP-01 enforcement, schema validation, manifest
+/// are capped by the floors the policy sets. Identity, sessions, operator enforcement, schema validation, manifest
 /// verification and audit are never relaxed this way. Every would-be denial is audited and forwarded to the SIEM.
 /// </summary>
 public static class ShadowMode

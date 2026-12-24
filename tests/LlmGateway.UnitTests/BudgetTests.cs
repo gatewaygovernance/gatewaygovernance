@@ -7,7 +7,7 @@ using LlmGateway.Pipeline.Routing;
 namespace LlmGateway.UnitTests;
 
 /// <summary>
-/// Budget windows, pricing and the conditional reservation (LG-04).
+/// Budget windows, pricing and the conditional reservation (budgets).
 /// </summary>
 public sealed class BudgetTests
 {

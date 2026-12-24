@@ -7,10 +7,10 @@ using Platform.Policy;
 namespace Gateway.Identity.Forwarding;
 
 /// <summary>
-/// <c>gateway-injected</c> (ID-07 default pattern): for a third-party target that cannot accept a federated token, the
+/// <c>gateway-injected</c> (default pattern): for a third-party target that cannot accept a federated token, the
 /// gateway injects a credential it holds from the platform secret store. The agent never sees the credential, and
 /// neither caller token nor the agent principal is sent to the third party. Every use is logged with the agent and
-/// trace (SC-03); the value never is.
+/// trace; the value never is.
 /// </summary>
 /// <param name="secrets">Secret store.</param>
 /// <param name="logger">Logger.</param>

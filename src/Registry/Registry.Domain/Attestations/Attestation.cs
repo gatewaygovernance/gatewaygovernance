@@ -4,7 +4,7 @@ using Registry.Domain.Common;
 namespace Registry.Domain.Attestations;
 
 /// <summary>
-/// Evidence that an agent's identity principal was verified by an attester (RG-01), valid until it expires.
+/// Evidence that an agent's identity principal was verified by an attester (identity-attestation), valid until it expires.
 /// </summary>
 public sealed class Attestation : IAuditable
 {

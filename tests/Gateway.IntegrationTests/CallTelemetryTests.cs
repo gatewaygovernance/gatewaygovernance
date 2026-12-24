@@ -62,7 +62,7 @@ public sealed class CallTelemetryTests : GatewayTestBase, IDisposable
         Assert.True(refused.Recorded);
     }
 
-    /// <summary>EP-I01: the agent's W3C trace context continues to the MCP server, so one trace id spans the call.</summary>
+    /// <summary>The agent's W3C trace context continues to the MCP server, so one trace id spans the call.</summary>
     [Fact]
     public async Task TraceContext_ReachesTheMcpServer()
     {

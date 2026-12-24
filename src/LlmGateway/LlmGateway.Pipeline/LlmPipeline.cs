@@ -42,7 +42,7 @@ public static class StageOrder
     /// <summary>Effective policy.</summary>
     public const int Policy = 200;
 
-    /// <summary>EP-01 enforcement.</summary>
+    /// <summary>Operator enforcement.</summary>
     public const int Enforcement = 300;
 
     /// <summary>Parsing, limits and refused features.</summary>
@@ -76,7 +76,7 @@ public interface IInboundSurface
     /// Parses a chat request, refusing unknown fields and provider-hosted features.
     /// </summary>
     /// <param name="body">Request body.</param>
-    /// <returns>The request and the PL-08 features it asks for.</returns>
+    /// <returns>The request and the provider-hosted features it asks for.</returns>
     (ChatRequest Request, IReadOnlyList<string> RefusedFeatures) ParseChat(JsonElement body);
 
     /// <summary>

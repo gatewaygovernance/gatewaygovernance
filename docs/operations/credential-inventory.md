@@ -1,6 +1,6 @@
-# Credential Inventory and Self-Protection (MG-09, EB-06, SP-07)
+# Credential Inventory and Self-Protection (credential-protection, admin-mfa)
 
-Plan item 6.11. Every credential the platform uses is listed here with its type, store, rotation and owner. Token lifetimes, revocation and residual windows per credential type are in [credential-lifetimes.md](credential-lifetimes.md) (ID-05). The default is managed identity, with no secret at all. A secret is used only where the counterpart cannot accept Entra tokens.
+Plan item 6.11. Every credential the platform uses is listed here with its type, store, rotation and owner. Token lifetimes, revocation and residual windows per credential type are in [credential-lifetimes.md](credential-lifetimes.md). The default is managed identity, with no secret at all. A secret is used only where the counterpart cannot accept Entra tokens.
 
 | # | Credential | Used by | Type | Stored in | Rotation | Notes |
 |---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Plan item 6.11. Every credential the platform uses is listed here with its type,
 | 9 | SIEM webhook token | Gateway SIEM sink (if HTTP) | Bearer or API key | Key Vault (`Siem__HttpAuthValue`) | 90 days | Prefer the Event Hubs consumer group (no secret) |
 | 10 | Admin plane users | Operators | Entra users with `Gateway.Admin` / `Registry.Admin` | Entra | PIM just-in-time activation, maximum 4 hours | MFA required (`amr`), enforced by the gateway |
 | 11 | Round-trip state key | Gateway (all replicas) | Random 256-bit AES-GCM key (base64) | Key Vault (`Gateway__Mrtr__StateKey`, object `mrtr-state-key`) | 90 days; during rotation in-flight round trips fail closed and the agent restarts the call | Seals `requestState` relayed to agents (ADR-0009). Without it each replica uses a random key, so retries landing on another replica are refused |
-| 12 | Injected third-party credentials (ID-07) | Gateway → third-party MCP servers on `gateway-injected` forwarding | API key or static bearer | Key Vault, mounted key-per-file at `CredentialInjection:SecretsDirectory` (one file per `secretRef`) | Per credential (`rotationDays` in the registry, 1–365); the gateway re-reads each file every `RefreshInterval` (default 1 minute), so no restart | One row per server in the registry catalog: secret reference, owner, rotation schedule, approved ID-02 deviation. Agents never see the value. A missing file fails closed (`credential_injection_failed`) |
+| 12 | Injected third-party credentials | Gateway → third-party MCP servers on `gateway-injected` forwarding | API key or static bearer | Key Vault, mounted key-per-file at `CredentialInjection:SecretsDirectory` (one file per `secretRef`) | Per credential (`rotationDays` in the registry, 1–365); the gateway re-reads each file every `RefreshInterval` (default 1 minute), so no restart | One row per server in the registry catalog: secret reference, owner, rotation schedule, approved deviation. Agents never see the value. A missing file fails closed (`credential_injection_failed`) |
 
 ## Controls
 
@@ -33,12 +33,12 @@ Plan item 6.11. Every credential the platform uses is listed here with its type,
   - Images are signed and admitted only when the signature and SBOM attestation verify (`deploy/admission/verify-platform-images.yaml`).
 - **Secrets never in git or images.** Secrets come from Key Vault via the CSI driver (key-per-file). CI fails on vulnerable dependencies and disallowed licenses (`build/supply-chain.sh`).
 
-## Secret access (SC-03)
+## Secret access
 
 Every vault in this table sends its access log to the audit store (`deploy/azure/audit/keyvault-diagnostics.bicep`,
 ADR-0025). `SecretAccessCorrelation()` lists each read with its caller and, for credentials the gateway injects, the
 agents and trace ids of the calls that used them. `AgentSecretAccess(<agent id>)` answers for one agent. A row whose
-`CallerKind` is `agent` is an ID-02 finding: agents hold no secrets.
+`CallerKind` is `agent` is a finding: agents hold no secrets.
 
 ## Review
 

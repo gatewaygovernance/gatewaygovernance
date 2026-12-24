@@ -1,4 +1,4 @@
-"""License gate (plan item 6.13, MG-O04): every component in the given CycloneDX SBOMs must resolve to an allowed
+"""License gate (plan item 6.13): every component in the given CycloneDX SBOMs must resolve to an allowed
 license under build/license-policy.json; unknown or denied licenses fail the build.
 
 Usage: python build/check_licenses.py <sbom.json> [<sbom.json> ...]

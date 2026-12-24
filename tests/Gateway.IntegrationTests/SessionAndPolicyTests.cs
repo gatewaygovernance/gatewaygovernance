@@ -6,7 +6,7 @@ using Gateway.TestSupport;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// Session binding (MG-10) and agent-level policy checks (registration, environment, lifecycle, registry outage).
+/// Session binding (session-binding) and agent-level policy checks (registration, environment, lifecycle, registry outage).
 /// </summary>
 public sealed class SessionAndPolicyTests : GatewayTestBase
 {
@@ -96,7 +96,7 @@ public sealed class SessionAndPolicyTests : GatewayTestBase
         Assert.Equal("agent_not_active", reply.Reason);
     }
 
-    /// <summary>A registry outage does not stop enforcement while the cached policy is within its hard TTL (RG-N01).</summary>
+    /// <summary>A registry outage does not stop enforcement while the cached policy is within its hard TTL.</summary>
     [Fact]
     public async Task RegistryDown_ServesCachedPolicy()
     {

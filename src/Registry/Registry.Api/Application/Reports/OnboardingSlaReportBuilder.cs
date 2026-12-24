@@ -5,7 +5,7 @@ using Registry.Infrastructure.Persistence;
 namespace Registry.Api.Application.Reports;
 
 /// <summary>
-/// Measures MCP server onboarding time from registration merge to activation (MG-O03, objective: 60 minutes).
+/// Measures MCP server onboarding time from registration merge to activation (objective: 60 minutes).
 /// </summary>
 /// <param name="db">Registry database context.</param>
 public sealed class OnboardingSlaReportBuilder(RegistryDbContext db)

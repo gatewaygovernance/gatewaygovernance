@@ -14,8 +14,8 @@ using Platform.Policy;
 namespace LlmGateway.IntegrationTests;
 
 /// <summary>
-/// ADR-0017 slice 3 end to end: prompt and completion inspection with the shared guardrail (PL-04, PL-05), streaming
-/// over a held-back window, the data-class fit (PL-07), regulated findings outside production (ID-01), and a failing
+/// ADR-0017 slice 3 end to end: prompt and completion inspection with the shared guardrail (prompt-inspection, completion-inspection), streaming
+/// over a held-back window, the data-class fit (data-model-fit), regulated findings outside production (nonprod-data), and a failing
 /// guardrail failing closed.
 /// </summary>
 public sealed class InspectionTests
@@ -68,7 +68,7 @@ public sealed class InspectionTests
             Assert.Equal("The card on file is [REDACTED:pan].", body["choices"]![0]!["message"]!["content"]!.GetValue<string>());
         }
 
-        using (var gateway = Gateway(out var client, out var agent, controls: "controls:\n  PL-05:\n    settings: { mode: block }\n"))
+        using (var gateway = Gateway(out var client, out var agent, controls: "controls:\n  completion-inspection:\n    settings: { mode: block }\n"))
         {
             gateway.Models.Reply = $"The card on file is {Card}.";
             var response = await client.SendAsync("/v1/chat/completions", Key, LlmTestAgents.Chat());
@@ -110,7 +110,7 @@ public sealed class InspectionTests
     [Fact]
     public async Task Streams_EndWithAnErrorWhenBlocked()
     {
-        using var gateway = Gateway(out var client, out var agent, controls: "controls:\n  PL-05:\n    settings: { mode: block }\n");
+        using var gateway = Gateway(out var client, out var agent, controls: "controls:\n  completion-inspection:\n    settings: { mode: block }\n");
         gateway.Models.Reply = $"Card {Card} and then much more text after it.";
         var body = LlmTestAgents.Chat();
         body["stream"] = true;
@@ -122,7 +122,7 @@ public sealed class InspectionTests
         Assert.Equal((AuditDecisions.Deny, "completion_blocked"), ((await gateway.AuditEventAsync(e => e.AgentId == agent.AgentId)) is var a ? (a.Decision, a.Reason) : default));
     }
 
-    /// <summary>PL-07: a prompt finding whose data class the model is not approved for blocks.</summary>
+    /// <summary>data-model-fit: a prompt finding whose data class the model is not approved for blocks.</summary>
     [Fact]
     public async Task DataThatDoesNotFitTheModel_IsRefused()
     {
@@ -136,7 +136,7 @@ public sealed class InspectionTests
         Assert.Empty(gateway.Models.Received);
     }
 
-    /// <summary>ID-01: outside production, a finding from a regulated profile's packs blocks whatever the mode.</summary>
+    /// <summary>nonprod-data: outside production, a finding from a regulated profile's packs blocks whatever the mode.</summary>
     [Fact]
     public async Task RegulatedFindings_BlockOutsideProduction()
     {
@@ -168,7 +168,7 @@ public sealed class InspectionTests
     }
 
     /// <summary>
-    /// An unavailable guardrail blocks wherever any finding could have redacted or blocked (a profile's mode, PL-07) or
+    /// An unavailable guardrail blocks wherever any finding could have redacted or blocked (a profile's mode, data-model-fit) or
     /// injection scanning was required, not only where the control's own setting would; otherwise it flags.
     /// </summary>
     [Fact]
@@ -177,9 +177,9 @@ public sealed class InspectionTests
         var blockingProfile = new ComplianceSettingsDto(["pci-dss"], [new DetectorRuleDto("payment-card", "block", new Dictionary<string, IReadOnlyList<string>> { ["pan"] = ["claims"] })], [], 1, false);
         (string Controls, ComplianceSettingsDto? Compliance, HttpStatusCode Expected)[] cases =
         [
-            ("controls:\n  PL-04:\n    settings: { mode: flag, scanInjection: false }\n", blockingProfile, HttpStatusCode.Forbidden),
-            ("controls:\n  PL-04:\n    settings: { mode: flag }\n", null, HttpStatusCode.Forbidden),
-            ("controls:\n  PL-04:\n    settings: { mode: flag, scanInjection: false }\n  PL-05:\n    settings: { mode: flag }\noverrides:\n  models:\n    chat-large:\n      PL-11: { mode: off, notApplicable: test model answers reach no person }\n", null, HttpStatusCode.OK),
+            ("controls:\n  prompt-inspection:\n    settings: { mode: flag, scanInjection: false }\n", blockingProfile, HttpStatusCode.Forbidden),
+            ("controls:\n  prompt-inspection:\n    settings: { mode: flag }\n", null, HttpStatusCode.Forbidden),
+            ("controls:\n  prompt-inspection:\n    settings: { mode: flag, scanInjection: false }\n  completion-inspection:\n    settings: { mode: flag }\noverrides:\n  models:\n    chat-large:\n      content-safety: { mode: off, notApplicable: test model answers reach no person }\n", null, HttpStatusCode.OK),
         ];
 
         foreach (var (controls, compliance, expected) in cases)

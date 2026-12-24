@@ -3,7 +3,7 @@ using Platform.Security.Authentication;
 namespace Platform.Identity.Assurance;
 
 /// <summary>
-/// How one identity provider's subject tokens prove NIST SP 800-63 assurance (AS-01, ADR-0012 decision 1). A token
+/// How one identity provider's subject tokens prove NIST SP 800-63 assurance (persona-assurance, ADR-0012 decision 1). A token
 /// earns the highest level any of its <c>acr</c> or <c>amr</c> values maps to, and AAL1 and IAL1 when none maps, so a
 /// provider that is not configured never over-states assurance. AAL3 and any IAL above 1 must be mapped explicitly.
 /// Values are lists rather than maps because <c>acr</c> values are usually URIs, which configuration keys cannot hold.

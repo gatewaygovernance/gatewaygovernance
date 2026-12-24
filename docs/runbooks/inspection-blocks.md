@@ -1,6 +1,6 @@
 # Inspection Block Spike
 
-**Signal.** `InspectionBlockSpike`: more than 5% of tool results are blocked by response-path inspection (MG-06).
+**Signal.** `InspectionBlockSpike`: more than 5% of tool results are blocked by response-path inspection (result-inspection).
 
 **Impact.** Agents receive `inspection_blocked` instead of results. A spike usually means one of:
 

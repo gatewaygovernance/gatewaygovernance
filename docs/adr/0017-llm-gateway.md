@@ -575,7 +575,7 @@ Each LLM gateway requirement, with the control or the feature that meets it.
 | LG-O02 | Met | [Runbook](../runbooks/llm-gateway.md); DevOps sign-off is a process step |
 | LG-O03 | Met | A model is a catalog entry plus a binding: configuration through the approval pipeline |
 | LG-O04 | Met | [Supply chain](../operations/supply-chain.md): license gate, SBOM; the named support owner is a process step |
-| LG-N01 (SHOULD) | Met | p99 1.61 ms at 300 calls/s with inspection ([evidence](../evidence/LG-N01-latency.md)) |
+| LG-N01 (SHOULD) | Met | p99 1.61 ms at 300 calls/s with inspection ([evidence](../evidence/llm-gateway-latency.md)) |
 | LG-N04 | Deployment | Region choice of the deployment |
 | LG-A01, LG-A02 | Adoption | Agent migration and the Portal launch decision |
 | EB-01 | Met | Keys bound 1:1 to an identity, individually revocable (ADR-0016) |

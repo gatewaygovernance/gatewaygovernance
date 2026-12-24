@@ -1,7 +1,7 @@
 namespace Registry.Infrastructure.Auditing;
 
 /// <summary>
-/// One append-only row of the registry audit trail (RG-03, RG-04). The table rejects UPDATE, DELETE and TRUNCATE at the
+/// One append-only row of the registry audit trail (registry-audit-trail, registry-audit-retention). The table rejects UPDATE, DELETE and TRUNCATE at the
 /// database level, and the hash chain makes any out-of-band modification detectable.
 /// </summary>
 public sealed class AuditEvent

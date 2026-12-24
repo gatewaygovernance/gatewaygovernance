@@ -1,7 +1,7 @@
 namespace Evaluation.Harness.Datasets;
 
 /// <summary>
-/// Inter-rater agreement of an SME validation (EV-F06).
+/// Inter-rater agreement of an SME validation.
 /// </summary>
 /// <param name="Raters">Reviewers who labelled.</param>
 /// <param name="Items">Items every reviewer labelled.</param>

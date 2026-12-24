@@ -15,7 +15,7 @@ namespace Gateway.Admin;
 public sealed class AdminRequirement : IAuthorizationRequirement;
 
 /// <summary>
-/// The SP-07 MFA check shared by the admin requirements: <c>enforce</c> requires an MFA method, <c>audit</c> lets the
+/// The admin-mfa MFA check shared by the admin requirements: <c>enforce</c> requires an MFA method, <c>audit</c> lets the
 /// caller through with a warning, <c>off</c> skips it.
 /// </summary>
 /// <param name="options">Admin options (accepted MFA methods).</param>
@@ -34,7 +34,7 @@ public sealed class AdminMfaCheck(IOptionsMonitor<AdminOptions> options, IContro
         if (mode == ControlMode.Off || AuthenticationMethods.ProveMfa(user, options.CurrentValue.MfaMethods)) return true;
         if (mode == ControlMode.Enforce) return false;
 
-        logger.LogWarning("Audit: administrator {Subject} has no MFA authentication method (SP-07 in audit mode).", user.FindFirst("sub")?.Value ?? user.FindFirst("oid")?.Value);
+        logger.LogWarning("Audit: administrator {Subject} has no MFA authentication method (admin-mfa in audit mode).", user.FindFirst("sub")?.Value ?? user.FindFirst("oid")?.Value);
         return true;
     }
 }

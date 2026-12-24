@@ -3,7 +3,7 @@ using Registry.Domain.Common;
 namespace Registry.Infrastructure.Enforcement;
 
 /// <summary>
-/// Registry mirror of a gateway enforcement action (MG-04: "mirrored into registry with audit"). Written from the
+/// Registry mirror of a gateway enforcement action (agent-enforcement-levels: "mirrored into registry with audit"). Written from the
 /// <c>enforcement-changed</c> topic; one row per published change, idempotent by message id.
 /// </summary>
 public sealed class EnforcementRecord : IAuditable

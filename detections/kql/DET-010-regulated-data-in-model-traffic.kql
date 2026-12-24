@@ -1,4 +1,4 @@
-// DET-010 Regulated data in model traffic (AU-03, ADR-0017, PL-05, PL-07, ID-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
+// DET-010 Regulated data in model traffic (ADR-0017, completion-inspection, data-model-fit, nonprod-data). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
 // A completion withheld, a completion redacted, a prompt finding that did not fit the model's data classes, or a
 // regulated finding outside production. Each is reported. OCSF: Detection Finding (2004); severity high.
 AuditEvents

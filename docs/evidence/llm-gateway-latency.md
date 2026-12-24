@@ -1,4 +1,4 @@
-# LG-N01 Evidence: LLM Gateway Latency Budget
+# LLM Gateway Latency Budget
 
 **Requirement:** The LLM gateway adds at most 50 ms at p99 per call, excluding model and guardrail time; time to first
 token overhead is measured for streaming.
@@ -10,8 +10,8 @@ inspection in library mode are included.
 
 - **Harness:** [tools/LlmGateway.LoadHarness](../../tools/LlmGateway.LoadHarness). It runs the real pipeline and
   replaces only the external dependencies:
-  - **Real pipeline:** workload-token validation (EB-02 scopes), policy from a policy file, enforcement, request
-    validation, routing with the LG-02 model check, PL-03 rate ceilings (set high, still evaluated), budgets,
+  - **Real pipeline:** workload-token validation (token-scopes), policy from a policy file, enforcement, request
+    validation, routing with the model check, rate limits (set high, still evaluated), budgets,
     prompt and completion inspection, audit and telemetry, masked JSON logs.
   - **Replaced dependencies:** the IdP (stub OIDC metadata and JWKS) and the model provider (an instant in-process
     responder). Budgets and shared state are in memory, so the environment is `staging`; Postgres and Redis latency

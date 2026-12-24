@@ -7,7 +7,7 @@ using Testcontainers.Redis;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// The production session store (Redis, MG-O01): sessions survive across gateway instances and only hashed ids are stored.
+/// The production session store (Redis): sessions survive across gateway instances and only hashed ids are stored.
 /// </summary>
 public sealed class RedisSessionTests : IAsyncLifetime
 {

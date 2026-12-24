@@ -29,7 +29,7 @@ public sealed class ProviderTypeTests
         Assert.Throws<InvalidOperationException>(Options(o => o.MaxMetadataAge = TimeSpan.FromMinutes(1)).Validate);
     }
 
-    /// <summary>Required scopes may not be blank; scope claims default unless configured (EB-02).</summary>
+    /// <summary>Required scopes may not be blank; scope claims default unless configured (token-scopes).</summary>
     [Fact]
     public void Options_ValidateScopes()
     {

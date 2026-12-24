@@ -78,7 +78,7 @@ public sealed class CallTelemetry(SubjectPseudonymizer pseudonymizer)
     }
 
     /// <summary>
-    /// Whether a call is kept whatever the sample ratio (OB-O02): a denied or failed call, data access, or any call for
+    /// Whether a call is kept whatever the sample ratio: a denied or failed call, data access, or any call for
     /// an external persona.
     /// </summary>
     /// <param name="context">Request context.</param>

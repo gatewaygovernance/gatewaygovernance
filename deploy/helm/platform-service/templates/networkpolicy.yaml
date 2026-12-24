@@ -1,5 +1,5 @@
 {{- if .Values.networkPolicy.enabled }}
-# Default deny for the service's pods, then explicit allowlists (6.11, MG-01). DNS egress is always allowed; every
+# Default deny for the service's pods, then explicit allowlists (6.11). DNS egress is always allowed; every
 # other peer and port must be listed in the service's values.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

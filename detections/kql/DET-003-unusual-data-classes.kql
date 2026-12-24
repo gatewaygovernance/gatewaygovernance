@@ -1,4 +1,4 @@
-// DET-003 Data classes outside the agent's normal pattern (AU-03, TD-01). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-regulated-data.md
+// DET-003 Data classes outside the agent's normal pattern. Owner: Registry.DetectionOwner. Runbook: docs/runbooks/incident-regulated-data.md
 // Data classes observed in results in the last day that the agent had not returned in the previous 30 days.
 let recent = AuditEvents
     | where Timestamp > ago(1d) and EventType == "mcp.request"

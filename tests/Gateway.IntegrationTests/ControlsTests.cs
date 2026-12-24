@@ -24,13 +24,13 @@ public sealed class ControlsTests : GatewayTestBase
         Assert.Equal("mcp-gateway", report["component"]!.GetValue<string>());
         Assert.Equal("registry", report["integrations"]!["policy"]!.GetValue<string>());
         var controls = report["controls"]!.AsArray().ToDictionary(c => c!["id"]!.GetValue<string>());
-        Assert.Equal(["AS-01", "EB-02", "HI-05", "ID-01", "MG-01", "MG-02", "MG-05", "MG-06", "PL-01", "PL-09", "PL-10", "SP-07"], controls.Keys.Order(StringComparer.Ordinal));
+        Assert.Equal(["admin-mfa", "backend-mtls", "contract-authorization", "manifest-pinning", "nonprod-data", "persona-assurance", "rate-limits", "result-inspection", "session-limit", "token-claim-screening", "token-scopes", "write-approval"], controls.Keys.Order(StringComparer.Ordinal));
         Assert.All(controls, c => Assert.Equal("enforce", c.Value!["mode"]!.GetValue<string>()));
-        Assert.Contains(controls["EB-02"]!["overrides"]!.AsArray(), o => o!["source"]!.GetValue<string>() == "legacy" && o["mode"]!.GetValue<string>() == "off");
+        Assert.Contains(controls["token-scopes"]!["overrides"]!.AsArray(), o => o!["source"]!.GetValue<string>() == "legacy" && o["mode"]!.GetValue<string>() == "off");
 
         var audited = await new AuditProbe(Gateway.Services).EventAsync(e => e.EventType == AuditEventTypes.ControlsEffective);
         Assert.Equal(("mcp-gateway", "startup"), (audited.Source, audited.Reason));
-        Assert.Contains("\"EB-02\"", audited.After, StringComparison.Ordinal);
+        Assert.Contains("\"token-scopes\"", audited.After, StringComparison.Ordinal);
     }
 
     /// <summary>The report is admin-plane only.</summary>
@@ -45,12 +45,12 @@ public sealed class ControlsTests : GatewayTestBase
 /// </summary>
 public sealed class ControlsAuditModeTests : GatewayTestBase, IDisposable
 {
-    private readonly string _file = ControlsFiles.Write($"HI-05: {{ mode: audit, exception: {{ id: {TestExceptionApprovals.ApprovedPrefix}-1, expires: {ControlsFiles.InThirtyDays} }} }}");
+    private readonly string _file = ControlsFiles.Write($"token-claim-screening: {{ mode: audit, exception: {{ id: {TestExceptionApprovals.ApprovedPrefix}-1, expires: {ControlsFiles.InThirtyDays} }} }}");
 
     /// <inheritdoc />
     protected override IReadOnlyDictionary<string, string?> Overrides => new Dictionary<string, string?> { ["Controls:File"] = _file };
 
-    /// <summary>A subject token carrying a member id passes under HI-05 audit and is recorded.</summary>
+    /// <summary>A subject token carrying a member id passes under token-claim-screening audit and is recorded.</summary>
     [Fact]
     public async Task SensitiveClaim_InAuditMode_IsRecordedNotRefused()
     {
@@ -58,7 +58,7 @@ public sealed class ControlsAuditModeTests : GatewayTestBase, IDisposable
 
         Assert.Equal(HttpStatusCode.OK, reply.Status);
         var audited = await new AuditProbe(Gateway.Services).EventAsync(e => e.Method == "initialize" && e.Reason is not null);
-        Assert.Equal("audit:HI-05:token_claims_sensitive", audited.Reason);
+        Assert.Equal("audit:token-claim-screening:token_claims_sensitive", audited.Reason);
         Assert.True(audited.IsSecurityRelevant);
     }
 
@@ -67,7 +67,7 @@ public sealed class ControlsAuditModeTests : GatewayTestBase, IDisposable
     public async Task Report_ShowsConfirmedException()
     {
         var report = JsonNode.Parse(await (await Gateway.Admin().GetAsync("/admin/v1/controls")).Content.ReadAsStringAsync())!;
-        var control = report["controls"]!.AsArray().Single(c => c!["id"]!.GetValue<string>() == "HI-05")!;
+        var control = report["controls"]!.AsArray().Single(c => c!["id"]!.GetValue<string>() == "token-claim-screening")!;
 
         Assert.Equal(("audit", true), (control["mode"]!.GetValue<string>(), control["exception"]!["confirmed"]!.GetValue<bool>()));
     }
@@ -81,7 +81,7 @@ public sealed class ControlsAuditModeTests : GatewayTestBase, IDisposable
 /// </summary>
 public sealed class ControlsUnapprovedExceptionTests : GatewayTestBase, IDisposable
 {
-    private readonly string _file = ControlsFiles.Write($"HI-05: {{ mode: audit, exception: {{ id: EXC-UNAPPROVED-1, expires: {ControlsFiles.InThirtyDays} }} }}");
+    private readonly string _file = ControlsFiles.Write($"token-claim-screening: {{ mode: audit, exception: {{ id: EXC-UNAPPROVED-1, expires: {ControlsFiles.InThirtyDays} }} }}");
 
     /// <inheritdoc />
     protected override IReadOnlyDictionary<string, string?> Overrides => new Dictionary<string, string?> { ["Controls:File"] = _file };
@@ -107,12 +107,12 @@ public sealed class ControlFloorTests : GatewayTestBase
     /// <inheritdoc />
     protected override IReadOnlyDictionary<string, string?> Overrides => new Dictionary<string, string?> { ["Gateway:AllowShadowMode"] = "true" };
 
-    /// <summary>With an MG-02 floor of enforce, an ungranted tool is refused even during the shadow period.</summary>
+    /// <summary>With a contract-authorization floor of enforce, an ungranted tool is refused even during the shadow period.</summary>
     [Fact]
     public async Task Floor_OutranksShadowPeriod()
     {
         var policy = TestPolicies.ClaimsAgent(AgentPrincipal) with { ShadowUntil = DateTimeOffset.UtcNow.AddDays(1) };
-        Gateway.Policies.Set(policy with { ControlFloors = new Dictionary<string, string> { ["MG-02"] = "enforce" } });
+        Gateway.Policies.Set(policy with { ControlFloors = new Dictionary<string, string> { ["contract-authorization"] = "enforce" } });
         var client = await InitializedAgentAsync();
 
         var reply = await client.CallToolAsync("member_profile", new JsonObject { ["memberId"] = "M1" });

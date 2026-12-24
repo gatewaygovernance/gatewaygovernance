@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 namespace McpServer.Sdk.Identity;
 
 /// <summary>
-/// Checks that a request arrived over the gateway's mutual-TLS channel (MS-05, ADR-0002): the client certificate's
+/// Checks that a request arrived over the gateway's mutual-TLS channel (ADR-0002): the client certificate's
 /// SHA-256 thumbprint must be one of the gateway's. Under token exchange this is also what makes the agent principal
 /// header trustworthy, since only the gateway can send it. Behind a sidecar, the forwarded certificate header is read
 /// only from a loopback peer.

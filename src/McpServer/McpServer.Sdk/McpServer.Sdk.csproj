@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- MCP server SDK (ADR-0020, MS-F10): the connector-side security primitives, implemented once. A connector built on it
+  <!-- MCP server SDK (ADR-0020): the connector-side security primitives, implemented once. A connector built on it
        writes tools and upstream calls only; authentication, authorization, projection, audit and telemetry live here. -->
   <PropertyGroup>
     <RootNamespace>McpServer.Sdk</RootNamespace>

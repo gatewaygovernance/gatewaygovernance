@@ -39,7 +39,7 @@ public static class AgentGuards
     }
 
     /// <summary>
-    /// Separation of duties for approval and activation (SP-06, ADR-0012 decision 9): the principal that registered
+    /// Separation of duties for approval and activation (ADR-0012 decision 9): the principal that registered
     /// the agent, and the agent's sponsor, may not approve or activate it.
     /// </summary>
     /// <param name="agent">Agent under evaluation.</param>
@@ -50,7 +50,7 @@ public static class AgentGuards
 
     /// <summary>
     /// Separation of duties for anything approved about an agent: its lifecycle, contracts, break-glass grants, risk
-    /// assessments and recertifications (SP-06). The approver may be neither the registrant, nor the agent's sponsor,
+    /// assessments and recertifications. The approver may be neither the registrant, nor the agent's sponsor,
     /// nor a per-environment sponsor. It fails closed: a caller with no person record cannot be told apart from the
     /// sponsor, so is refused.
     /// </summary>
@@ -80,7 +80,7 @@ public static class AgentGuards
     }
 
     /// <summary>
-    /// Lifecycle checks before (re)activation (LC-03, SP-03, SP-05): not expired, recertification not overdue, and a
+    /// Lifecycle checks before (re)activation: not expired, recertification not overdue, and a
     /// sponsor in place.
     /// </summary>
     /// <param name="agent">Agent under evaluation.</param>

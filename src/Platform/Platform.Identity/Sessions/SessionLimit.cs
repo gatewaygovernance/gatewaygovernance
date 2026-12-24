@@ -4,7 +4,7 @@ using Platform.Policy;
 namespace Platform.Identity.Sessions;
 
 /// <summary>
-/// The tier session limit (PL-10, ADR-0012 decision 6): an agent of a limited tier may act for a person only within
+/// The tier session limit (session-limit, ADR-0012 decision 6): an agent of a limited tier may act for a person only within
 /// that many minutes of the person's authentication (<c>auth_time</c>, else the token's <c>iat</c>), and an MCP session
 /// may last no longer. A subject token without either time cannot show its age and is treated as past the limit.
 /// </summary>

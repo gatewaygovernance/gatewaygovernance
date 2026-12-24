@@ -107,7 +107,7 @@ public sealed record InspectionReport(
 }
 
 /// <summary>
-/// A response-path inspection step (MG-I04, MG-06): sensitive-data detectors, the prompt-injection scanner and external
+/// A response-path inspection step (result-inspection): sensitive-data detectors, the prompt-injection scanner and external
 /// guardrails (D1) all implement this, so inspection is pluggable without touching the request path.
 /// </summary>
 public interface IInspectionHook

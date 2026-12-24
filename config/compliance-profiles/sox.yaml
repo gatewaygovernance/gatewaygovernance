@@ -34,10 +34,10 @@ detectors: []
 auditRequiredFields: [agentId, subjectId, tool, decision, traceId]
 
 controlCitations:
-  MG-08: ["SOX 404 ITGC - Change Management"]
-  RG-03: ["SOX 404 ITGC - Change Management"]
-  MG-09: ["SOX 404 ITGC - Logical Access"]
+  pipeline-only-config: ["SOX 404 ITGC - Change Management"]
+  registry-audit-trail: ["SOX 404 ITGC - Change Management"]
+  credential-protection: ["SOX 404 ITGC - Logical Access"]
 
 # Controls this regime requires (ADR-0011). Starter mapping: review with compliance before relying on it.
 requiredControls:
-  - { control: SP-07, minimumMode: enforce, exceptionsAllowed: true }   # MFA for changes to financially relevant systems
+  - { control: admin-mfa, minimumMode: enforce, exceptionsAllowed: true }   # MFA for changes to financially relevant systems

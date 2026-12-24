@@ -8,7 +8,7 @@ using Registry.Infrastructure.Catalog;
 namespace Registry.Api.Application.Catalog;
 
 /// <summary>
-/// Verifies a server's manifest signature (MG-F08, ADR-0013 decision 3): a compact JWS (ES256 or RS256) signed by a
+/// Verifies a server's manifest signature (manifest-signature, ADR-0013 decision 3): a compact JWS (ES256 or RS256) signed by a
 /// trusted key whose payload names the server (<c>server</c>) and the manifest digest (<c>digest</c>) of exactly what
 /// was registered. Trusted keys are PEM public keys in configuration, so any CI system can sign. A key file that is
 /// configured but unreadable fails startup.

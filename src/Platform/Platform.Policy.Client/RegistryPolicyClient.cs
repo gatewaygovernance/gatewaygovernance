@@ -9,7 +9,7 @@ using Platform.Policy.Client.Auth;
 namespace Platform.Policy.Client;
 
 /// <summary>
-/// Fetches effective policies from the registry's gateway API (MG-I01). Any failure other than "not registered"
+/// Fetches effective policies from the registry's gateway API. Any failure other than "not registered"
 /// (including an open circuit breaker) surfaces as <see cref="PolicyUnavailableException"/> so callers fail closed.
 /// </summary>
 /// <param name="httpClients">HTTP client factory (named client <see cref="ClientName"/>).</param>

@@ -7,7 +7,7 @@ using Platform.Policy.Client.Caching;
 namespace Gateway.Policy.Caching;
 
 /// <summary>
-/// Invalidates an agent's cached policies when the registry reports a contract or lifecycle change (RG-N02), then
+/// Invalidates an agent's cached policies when the registry reports a contract or lifecycle change, then
 /// signals open subscription streams that the agent's tool list may have changed.
 /// </summary>
 /// <param name="topic">Topic handled.</param>

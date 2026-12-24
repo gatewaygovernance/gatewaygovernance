@@ -1,8 +1,8 @@
 namespace Gateway.Core.Sessions;
 
 /// <summary>
-/// An agent's MCP session at the gateway, bound to the agent identity, issuer and environment that created it (MG-10).
-/// Stored in a shared store so any replica can serve it (MG-O01).
+/// An agent's MCP session at the gateway, bound to the agent identity, issuer and environment that created it (session-binding).
+/// Stored in a shared store so any replica can serve it.
 /// </summary>
 public sealed class GatewaySession
 {

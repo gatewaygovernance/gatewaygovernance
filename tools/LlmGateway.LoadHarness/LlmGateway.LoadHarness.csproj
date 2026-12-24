@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-  <!-- Load-test harness: the real LLM gateway pipeline with stub issuers, file policy and an instant model provider, so k6 measures gateway overhead only (LG-N01). Never deploy. -->
+  <!-- Load-test harness: the real LLM gateway pipeline with stub issuers, file policy and an instant model provider, so k6 measures gateway overhead only. Never deploy. -->
   <PropertyGroup>
     <RootNamespace>LlmGateway.LoadHarness</RootNamespace>
     <NoWarn>$(NoWarn);CS1591</NoWarn>

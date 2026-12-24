@@ -15,8 +15,8 @@ namespace LlmGateway.Pipeline.Stages;
 /// Loads the agent's effective policy and refuses agents that are unregistered, registered for another environment,
 /// or not Active (as the MCP gateway does). A workload token must come from the provider that vouches for the
 /// principal (ADR-0012); a virtual key's principal is the registry's own, bound to its agent. A virtual key must belong to the agent the policy names. Agents at or
-/// above PL-02's tier must use workload identity, and a subject must meet its persona's assurance (AS-01) and the
-/// tier's session limit (PL-10). A policy source failure fails closed.
+/// above workload-identity's tier must use workload identity, and a subject must meet its persona's assurance (persona-assurance) and the
+/// tier's session limit (session-limit). A policy source failure fails closed.
 /// </summary>
 /// <param name="policies">Policy provider.</param>
 /// <param name="controls">The gateway's controls.</param>
@@ -77,7 +77,7 @@ public sealed class PolicyStage(IPolicyProvider policies, IControls controls, IO
         caller.CredentialKind == CredentialKinds.VirtualKey || AgentProviderBinding.Binds(policy, caller.Provider, providers);
 
     /// <summary>
-    /// PL-10: refuses a person's authentication older than the agent's tier allows.
+    /// session-limit: refuses a person's authentication older than the agent's tier allows.
     /// </summary>
     private void CheckSessionLimit(LlmContext context)
     {
@@ -96,7 +96,7 @@ public sealed class PolicyStage(IPolicyProvider policies, IControls controls, IO
     }
 
     /// <summary>
-    /// AS-01: refuses a subject below its persona's identity provider or assurance levels, in the mode set for the agent.
+    /// persona-assurance: refuses a subject below its persona's identity provider or assurance levels, in the mode set for the agent.
     /// </summary>
     private void CheckAssurance(LlmContext context)
     {
@@ -114,7 +114,7 @@ public sealed class PolicyStage(IPolicyProvider policies, IControls controls, IO
     }
 
     /// <summary>
-    /// PL-02: a virtual key is a bearer secret that lives up to 90 days, so agents at high tiers must use workload
+    /// workload-identity: a virtual key is a bearer secret that lives up to 90 days, so agents at high tiers must use workload
     /// identity. An agent without a tier is treated as high tier.
     /// </summary>
     private void RequireWorkloadIdentity(LlmContext context)

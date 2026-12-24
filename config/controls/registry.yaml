@@ -3,11 +3,19 @@
 # compliance profiles (ComplianceProfiles:Active) apply automatically. Validate before deploying with the image being
 # deployed:  docker run <registry-image> --validate-controls /config/controls --confirm-exceptions
 #
-# Controls: SP-07 MFA for people making changes, ID-01 no regulated grants outside production (per agent external
-# key), ID-04 agent class follows the creation path (per agent external key), ID-06 enterprise agents stay inside their class (per agent external key), MG-08 configuration only through the
-# pipeline, MS-03 tools declare writes, scope and data classes (per server key), LC-04 reconciliation suspends an
-# identity whose directory principal contradicts the registry (per agent external key; audit reports only). Every
-# exception must be approved in the registry (/v1/control-exceptions) before it applies.
+# Controls (targets in brackets):
+#   admin-mfa: MFA for people making changes
+#   nonprod-data: no regulated grants outside production [agents]
+#   agent-class: an agent's class follows its creation path [agents]
+#   class-limits: enterprise agents stay inside their class [agents]
+#   pipeline-only-config: configuration changes only through the pipeline
+#   tool-metadata: tools declare writes, scope and data classes [servers]
+#   directory-reconciliation: suspends an identity whose directory principal contradicts the registry [agents] (audit reports only)
+#   approved-server-stack: servers are built on the approved stack [servers]
+#   manifest-signature: server manifests are signed (audit by default) [servers]
+#   approved-agent-stack: agents are built on an approved SDK (audit by default) [agents]
+# Agents are named by external key, servers by server key. Every exception must be approved in the registry
+# (/v1/control-exceptions) before it applies.
 component: registry
 
 controls: {}

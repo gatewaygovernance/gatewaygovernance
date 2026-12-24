@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The platform's control keys with their NIST SP 800-53 references and former ids (ADR-0029). Dependency-free, so domain code can use it. -->
+  <PropertyGroup>
+    <RootNamespace>Platform.Controls.Catalog</RootNamespace>
+  </PropertyGroup>
+</Project>

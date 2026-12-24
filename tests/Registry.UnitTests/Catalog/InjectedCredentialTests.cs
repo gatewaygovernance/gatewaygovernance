@@ -4,7 +4,7 @@ using Registry.UnitTests.TestSupport;
 namespace Registry.UnitTests.Catalog;
 
 /// <summary>
-/// Gateway-injected third-party credentials (ID-07): registered by reference only, valid only with gateway-injected
+/// Gateway-injected third-party credentials: registered by reference only, valid only with gateway-injected
 /// forwarding, and under the same regulated-data exception rule as passthrough.
 /// </summary>
 public sealed class InjectedCredentialTests
@@ -44,7 +44,7 @@ public sealed class InjectedCredentialTests
     public void InvalidReferenceOrHeader_IsRejected(string secretRef, string header, string code) =>
         Assertions.ViolatesRule(code, () => Register(Credential() with { SecretRef = secretRef, HeaderName = header }));
 
-    /// <summary>Rotation must be scheduled and the ID-02 deviation recorded.</summary>
+    /// <summary>Rotation must be scheduled and the deviation recorded.</summary>
     [Fact]
     public void RotationAndDeviation_AreRequired()
     {

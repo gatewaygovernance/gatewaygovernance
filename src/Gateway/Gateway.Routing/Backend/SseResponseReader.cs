@@ -5,7 +5,7 @@ namespace Gateway.Routing.Backend;
 
 /// <summary>
 /// Reads a backend response delivered as a Server-Sent Events stream (streamable HTTP) and returns the JSON-RPC
-/// response whose id matches the request. Progress notifications go to the caller's handler, if any (MS-N07); other
+/// response whose id matches the request. Progress notifications go to the caller's handler, if any; other
 /// events (server requests) are skipped. Bytes are counted as they are read, through a fixed-size buffer, so neither
 /// the stream nor any one line can grow past the size limit before it is refused.
 /// </summary>

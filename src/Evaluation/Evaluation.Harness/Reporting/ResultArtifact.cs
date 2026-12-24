@@ -9,7 +9,7 @@ using Platform.Security.Manifests;
 namespace Evaluation.Harness.Reporting;
 
 /// <summary>
-/// The stored form of a run (EV-F14, EV-S02): the result and the gate decision, with the SHA-256 of their canonical
+/// The stored form of a run: the result and the gate decision, with the SHA-256 of their canonical
 /// JSON. The hash is recorded with the release and in the registry, so any later change to the file is detectable;
 /// storage is write-once in deployment.
 /// </summary>

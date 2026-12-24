@@ -4,7 +4,7 @@ using System.Net.Http.Headers;
 namespace Platform.Observability;
 
 /// <summary>
-/// Continues the current W3C trace context on an outbound request (EP-I01), whatever HTTP handler sends it, so one
+/// Continues the current W3C trace context on an outbound request, whatever HTTP handler sends it, so one
 /// trace id spans the agent, the gateways and the systems behind them.
 /// </summary>
 public static class TraceContextPropagation

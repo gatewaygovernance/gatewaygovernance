@@ -5,7 +5,7 @@ Common labels for the isolation policy.
 app.kubernetes.io/name: mcp-server-isolation
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version }}
-mcp.example/control: MG-01
+mcp.example/control: server-isolation
 {{- end }}
 
 {{/*

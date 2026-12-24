@@ -1,7 +1,7 @@
 namespace Platform.Guardrail.Detectors;
 
 /// <summary>
-/// <c>health-identifiers</c> (GR-F01, ADR-0015): US National Provider Identifiers (10 digits starting 1 or 2, valid
+/// <c>health-identifiers</c> (ADR-0015): US National Provider Identifiers (10 digits starting 1 or 2, valid
 /// under Luhn with the <c>80840</c> prefix), and prescription and claim numbers stated next to their label.
 /// </summary>
 public sealed class HealthIdentifierDetector : PatternDetector

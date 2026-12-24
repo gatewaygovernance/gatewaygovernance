@@ -1,7 +1,7 @@
 namespace Observability.Core.Model;
 
 /// <summary>
-/// Span kinds of the agent-layer trace model (OB-F01), derived from the OpenTelemetry GenAI operation and span names.
+/// Span kinds of the agent-layer trace model, derived from the OpenTelemetry GenAI operation and span names.
 /// </summary>
 public static class SpanKinds
 {
@@ -20,7 +20,7 @@ public static class SpanKinds
     /// <summary>A guardrail inspection.</summary>
     public const string Guardrail = "guardrail";
 
-    /// <summary>A handoff to a person, with its reason code (OB-F14).</summary>
+    /// <summary>A handoff to a person, with its reason code.</summary>
     public const string HumanHandoff = "human_handoff";
 
     /// <summary>Anything else.</summary>
@@ -43,7 +43,7 @@ public static class SourceTrust
 }
 
 /// <summary>
-/// Retention classes (OB-O04, CP-O02).
+/// Retention classes.
 /// </summary>
 public static class RetentionClasses
 {
@@ -192,10 +192,10 @@ public sealed record SpanRecord
     /// <summary>Remaining allowed attributes, masked.</summary>
     public IReadOnlyDictionary<string, string> Attributes { get; init; } = new Dictionary<string, string>();
 
-    /// <summary>Captured prompt, masked; only where policy allows (OB-F05).</summary>
+    /// <summary>Captured prompt, masked; only where policy allows.</summary>
     public string? ContentInput { get; init; }
 
-    /// <summary>Captured completion, masked; only where policy allows (OB-F05).</summary>
+    /// <summary>Captured completion, masked; only where policy allows.</summary>
     public string? ContentOutput { get; init; }
 
     /// <summary>Retention class (<see cref="RetentionClasses"/>).</summary>
@@ -217,7 +217,7 @@ public sealed record SpanRecord
 }
 
 /// <summary>
-/// Who a trace belongs to (OB-F04): taken from its platform spans when it has any, else from its spans' own claims.
+/// Who a trace belongs to: taken from its platform spans when it has any, else from its spans' own claims.
 /// </summary>
 /// <param name="TraceId">Trace id.</param>
 /// <param name="AgentId">Agent id.</param>

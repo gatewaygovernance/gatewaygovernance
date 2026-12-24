@@ -96,7 +96,7 @@ public sealed class AuditExportWatermark
 }
 
 /// <summary>
-/// One query of the invocation audit (MG-07: queries are themselves audited). Saving it appends a chained entry to the
+/// One query of the invocation audit (call-audit: queries are themselves audited). Saving it appends a chained entry to the
 /// registry trail; the table is append-only.
 /// </summary>
 public sealed class AuditQueryRecord : IAuditable

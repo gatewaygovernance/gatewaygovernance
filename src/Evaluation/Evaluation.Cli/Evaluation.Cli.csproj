@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The evaluation pipeline task (ADR-0022, EV-I01): validate, run and gate, compare, calibrate, review, promote.
+  <!-- The evaluation pipeline task (ADR-0022): validate, run and gate, compare, calibrate, review, promote.
        Machine-readable output and exit codes for any CI system. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>

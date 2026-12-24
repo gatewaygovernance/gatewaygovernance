@@ -13,8 +13,8 @@ using Observability.Web.Security;
 namespace Observability.Tests;
 
 /// <summary>
-/// The control-plane UI over the API (CP-I05): workforce sign-in, role-based pages, security headers, anti-forgery,
-/// and replay from a trace to the comparison view (OB-F15).
+/// The control-plane UI over the API: workforce sign-in, role-based pages, security headers, anti-forgery,
+/// and replay from a trace to the comparison view.
 /// </summary>
 public sealed class UiTests(UiTests.Fixture fixture) : IClassFixture<UiTests.Fixture>
 {
@@ -157,7 +157,7 @@ public sealed class UiTests(UiTests.Fixture fixture) : IClassFixture<UiTests.Fix
         Assert.Equal(2, feedback.Rating);
     }
 
-    /// <summary>Replaying one trace from its page opens the comparison view, linked back to the trace (OB-F15).</summary>
+    /// <summary>Replaying one trace from its page opens the comparison view, linked back to the trace.</summary>
     [Fact]
     public async Task Replay_OpensTheComparisonView()
     {

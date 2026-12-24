@@ -8,7 +8,7 @@ using Gateway.Transport.Endpoints;
 namespace Gateway.IntegrationTests;
 
 /// <summary>
-/// MS-N07: a long-running tool's progress reaches the agent while the call runs, under the agent's own progress
+/// A long-running tool's progress reaches the agent while the call runs, under the agent's own progress
 /// token, with each message inspected like a result; the final result follows on the same stream.
 /// </summary>
 public sealed class ProgressTests : GatewayTestBase

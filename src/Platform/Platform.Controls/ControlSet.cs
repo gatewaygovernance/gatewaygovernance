@@ -99,7 +99,8 @@ public sealed class ControlSet : IControls
                     .ToList();
                 return new ControlReport(
                     c.Definition.Id, c.Definition.Title, ControlModes.Name(component), c.Configured?.Source ?? ModeSources.Default,
-                    c.Configured is null ? null : ExceptionReport(c, null, c.Configured), c.Configured?.NotApplicable, overrides, c.AllowPolicyOverrides);
+                    c.Configured is null ? null : ExceptionReport(c, null, c.Configured), c.Configured?.NotApplicable, overrides, c.AllowPolicyOverrides,
+                    c.Definition.Catalog?.References ?? [], c.Definition.Catalog?.Fit.ToString().ToLowerInvariant());
             })
             .ToList();
         return new ControlsReport(_header.Component, _header.Version, _header.Environment, _header.FileSha256, _header.Profiles, controls, _header.Warnings, now, _header.Integrations);

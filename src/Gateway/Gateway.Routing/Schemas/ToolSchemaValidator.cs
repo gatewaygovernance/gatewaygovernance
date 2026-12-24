@@ -7,7 +7,7 @@ using Platform.Policy;
 namespace Gateway.Routing.Schemas;
 
 /// <summary>
-/// Validates tool arguments and structured results against the tool's registered JSON Schemas (MG-F05, plan item 5.4).
+/// Validates tool arguments and structured results against the tool's registered JSON Schemas (plan item 5.4).
 /// Compiled schemas are cached by manifest hash. Errors name locations and failed keywords, never values, so they are
 /// safe to return to agents and to log. Schemas cannot pull remote documents (no network fetches from <c>$ref</c>).
 /// </summary>

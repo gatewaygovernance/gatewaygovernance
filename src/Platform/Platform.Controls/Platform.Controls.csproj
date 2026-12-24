@@ -9,4 +9,7 @@
   <ItemGroup>
     <PackageReference Include="YamlDotNet" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Platform.Controls.Catalog\Platform.Controls.Catalog.csproj" />
+  </ItemGroup>
 </Project>

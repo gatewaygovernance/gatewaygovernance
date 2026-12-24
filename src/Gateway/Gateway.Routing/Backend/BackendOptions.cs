@@ -8,7 +8,7 @@ public sealed class BackendOptions
     /// <summary>Configuration section name.</summary>
     public const string SectionName = "Backend";
 
-    /// <summary>Deprecated (ADR-0011): <c>false</c> turns MG-01 off. Set MG-01 in the controls file instead.</summary>
+    /// <summary>Deprecated (ADR-0011): <c>false</c> turns backend-mtls off. Set backend-mtls in the controls file instead.</summary>
     public bool RequireMutualTls { get; set; } = true;
 
     /// <summary>Path to the PFX client certificate (mounted from Key Vault via the CSI driver).</summary>
@@ -32,7 +32,7 @@ public sealed class BackendOptions
     /// <summary>How long an open circuit refuses calls before letting a probe through.</summary>
     public TimeSpan CircuitOpenDuration { get; set; } = TimeSpan.FromSeconds(30);
 
-    /// <summary>Deprecated (ADR-0011): <c>false</c> turns PL-01 (manifest pinning) off. Set PL-01 in the controls file instead.</summary>
+    /// <summary>Deprecated (ADR-0011): <c>false</c> turns manifest-pinning off. Set manifest-pinning in the controls file instead.</summary>
     public bool VerifyManifests { get; set; } = true;
 
     /// <summary>How long a manifest verification verdict is reused before the server is checked again.</summary>
@@ -44,13 +44,13 @@ public sealed class BackendOptions
     /// <summary>
     /// Fails startup when mutual TLS is required but no certificate is configured.
     /// </summary>
-    /// <param name="requireMutualTls">Whether MG-01 is enforced.</param>
+    /// <param name="requireMutualTls">Whether backend-mtls is enforced.</param>
     /// <exception cref="InvalidOperationException">When the configuration is not secure enough to start.</exception>
     public void Validate(bool requireMutualTls)
     {
         if (requireMutualTls && string.IsNullOrWhiteSpace(ClientCertificatePath))
         {
-            throw new InvalidOperationException("MG-01 (backend mutual TLS) is enforced but Backend:ClientCertificatePath is not set.");
+            throw new InvalidOperationException("backend-mtls (backend mutual TLS) is enforced but Backend:ClientCertificatePath is not set.");
         }
     }
 }

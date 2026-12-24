@@ -47,7 +47,7 @@ public sealed class GatewayContext(HttpContext http, JsonRpcRequest request, str
     /// <summary>Per-request protocol fields of a modern (stateless) request; <c>null</c> for legacy requests.</summary>
     public RequestMetadata? Metadata { get; set; }
 
-    /// <summary>Relay for the call's progress notifications (MS-N07), when the agent asked for progress and accepts a stream.</summary>
+    /// <summary>Relay for the call's progress notifications, when the agent asked for progress and accepts a stream.</summary>
     public IProgressRelay? Progress { get; init; }
 
     /// <summary>Whether the request uses a modern, stateless protocol revision.</summary>

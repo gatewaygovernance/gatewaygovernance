@@ -6,7 +6,7 @@ using Platform.Guardrail.Safety;
 namespace Platform.UnitTests.Guardrail;
 
 /// <summary>
-/// Content safety in the guardrail library (GR-03, GR-F03): the built-in rules and their scores, configured rules,
+/// Content safety in the guardrail library: the built-in rules and their scores, configured rules,
 /// the threshold table, and the engine's content-free findings.
 /// </summary>
 public sealed class ContentSafetyTests

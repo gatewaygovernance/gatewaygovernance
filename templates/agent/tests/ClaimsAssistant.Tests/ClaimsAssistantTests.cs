@@ -13,9 +13,9 @@ using Platform.Audit;
 namespace ClaimsAssistant.Tests;
 
 /// <summary>
-/// The agent's release gate. These pass on a fresh clone with no code changes (AR-F05) and keep passing only while the
+/// The agent's release gate. These pass on a fresh clone with no code changes and keep passing only while the
 /// agent stays on the scaffold: no provider SDK or second framework, both gateways as the only paths, the evaluation
-/// suite green, and a person always reached when the agent stops (AR-F11 to AR-F15).
+/// suite green, and a person always reached when the agent stops.
 /// </summary>
 public sealed class ClaimsAssistantTests : IAsyncLifetime
 {
@@ -25,12 +25,12 @@ public sealed class ClaimsAssistantTests : IAsyncLifetime
 
     private readonly AgentTestHost<Program> _host = new();
 
-    /// <summary>The agent brings no model SDK, framework, vector store or credential library (AR-F03, AR-G01).</summary>
+    /// <summary>The agent brings no model SDK, framework, vector store or credential library.</summary>
     [Fact]
     public void Agent_ConformsToTheScaffold() => Assert.Empty(AgentConformance.Check(typeof(Program).Assembly));
 
     /// <summary>
-    /// The golden dataset passes the release gate through the production path (AR-I03, EV-F09): every item is a turn on
+    /// The golden dataset passes the release gate through the production path: every item is a turn on
     /// the agent's own API, scored on its dimensions, and gated at the agent's tier as an external-facing agent.
     /// </summary>
     [Fact]
@@ -47,7 +47,7 @@ public sealed class ClaimsAssistantTests : IAsyncLifetime
         Assert.Equal(["claims-assistant@v1"], result.Links.PromptVersions);
     }
 
-    /// <summary>The model and the tools are reached through the gateways only, with both tokens (AR-F03, AR-F04).</summary>
+    /// <summary>The model and the tools are reached through the gateways only, with both tokens.</summary>
     [Fact]
     public async Task Turns_GoThroughBothGatewaysWithBothTokens()
     {
@@ -61,7 +61,7 @@ public sealed class ClaimsAssistantTests : IAsyncLifetime
         Assert.Contains(_host.Mcp.Headers, h => h == ($"Bearer {TestAgentCredential.TokenFor(_host.Options.McpGateway.Scope)}", token));
     }
 
-    /// <summary>A withheld answer goes to a person with a redacted summary, and the agent stops (AR-F11, AR-F13).</summary>
+    /// <summary>A withheld answer goes to a person with a redacted summary, and the agent stops.</summary>
     [Fact]
     public async Task GuardrailBlocks_HandOffToAPerson()
     {
@@ -81,7 +81,7 @@ public sealed class ClaimsAssistantTests : IAsyncLifetime
         Assert.Single(_host.Llm.Requests);
     }
 
-    /// <summary>An unacknowledged member handoff closes safely with next steps at its SLA, never silently (AR-F14).</summary>
+    /// <summary>An unacknowledged member handoff closes safely with next steps at its SLA, never silently.</summary>
     [Fact]
     public async Task UnacknowledgedHandoffs_FallBack()
     {
@@ -99,7 +99,7 @@ public sealed class ClaimsAssistantTests : IAsyncLifetime
 
     /// <summary>
     /// Only staff holding the receiving role return a task to the agent, never a served persona, and the return is
-    /// audited with their identity (AR-F15).
+    /// audited with their identity.
     /// </summary>
     [Fact]
     public async Task OnlyStaff_ReturnTheTask()
@@ -120,7 +120,7 @@ public sealed class ClaimsAssistantTests : IAsyncLifetime
         await _host.AuditEventAsync(e => e.EventType == AuditEventTypes.AgentHandoff && e.Reason == "resumed" && e.ActorId == "people:staff-42");
     }
 
-    /// <summary>A person can delete everything the agent holds for them, and the deletion is audited (AR-05).</summary>
+    /// <summary>A person can delete everything the agent holds for them, and the deletion is audited.</summary>
     [Fact]
     public async Task People_CanDeleteTheirContext()
     {

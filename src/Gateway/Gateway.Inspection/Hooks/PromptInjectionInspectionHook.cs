@@ -5,7 +5,7 @@ using Platform.Security.Injection;
 namespace Gateway.Inspection.Hooks;
 
 /// <summary>
-/// Scans tool results for prompt injection aimed at the calling model (MG-06, OWASP LLM01, plan item 4.5): instruction
+/// Scans tool results for prompt injection aimed at the calling model (result-inspection, OWASP LLM01, plan item 4.5): instruction
 /// overrides, tool-call coercion, exfiltration prompts, hidden or encoded payloads. The same industry-neutral scanner
 /// screens tool descriptions at registration.
 /// </summary>

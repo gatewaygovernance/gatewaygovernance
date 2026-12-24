@@ -68,7 +68,7 @@ Building and testing the `token-exchange` strategy against Keycloak 26.3 and the
    - The tool's minimum scope (e.g. `claims_lookup.read`) is a Keycloak client scope, optional on the gateway client, that grants the server's audience.
    - The exchanged token has `aud` = the server only, `azp` = the gateway, the human's `sub`, and the tool scope.
    - This is verified by `KeycloakTokenExchangeTests` against a real Keycloak container, using [deploy/keycloak/realm-members.json](../../deploy/keycloak/realm-members.json).
-4. **Latency:** with an exchange on every call (cache hit), p99 is 2.2 ms. See [MG-N01 evidence](../evidence/MG-N01-latency.md).
+4. **Latency:** with an exchange on every call (cache hit), p99 is 2.2 ms. See [MG-N01 evidence](../evidence/mcp-gateway-latency.md).
 
 Backends on `token-exchange` must therefore read the human from the token's `sub` and the agent from `X-Agent-Principal`. They must accept that header only on their mTLS listener. This is checked per server at onboarding (amends the last consequence above).
 

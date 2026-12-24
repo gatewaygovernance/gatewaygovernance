@@ -7,7 +7,7 @@ using Registry.Domain.Personas;
 namespace Registry.Domain.Risk;
 
 /// <summary>
-/// Re-tiering (GV-G12, ADR-0012 decision 5, ADR-0013 decision 1): a contract version that widens what the agent can
+/// Re-tiering (ADR-0012 decision 5, ADR-0013 decision 1): a contract version that widens what the agent can
 /// reach compared with its approved contract — a new persona, a new regulated data class, a new writing tool or a new
 /// written data class — cannot be approved until a confirmed five-axis assessment, approved under the profile's tier
 /// rules, covers the new reach. With no earlier version (never approved, or only revoked ones count as earlier), the

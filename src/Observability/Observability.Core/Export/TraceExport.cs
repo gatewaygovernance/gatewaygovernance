@@ -5,8 +5,8 @@ using Platform.Observability.Logging;
 namespace Observability.Core.Export;
 
 /// <summary>
-/// Turns traces into evaluation dataset candidates (OB-I06, CP-F06, EV-F15). Every item is <c>pending</c> until a
-/// reviewer completes it, its text is masked, and its <c>source</c> is the trace id, so a replay links back (OB-F15).
+/// Turns traces into evaluation dataset candidates. Every item is <c>pending</c> until a
+/// reviewer completes it, its text is masked, and its <c>source</c> is the trace id, so a replay links back.
 /// </summary>
 public static class TraceExport
 {

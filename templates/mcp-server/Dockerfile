@@ -1,4 +1,4 @@
-# Connector image (ADR-0020, MS-13, MS-15): published on the SDK image, run on the chiseled (distroless, non-root)
+# Connector image (ADR-0020): published on the SDK image, run on the chiseled (distroless, non-root)
 # ASP.NET runtime. Nothing secret is baked in: identities come from workload identity and secrets from the mounted
 # secret store at runtime. Build from the repository root:  docker build -t <connector> .
 ARG DOTNET_VERSION=10.0

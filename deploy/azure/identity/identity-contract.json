@@ -1,5 +1,5 @@
 {
-  "$comment": "The agent identity contract (ADR-0024, ID-03, HI-03): read by the templates, the boundary deployment and build/check_identity_policy.py, so the tags the templates stamp and the tags the policies demand cannot drift apart. Tag names follow the reconciler's governance tags (Reconciliation:TagPrefix, default mcp-).",
+  "$comment": "The agent identity contract (ADR-0024): read by the templates, the boundary deployment and build/check_identity_policy.py, so the tags the templates stamp and the tags the policies demand cannot drift apart. Tag names follow the reconciler's governance tags (Reconciliation:TagPrefix, default mcp-).",
   "version": "1",
   "namePrefix": "id-agent-",
   "boundaryResourceGroupPrefix": "rg-agent-identities-",

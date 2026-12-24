@@ -61,7 +61,8 @@ public static class ControlSetBuilder
     public static ControlsValidation Build(ControlsInput input, TimeProvider clock)
     {
         var context = new BuildContext(input);
-        var document = input.File?.Document ?? new ControlsDocument();
+        var document = FormerControlIds.Replace(input.File?.Document ?? new ControlsDocument(), context.Errors, context.Warnings);
+        context.Warnings.AddRange(input.Profiles.Warnings);
         var definitions = input.Definitions.ToDictionary(d => d.Id, StringComparer.Ordinal);
 
         if (input.File is not null && document.Component != input.Component)

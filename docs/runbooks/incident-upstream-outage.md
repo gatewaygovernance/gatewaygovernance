@@ -1,4 +1,4 @@
-# Incident: Upstream or Model Outage (TD-03)
+# Incident: Upstream or Model Outage
 
 **Signal.** One of:
 

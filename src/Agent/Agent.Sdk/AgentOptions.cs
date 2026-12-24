@@ -2,8 +2,7 @@ namespace Agent.Sdk;
 
 /// <summary>
 /// Who the agent is and the two gateways it may use, bound from <c>Agent</c> (ADR-0021). There is no setting for a model
-/// provider or a domain system: the model client targets only the LLM gateway and the tool client only the MCP gateway
-/// (AR-F03).
+/// provider or a domain system: the model client targets only the LLM gateway and the tool client only the MCP gateway.
 /// </summary>
 public sealed class AgentOptions
 {
@@ -28,7 +27,7 @@ public sealed class AgentOptions
     /// <summary>Model catalog key requested from the LLM gateway.</summary>
     public string Model { get; set; } = string.Empty;
 
-    /// <summary>Name of the system prompt in the prompt store (AR-I02).</summary>
+    /// <summary>Name of the system prompt in the prompt store.</summary>
     public string SystemPrompt { get; set; } = string.Empty;
 
     /// <summary>Prompt-store label resolved at run time (e.g. <c>current</c>); the store decides the version.</summary>
@@ -43,18 +42,18 @@ public sealed class AgentOptions
     /// <summary>Header carrying the person's token to both gateways.</summary>
     public string SubjectTokenHeader { get; set; } = "X-Subject-Token";
 
-    /// <summary>Header declaring the prompt version to the LLM gateway (AU-02).</summary>
+    /// <summary>Header declaring the prompt version to the LLM gateway.</summary>
     public string PromptVersionHeader { get; set; } = "X-Prompt-Version";
 
-    /// <summary>Loop bounds (AR-F07).</summary>
+    /// <summary>Loop bounds.</summary>
     public TurnBounds Bounds { get; set; } = new();
 
-    /// <summary>Conversation state (AR-F06).</summary>
+    /// <summary>Conversation state.</summary>
     public ConversationOptions Conversation { get; set; } = new();
 
     /// <summary>
     /// Whether turn results carry the trajectory (tool calls with their arguments, handoffs, refusals) for the
-    /// evaluation harness (EV-F05). Only in a non-production environment: startup refuses it in <c>prod</c>.
+    /// evaluation harness. Only in a non-production environment: startup refuses it in <c>prod</c>.
     /// </summary>
     public bool ExposeTrajectory { get; set; }
 
@@ -109,7 +108,7 @@ public sealed class GatewayEndpoint
 }
 
 /// <summary>
-/// Bounds on one turn (AR-F07). Exceeding one stops the turn with a structured result, a span attribute and a handoff.
+/// Bounds on one turn. Exceeding one stops the turn with a structured result, a span attribute and a handoff.
 /// Platform defaults apply when unset; the ceilings cannot be raised by an agent.
 /// </summary>
 public sealed class TurnBounds
@@ -129,7 +128,7 @@ public sealed class TurnBounds
     /// <summary>Model tokens (input plus output) one turn may use.</summary>
     public long MaxTokens { get; set; } = 32_000;
 
-    /// <summary>Consecutive failed tool calls after which the turn is handed to a person (AR-F11).</summary>
+    /// <summary>Consecutive failed tool calls after which the turn is handed to a person.</summary>
     public int MaxConsecutiveToolFailures { get; set; } = 2;
 
     /// <summary>
@@ -146,7 +145,7 @@ public sealed class TurnBounds
 }
 
 /// <summary>
-/// Conversation state (AR-F06, AR-05): encrypted at rest with a key from the secret store, scoped per agent and person,
+/// Conversation state: encrypted at rest with a key from the secret store, scoped per agent and person,
 /// expiring with the session, deletable on request, and audited on every read and write.
 /// </summary>
 public sealed class ConversationOptions

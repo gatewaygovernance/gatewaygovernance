@@ -6,7 +6,7 @@ using Registry.Domain.Common;
 namespace Registry.Api.Controls;
 
 /// <summary>
-/// Applies MS-03 to a server registration (ADR-0013 decision 1): every tool declares <c>writes</c>, a
+/// Applies tool-metadata to a server registration (ADR-0013 decision 1): every tool declares <c>writes</c>, a
 /// <c>requiredScope</c> and an explicit <c>dataClasses</c> list. <c>enforce</c> refuses the registration, <c>audit</c>
 /// accepts it with a warning, <c>off</c> accepts it silently. Overridable per server.
 /// </summary>
@@ -20,7 +20,7 @@ public sealed class ToolMetadataControl(IControls controls, ILogger<ToolMetadata
     /// </summary>
     /// <param name="serverKey">Catalog key.</param>
     /// <param name="request">Registration.</param>
-    /// <exception cref="DomainRuleException">When MS-03 is enforced and a tool is missing metadata.</exception>
+    /// <exception cref="DomainRuleException">When tool-metadata is enforced and a tool is missing metadata.</exception>
     public void Check(string serverKey, McpServerRequest request)
     {
         var violations = (request.Tools ?? []).SelectMany(Missing).ToList();
@@ -30,7 +30,7 @@ public sealed class ToolMetadataControl(IControls controls, ILogger<ToolMetadata
         if (mode == ControlMode.Enforce) DomainRuleException.ThrowIfAny(violations);
         if (mode != ControlMode.Audit) return;
 
-        logger.LogWarning("Audit: server {Server} registers tools without required metadata (MS-03 in audit mode): {Violations}.", serverKey, string.Join("; ", violations.Select(v => v.Message)));
+        logger.LogWarning("Audit: server {Server} registers tools without required metadata (tool-metadata in audit mode): {Violations}.", serverKey, string.Join("; ", violations.Select(v => v.Message)));
         RegistryControlAudit.Record(http.HttpContext, RegistryControls.ToolMetadataRequired, "tool_metadata_missing");
     }
 

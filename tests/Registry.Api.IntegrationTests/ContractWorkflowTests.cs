@@ -6,7 +6,7 @@ using Registry.Contracts.AccessContracts;
 namespace Registry.Api.IntegrationTests;
 
 /// <summary>
-/// The access-contract change workflow (EB-03, RG-F03, RG-03): pipeline submit, compliance review, independent approval,
+/// The access-contract change workflow (registry-audit-trail): pipeline submit, compliance review, independent approval,
 /// and database-enforced immutability and separation of duties.
 /// </summary>
 [Collection(PostgresCollection.Name)]

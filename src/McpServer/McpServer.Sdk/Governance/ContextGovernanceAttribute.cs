@@ -1,7 +1,7 @@
 namespace McpServer.Sdk.Governance;
 
 /// <summary>
-/// What the platform must know about a prompt or a resource before it may be served (MS-F05, ADR-0010): the data
+/// What the platform must know about a prompt or a resource before it may be served (ADR-0010): the data
 /// classes it delivers, the scope a caller needs, and its own rate limit. Prompts and resources are read-only context;
 /// anything that changes state is a tool. Every governed prompt and resource carries one; one without it stops the
 /// connector at startup.

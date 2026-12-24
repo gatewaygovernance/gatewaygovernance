@@ -183,7 +183,7 @@ public static class ObservabilityHosting
 
     /// <summary>
     /// The pinned judge for online evaluation, when <c>Observability:Judge:Gateway</c> is set: reached only through the
-    /// LLM gateway on its own key (EV-I03).
+    /// LLM gateway on its own key.
     /// </summary>
     private static void AddJudge(IServiceCollection services, IConfiguration configuration)
     {
@@ -203,7 +203,7 @@ public static class ObservabilityHosting
     }
 
     /// <summary>
-    /// Replay targets (<c>Observability:Replay</c>, OB-F15): one HTTP client per configured target, and a per-caller
+    /// Replay targets (<c>Observability:Replay</c>): one HTTP client per configured target, and a per-caller
     /// hourly limit on replays, since each spends model tokens.
     /// </summary>
     private static void AddReplay(IServiceCollection services, IConfiguration configuration)

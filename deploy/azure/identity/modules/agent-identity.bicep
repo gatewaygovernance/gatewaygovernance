@@ -1,4 +1,4 @@
-// One agent identity in one environment (ADR-0024, ID-03): a user-assigned managed identity in that environment's
+// One agent identity in one environment (ADR-0024): a user-assigned managed identity in that environment's
 // agent identity resource group, tagged with class, sponsor, registry id, environment and template, federated only with
 // the given issuer and subjects. Used only by application-agent.bicep and enterprise-agent.bicep; the boundary policies
 // refuse an identity whose tags do not match one of those templates.
@@ -7,7 +7,7 @@ targetScope = 'resourceGroup'
 
 var contract = loadJsonContent('../identity-contract.json')
 
-@description('Agent class, set by the template, never by the caller (ID-04).')
+@description('Agent class, set by the template, never by the caller (agent-class).')
 @allowed([ 'application', 'enterprise' ])
 param agentClass string
 

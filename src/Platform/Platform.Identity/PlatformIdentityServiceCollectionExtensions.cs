@@ -14,7 +14,7 @@ namespace Platform.Identity;
 
 /// <summary>
 /// Registers token validation for a gateway: providers from the <c>IdentityProviders</c> configuration list (built-in
-/// and verified plugin types), EB-02 scope enforcement, the AS-01 and PL-10 controls, and fleet-wide replay protection.
+/// and verified plugin types), token-scopes scope enforcement, the persona-assurance and session-limit controls, and fleet-wide replay protection.
 /// </summary>
 public static class PlatformIdentityServiceCollectionExtensions
 {
@@ -22,7 +22,7 @@ public static class PlatformIdentityServiceCollectionExtensions
     public const string MetadataClientName = "idp-metadata";
 
     /// <summary>
-    /// EB-02, overridable per identity provider. The deprecated per-provider <c>AllowUnscopedTokens</c> still turns
+    /// token-scopes, overridable per identity provider. The deprecated per-provider <c>AllowUnscopedTokens</c> still turns
     /// it off for that provider, with a warning.
     /// </summary>
     public static ControlDefinition TokenScopesControl { get; } = new(
@@ -36,17 +36,17 @@ public static class PlatformIdentityServiceCollectionExtensions
                 ControlTarget.Provider(entry[nameof(IdentityProviderOptions.Id)] ?? entry.Key))),
     };
 
-    /// <summary>AS-01, per agent: the subject meets its persona's identity provider and assurance levels.</summary>
+    /// <summary>persona-assurance, per agent: the subject meets its persona's identity provider and assurance levels.</summary>
     public static ControlDefinition PersonaAssuranceControl { get; } = new(
         IdentityControls.PersonaAssurance, "Subjects meet their persona's identity provider and assurance levels", SupportsAudit: true, [ControlTargetKinds.Agents]);
 
-    /// <summary>PL-10, per agent: the tier session limit.</summary>
+    /// <summary>session-limit, per agent: the tier session limit.</summary>
     public static ControlDefinition SessionLimitControl { get; } = new(
         IdentityControls.SessionLimit, "Sessions and authentication last no longer than the agent's tier allows", SupportsAudit: true, [ControlTargetKinds.Agents]);
 
     /// <summary>
-    /// Adds only the trusted issuer set (HI-04) for an SDK-built component (connector or agent): built-in provider
-    /// types, no plugins and no controls, so a component cannot weaken token validation. EB-02 applies as configured.
+    /// Adds only the trusted issuer set for an SDK-built component (connector or agent): built-in provider
+    /// types, no plugins and no controls, so a component cannot weaken token validation. token-scopes applies as configured.
     /// </summary>
     /// <param name="services">Service collection.</param>
     /// <param name="section">Returns the <c>IdentityProviders</c> section to build from, read when first resolved.</param>
@@ -70,7 +70,7 @@ public static class PlatformIdentityServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Adds the identity provider registry, the EB-02, AS-01 and PL-10 controls and the replay guard. Providers come from configuration
+    /// Adds the identity provider registry, the token-scopes, persona-assurance and session-limit controls and the replay guard. Providers come from configuration
     /// plus any <see cref="IIdentityProvider"/> registered in the container; provider types come from the built-ins,
     /// verified plugin assemblies, and any <see cref="IIdentityProviderType"/> registered in the container.
     /// </summary>

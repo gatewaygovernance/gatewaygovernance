@@ -14,8 +14,8 @@ namespace Gateway.Identity;
 
 /// <summary>
 /// Identity layer: every request must carry an actor (agent) token in <c>Authorization</c> and a subject (human) token in
-/// the subject header. Both are validated by issuers trusted for their role (MG-I03); the raw tokens are kept only for
-/// forwarding (MG-03). Both tokens' claims are screened for sensitive data (HI-05, in the mode set for the issuing
+/// the subject header. Both are validated by issuers trusted for their role; the raw tokens are kept only for
+/// forwarding. Both tokens' claims are screened for sensitive data (token-claim-screening, in the mode set for the issuing
 /// provider) before tokens that carry replay protection (e.g. SAML assertions) are checked fleet-wide. Findings of
 /// controls in audit mode are recorded on the request.
 /// </summary>

@@ -13,13 +13,13 @@ using Platform.Policy;
 namespace Gateway.Policy.Authorization;
 
 /// <summary>
-/// Contract evaluation for <c>tools/call</c> (MG-02, default deny): the requested tool must be in the agent's view for
+/// Contract evaluation for <c>tools/call</c> (contract-authorization, default deny): the requested tool must be in the agent's view for
 /// the caller's persona. The resolved tool is handed to later stages (rate limiting, inspection, routing, audit).
 /// Unknown and ungranted tools are indistinguishable to the caller. Use of a break-glass grant is flagged on the
 /// request (for audit) and alerted to the sponsor.
 /// </summary>
 /// <param name="alerts">Sponsor alert publisher.</param>
-/// <param name="controls">The gateway's controls (MG-02 mode and shadow periods).</param>
+/// <param name="controls">The gateway's controls (contract-authorization mode and shadow periods).</param>
 /// <param name="clock">Time source.</param>
 public sealed class ToolAuthorizationStage(ISponsorAlertPublisher alerts, IControls controls, TimeProvider clock) : IGatewayStage
 {

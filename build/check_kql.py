@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KQL check for the audit database (plan items 4.9, 6.14, 7.3, SC-03).
+"""KQL check for the audit database (plan items 4.9, 6.14, 7.3).
 
 Applies the audit schema, the governance and migration functions and the secret-access schema to a Kusto emulator
 (kustainer), then loads small fixtures and asserts what the migration tracker and the secret-access correlation

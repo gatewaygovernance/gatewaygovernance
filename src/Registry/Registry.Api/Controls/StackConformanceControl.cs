@@ -8,9 +8,9 @@ using Registry.Infrastructure.Catalog;
 namespace Registry.Api.Controls;
 
 /// <summary>
-/// Applies the approved-stack policy (MS-16) and manifest signing (MG-F08) to a server (ADR-0013 decisions 2 and 3).
-/// A protocol the gateways cannot negotiate is always refused. A non-conforming stack is refused while MS-16 is
-/// enforced for the server, and an unsigned or unverified manifest while MG-F08 is. Audit mode records the would-be
+/// Applies the approved-stack policy (approved-server-stack) and manifest signing (manifest-signature) to a server (ADR-0013 decisions 2 and 3).
+/// A protocol the gateways cannot negotiate is always refused. A non-conforming stack is refused while approved-server-stack is
+/// enforced for the server, and an unsigned or unverified manifest while manifest-signature is. Audit mode records the would-be
 /// refusal. The same rules gate activation and decide whether the effective policy routes the server.
 /// </summary>
 /// <param name="source">The approved-stack policy, if configured.</param>
@@ -60,7 +60,7 @@ public sealed class StackConformanceControl(ApprovedStackSource source, IControl
     }
 
     /// <summary>
-    /// Evaluates an agent's runtime against the agent SDKs (AR-F01, ADR-0016 decision 8).
+    /// Evaluates an agent's runtime against the agent SDKs (ADR-0016 decision 8).
     /// </summary>
     /// <param name="agent">Agent.</param>
     /// <param name="now">Evaluation time.</param>
@@ -70,7 +70,7 @@ public sealed class StackConformanceControl(ApprovedStackSource source, IControl
 
     /// <summary>
     /// Returns why an agent may not be activated: a protocol the gateways cannot negotiate always, a non-conforming
-    /// runtime while AR-01 is enforced for the agent.
+    /// runtime while approved-agent-stack is enforced for the agent.
     /// </summary>
     /// <param name="agent">Agent.</param>
     /// <param name="now">Evaluation time.</param>

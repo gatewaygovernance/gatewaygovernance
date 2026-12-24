@@ -1,3 +1,4 @@
+using Platform.Controls.Catalog;
 using Microsoft.Extensions.Options;
 using Platform.Controls.Hosting;
 using Platform.Controls.Model;
@@ -19,61 +20,61 @@ public static class RegistryControls
     /// <summary>Component name; the controls file is <c>{Component}.yaml</c>.</summary>
     public const string Component = "registry";
 
-    /// <summary>SP-07: people prove MFA for changes, approvals, reviews and audit reads.</summary>
-    public const string ChangeMfa = "SP-07";
+    /// <summary>admin-mfa: people prove MFA for changes, approvals, reviews and audit reads.</summary>
+    public const string ChangeMfa = ControlKeys.AdminMfa;
 
-    /// <summary>ID-01: identities outside production receive no grants over regulated data.</summary>
-    public const string NonProductionRegulatedData = "ID-01";
+    /// <summary>nonprod-data: identities outside production receive no grants over regulated data.</summary>
+    public const string NonProductionRegulatedData = ControlKeys.NonProductionData;
 
-    /// <summary>ID-04: an agent's class is assigned by its creation path.</summary>
-    public const string AgentClassByCreationPath = "ID-04";
+    /// <summary>agent-class: an agent's class is assigned by its creation path.</summary>
+    public const string AgentClassByCreationPath = ControlKeys.AgentClass;
 
-    /// <summary>MG-08: configuration (catalog, contracts, imports) changes only through the GitOps pipeline.</summary>
-    public const string PipelineOnlyConfig = "MG-08";
+    /// <summary>pipeline-only-config: configuration (catalog, contracts, imports) changes only through the GitOps pipeline.</summary>
+    public const string PipelineOnlyConfig = ControlKeys.PipelineOnlyConfig;
 
-    /// <summary>ID-06: enterprise agents stay inside their class (no regulated data, external personas, writing tools, non-catalog connectors, tier above 2).</summary>
-    public const string ClassCrossing = "ID-06";
+    /// <summary>class-limits: enterprise agents stay inside their class (no regulated data, external personas, writing tools, non-catalog connectors, tier above 2).</summary>
+    public const string ClassCrossing = ControlKeys.ClassLimits;
 
-    /// <summary>ID-06 on registration, import and contract approval, overridable per agent.</summary>
+    /// <summary>class-limits on registration, import and contract approval, overridable per agent.</summary>
     public static ControlDefinition ClassCrossingDefinition { get; } = new(
         ClassCrossing, "Enterprise agents stay inside their class", SupportsAudit: true, [ControlTargetKinds.Agents]);
 
-    /// <summary>MS-03: every tool declares whether it writes, its required scope and its data classes (ADR-0013).</summary>
-    public const string ToolMetadataRequired = "MS-03";
+    /// <summary>tool-metadata: every tool declares whether it writes, its required scope and its data classes (ADR-0013).</summary>
+    public const string ToolMetadataRequired = ControlKeys.ToolMetadata;
 
-    /// <summary>AR-01: agent runtimes are built on an approved agent SDK (ADR-0016).</summary>
-    public const string AgentRuntime = "AR-01";
+    /// <summary>approved-agent-stack: agent runtimes are built on an approved agent SDK (ADR-0016).</summary>
+    public const string AgentRuntime = ControlKeys.ApprovedAgentStack;
 
-    /// <summary>AR-01 at activation, audit by default while agent teams declare runtimes, overridable per agent.</summary>
+    /// <summary>approved-agent-stack at activation, audit by default while agent teams declare runtimes, overridable per agent.</summary>
     public static ControlDefinition AgentRuntimeDefinition { get; } = new(
         AgentRuntime, "Agents run an approved agent SDK", SupportsAudit: true, [ControlTargetKinds.Agents])
     {
         DefaultMode = ControlMode.Audit,
     };
 
-    /// <summary>MS-16: servers are built on the approved stack (ADR-0013).</summary>
-    public const string ApprovedStack = "MS-16";
+    /// <summary>approved-server-stack: servers are built on the approved stack (ADR-0013).</summary>
+    public const string ApprovedStack = ControlKeys.ApprovedServerStack;
 
-    /// <summary>MG-F08: server manifests are signed by a trusted build key (ADR-0013).</summary>
-    public const string ManifestSignature = "MG-F08";
+    /// <summary>manifest-signature: server manifests are signed by a trusted build key (ADR-0013).</summary>
+    public const string ManifestSignature = ControlKeys.ManifestSignature;
 
-    /// <summary>MS-16 at activation and in the effective policy, overridable per server (a deviation is an exception for it).</summary>
+    /// <summary>approved-server-stack at activation and in the effective policy, overridable per server (a deviation is an exception for it).</summary>
     public static ControlDefinition ApprovedStackDefinition { get; } = new(
         ApprovedStack, "Servers run the approved SDK, scaffold and protocol", SupportsAudit: true, [ControlTargetKinds.Servers]);
 
-    /// <summary>MG-F08, audit by default while build pipelines adopt signing.</summary>
+    /// <summary>manifest-signature, audit by default while build pipelines adopt signing.</summary>
     public static ControlDefinition ManifestSignatureDefinition { get; } = new(
         ManifestSignature, "Server manifests are signed by a trusted build key", SupportsAudit: true, [ControlTargetKinds.Servers])
     {
         DefaultMode = ControlMode.Audit,
     };
 
-    /// <summary>MS-03 on server registration, overridable per server.</summary>
+    /// <summary>tool-metadata on server registration, overridable per server.</summary>
     public static ControlDefinition ToolMetadataDefinition { get; } = new(
         ToolMetadataRequired, "Tools declare writes, scope and data classes", SupportsAudit: true, [ControlTargetKinds.Servers]);
 
     /// <summary>
-    /// MG-08. Audit lets an editor or administrator change configuration directly, with a warning; off allows it
+    /// pipeline-only-config. Audit lets an editor or administrator change configuration directly, with a warning; off allows it
     /// silently. The deprecated <c>Registry:RequirePipelineForConfig: false</c> still turns it off, with a warning.
     /// </summary>
     public static ControlDefinition PipelineOnlyConfigDefinition { get; } = new(PipelineOnlyConfig, "Configuration changes only through the pipeline", SupportsAudit: true, [])
@@ -85,7 +86,7 @@ public static class RegistryControls
         },
     };
 
-    /// <summary>SP-07. The deprecated <c>Registry:RequireMfa: false</c> still turns it off, with a warning.</summary>
+    /// <summary>admin-mfa. The deprecated <c>Registry:RequireMfa: false</c> still turns it off, with a warning.</summary>
     public static ControlDefinition ChangeMfaDefinition { get; } = new(ChangeMfa, "People prove MFA for registry changes", SupportsAudit: true, [])
     {
         Legacy = configuration =>
@@ -95,15 +96,15 @@ public static class RegistryControls
         },
     };
 
-    /// <summary>ID-01 in the effective policy, overridable per agent.</summary>
+    /// <summary>nonprod-data in the effective policy, overridable per agent.</summary>
     public static ControlDefinition NonProductionRegulatedDataDefinition { get; } = new(
         NonProductionRegulatedData, "No regulated grants for identities outside production", SupportsAudit: true, [ControlTargetKinds.Agents]);
 
-    /// <summary>LC-04 in reconciliation, overridable per agent: audit reports the would-be suspension only.</summary>
+    /// <summary>directory-reconciliation in reconciliation, overridable per agent: audit reports the would-be suspension only.</summary>
     public static ControlDefinition BoundaryEnforcementDefinition { get; } = new(
         ReconciliationControls.BoundaryEnforcement, "Identities whose directory principal contradicts the registry are suspended", SupportsAudit: true, [ControlTargetKinds.Agents]);
 
-    /// <summary>ID-04 on registration and import, overridable per agent.</summary>
+    /// <summary>agent-class on registration and import, overridable per agent.</summary>
     public static ControlDefinition AgentClassDefinition { get; } = new(
         AgentClassByCreationPath, "Agent class follows the creation path", SupportsAudit: true, [ControlTargetKinds.Agents]);
 

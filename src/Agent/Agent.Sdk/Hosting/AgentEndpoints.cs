@@ -16,15 +16,14 @@ namespace Agent.Sdk.Hosting;
 /// The agent's API. Every call carries the person's token; staff calls need a staff persona and the handoff's
 /// receiving role, and never come from the person the handoff is for.
 /// <list type="table">
-/// <item><term><c>POST /v1/conversations/{id}/turns</c></term><description>One turn; <c>Accept: text/event-stream</c> streams the answer (AR-N03).</description></item>
+/// <item><term><c>POST /v1/conversations/{id}/turns</c></term><description>One turn; <c>Accept: text/event-stream</c> streams the answer.</description></item>
 /// <item><term><c>GET /v1/conversations/{id}</c></term><description>Where the conversation stands, and any notice.</description></item>
 /// <item><term><c>POST /v1/conversations/{id}/handoff</c></term><description>The user asks for a person.</description></item>
-/// <item><term><c>DELETE /v1/me/context</c></term><description>Deletes everything held for the caller (AR-05).</description></item>
-/// <item><term><c>POST /v1/handoffs/{id}/acknowledgement</c></term><description>Staff acknowledge a handoff (AR-F14).</description></item>
-/// <item><term><c>POST /v1/handoffs/{id}/resumption</c></term><description>Staff return the task to the agent (AR-F15).</description></item>
+/// <item><term><c>DELETE /v1/me/context</c></term><description>Deletes everything held for the caller.</description></item>
+/// <item><term><c>POST /v1/handoffs/{id}/acknowledgement</c></term><description>Staff acknowledge a handoff.</description></item>
+/// <item><term><c>POST /v1/handoffs/{id}/resumption</c></term><description>Staff return the task to the agent.</description></item>
 /// </list>
-/// The evaluation harness drives the same turn endpoint under its own identity, so it exercises the production path
-/// (AR-I03).
+/// The evaluation harness drives the same turn endpoint under its own identity, so it exercises the production path.
 /// </summary>
 public static partial class AgentEndpoints
 {

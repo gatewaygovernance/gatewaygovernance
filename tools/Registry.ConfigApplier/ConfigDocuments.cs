@@ -24,25 +24,25 @@ internal sealed class ServerDocument
     /// <summary>Forwarding strategy: token-exchange (default), passthrough-mtls or gateway-injected.</summary>
     public string Forwarding { get; set; } = "token-exchange";
 
-    /// <summary>Third-party credential the gateway injects (gateway-injected forwarding only, ID-07).</summary>
+    /// <summary>Third-party credential the gateway injects (gateway-injected forwarding only).</summary>
     public InjectedCredentialDocument? InjectedCredential { get; set; }
 
     /// <summary>SDK, scaffold and protocol (ADR-0013).</summary>
     public StackDocument? Stack { get; set; }
 
-    /// <summary>Compact JWS over the manifest digest (MG-F08), from the build pipeline.</summary>
+    /// <summary>Compact JWS over the manifest digest (manifest-signature), from the build pipeline.</summary>
     public string? ManifestSignature { get; set; }
 
-    /// <summary>Runbook link (MS-O02).</summary>
+    /// <summary>Runbook link.</summary>
     public string? RunbookUrl { get; set; }
 
-    /// <summary>On-call rota or contact (MS-O02).</summary>
+    /// <summary>On-call rota or contact.</summary>
     public string? OnCall { get; set; }
 
-    /// <summary>Destinations the server may reach (MS-11); also rendered into the isolation chart's egress values.</summary>
+    /// <summary>Destinations the server may reach; also rendered into the isolation chart's egress values.</summary>
     public List<EgressDocument> Egress { get; set; } = [];
 
-    /// <summary>Per-server limits (MS-F09).</summary>
+    /// <summary>Per-server limits.</summary>
     public BoundsDocument? Bounds { get; set; }
 
     /// <summary>Tools.</summary>
@@ -73,7 +73,7 @@ internal sealed class InjectedCredentialDocument
     /// <summary>Rotation schedule in days.</summary>
     public int RotationDays { get; set; } = 90;
 
-    /// <summary>Reference to the approved ID-02 deviation.</summary>
+    /// <summary>Reference to the approved deviation.</summary>
     public string DeviationReference { get; set; } = string.Empty;
 }
 
@@ -155,7 +155,7 @@ internal sealed class ToolDocument
     /// <summary>Output schema as JSON text.</summary>
     public string? OutputSchema { get; set; }
 
-    /// <summary>Data classes; <c>null</c> when the file omits them, which MS-03 refuses.</summary>
+    /// <summary>Data classes; <c>null</c> when the file omits them, which tool-metadata refuses.</summary>
     public List<string>? DataClasses { get; set; }
 
     /// <summary>Minimum exchange scope.</summary>
@@ -270,7 +270,7 @@ internal sealed class GrantDocument
     /// <summary>Per-capability ceiling.</summary>
     public int? CallsPerMinute { get; set; }
 
-    /// <summary>Whether telemetry may record content for this grant (OB-S01).</summary>
+    /// <summary>Whether telemetry may record content for this grant.</summary>
     public bool CaptureContent { get; set; }
 
     /// <summary>

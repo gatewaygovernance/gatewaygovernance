@@ -19,7 +19,7 @@ Accept: application/json, text/event-stream
 
 - **Two tokens.** The agent's own token goes in `Authorization`. The person it acts for goes in `X-Subject-Token`.
   Both are validated against the trusted identity providers (`config/idp`). Both must carry the scopes their provider
-  requires (control EB-02). The person's persona decides which tools are visible
+  requires (control token-scopes). The person's persona decides which tools are visible
   ([ADR-0002](../adr/0002-token-forwarding-and-mtls.md), [ADR-0012](../adr/0012-identity-personas-and-risk-tiers.md)).
 - **Protocol versions.** The gateway speaks both protocol eras ([ADR-0009](../adr/0009-mcp-2026-07-28.md)):
 
@@ -35,10 +35,10 @@ Accept: application/json, text/event-stream
 
 ## What the gateway does to each call
 
-1. **Identity:** validates both tokens; checks token lifetime, audience, issuer and replay. Screens claims (HI-05).
+1. **Identity:** validates both tokens; checks token lifetime, audience, issuer and replay. Screens claims (token-claim-screening).
 2. **Policy:** loads the agent's effective policy from the registry (cached, fail closed). It checks that the access
    contract grants the tool to the person's persona.
-3. **Enforcement and limits:** applies graduated enforcement (EP-01: a suspended agent is denied on its next call),
+3. **Enforcement and limits:** applies graduated enforcement (a suspended agent is denied on its next call),
    then rate limits per agent, per tool and per person.
 4. **Inspection:** detector packs from the active compliance profiles run on arguments and results (block, redact,
    flag). Prompt-injection screening runs on tool output.
@@ -63,6 +63,6 @@ The admin endpoints (`/admin/v1/...`, tag *Admin*) answer only on port 8081. The
 | Policy | Role | Operations |
 |---|---|---|
 | `gateway-admin-read` | `Gateway.Admin` or `Gateway.Reconciler` | Read enforcement state and the effective controls report |
-| `gateway-admin` | `Gateway.Admin`, with MFA (SP-07) | Change enforcement (per agent, or deny-all), flush the policy cache |
+| `gateway-admin` | `Gateway.Admin`, with MFA (admin-mfa) | Change enforcement (per agent, or deny-all), flush the policy cache |
 
 Every admin change is audited, and the registry's reconciliation job compares it with the registry's state.

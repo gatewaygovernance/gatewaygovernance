@@ -9,7 +9,7 @@ using Platform.Policy;
 namespace Gateway.Policy.Authorization;
 
 /// <summary>
-/// Contract evaluation for <c>prompts/get</c> and <c>resources/read</c> (MG-02, default deny), the counterpart of
+/// Contract evaluation for <c>prompts/get</c> and <c>resources/read</c> (contract-authorization, default deny), the counterpart of
 /// <see cref="ToolAuthorizationStage"/>: the prompt must be in the caller's prompt view; the URI must be covered by
 /// exactly one granted resource (static URI or safe template expansion). Unknown and ungranted capabilities are
 /// indistinguishable. Shadow mode does not apply: prompts and resources are always enforced.

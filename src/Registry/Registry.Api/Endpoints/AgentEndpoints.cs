@@ -14,7 +14,7 @@ using DomainAgents = Registry.Domain.Agents;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// Registration endpoints for agents (<c>/v1/agents</c>, RG-F01). Lifecycle changes, risk assessments and attestations
+/// Registration endpoints for agents (<c>/v1/agents</c>). Lifecycle changes, risk assessments and attestations
 /// live in their own endpoint classes.
 /// </summary>
 public static class AgentEndpoints

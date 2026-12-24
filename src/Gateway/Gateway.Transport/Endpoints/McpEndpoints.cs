@@ -12,7 +12,7 @@ using Microsoft.Net.Http.Headers;
 namespace Gateway.Transport.Endpoints;
 
 /// <summary>
-/// The MCP streamable HTTP endpoint (MG-F03): <c>POST /mcp</c> for client messages in both protocol eras, and
+/// The MCP streamable HTTP endpoint: <c>POST /mcp</c> for client messages in both protocol eras, and
 /// <c>DELETE /mcp</c> to end a legacy session. <c>GET /mcp</c> (the legacy server-initiated stream, removed in
 /// 2026-07-28) returns 405. A request carrying an <c>Origin</c> that is not allowed is refused with 403 before anything
 /// else (DNS-rebinding protection). Every request is authenticated by the pipeline; there is no anonymous MCP access.

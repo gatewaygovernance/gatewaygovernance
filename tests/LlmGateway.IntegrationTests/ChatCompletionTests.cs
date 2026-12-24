@@ -134,7 +134,7 @@ public sealed class ChatCompletionTests
         Assert.Empty(gateway.Models.Received);
     }
 
-    /// <summary>PL-02: a high-tier agent must use workload identity; its workload token works.</summary>
+    /// <summary>workload-identity: a high-tier agent must use workload identity; its workload token works.</summary>
     [Fact]
     public async Task HighTierAgents_MustUseWorkloadIdentity()
     {
@@ -156,7 +156,7 @@ public sealed class ChatCompletionTests
         Assert.Null(audit.CredentialId);
     }
 
-    /// <summary>AS-01: the subject must authenticate at the persona's AAL; MFA meets AAL2.</summary>
+    /// <summary>persona-assurance: the subject must authenticate at the persona's AAL; MFA meets AAL2.</summary>
     [Fact]
     public async Task Subject_MustMeetPersonaAssurance()
     {
@@ -174,11 +174,11 @@ public sealed class ChatCompletionTests
         Assert.Equal(HttpStatusCode.OK, strong.StatusCode);
     }
 
-    /// <summary>LG-F02: a persona's ceiling applies on top of the agent's; calls for other personas are not counted against it.</summary>
+    /// <summary>A persona's ceiling applies on top of the agent's; calls for other personas are not counted against it.</summary>
     [Fact]
     public async Task PersonaCeiling_LimitsThatPersonaOnly()
     {
-        using var gateway = new LlmGatewayFactory(controls: "controls:\n  PL-03:\n    settings:\n      personas:\n        clinician: { requestsPerMinute: 1 }\n");
+        using var gateway = new LlmGatewayFactory(controls: "controls:\n  rate-limits:\n    settings:\n      personas:\n        clinician: { requestsPerMinute: 1 }\n");
         var agent = LlmTestAgents.Agent("spn-persona-ceiling");
         gateway.Registry.Register(agent, [LlmTestAgents.ChatModel], Key);
         var client = gateway.CreateClient();
@@ -192,7 +192,7 @@ public sealed class ChatCompletionTests
         Assert.Equal(HttpStatusCode.OK, (await client.SendAsync("/v1/chat/completions", workload, LlmTestAgents.Chat())).StatusCode);
     }
 
-    /// <summary>PL-10: a person who authenticated longer ago than the agent's tier allows is refused.</summary>
+    /// <summary>session-limit: a person who authenticated longer ago than the agent's tier allows is refused.</summary>
     [Fact]
     public async Task StaleAuthentication_IsRefused()
     {
@@ -231,7 +231,7 @@ public sealed class ChatCompletionTests
         Assert.Equal(1, gateway.Models.Received.Count(r => r.Endpoint == LlmGatewayFactory.SecondaryEndpoint));
     }
 
-    /// <summary>EP-01 deny-all in the shared enforcement store refuses every call, and the refusal reaches the SIEM.</summary>
+    /// <summary>Deny-all in the shared enforcement store refuses every call, and the refusal reaches the SIEM.</summary>
     [Fact]
     public async Task DenyAll_RefusesEveryCall()
     {

@@ -17,7 +17,7 @@ public sealed class LlmGatewayOptions
     /// <summary>Header carrying the optional subject token (the MCP gateway's header, so agents send one name).</summary>
     public string SubjectTokenHeader { get; set; } = "X-Subject-Token";
 
-    /// <summary>Header carrying the agent's prompt version id (OB-F02), recorded on the span and the audit event.</summary>
+    /// <summary>Header carrying the agent's prompt version id, recorded on the span and the audit event.</summary>
     public string PromptVersionHeader { get; set; } = "X-Prompt-Version";
 
     /// <summary>Largest request body accepted, in bytes.</summary>

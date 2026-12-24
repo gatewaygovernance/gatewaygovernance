@@ -1,7 +1,7 @@
 # Agent Migration Playbook
 
-Moves an existing agent from calling MCP servers directly to calling them through the MCP gateway (plan Phase 7,
-MG-A01, MG-A02). The change is **client-side only**. The agent's tools, prompts and business logic stay the same, and
+Moves an existing agent from calling MCP servers directly to calling them through the MCP gateway (plan Phase 7).
+The change is **client-side only**. The agent's tools, prompts and business logic stay the same, and
 so do the MCP servers' tool code and connectors.
 
 `MigrationTests` proves this for both client stacks in use: the official MCP SDK client, and hand-rolled JSON-RPC over
@@ -34,11 +34,11 @@ that declare the capability (ADR-0009).
   from the agent's own sign-in flow, sent unchanged in `X-Subject-Token`. Agents must not mint, cache across users, or
   alter it. The gateway validates it (issuer, audience, expiry, signature) and maps the user's persona from it.
 - **Several users.** Open one MCP session per user. The gateway binds each session to the agent and environment
-  (MG-10), and every call carries the subject token of the user it is for.
+  (session-binding), and every call carries the subject token of the user it is for.
 
 The reference agent in `templates/agent`, built on the Agent SDK ([ADR-0021](../adr/0021-agent-sdk.md)), is the
 reference implementation: its `McpGatewayClient` does all of the above. New agents start from it; existing agents
-adopt it through their migration (AR-O03).
+adopt it through their migration.
 
 ### What does not change on the server side
 
@@ -70,7 +70,7 @@ An agent migration never waits on server code.
 | 5 | Agent team + reviewer | During a shadow period, review every `shadow:` audit event. Fix the contract (new version through the workflow) or the agent until there are none. |
 | 6 | Agent team | Deploy to production. With a shadow period, cut-over happens automatically when `shadowUntil` passes. |
 | 7 | Platform | Confirm zero unexpected denies for 48 hours. Rollback is the reverse of step 2; the direct path stays open until step 8. |
-| 8 | Platform | Once `ServerIsolationReadiness()` shows a server ready, set `isolate: true` for it in the wave tracker. ArgoCD then applies the gateway-only network policy (MG-01, section 5). |
+| 8 | Platform | Once `ServerIsolationReadiness()` shows a server ready, set `isolate: true` for it in the wave tracker. ArgoCD then applies the gateway-only network policy (section 5). |
 
 ## 4. Shadow mode
 
@@ -83,7 +83,7 @@ caps the period at 14 days. `shadowUntil` is part of the reviewed contract and i
 | Recorded instead of enforced | Always enforced |
 |---|---|
 | Tool not granted by the contract (an attested catalog tool on a server the agent's policy includes) | Agent and subject identity, session binding, protocol |
-| Rate ceilings (agent and per tool), except while an operator has throttled the agent (EP-01) | Agent lifecycle and EP-01 enforcement (throttle, suspend, deny, global deny) |
+| Rate ceilings (agent and per tool), except while an operator has throttled the agent | Agent lifecycle and enforcement (throttle, suspend, deny, global deny) |
 | | Tool attestation, manifest pinning and schema validation |
 | | Response inspection (sensitive-data leaks, prompt injection) |
 | | Audit, including fail-closed |
@@ -92,7 +92,7 @@ Every request that would have been refused is audited with decision `allow` and 
 `shadow:not_granted` or `shadow:rate_limited`. It is forwarded to the SIEM as a security-relevant event.
 `MigrationStatus()` counts these per agent.
 
-## 5. Closing the direct path (MG-01)
+## 5. Closing the direct path
 
 When every agent that uses a server has migrated, direct access to it is closed. Run `ServerIsolationReadiness()`;
 `ReadyToIsolate` must be true. Then:

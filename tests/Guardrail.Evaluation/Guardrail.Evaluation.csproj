@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Golden-set evaluation of the guardrail library (GR-F06, ADR-0015): recall and precision per finding kind, and per
-       content-safety category for each tier and audience (GR-F03), against thresholds, with a content-free
+  <!-- Golden-set evaluation of the guardrail library (ADR-0015): recall and precision per finding kind, and per
+       content-safety category for each tier and audience, against thresholds, with a content-free
        false-positive / false-negative report per run. -->
   <PropertyGroup>
     <IsTestProject>true</IsTestProject>

@@ -1,7 +1,7 @@
 namespace Observability.Core.Model;
 
 /// <summary>
-/// A trace search (OB-F11): every set field must match. Span-level fields match when any span of the trace has them.
+/// A trace search: every set field must match. Span-level fields match when any span of the trace has them.
 /// </summary>
 public sealed record TraceFilter
 {
@@ -70,7 +70,7 @@ public sealed record TraceFilter
 }
 
 /// <summary>
-/// Feedback on a trace (OB-F13, CP-F06).
+/// Feedback on a trace.
 /// </summary>
 /// <param name="Id">Feedback id.</param>
 /// <param name="TraceId">Trace.</param>
@@ -96,7 +96,7 @@ public sealed record TraceFeedback(Guid Id, string TraceId, string? SpanId, stri
 public sealed record FeedbackRequest(string Kind, int? Rating = null, string? Comment = null, string? SpanId = null);
 
 /// <summary>
-/// An online evaluation score on a production trace (EV-F07).
+/// An online evaluation score on a production trace.
 /// </summary>
 /// <param name="TraceId">Trace.</param>
 /// <param name="Dimension">Evaluation dimension.</param>
@@ -107,7 +107,7 @@ public sealed record FeedbackRequest(string Kind, int? Rating = null, string? Co
 public sealed record OnlineScore(string TraceId, string Dimension, string Scorer, bool Passed, double Score, DateTimeOffset ScoredAt);
 
 /// <summary>
-/// One agent invoking another inside a trace (OB-F12).
+/// One agent invoking another inside a trace.
 /// </summary>
 /// <param name="FromSpanId">The calling agent's span.</param>
 /// <param name="ToSpanId">The called agent's span.</param>
@@ -205,7 +205,7 @@ public sealed record SignalCounts(
     decimal Cost);
 
 /// <summary>
-/// What drift detection compares between two windows (OB-F07).
+/// What drift detection compares between two windows.
 /// </summary>
 /// <param name="Tools">Tool calls per tool.</param>
 /// <param name="Finishes">Model calls per finish reason, and turns per refusal reason.</param>
@@ -226,7 +226,7 @@ public sealed record WindowProfile(
     long Evaluations);
 
 /// <summary>
-/// Spend behind an agent's cost report (OB-F08).
+/// Spend behind an agent's cost report.
 /// </summary>
 /// <param name="MonthToDate">Spend since the start of the month.</param>
 /// <param name="LastSevenDays">Spend over the last seven days.</param>
@@ -241,7 +241,7 @@ public sealed record CostData(
     IReadOnlyDictionary<string, decimal> ByTool);
 
 /// <summary>
-/// One agent's totals over a window, for roll-ups (OB-F09).
+/// One agent's totals over a window, for roll-ups.
 /// </summary>
 /// <param name="AgentId">Agent.</param>
 /// <param name="Traces">Traces.</param>
@@ -252,7 +252,7 @@ public sealed record CostData(
 public sealed record AgentTotals(Guid AgentId, long Traces, long ErrorTraces, long GuardrailBlocks, long HandoffTraces, decimal Cost);
 
 /// <summary>
-/// Stored size of one agent's spans (OB-O04).
+/// Stored size of one agent's spans.
 /// </summary>
 /// <param name="AgentId">Agent, or <c>null</c> for unattributed traces.</param>
 /// <param name="Spans">Spans.</param>
@@ -271,7 +271,7 @@ public sealed record AgentStorage(Guid? AgentId, long Spans, long Bytes);
 public sealed record CapturedTrace(string TraceId, Guid? AgentId, string? Persona, string? Input, string Output, double DurationMs);
 
 /// <summary>
-/// What a purge removed (OB-O04).
+/// What a purge removed.
 /// </summary>
 /// <param name="Spans">Spans deleted.</param>
 /// <param name="ContentCleared">Spans whose content was cleared.</param>

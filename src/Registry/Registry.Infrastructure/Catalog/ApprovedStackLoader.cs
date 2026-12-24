@@ -19,7 +19,7 @@ public sealed class CatalogOptions
     public AttestationSettings Attestation { get; set; } = new();
 
     /// <summary>
-    /// Manifest attestation settings (MG-F08).
+    /// Manifest attestation settings (manifest-signature).
     /// </summary>
     public sealed class AttestationSettings
     {

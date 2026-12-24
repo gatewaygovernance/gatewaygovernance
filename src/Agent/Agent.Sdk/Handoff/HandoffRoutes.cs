@@ -32,8 +32,8 @@ public interface IHandoffRoutes
 
 /// <summary>
 /// Routes from the agent's approved contract (ADR-0021): read from <c>GET /v1/self/handoff</c> with the agent's own
-/// token and reused briefly. From risk tier 3, a route whose role is not reachable in real time is not usable
-/// (AR-F12), so its persona is not served. No contract, or no route, means no service: the agent never runs a task it
+/// token and reused briefly. From risk tier 3, a route whose role is not reachable in real time is not usable,
+/// so its persona is not served. No contract, or no route, means no service: the agent never runs a task it
 /// could not hand to a person.
 /// </summary>
 /// <param name="options">Handoff settings.</param>

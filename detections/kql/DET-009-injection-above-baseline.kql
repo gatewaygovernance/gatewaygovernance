@@ -1,4 +1,4 @@
-// DET-009 Prompt-injection findings above the agent's baseline (AU-03, ADR-0017, PL-04). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
+// DET-009 Prompt-injection findings above the agent's baseline (ADR-0017, prompt-inspection). Owner: Registry.DetectionOwner. Runbook: docs/runbooks/llm-gateway.md
 // Injection findings in the last hour more than 3 standard deviations above the agent's 14-day hourly baseline, or any
 // hour with five or more for an agent without history. Tool results are where indirect injection arrives.
 // OCSF: Detection Finding (2004); severity high.

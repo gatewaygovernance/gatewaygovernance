@@ -3,4 +3,4 @@ name: otel-collector
 description: The platform's OpenTelemetry collector (ADR-0023) - TLS receivers, workload identity to the control plane, a durable queue.
 type: application
 version: 0.1.0
-appVersion: "0.165.0"
+appVersion: "0.167.0"

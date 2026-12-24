@@ -5,7 +5,7 @@ using Registry.Domain.Compliance;
 namespace Registry.Domain.Catalog;
 
 /// <summary>
-/// An MCP server in the catalog (MG-F01, MG-01): where it lives, who owns it, how credentials are forwarded to it,
+/// An MCP server in the catalog: where it lives, who owns it, how credentials are forwarded to it,
 /// and the pinned definitions of its tools, prompts and resources.
 /// </summary>
 public sealed partial class McpServer : AggregateRoot, IAuditable
@@ -42,7 +42,7 @@ public sealed partial class McpServer : AggregateRoot, IAuditable
     /// <summary>Passthrough exception, if granted.</summary>
     public ForwardingException? ForwardingException { get; private set; }
 
-    /// <summary>Third-party credential the gateway injects (gateway-injected forwarding only, ID-07).</summary>
+    /// <summary>Third-party credential the gateway injects (gateway-injected forwarding only).</summary>
     public InjectedCredential? InjectedCredential { get; private set; }
 
     /// <summary>Catalog status.</summary>
@@ -51,19 +51,19 @@ public sealed partial class McpServer : AggregateRoot, IAuditable
     /// <summary>What the server is built on (ADR-0013 decision 2).</summary>
     public ServerStack? Stack { get; private set; }
 
-    /// <summary>Compact JWS over the manifest digest (MG-F08), as registered.</summary>
+    /// <summary>Compact JWS over the manifest digest (manifest-signature), as registered.</summary>
     public string? ManifestSignature { get; private set; }
 
     /// <summary>Trusted key that verified <see cref="ManifestSignature"/> over the current manifest, or <c>null</c> when unsigned or unverified.</summary>
     public string? SignatureKeyId { get; private set; }
 
-    /// <summary>Runbook and on-call (MS-O02).</summary>
+    /// <summary>Runbook and on-call.</summary>
     public ServerOperations? Operations { get; private set; }
 
-    /// <summary>Destinations the server may reach (MS-11), sorted.</summary>
+    /// <summary>Destinations the server may reach, sorted.</summary>
     public List<EgressRule> Egress { get; private set; } = [];
 
-    /// <summary>Per-server limits (MS-F09).</summary>
+    /// <summary>Per-server limits.</summary>
     public ServerBounds? Bounds { get; private set; }
 
     /// <summary>Registered tools.</summary>
@@ -81,7 +81,7 @@ public sealed partial class McpServer : AggregateRoot, IAuditable
     /// <summary>Git commit of the registration.</summary>
     public string? RegistrationCommit { get; private set; }
 
-    /// <summary>Time the registration change merged (onboarding SLA start, MG-O03).</summary>
+    /// <summary>Time the registration change merged (onboarding SLA start).</summary>
     public DateTimeOffset? MergedAt { get; private set; }
 
     /// <summary>Time the server last became Active (onboarding SLA end).</summary>

@@ -35,6 +35,8 @@ public sealed record ControlsReport(
 /// <param name="NotApplicable">Why it does not apply, if it is off permanently.</param>
 /// <param name="Overrides">Per-target modes.</param>
 /// <param name="AllowPolicyOverrides">Whether policy (a contract's shadow period) may lower it to audit.</param>
+/// <param name="References">NIST SP 800-53 Rev. 5 control ids, primary first.</param>
+/// <param name="ReferenceFit">How closely it matches the primary one: <c>exact</c>, <c>partial</c> or <c>broad</c>.</param>
 public sealed record ControlReport(
     string Id,
     string Title,
@@ -43,7 +45,9 @@ public sealed record ControlReport(
     ControlExceptionReport? Exception,
     string? NotApplicable,
     IReadOnlyList<ControlOverrideReport> Overrides,
-    bool AllowPolicyOverrides);
+    bool AllowPolicyOverrides,
+    IReadOnlyList<string> References,
+    string? ReferenceFit);
 
 /// <summary>
 /// A per-target mode in the report.

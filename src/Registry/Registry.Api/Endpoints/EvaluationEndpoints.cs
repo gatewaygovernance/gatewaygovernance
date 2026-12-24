@@ -11,7 +11,7 @@ using DomainLifecycleState = Registry.Domain.Agents.LifecycleState;
 namespace Registry.Api.Endpoints;
 
 /// <summary>
-/// Agent evaluations (EV-I04, ADR-0016 decision 2) and the delegation check for orchestrators (AR-F08, decision 4).
+/// Agent evaluations (ADR-0016 decision 2) and the delegation check for orchestrators (decision 4).
 /// </summary>
 public static class EvaluationEndpoints
 {

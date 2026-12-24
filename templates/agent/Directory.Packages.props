@@ -1,6 +1,6 @@
 <Project>
   <!-- Central package versions for the agent. Agent.Sdk carries the approved stack; a model provider SDK, a second
-       agent framework or another runtime needs a deviation ADR (AR-G01). -->
+       agent framework or another runtime needs a deviation ADR. -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>

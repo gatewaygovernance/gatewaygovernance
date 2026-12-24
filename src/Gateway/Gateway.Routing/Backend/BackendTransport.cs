@@ -32,7 +32,7 @@ public sealed record BackendReply(HttpStatusCode Status, JsonObject? Body, HttpR
 /// One streamable HTTP exchange with a backend MCP server: endpoint policy (HTTPS unless explicitly allowed),
 /// credential forwarding, timeouts, size limits, JSON or SSE responses, and the per-server circuit breaker. Transport
 /// failures become content-free 502 rejections. Protocol semantics live in <see cref="McpBackendClient"/>.
-/// A server's registered bounds (MS-F09) tighten the timeout, size and item limits, never loosen them; a reply over a
+/// A server's registered bounds tighten the timeout, size and item limits, never loosen them; a reply over a
 /// size or item bound is refused with <c>upstream_bound_exceeded</c> rather than truncated.
 /// </summary>
 /// <param name="httpClients">HTTP client factory (named client <see cref="ClientName"/>, mTLS).</param>
@@ -58,7 +58,7 @@ public sealed class BackendTransport(
     /// <param name="capability">Capability the call is for (its minimum exchange scope applies).</param>
     /// <param name="context">Gateway request context (credentials, cancellation).</param>
     /// <param name="notification">Send as a notification (no id, no body expected).</param>
-    /// <param name="onProgress">Receives progress notifications from a streamed response, if given (MS-N07).</param>
+    /// <param name="onProgress">Receives progress notifications from a streamed response, if given.</param>
     /// <returns>The reply.</returns>
     /// <exception cref="GatewayRejection">502 when the backend is unreachable, times out or answers malformed data.</exception>
     public async Task<BackendReply> SendAsync(

@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Configuration-as-code loading shared by the registry and gateways: version-controlled YAML files as an IConfiguration source (MG-F06), and the hosting rule that keeps admin planes on their own listener (SP-07). -->
+  <!-- Configuration-as-code loading shared by the registry and gateways: version-controlled YAML files as an IConfiguration source, and the hosting rule that keeps admin planes on their own listener (admin-mfa). -->
   <PropertyGroup>
     <RootNamespace>Platform.Configuration</RootNamespace>
   </PropertyGroup>

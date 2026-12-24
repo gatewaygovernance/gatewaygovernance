@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The agent's release gate: conformance scan, the evaluation suite through the production path (AR-I03), and the
+  <!-- The agent's release gate: conformance scan, the evaluation suite through the production path, and the
        primitives exercised end to end through Agent.Sdk.Testing. -->
   <PropertyGroup>
     <IsTestProject>true</IsTestProject>

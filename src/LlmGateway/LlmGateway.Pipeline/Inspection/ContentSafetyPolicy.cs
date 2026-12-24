@@ -7,7 +7,7 @@ using Platform.Policy;
 namespace LlmGateway.Pipeline.Inspection;
 
 /// <summary>
-/// PL-11 settings (content safety on answers, GR-03 and GR-F03).
+/// content-safety settings (content safety on answers).
 /// </summary>
 public sealed class ContentSafetySettings : IValidatedSettings
 {
@@ -26,9 +26,9 @@ public sealed class ContentSafetySettings : IValidatedSettings
     /// <inheritdoc />
     public IEnumerable<string> Validate()
     {
-        if (Categories is { Count: 0 }) yield return "categories is empty; set PL-11 to off with a justification instead.";
+        if (Categories is { Count: 0 }) yield return "categories is empty; set content-safety to off with a justification instead.";
         if (EffectiveCategories.Any(string.IsNullOrWhiteSpace)) yield return "categories has an empty entry.";
-        if (Thresholds is { Count: 0 }) yield return "thresholds is empty; omit it for the defaults or set PL-11 to off with a justification.";
+        if (Thresholds is { Count: 0 }) yield return "thresholds is empty; omit it for the defaults or set content-safety to off with a justification.";
         foreach (var error in SafetyThresholds.Validate(Thresholds ?? [], EffectiveCategories)) yield return error;
     }
 }
@@ -36,7 +36,7 @@ public sealed class ContentSafetySettings : IValidatedSettings
 /// <summary>
 /// What content safety does on one call.
 /// </summary>
-/// <param name="Mode">PL-11 mode for the call.</param>
+/// <param name="Mode">content-safety mode for the call.</param>
 /// <param name="Categories">Categories to score: those with a threshold for the call.</param>
 /// <param name="Thresholds">Threshold per category.</param>
 public sealed record ContentSafetyCheck(ControlMode Mode, IReadOnlyList<string> Categories, IReadOnlyDictionary<string, double> Thresholds)
@@ -53,7 +53,7 @@ public sealed record ContentSafetyCheck(ControlMode Mode, IReadOnlyList<string> 
 }
 
 /// <summary>
-/// Resolves PL-11 for a call: its mode for the agent and the model, and each category's threshold for the agent's
+/// Resolves content-safety for a call: its mode for the agent and the model, and each category's threshold for the agent's
 /// tier and the caller's persona and audience. A persona the policy does not describe is treated as external, the
 /// stricter audience; calls without a person (<see cref="LlmCaller.SystemPersona"/>) are internal.
 /// </summary>
@@ -65,7 +65,7 @@ public sealed class ContentSafetyPolicy(IControls controls, TimeProvider clock)
     /// Returns the check for a call.
     /// </summary>
     /// <param name="context">Call context, with policy and route resolved.</param>
-    /// <returns>The check, or <c>null</c> when PL-11 is off for the call or no category has a threshold.</returns>
+    /// <returns>The check, or <c>null</c> when content-safety is off for the call or no category has a threshold.</returns>
     public ContentSafetyCheck? For(LlmContext context)
     {
         var mode = controls.ModeForCall(context, LlmControls.ContentSafety, clock.GetUtcNow());
