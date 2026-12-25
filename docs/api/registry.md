@@ -44,7 +44,7 @@ A refused transition answers with problem details that name each failed guard.
 |---|---|
 | Agents, Lifecycle | Registration, onboarding, sponsors, lifecycle (draft, approved, active, suspended, retired), evaluations |
 | Risk, Attestations | Five-axis risk assessments and identity attestations, each with an approval workflow |
-| Contracts | Versioned access contracts: what an agent may call, for which personas, with which limits |
+| Contracts | Versioned access contracts: what an agent may call, for which personas, with which limits; `/v1/contracts/pending` lists those that wait for a review or an approval |
 | Catalog, Models | MCP servers, their tools, prompts and resources, pinned manifests, the model catalog |
 | Personas, People, Themes, Vendors | Reference data the contracts and assessments use |
 | Compliance, Controls, Control exceptions | Active compliance profiles, the effective controls report, time-boxed exceptions |

@@ -65,6 +65,7 @@ public static class UiHosting
             pages.Conventions.AllowAnonymousToPage("/Denied");
             pages.Conventions.AllowAnonymousToPage("/Signout");
             pages.Conventions.AllowAnonymousToPage("/Error");
+            if (!ui.RegistryEnabled) pages.Conventions.AddFolderRouteModelConvention("/Registry", page => page.Selectors.Clear());
         });
 
         services.AddHttpContextAccessor();
@@ -75,6 +76,16 @@ public static class UiHosting
                 client.Timeout = TimeSpan.FromMinutes(3);
             })
             .AddHttpMessageHandler<UserTokenHandler>();
+        if (ui.RegistryEnabled)
+        {
+            services.AddTransient<RegistryTokenHandler>();
+            services.AddHttpClient<RegistryClient>(client =>
+                {
+                    client.BaseAddress = new Uri(ui.RegistryUrl.TrimEnd('/') + "/");
+                    client.Timeout = TimeSpan.FromSeconds(30);
+                })
+                .AddHttpMessageHandler<RegistryTokenHandler>();
+        }
 
         services.AddHealthChecks();
         services.AddPlatformObservability(builder.Configuration, "control-plane-ui");
@@ -147,15 +158,14 @@ public static class UiHosting
                 oidc.TokenValidationParameters.RoleClaimType = "roles";
                 oidc.CorrelationCookie.SecurePolicy = CookieSecurePolicy.Always;
                 oidc.NonceCookie.SecurePolicy = CookieSecurePolicy.Always;
-                if (ui.ClientAssertionFile is { Length: > 0 } assertion)
+                oidc.Events.OnAuthorizationCodeReceived = context =>
                 {
-                    oidc.Events.OnAuthorizationCodeReceived = context =>
-                    {
-                        context.TokenEndpointRequest!.ClientAssertionType = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
-                        context.TokenEndpointRequest.ClientAssertion = File.ReadAllText(assertion).Trim();
-                        return Task.CompletedTask;
-                    };
-                }
+                    ClientCredentials.AddAssertion(context.TokenEndpointRequest!, ui);
+                    return Task.CompletedTask;
+                };
+                if (!ui.RegistryEnabled) return;
+                if (ui.RefreshScope is { Length: > 0 } refresh) oidc.Scope.Add(refresh);
+                oidc.Events.OnTicketReceived = context => RegistryToken.AddAsync(context, ui);
             });
 
         services.AddAuthorizationBuilder()

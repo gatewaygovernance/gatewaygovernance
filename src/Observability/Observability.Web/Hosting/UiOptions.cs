@@ -30,6 +30,21 @@ public sealed class UiOptions
     /// <summary>Scope of the control-plane API, so the access token is issued for it.</summary>
     public string ApiScope { get; set; } = string.Empty;
 
+    /// <summary>The registry API. Empty turns the registry pages off.</summary>
+    public string RegistryUrl { get; set; } = string.Empty;
+
+    /// <summary>Scope of the registry API; required with <see cref="RegistryUrl"/>.</summary>
+    public string RegistryScope { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Scope that makes the identity provider issue the refresh token redeemed for the registry token at sign-in. Empty for
+    /// a provider that issues one anyway.
+    /// </summary>
+    public string RefreshScope { get; set; } = "offline_access";
+
+    /// <summary>Whether the registry pages are on.</summary>
+    public bool RegistryEnabled => !string.IsNullOrWhiteSpace(RegistryUrl);
+
     /// <summary>Whether the identity provider's metadata must be fetched over HTTPS.</summary>
     public bool RequireHttpsMetadata { get; set; } = true;
 
@@ -60,18 +75,22 @@ public sealed class UiOptions
             if (!ok) throw new InvalidOperationException($"{SectionName}:{message}");
         }
 
-        Require(IsHttps(ApiUrl), "ApiUrl must be an absolute HTTPS URL.");
+        Require(IsHttps(ApiUrl) || (development && IsLoopback(ApiUrl)), "ApiUrl must be an absolute HTTPS URL.");
         Require(IsHttps(Authority) || (!RequireHttpsMetadata && Uri.IsWellFormedUriString(Authority, UriKind.Absolute)), "Authority must be an absolute HTTPS URL.");
         Require(!string.IsNullOrWhiteSpace(ClientId), "ClientId is required.");
         Require(string.IsNullOrWhiteSpace(ClientSecretFile) != string.IsNullOrWhiteSpace(ClientAssertionFile), "set one of ClientSecretFile and ClientAssertionFile.");
         Require(string.IsNullOrWhiteSpace(ClientSecretFile) || development || File.Exists(ClientSecretFile), "ClientSecretFile must name the mounted client secret.");
         Require(string.IsNullOrWhiteSpace(ClientAssertionFile) || development || File.Exists(ClientAssertionFile), "ClientAssertionFile must name the projected workload identity token.");
         Require(!string.IsNullOrWhiteSpace(ApiScope), "ApiScope is required.");
+        Require(!RegistryEnabled || IsHttps(RegistryUrl) || (development && IsLoopback(RegistryUrl)), "RegistryUrl must be an absolute HTTPS URL.");
+        Require(RegistryEnabled != string.IsNullOrWhiteSpace(RegistryScope), "RegistryUrl and RegistryScope go together.");
         Require(SessionHours is >= 1 and <= 24, "SessionHours must be between 1 and 24.");
         Require(development || !string.IsNullOrWhiteSpace(DataProtectionRedis), "DataProtectionRedis is required outside development, so every replica can read the session cookie.");
         Require(string.IsNullOrWhiteSpace(DataProtectionRedis) || (!string.IsNullOrWhiteSpace(DataProtectionCertificateFile) && (development || File.Exists(DataProtectionCertificateFile))),
             "DataProtectionCertificateFile must name the mounted certificate that encrypts the key ring in Redis.");
     }
+
+    private static bool IsLoopback(string url) => Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.IsLoopback;
 
     private static bool IsHttps(string url) => Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps;
 }

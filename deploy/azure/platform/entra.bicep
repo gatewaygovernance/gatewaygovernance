@@ -104,12 +104,30 @@ var apis = {
 
 func roleId(api string, value string) string => guid('gatewaygovernance-app-role', api, value)
 
+// The registry exposes one delegated scope, used by the control-plane UI's read-only registry pages on behalf of the
+// signed-in user; the user's own registry roles decide what they see.
+var registryScopeId = guid('gatewaygovernance-scope', 'registry', 'access')
+
 resource registryApp 'Microsoft.Graph/applications@v1.0' = {
   uniqueName: '${appPrefix}-registry'
   displayName: 'GatewayGovernance ${apis.registry.displayName}'
   signInAudience: 'AzureADMyOrg'
   identifierUris: ['api://${apis.registry.audience}']
-  api: { requestedAccessTokenVersion: 2 }
+  api: {
+    requestedAccessTokenVersion: 2
+    oauth2PermissionScopes: [
+      {
+        id: registryScopeId
+        value: 'Registry.Access'
+        type: 'User'
+        isEnabled: true
+        adminConsentDisplayName: 'Read the registry as the signed-in user'
+        adminConsentDescription: 'Lets the control-plane UI call the registry as the signed-in user.'
+        userConsentDisplayName: 'Read the registry as you'
+        userConsentDescription: 'Lets the control-plane UI call the registry as you.'
+      }
+    ]
+  }
   appRoles: [for r in apis.registry.roles: { id: roleId('registry', r.value), value: r.value, displayName: r.value, description: r.description, allowedMemberTypes: r.members, isEnabled: true }]
 }
 
@@ -185,6 +203,10 @@ resource observabilityApp 'Microsoft.Graph/applications@v1.0' = {
   appRoles: [for r in apis.observability.roles: { id: roleId('observability', r.value), value: r.value, displayName: r.value, description: r.description, allowedMemberTypes: r.members, isEnabled: true }]
 }
 
+// The roles the UI reads from its ID token, which carries the roles of the UI's own registration: assign them here and on
+// the control-plane API.
+var uiRoles = filter(apis.observability.roles, r => contains(['Observability.Reader', 'Observability.Operator', 'Observability.ContentReader', 'Observability.Replayer'], r.value))
+
 // The UI is a confidential client that authenticates with its workload identity token (federated credential), so no
 // client secret exists.
 resource controlPlaneUiApp 'Microsoft.Graph/applications@v1.0' = {
@@ -200,7 +222,12 @@ resource controlPlaneUiApp 'Microsoft.Graph/applications@v1.0' = {
       resourceAppId: observabilityApp.appId
       resourceAccess: [ { id: observabilityScopeId, type: 'Scope' } ]
     }
+    {
+      resourceAppId: registryApp.appId
+      resourceAccess: [ { id: registryScopeId, type: 'Scope' } ]
+    }
   ]
+  appRoles: [for r in uiRoles: { id: roleId('controlPlaneUi', r.value), value: r.value, displayName: r.value, description: r.description, allowedMemberTypes: r.members, isEnabled: true }]
   optionalClaims: {
     idToken: [ { name: 'amr', essential: false } ]
   }
@@ -230,6 +257,7 @@ var servicePrincipals = {
   llmGatewayAdmin: llmGatewayAdminSp.id
   guardrail: guardrailSp.id
   observability: observabilitySp.id
+  controlPlaneUi: controlPlaneUiSp.id
 }
 
 // Service-to-service grants: who calls which API with which role.
@@ -258,14 +286,22 @@ var adminGrants = empty(platformAdminGroupObjectId) ? [] : [
   { api: 'mcpGatewayAdmin', role: 'Gateway.Admin' }
   { api: 'llmGatewayAdmin', role: 'LlmGateway.Admin' }
   { api: 'observability', role: 'Observability.Operator' }
+  { api: 'controlPlaneUi', role: 'Observability.Operator' }
 ]
 
-// Tenant-wide consent for the UI's one delegated scope, so users are not asked (and user consent can stay off).
+// Tenant-wide consent for the UI's delegated scopes, so users are not asked (and user consent can stay off).
 resource uiConsent 'Microsoft.Graph/oauth2PermissionGrants@v1.0' = {
   clientId: controlPlaneUiSp.id
   consentType: 'AllPrincipals'
   resourceId: observabilitySp.id
   scope: 'Observability.Access'
+}
+
+resource uiRegistryConsent 'Microsoft.Graph/oauth2PermissionGrants@v1.0' = {
+  clientId: controlPlaneUiSp.id
+  consentType: 'AllPrincipals'
+  resourceId: registrySp.id
+  scope: 'Registry.Access'
 }
 
 resource admins 'Microsoft.Graph/appRoleAssignedTo@v1.0' = [for g in adminGrants: {

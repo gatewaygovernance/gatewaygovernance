@@ -1,6 +1,4 @@
-using System.Net;
 using System.Net.Http.Headers;
-using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
 using Observability.Core.Analytics;
@@ -9,19 +7,6 @@ using Observability.Core.Model;
 using Observability.Core.Replay;
 
 namespace Observability.Web.Api;
-
-/// <summary>
-/// A call's outcome: the value when the API answered with success, else the status and the API's message.
-/// </summary>
-/// <typeparam name="T">Value type.</typeparam>
-/// <param name="Status">HTTP status.</param>
-/// <param name="Value">Value, on success.</param>
-/// <param name="Problem">The API's message, otherwise.</param>
-public sealed record ApiResult<T>(HttpStatusCode Status, T? Value, string? Problem = null)
-{
-    /// <summary>Whether the call succeeded.</summary>
-    public bool Ok => (int)Status is >= 200 and < 300 && Value is not null;
-}
 
 /// <summary>
 /// Adds the signed-in user's access token to every call, so the API authorizes, scopes and audits the user, not the UI.
@@ -42,11 +27,8 @@ public sealed class UserTokenHandler(IHttpContextAccessor accessor) : Delegating
 /// The control-plane API as the UI uses it. Every call carries the user's own token (<see cref="UserTokenHandler"/>).
 /// </summary>
 /// <param name="http">Client with the API's base address.</param>
-public sealed class ControlPlaneClient(HttpClient http)
+public sealed class ControlPlaneClient(HttpClient http) : ApiClient(http, "control-plane API", JsonSerializerOptions.Web)
 {
-    /// <summary>Longest message from the API shown on a page.</summary>
-    public const int MaxProblem = 300;
-
     /// <summary>Trace search parameters passed through to the API; nothing else in the page's query is.</summary>
     public static readonly IReadOnlyList<string> SearchFields =
         ["agentId", "persona", "session", "subject", "environment", "model", "promptVersion", "tool", "server", "kind", "decision", "reason", "error", "from", "to", "limit"];
@@ -126,50 +108,4 @@ public sealed class ControlPlaneClient(HttpClient http)
     /// <returns>Comparison.</returns>
     public Task<ApiResult<ReplayComparison>> ComparisonAsync(Guid replayId, CancellationToken cancellationToken) =>
         GetAsync<ReplayComparison>($"v1/replays/{replayId}", cancellationToken);
-
-    private async Task<ApiResult<T>> GetAsync<T>(string path, CancellationToken cancellationToken) =>
-        await SendAsync<T>(new HttpRequestMessage(HttpMethod.Get, path), cancellationToken);
-
-    private async Task<ApiResult<T>> PostAsync<T>(string path, object body, CancellationToken cancellationToken) =>
-        await SendAsync<T>(new HttpRequestMessage(HttpMethod.Post, path) { Content = JsonContent.Create(body, options: JsonSerializerOptions.Web) }, cancellationToken);
-
-    /// <summary>
-    /// Sends a call; a failure to reach the API is a 502 with a message, never an exception on the page.
-    /// </summary>
-    private async Task<ApiResult<T>> SendAsync<T>(HttpRequestMessage request, CancellationToken cancellationToken)
-    {
-        try
-        {
-            using (request)
-            using (var response = await http.SendAsync(request, cancellationToken))
-            {
-                if (response.IsSuccessStatusCode)
-                    return new ApiResult<T>(response.StatusCode, await response.Content.ReadFromJsonAsync<T>(JsonSerializerOptions.Web, cancellationToken));
-                return new ApiResult<T>(response.StatusCode, default, Problem(await response.Content.ReadAsStringAsync(cancellationToken)));
-            }
-        }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
-        {
-            return new ApiResult<T>(HttpStatusCode.BadGateway, default, "The control-plane API is unavailable.");
-        }
-    }
-
-    /// <summary>
-    /// The API's message: a JSON string, or the body as text, shortened.
-    /// </summary>
-    private static string? Problem(string body)
-    {
-        if (string.IsNullOrWhiteSpace(body)) return null;
-        string text;
-        try
-        {
-            text = JsonSerializer.Deserialize<string>(body) ?? body;
-        }
-        catch (JsonException)
-        {
-            text = body;
-        }
-
-        return text.Length > MaxProblem ? text[..MaxProblem] : text;
-    }
 }

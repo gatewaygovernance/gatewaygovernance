@@ -42,7 +42,7 @@ public abstract class UiPage(ControlPlaneClient api) : PageModel
             case HttpStatusCode.Forbidden:
                 return Forbid();
             default:
-                Problem = result.Problem ?? $"The control-plane API answered {(int)result.Status}.";
+                Problem = result.Problem;
                 return Page();
         }
     }

@@ -69,3 +69,17 @@ code { font-size: 0.85em; }
 .depth-6 { padding-left: 9rem; }
 .depth-7 { padding-left: 10.5rem; }
 .depth-8 { padding-left: 12rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+.tabs a { padding: 0.4rem 0; text-decoration: none; }
+.tabs a[aria-current] { color: var(--fg); font-weight: 600; border-bottom: 2px solid var(--accent); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; margin: 0 0 1rem; }
+.tiles > div { background: var(--panel); border: 1px solid var(--line); padding: 0.6rem 0.8rem; }
+.tiles dt { color: var(--muted); font-size: 0.85rem; }
+.tiles dd { margin: 0; font-size: 1.5rem; font-weight: 600; }
+.tier { white-space: nowrap; font-weight: 600; }
+.tier-3 { color: var(--warn); }
+.tier-4, .due-over { color: var(--bad); }
+.due-soon { color: var(--warn); }
+.due-soon, .due-over { font-weight: 600; }
+.notice { border: 1px solid var(--line); border-left: 4px solid var(--warn); background: var(--panel); padding: 0.1rem 1rem; }
+td ul { margin: 0; padding-left: 1.1rem; }

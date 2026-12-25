@@ -47,6 +47,24 @@ public sealed class ContractWorkflowTests(PostgresFixture postgres) : RegistryTe
         Assert.Contains("sod.reviewer_is_submitter", await response.ViolationCodesAsync());
     }
 
+    /// <summary>The pending list holds contracts that wait for a review or an approval, and nothing before or after that.</summary>
+    [Fact]
+    public async Task Pending_ListsContractsAwaitingADecision()
+    {
+        var (agentId, serverKey) = await SetupAsync("pend");
+        async Task<ContractStatus?> PendingAsync() =>
+            (await As(TestUsers.Reader).SendOkAsync<List<AccessContractResponse>>(HttpMethod.Get, "/v1/contracts/pending")).SingleOrDefault(c => c.AgentId == agentId)?.Status;
+
+        var draft = await Scenario.DraftContractAsync(agentId, serverKey);
+        Assert.Null(await PendingAsync());
+        await As(TestUsers.Pipeline).SendOkAsync<AccessContractResponse>(HttpMethod.Post, $"/v1/contracts/{draft.Id}/submit");
+        Assert.Equal(ContractStatus.PendingReview, await PendingAsync());
+        await As(TestUsers.ComplianceReviewer).SendOkAsync<AccessContractResponse>(HttpMethod.Post, $"/v1/contracts/{draft.Id}/review", new ReviewRequest(true, null));
+        Assert.Equal(ContractStatus.Reviewed, await PendingAsync());
+        await As(TestUsers.Approver).SendOkAsync<AccessContractResponse>(HttpMethod.Post, $"/v1/contracts/{draft.Id}/approval", new ApprovalDecisionRequest(true, null));
+        Assert.Null(await PendingAsync());
+    }
+
     /// <summary>Editors cannot author contracts in pipeline-only mode.</summary>
     [Fact]
     public async Task Editor_CannotCreateContract()

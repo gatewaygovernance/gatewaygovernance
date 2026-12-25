@@ -39,6 +39,12 @@
       {
         "name": "Registry.Gateway",
         "description": "Gateway service principal (policy reads)"
+      },
+      {
+        "name": "Observability.Reader"
+      },
+      {
+        "name": "Observability.Operator"
       }
     ]
   },
@@ -112,6 +118,88 @@
       "name": "MCP Gateway service principal (dev only)",
       "publicClient": false,
       "secret": "dev-only-gateway-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocolMappers": [
+        {
+          "name": "registry-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "registry-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "realm-roles-as-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "control-plane-ui",
+      "name": "Control-plane UI (dev only)",
+      "publicClient": false,
+      "secret": "dev-only-ui-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "https://localhost:8443/signin-oidc"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "https://localhost:8443/signout-callback-oidc",
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "observability-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "observability-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "registry-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "registry-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "realm-roles-as-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "observability",
+      "name": "Control-plane API service principal (dev only)",
+      "publicClient": false,
+      "secret": "dev-only-observability-secret",
       "serviceAccountsEnabled": true,
       "standardFlowEnabled": false,
       "directAccessGrantsEnabled": false,
@@ -252,6 +340,44 @@
       ]
     },
     {
+      "username": "security",
+      "enabled": true,
+      "email": "security@example.test",
+      "emailVerified": true,
+      "firstName": "Sam",
+      "lastName": "Security",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-security",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Registry.Approver",
+        "SecurityOfficer"
+      ]
+    },
+    {
+      "username": "viewer",
+      "enabled": true,
+      "email": "viewer@example.test",
+      "emailVerified": true,
+      "firstName": "Vera",
+      "lastName": "Viewer",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-viewer",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Registry.Reader",
+        "Observability.Operator"
+      ]
+    },
+    {
       "username": "service-account-registry-pipeline",
       "enabled": true,
       "serviceAccountClientId": "registry-pipeline",
@@ -265,6 +391,14 @@
       "serviceAccountClientId": "mcp-gateway",
       "realmRoles": [
         "Registry.Gateway"
+      ]
+    },
+    {
+      "username": "service-account-observability",
+      "enabled": true,
+      "serviceAccountClientId": "observability",
+      "realmRoles": [
+        "Registry.Reader"
       ]
     }
   ]

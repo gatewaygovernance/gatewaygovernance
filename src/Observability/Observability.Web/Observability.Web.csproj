@@ -13,5 +13,6 @@
     <ProjectReference Include="..\Observability.Core\Observability.Core.csproj" />
     <ProjectReference Include="..\..\Platform\Platform.Configuration\Platform.Configuration.csproj" />
     <ProjectReference Include="..\..\Platform\Platform.Connections\Platform.Connections.csproj" />
+    <ProjectReference Include="..\..\Registry\Registry.Contracts\Registry.Contracts.csproj" />
   </ItemGroup>
 </Project>

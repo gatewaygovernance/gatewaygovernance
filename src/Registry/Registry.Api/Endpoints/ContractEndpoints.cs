@@ -30,6 +30,7 @@ public static class ContractEndpoints
         byAgent.MapPost("/", CreateDraftAsync).RequireAuthorization(RegistryPolicies.ConfigWrite);
 
         var byId = v1.MapGroup("/contracts").WithTags("Contracts");
+        byId.MapGet("/pending", PendingAsync);
         byId.MapGet("/{id:guid}", GetAsync);
         byId.MapPut("/{id:guid}", UpdateDraftAsync).RequireAuthorization(RegistryPolicies.ConfigWrite);
         byId.MapGet("/{id:guid}/diff", DiffAsync);
@@ -43,6 +44,19 @@ public static class ContractEndpoints
         var contracts = await db.AccessContracts.AsNoTracking()
             .Where(c => c.AgentId == agentId)
             .OrderByDescending(c => c.Version)
+            .ToListAsync(cancellationToken);
+        var now = clock.GetUtcNow();
+        return TypedResults.Ok(contracts.Select(c => c.ToResponse(now)).ToList());
+    }
+
+    /// <summary>
+    /// Lists the contract versions of every agent that wait for a compliance review or an approval, longest wait first.
+    /// </summary>
+    private static async Task<IResult> PendingAsync(RegistryDbContext db, TimeProvider clock, CancellationToken cancellationToken)
+    {
+        var contracts = await db.AccessContracts.AsNoTracking()
+            .Where(c => c.Status == Registry.Domain.Contracts.ContractStatus.PendingReview || c.Status == Registry.Domain.Contracts.ContractStatus.Reviewed)
+            .OrderBy(c => c.UpdatedAt)
             .ToListAsync(cancellationToken);
         var now = clock.GetUtcNow();
         return TypedResults.Ok(contracts.Select(c => c.ToResponse(now)).ToList());

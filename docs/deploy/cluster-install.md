@@ -84,7 +84,8 @@ kubectl get validatingpolicy,imagevalidatingpolicy                     # both po
   audit sink and the identity providers.
 - **Control-plane UI:** run `kubectl -n mcp-observability port-forward svc/control-plane-ui 8443:8080`, then open
   `https://localhost:8443`. Your account needs `Observability.Reader` or `Observability.Operator`; `entra.bicep`'s
-  `platformAdminGroupObjectId` grants the operator roles to a group.
+  `platformAdminGroupObjectId` grants the operator roles to a group. Anyone else needs the role on both the UI's and the
+  control-plane API's app registration, and a registry role such as `Registry.Reader` for the registry pages.
 
 ## Troubleshooting
 

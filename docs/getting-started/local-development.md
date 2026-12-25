@@ -78,6 +78,21 @@ Apply the sample configuration as the pipeline would:
 REGISTRY_TOKEN=<pipeline token> dotnet run --project tools/Registry.ConfigApplier -- --registry-url http://localhost:5080 --config-dir config
 ```
 
+## See the registry in a browser
+
+`deploy/demo` runs the registry, the control plane and its UI with fictional agents. It needs only Docker, and has its
+own database:
+
+```bash
+docker compose -f deploy/demo/docker-compose.yml up -d --build
+```
+
+Open `https://localhost:8443/registry` after about a minute and sign in as `viewer`, with the development password from
+`deploy/keycloak/realm-registry.json`. The certificate is self-signed, so the browser warns first. The pages are
+read-only.
+
+To stop it and delete its data: `docker compose -f deploy/demo/docker-compose.yml down -v`.
+
 ## Working on the documentation
 
 See [documentation](../contributing/documentation.md). In short: `pip install -r docs/requirements.txt`, then
