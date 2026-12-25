@@ -1,0 +1,33 @@
+@page "/registry/tools"
+@model Observability.Web.Pages.Registry.ToolsModel
+@using Observability.Web.Pages.Registry
+@{
+    ViewData["Title"] = "Tools";
+}
+<h1>Registry</h1>
+<partial name="_Tabs" />
+<partial name="_Problem" model="Model.Problem" />
+@if (Model.Servers is { Count: 0 })
+{
+    <p>No MCP servers are registered yet.</p>
+}
+@foreach (var server in Model.Servers ?? [])
+{
+    <section aria-labelledby="server-@server.Key">
+        <h2 id="server-@server.Key">@server.Name <span class="state @RegistryFormat.Class(server.Status)">@server.Status</span></h2>
+        <p class="meta"><code>@server.Key</code> · version @server.Version · owned by @Model.People.GetValueOrDefault(server.OwnerId, RegistryFormat.None) · @(server.HandlesRegulatedData ? "handles regulated data" : "no regulated data")</p>
+        <table>
+            <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Changes data</th><th scope="col">Data</th><th scope="col">Attestation</th></tr></thead>
+            @foreach (var tool in server.Tools)
+            {
+                <tr>
+                    <td><code>@tool.Name</code></td>
+                    <td>@tool.Description</td>
+                    <td>@(tool.Writes switch { true => "Yes", false => "No", null => "Not declared" })</td>
+                    <td>@RegistryFormat.List(tool.DataClasses)</td>
+                    <td><span class="state @RegistryFormat.Class(tool.AttestationStatus)">@tool.AttestationStatus</span></td>
+                </tr>
+            }
+        </table>
+    </section>
+}

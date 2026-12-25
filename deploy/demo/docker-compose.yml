@@ -1,0 +1,108 @@
+# The registry and the control-plane UI on one machine with fictional data (docs/getting-started/local-development.md). Nothing here is for
+# production: development credentials, a self-signed certificate, and controls lowered for a local identity provider.
+#
+# Keycloak, the registry, the control-plane API, the UI and the seeding share one network namespace, so every
+# "localhost" address means the same for the browser and for the services. Only the browser's ports are published, on
+# 127.0.0.1. The project has its own database and never touches the development stack (deploy/docker-compose.yml).
+name: gatewaygovernance-demo
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_DB: registry, POSTGRES_USER: registry, POSTGRES_PASSWORD: registry }
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U registry -d registry"], interval: 3s, retries: 20 }
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3
+    command: ["start-dev", "--import-realm", "--http-port=8180"]
+    environment: { KC_BOOTSTRAP_ADMIN_USERNAME: admin, KC_BOOTSTRAP_ADMIN_PASSWORD: admin }
+    ports:
+      - "127.0.0.1:8180:8180"   # sign-in
+      - "127.0.0.1:8443:8443"   # the UI
+    volumes:
+      - ../keycloak/realm-registry.json:/opt/keycloak/data/import/realm-registry.json:ro
+
+  certificate:
+    image: quay.io/keycloak/keycloak:26.3
+    user: "0"
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        test -f /certs/ui.pfx || keytool -genkeypair -alias ui -keyalg RSA -keysize 3072 -validity 365 -storetype PKCS12
+        -keystore /certs/ui.pfx -storepass dev-only -dname CN=localhost -ext san=dns:localhost && chmod 0644 /certs/ui.pfx
+    volumes: ["certificates:/certs"]
+
+  registry:
+    build: { context: ../.., dockerfile: deploy/docker/registry.Dockerfile }
+    network_mode: service:keycloak
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: on-failure
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "5080"
+      ConnectionStrings__Registry: Host=postgres;Database=registry;Username=registry;Password=registry
+      Authentication__Authority: http://localhost:8180/realms/mcp-registry
+      Controls__File: /config/controls
+      Messaging__Provider: InMemory
+      AuditPipeline__Export__Transport: None
+      AuditPipeline__Ingest__Enabled: "false"
+    volumes: ["../../config/controls/development:/config/controls:ro"]
+
+  observability:
+    build: { context: ../.., dockerfile: deploy/docker/observability.Dockerfile }
+    network_mode: service:keycloak
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: on-failure
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "5070"
+      ConnectionStrings__Observability: Host=postgres;Database=registry;Username=registry;Password=registry
+      Authentication__Authority: http://localhost:8180/realms/mcp-registry
+      Authentication__Audience: observability-api
+      Authentication__RequireHttpsMetadata: "false"
+      Registry__BaseUrl: http://localhost:5080
+      Registry__AuthMode: ClientCredentials
+      Registry__TokenEndpoint: http://localhost:8180/realms/mcp-registry/protocol/openid-connect/token
+      Registry__Scope: openid
+      Registry__ClientId: observability
+      Registry__ClientSecret: dev-only-observability-secret
+      Messaging__Provider: InMemory
+      State__Store: InMemory
+      State__AllowInMemory: "true"
+      Audit__Transport: InMemory
+
+  ui:
+    build: { context: ../.., dockerfile: deploy/docker/control-plane-ui.Dockerfile }
+    network_mode: service:keycloak
+    depends_on: { certificate: { condition: service_completed_successfully } }
+    restart: on-failure
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: ""
+      ASPNETCORE_HTTPS_PORTS: "8443"
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /certs/ui.pfx
+      ASPNETCORE_Kestrel__Certificates__Default__Password: dev-only
+      ControlPlaneUi__ApiUrl: http://localhost:5070
+      ControlPlaneUi__ApiScope: profile                # the realm puts both audiences on the UI's tokens
+      ControlPlaneUi__RegistryUrl: http://localhost:5080
+      ControlPlaneUi__RegistryScope: openid
+      ControlPlaneUi__RefreshScope: ""                 # Keycloak issues a refresh token without offline_access
+      ControlPlaneUi__Authority: http://localhost:8180/realms/mcp-registry
+      ControlPlaneUi__RequireHttpsMetadata: "false"
+      ControlPlaneUi__ClientId: control-plane-ui
+      ControlPlaneUi__ClientSecretFile: /run/ui-secret
+    configs: [{ source: ui-secret, target: /run/ui-secret }]
+    volumes: ["certificates:/certs:ro"]
+
+  seed:
+    image: python:3.12-slim
+    network_mode: service:keycloak
+    depends_on: [registry]
+    command: ["python", "/seed/seed.py"]
+    volumes: ["./seed.py:/seed/seed.py:ro"]
+
+configs:
+  ui-secret: { content: dev-only-ui-secret }
+
+volumes:
+  certificates:

@@ -69,7 +69,7 @@ public sealed class RegistryAgentDirectory(HttpClient http, IRegistryTokenSource
         {
             if (_snapshot is { } fresh && clock.GetUtcNow() - fresh.At < CacheFor) return fresh;
             var agents = await GetAsync<List<AgentResponse>>("v1/agents", cancellationToken) ?? [];
-            var people = await GetAsync<List<PersonResponse>>("v1/people", cancellationToken) ?? [];
+            var people = await GetAsync<List<PersonResponse>>("v1/persons", cancellationToken) ?? [];
             var themes = (await GetAsync<List<ThemeResponse>>("v1/themes", cancellationToken) ?? []).ToDictionary(t => t.Id, t => t.Name);
             _snapshot = new Snapshot(
                 agents.Where(a => a.LifecycleState != LifecycleState.Retired).ToDictionary(a => a.Id, a => Profile(a, themes)),

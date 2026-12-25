@@ -1,0 +1,30 @@
+@page "/registry/models"
+@model Observability.Web.Pages.Registry.ModelsModel
+@using Observability.Web.Pages.Registry
+@{
+    ViewData["Title"] = "Models";
+}
+<h1>Registry</h1>
+<partial name="_Tabs" />
+<partial name="_Problem" model="Model.Problem" />
+@if (Model.Models is { Count: 0 })
+{
+    <p>No models are registered yet.</p>
+}
+else if (Model.Models is not null)
+{
+    <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Vendor</th><th scope="col">Status</th><th scope="col">Approved for</th><th scope="col">Vendor keeps prompts</th><th scope="col">Opted out of training</th></tr></thead>
+        @foreach (var entry in Model.Models)
+        {
+            <tr>
+                <td>@entry.ModelId<br /><code>@entry.Key</code></td>
+                <td>@Model.Vendors.GetValueOrDefault(entry.VendorId, RegistryFormat.None)</td>
+                <td><span class="state @(string.Equals(entry.Status, "approved", StringComparison.OrdinalIgnoreCase) ? "state-healthy" : "state-unknown")">@entry.Status</span></td>
+                <td>@RegistryFormat.List(entry.DataClasses)</td>
+                <td>@(entry.RetentionDays switch { null => "Not declared", 0 => "No", 1 => "1 day", var days => $"{days} days" })</td>
+                <td>@(entry.TrainingOptOut ? "Yes" : "No")</td>
+            </tr>
+        }
+    </table>
+}

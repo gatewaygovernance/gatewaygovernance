@@ -40,7 +40,12 @@ public static class OpenApiSnapshot
 
     private static string Normalize(string json) => (JsonNode.Parse(json) ?? new JsonObject()).ToJsonString(Indented).Replace("\r\n", "\n") + "\n";
 
-    private static string RepositoryRoot()
+    /// <summary>
+    /// The repository root above the test binaries.
+    /// </summary>
+    /// <returns>Directory path.</returns>
+    /// <exception cref="InvalidOperationException">When the tests run outside a checkout.</exception>
+    public static string RepositoryRoot()
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
         {

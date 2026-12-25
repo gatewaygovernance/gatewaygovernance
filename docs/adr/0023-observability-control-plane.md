@@ -239,6 +239,15 @@ maintain.
   - the session ends when its access token expires, so a user removed at the identity provider loses access within
     one token lifetime;
   - the key ring that encrypts the cookie is shared in Redis, so every replica can read it.
+- **Registry pages:** `/registry` shows agents, tools, models and what needs attention, read-only.
+  - They call the registry with the user's own token. Sign-in redeems its refresh token once for a token with the
+    registry's audience, then drops it, so the session cannot be renewed and ends with the shorter token.
+  - The user needs a registry role as well as a control-plane role. Without one, the pages say so and nothing is asked
+    of the registry.
+  - The UI only sends reads. The registry token itself carries all of the user's registry roles, so a compromised UI
+    server could act with them until the token expires.
+  - An empty `ControlPlaneUi:RegistryUrl` turns the pages off.
+  - *Reason:* approving in the UI would need the separation-of-duties rules on screen; reading does not.
 - **Authorization:** every page needs `Observability.Reader` or `Observability.Operator`. The content and replay
   controls follow their roles. The API checks every call again with the user's own token, so scoping and audit are
   the API's, not the UI's.

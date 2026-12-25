@@ -1,0 +1,66 @@
+@page "/registry"
+@model Observability.Web.Pages.Registry.IndexModel
+@using Observability.Web.Pages.Registry
+@using LifecycleState = global::Registry.Contracts.Agents.LifecycleState
+@{
+    ViewData["Title"] = "Registry";
+}
+<h1>Registry</h1>
+<partial name="_Tabs" />
+<partial name="_Problem" model="Model.Problem" />
+@if (Model.All is { } all)
+{
+    <dl class="tiles">
+        <div><dt>Agents</dt><dd>@all.Count</dd></div>
+        <div><dt>Active</dt><dd>@all.Count(a => a.LifecycleState == LifecycleState.Active)</dd></div>
+        <div><dt>Tier 3 and 4</dt><dd>@all.Count(a => a.RiskTier >= 3)</dd></div>
+        <div><dt>Handle regulated data</dt><dd>@all.Count(a => a.HandlesRegulatedData)</dd></div>
+    </dl>
+    <form method="get" class="inline" role="search">
+        <label>Name or key <input name="q" value="@Model.Q" maxlength="100" /></label>
+        <label>State
+            <select name="state">
+                <option value="">Any</option>
+                @foreach (var state in Enum.GetValues<LifecycleState>())
+                {
+                    <option value="@state" selected="@(Model.State == state)">@state</option>
+                }
+            </select>
+        </label>
+        <label>Risk tier
+            <select name="tier">
+                <option value="">Any</option>
+                @for (var tier = 1; tier <= 4; tier++)
+                {
+                    <option value="@tier" selected="@(Model.Tier == tier)">Tier @tier</option>
+                }
+            </select>
+        </label>
+        <button type="submit">Filter</button>
+        <a href="/registry">Clear</a>
+    </form>
+    @if (Model.Agents.Count == 0)
+    {
+        <p>@(all.Count == 0 ? "No agents are registered yet." : "No agents match.")</p>
+    }
+    else
+    {
+        <table>
+            <thead><tr><th scope="col">Agent</th><th scope="col">State</th><th scope="col">Risk</th><th scope="col">Sponsor</th><th scope="col">Business area</th><th scope="col">Sensitive data</th><th scope="col">Next review due</th></tr></thead>
+            <tbody>
+            @foreach (var agent in Model.Agents)
+            {
+                <tr>
+                    <td><a href="/registry/agents/@agent.Id">@agent.Name</a><br /><code>@agent.ExternalKey</code></td>
+                    <td><span class="state @RegistryFormat.Class(agent.LifecycleState)">@agent.LifecycleState</span></td>
+                    <td><span class="tier tier-@agent.RiskTier">Tier @agent.RiskTier</span></td>
+                    <td>@Model.People.GetValueOrDefault(agent.SponsorId, RegistryFormat.None)</td>
+                    <td>@Model.Themes.GetValueOrDefault(agent.BusinessThemeId, RegistryFormat.None)</td>
+                    <td>@RegistryFormat.List(agent.SensitiveDataCategories)</td>
+                    <td class="@RegistryFormat.DueClass(RegistryFormat.NextReview(agent.RecertificationDueAt, agent.ExpiresAt), Model.Now)">@RegistryFormat.Date(RegistryFormat.NextReview(agent.RecertificationDueAt, agent.ExpiresAt))</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+}

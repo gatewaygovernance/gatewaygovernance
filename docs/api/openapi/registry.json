@@ -2556,6 +2556,27 @@
         }
       }
     },
+    "/v1/contracts/pending": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Pending contracts",
+        "description": "Requires the `registry.read` policy (see the API guide for their roles).",
+        "operationId": "get_v1_contracts_pending",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "No valid access token."
+          },
+          "403": {
+            "description": "The token lacks the role this operation needs."
+          }
+        }
+      }
+    },
     "/v1/contracts/{id}": {
       "get": {
         "tags": [

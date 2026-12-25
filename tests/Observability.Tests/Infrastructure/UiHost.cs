@@ -18,12 +18,14 @@ namespace Observability.Tests.Infrastructure;
 /// <summary>
 /// The control-plane UI in process over an in-process control-plane API. The identity provider's metadata is static.
 /// With <c>testSignIn</c>, a test scheme stands in for the completed OIDC sign-in: it signs in the user a request's
-/// headers name, with roles, and a real API token for them, as the OIDC handler would have saved it.
+/// headers name, with roles, and a real API token for them, as the OIDC handler would have saved it. With a
+/// <c>registry</c>, the registry pages are on, and users with a registry role hold a registry token.
 /// </summary>
-public sealed partial class UiHost(ObservabilityHost api, bool testSignIn = true) : WebApplicationFactory<IndexModel>
+public sealed partial class UiHost(ObservabilityHost api, bool testSignIn = true, FakeRegistry? registry = null) : WebApplicationFactory<IndexModel>
 {
     public const string ClientId = "control-plane-ui";
     public const string ApiScope = "api://observability/.default";
+    public const string RegistryScope = "api://registry/.default";
 
     /// <summary>
     /// A browser-like client over HTTPS that keeps cookies and does not follow redirects, signed in as the subject.
@@ -52,9 +54,16 @@ public sealed partial class UiHost(ObservabilityHost api, bool testSignIn = true
         builder.UseSetting("ControlPlaneUi:ClientId", ClientId);
         builder.UseSetting("ControlPlaneUi:ClientSecretFile", "/run/secrets/control-plane-ui");
         builder.UseSetting("ControlPlaneUi:ApiScope", ApiScope);
+        if (registry is not null)
+        {
+            builder.UseSetting("ControlPlaneUi:RegistryUrl", "https://registry.test");
+            builder.UseSetting("ControlPlaneUi:RegistryScope", RegistryScope);
+        }
+
         builder.ConfigureTestServices(services =>
         {
             services.AddHttpClient<ControlPlaneClient>().ConfigurePrimaryHttpMessageHandler(() => api.Server.CreateHandler());
+            if (registry is not null) services.AddHttpClient<RegistryClient>().ConfigurePrimaryHttpMessageHandler(() => registry);
             services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, oidc => oidc.Configuration = new OpenIdConnectConfiguration
             {
                 Issuer = ObservabilityHost.Issuer,
@@ -97,6 +106,9 @@ public sealed partial class UiHost(ObservabilityHost api, bool testSignIn = true
             [
                 new AuthenticationToken { Name = "access_token", Value = issuer.Token(subject, ObservabilityHost.Audience, new Dictionary<string, object> { ["roles"] = roles }) },
                 new AuthenticationToken { Name = "expires_at", Value = DateTimeOffset.UtcNow.AddMinutes(10).ToString("o") },
+                .. roles.Any(r => r.StartsWith("Registry.", StringComparison.Ordinal))
+                    ? new[] { new AuthenticationToken { Name = Observability.Web.Security.RegistryToken.Name, Value = $"registry-token-of-{subject}" } }
+                    : [],
             ]);
             var principal = new ClaimsPrincipal(new ClaimsIdentity(claims, SchemeName, "name", "roles"));
             return Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(principal, properties, SchemeName)));

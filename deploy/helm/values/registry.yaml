@@ -41,6 +41,9 @@ networkPolicy:
     - from:
         - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-gateway } }
         - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: ingress-internal } }
+        # The control-plane UI's registry pages, with each user's own token.
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-observability } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: control-plane-ui } }
       ports: [8080]
   egress:
     # Platform traces to the collector's platform receiver (OTEL_EXPORTER_OTLP_ENDPOINT).

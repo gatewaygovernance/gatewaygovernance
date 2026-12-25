@@ -1,0 +1,135 @@
+@page "/registry/agents/{id:guid}"
+@model Observability.Web.Pages.Registry.AgentModel
+@using Observability.Web.Pages.Registry
+@{
+    ViewData["Title"] = Model.Agent?.Name ?? "Agent";
+}
+<partial name="_Tabs" />
+<partial name="_Problem" model="Model.Problem" />
+@if (Model.Agent is { } a)
+{
+    <h1>@a.Name <span class="state @RegistryFormat.Class(a.LifecycleState)">@a.LifecycleState</span> <span class="tier tier-@a.RiskTier">Tier @a.RiskTier</span></h1>
+    <p class="meta"><code>@a.ExternalKey</code>@(a.Purpose is { Length: > 0 } purpose ? $" · {purpose}" : "") · <a href="/agents/@a.Id">health and cost</a></p>
+
+    @if (Model.Blockers is { Count: > 0 } blockers)
+    {
+        <section class="notice" aria-labelledby="blockers">
+            <h2 id="blockers">@(a.LifecycleState == global::Registry.Contracts.Agents.LifecycleState.Active ? "No longer meets the rules for active agents" : "Before this agent can go live")</h2>
+            <ul>
+                @foreach (var blocker in blockers)
+                {
+                    <li>@blocker.Message</li>
+                }
+            </ul>
+        </section>
+    }
+
+    <section aria-labelledby="ownership">
+        <h2 id="ownership">Ownership and approval</h2>
+        <table class="pairs">
+            <tr><th scope="row">Sponsor</th><td>@Model.Person(a.SponsorId)</td><th scope="row">Approval expires</th><td class="@RegistryFormat.DueClass(a.ExpiresAt, Model.Now)">@RegistryFormat.Date(a.ExpiresAt)</td></tr>
+            <tr><th scope="row">Operator</th><td>@Model.Person(a.OperatorId)</td><th scope="row">Recertification due</th><td class="@RegistryFormat.DueClass(a.RecertificationDueAt, Model.Now)">@RegistryFormat.Date(a.RecertificationDueAt)</td></tr>
+            <tr><th scope="row">Reviewer</th><td>@Model.Person(a.ReviewerId)</td><th scope="row">Last recertified</th><td>@RegistryFormat.Date(a.LastRecertifiedAt)</td></tr>
+            <tr><th scope="row">Class</th><td>@a.Class</td><th scope="row">Sensitive data</th><td>@RegistryFormat.List(a.SensitiveDataCategories)</td></tr>
+        </table>
+    </section>
+
+    <section aria-labelledby="access">
+        <h2 id="access">What it may call</h2>
+        @if (Model.Shown is not { } contract)
+        {
+            <p>No access contract, so the gateways refuse every call.</p>
+        }
+        else
+        {
+            <p class="meta">
+                Contract version @contract.Version <span class="state @RegistryFormat.Class(contract.Status)">@RegistryFormat.Words(contract.Status)</span>
+                @(contract.IsEnforceable ? "in force" : "not in force, so the gateways refuse these calls"),
+                from @RegistryFormat.Date(contract.EffectiveFrom)@(contract.ExpiresAt is { } end ? $" until {RegistryFormat.Date(end)}" : "").
+                @(contract.AgentCallsPerMinute is { } limit ? $"At most {limit} calls a minute in total." : "")
+            </p>
+            <table>
+                <thead><tr><th scope="col">Server</th><th scope="col">Tool, prompt or resource</th><th scope="col">On behalf of</th><th scope="col">Data</th><th scope="col">Calls a minute</th></tr></thead>
+                @foreach (var grant in contract.Grants)
+                {
+                    <tr><td>@grant.ServerKey</td><td>@grant.ToolName@(grant.Kind is { } kind and not "tool" ? $" ({kind})" : "")</td><td>@grant.Persona</td><td>@RegistryFormat.List(grant.DataClasses)</td><td>@(grant.CallsPerMinute?.ToString(CultureInfo.InvariantCulture) ?? RegistryFormat.None)</td></tr>
+                }
+            </table>
+        }
+        <p>Models: @RegistryFormat.List(a.ModelsUsed.Select(m => m.ModelId))</p>
+    </section>
+
+    <section aria-labelledby="assessments">
+        <h2 id="assessments">Risk assessments</h2>
+        @if (Model.Assessments is { Count: 0 })
+        {
+            <p>None.</p>
+        }
+        else if (Model.Assessments is not null)
+        {
+            <table>
+                <thead><tr><th scope="col">Assessed</th><th scope="col">Tier</th><th scope="col">Summary</th><th scope="col">Assessor</th><th scope="col">Approvals</th></tr></thead>
+                @foreach (var r in Model.Assessments)
+                {
+                    <tr><td>@RegistryFormat.Date(r.AssessedAt)</td><td>@r.Tier</td><td>@r.Summary</td><td>@Model.Actor(r.AssessorId)</td><td>@RegistryFormat.List(r.Approvals.Select(p => $"{Model.Actor(p.ApproverId)} ({p.Role})"))</td></tr>
+                }
+            </table>
+        }
+    </section>
+
+    <section aria-labelledby="identities">
+        <h2 id="identities">Identities</h2>
+        <table>
+            <thead><tr><th scope="col">Environment</th><th scope="col">Identity</th><th scope="col">State</th><th scope="col">Last seen</th></tr></thead>
+            @foreach (var e in a.Environments)
+            {
+                <tr><td>@e.EnvironmentType</td><td><code>@e.IdentityPrincipalId</code></td><td>@(e.State?.ToString() ?? RegistryFormat.None)</td><td>@RegistryFormat.Date(e.LastSeenAt)</td></tr>
+            }
+        </table>
+        @if (Model.Attestations is { Count: > 0 } attestations)
+        {
+            <table>
+                <caption>Attestations</caption>
+                <thead><tr><th scope="col">Identity</th><th scope="col">Method</th><th scope="col">Attested by</th><th scope="col">Expires</th></tr></thead>
+                @foreach (var t in attestations)
+                {
+                    <tr><td><code>@t.Subject</code></td><td>@t.Method</td><td>@Model.Actor(t.AttesterId)</td><td class="@RegistryFormat.DueClass(t.ExpiresAt, Model.Now)">@RegistryFormat.Date(t.ExpiresAt)</td></tr>
+                }
+            </table>
+        }
+    </section>
+
+    @if (Model.Exceptions is { Count: > 0 } exceptions)
+    {
+        <section aria-labelledby="exceptions">
+            <h2 id="exceptions">Control exceptions</h2>
+            <table>
+                <thead><tr><th scope="col">Reference</th><th scope="col">Control</th><th scope="col">Status</th><th scope="col">Expires</th><th scope="col">Reason</th></tr></thead>
+                @foreach (var x in exceptions)
+                {
+                    <tr><td>@x.Reference</td><td>@x.ControlId</td><td>@x.Status</td><td>@x.ExpiresOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td><td>@x.Reason</td></tr>
+                }
+            </table>
+        </section>
+    }
+
+    @if (Model.Contracts is { Count: > 0 } contracts)
+    {
+        <section aria-labelledby="history">
+            <h2 id="history">Contract history</h2>
+            @foreach (var c in contracts)
+            {
+                <details>
+                    <summary>Version @c.Version: @RegistryFormat.Words(c.Status), @RegistryFormat.Count(c.Grants.Count, "grant")</summary>
+                    <table>
+                        <thead><tr><th scope="col">When</th><th scope="col">Step</th><th scope="col">Who</th><th scope="col">Comment</th></tr></thead>
+                        @foreach (var step in c.History)
+                        {
+                            <tr><td>@RegistryFormat.Date(step.At)</td><td>@step.Action</td><td>@Model.Actor(step.ActorId)</td><td>@step.Comment</td></tr>
+                        }
+                    </table>
+                </details>
+            }
+        </section>
+    }
+}

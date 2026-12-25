@@ -27,6 +27,8 @@ env:
   # An identity provider without federated credentials uses ControlPlaneUi__ClientSecretFile and a mounted secret.
   ControlPlaneUi__ClientAssertionFile: /var/run/secrets/azure/tokens/azure-identity-token
   ControlPlaneUi__ApiScope: api://mcp-observability/.default          # the access token is for the control-plane API
+  ControlPlaneUi__RegistryUrl: https://registry.mcp-registry.svc.cluster.local:8080   # empty turns the registry pages off
+  ControlPlaneUi__RegistryScope: api://mcp-registry/.default         # a second token, for the registry
   ControlPlaneUi__SessionHours: "8"
   ControlPlaneUi__DataProtectionCertificateFile: /mnt/secrets/control-plane-ui-keyring.pfx
   ControlPlaneUi__TrustForwardedHeaders: "true"                       # the internal ingress is the one path in (network policy)
@@ -56,6 +58,11 @@ networkPolicy:
     - to:
         - podSelector: { matchLabels: { app.kubernetes.io/name: observability } }
       ports: [8080, 443]
+    # The registry, for the read-only registry pages.
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: mcp-registry } }
+          podSelector: { matchLabels: { app.kubernetes.io/name: registry } }
+      ports: [8080]
     # Redis and Key Vault private endpoints.
     - to:
         - ipBlock: { cidr: 10.20.8.0/24 }

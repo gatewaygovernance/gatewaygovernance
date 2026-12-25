@@ -1,3 +1,4 @@
+@inject Microsoft.Extensions.Options.IOptions<Observability.Web.Hosting.UiOptions> Ui
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +15,10 @@
         <nav aria-label="Main">
             <a href="/">Agents</a>
             <a href="/traces">Traces</a>
+            @if (Ui.Value.RegistryEnabled)
+            {
+                <a href="/registry">Registry</a>
+            }
             <a href="/health">Stack health</a>
         </nav>
         <form method="post" asp-page="/Signout" class="signout">

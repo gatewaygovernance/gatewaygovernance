@@ -1,0 +1,6 @@
+<nav class="tabs" aria-label="Registry">
+    @foreach (var (target, title) in new[] { ("/Registry/Index", "Agents"), ("/Registry/Tools", "Tools"), ("/Registry/Models", "Models"), ("/Registry/Attention", "Needs attention") })
+    {
+        <a asp-page="@target" aria-current="@(ViewContext.RouteData.Values["page"] as string == target ? "page" : null)">@title</a>
+    }
+</nav>
